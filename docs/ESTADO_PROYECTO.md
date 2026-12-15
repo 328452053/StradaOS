@@ -1,6 +1,6 @@
 # Estado del proyecto StradaOS
 
-Última actualización: 2026-12-14 (2.52.0 publicada) · Versión publicada: **2.52.0** (versionCode 90) en GitHub (Release v2.49.0) + .aab 87 listo para la prueba cerrada de Google Play (Release «play-aab») · StradaOS Link 1.1.0 (GitHub) / **1.2.0 (código 8) en la prueba cerrada de Play**
+Última actualización: 2026-12-14 (2.52.0 publicada) · Versión publicada: **2.52.0** (versionCode 90) en GitHub (Release v2.52.0) + .aab 90 entregado para la prueba cerrada de Google Play (Release «play-aab») · StradaOS Link 1.1.0 (GitHub) / **1.2.0 (código 8) en la prueba cerrada de Play**
 
 ## Publicado
 - Release v2.8.0 en GitHub, firmado con la llave de publicación (secretos de GitHub). La firma coincide con las versiones instaladas a mano, así que se instala encima sin perder la configuración.
