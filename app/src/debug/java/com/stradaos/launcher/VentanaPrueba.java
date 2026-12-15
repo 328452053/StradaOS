@@ -40,14 +40,15 @@ public class VentanaPrueba extends Activity {
     private final StringBuilder log = new StringBuilder();
     private FrameLayout root;
     private LinearLayout panel;
-    private TextView status, tab, tapBtn, formBtn, guardBtn, moveBtn;
+    private TextView status, tab, tapBtn, formBtn, guardBtn;
     private android.content.BroadcastReceiver remote;
     private View frame;
     private float d;
-    private int side, form, taps, how = MapWin.TASK;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
+    private int side, form, taps, air = MapWin.AIR;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
     private boolean hidden, guard = true, stopped, open, focused;
     private String pkg, tip;
-    private long t0;
+    private long t0, lastLaunch;
+    private Rect hole = new Rect(), sent;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -76,7 +77,7 @@ public class VentanaPrueba extends Activity {
         pg.setCornerRadius(26 * d);
         pg.setStroke(Math.max(1, Math.round(d)), 0x55FFFFFF);
         panel.setBackgroundDrawable(pg);
-        int p = dp(12);
+        int p = dp(20);
         panel.setPadding(p, p, p, p);
         ScrollView sc = new ScrollView(this);
         LinearLayout col = new LinearLayout(this);
@@ -98,7 +99,6 @@ public class VentanaPrueba extends Activity {
         btn(col, "mover", "Mover el panel", 0xFF3A4660, new Runnable() { public void run() { side = 1 - side; note("mover → " + side); arrange(true); } });
         btn(col, "ocultar", "Ocultar el panel", 0xFF3A4660, new Runnable() { public void run() { hidden = true; note("ocultar"); arrange(true); } });
         formBtn = btn(col, "forma", "", 0xFF3A4660, new Runnable() { public void run() { form = (form + 1) % MapWin.FORMS; note("forma " + (form + 1)); texts(); } });
-        moveBtn = btn(col, "como", "", 0xFF3A4660, new Runnable() { public void run() { how = (how + 1) % MapWin.MOVES; note("acomodar " + how); texts(); } });
         guardBtn = btn(col, "proteger", "", 0xFF3A4660, new Runnable() { public void run() { guard = !guard; note("protección " + guard); flag(); texts(); after(); } });
         btn(col, "dev", "Opciones de desarrollador", 0xFF3A4660, new Runnable() { public void run() { dev(); } });
         btn(col, "informe", "Enviar informe", 0xFF7A4BD6, new Runnable() { public void run() { share(); } });
@@ -135,14 +135,8 @@ public class VentanaPrueba extends Activity {
         if ("abrir".equals(a)) openApp(i.getStringExtra("p"));
         else if ("mover".equals(a)) { side = 1 - side; arrange(true); }
         else if ("ocultar".equals(a)) { hidden = n == 1; arrange(true); }
-        else if ("como".equals(a)) { how = n; texts(); }
+        else if ("aire".equals(a)) { air = n; arrange(true); }
         else if ("forma".equals(a)) { form = n; texts(); }
-        else if ("tarea".equals(a)) {   // solo para saber si Android deja acomodarla por su número de tarea
-            try {
-                ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(n, 0, MapWin.options(form, hole()));
-                note("tarea " + n + " → " + hole().toShortString());
-            } catch (Throwable e) { note("tarea: " + e); }
-        }
     }
 
     @Override protected void onDestroy() {
@@ -172,29 +166,40 @@ public class VentanaPrueba extends Activity {
         return v;
     }
 
-    /** Acomoda el panel y el hueco; con la ventana abierta, la manda al hueco nuevo. */
+    /**
+     * Acomoda el panel y el hueco; con la ventana abierta, la manda al hueco nuevo. Se calcula sobre la pantalla entera y
+     * descontando siempre las barras del sistema: así no cambia cuando la barra de estado sale o se va.
+     */
     private void arrange(boolean move) {
-        int W = root.getWidth(), H = root.getHeight(), g = dp(10);
-        if (W <= 0 || H <= 0) return;
+        if (root.getWidth() <= 0 || root.getHeight() <= 0) return;
+        int[] o = new int[2];
+        root.getLocationOnScreen(o);
+        android.graphics.Point z = new android.graphics.Point();
+        getWindowManager().getDefaultDisplay().getRealSize(z);
+        Rect b = MapWin.bars(root);
+        int g = dp(10), A = dp(air), L = o[0], R = o[0] + root.getWidth(), T = Math.max(b.top, g), B = z.y - Math.max(b.bottom, g);
+        if (z.x >= z.y) { L = Math.max(L, b.left); R = Math.min(R, z.x - b.right); }
         Rect pr, fr, tr;
-        if (W >= H) {
-            int pw = Math.max(dp(230), Math.round(W * 0.32f)), tw = dp(30);
-            pr = side == 0 ? new Rect(g, g, g + pw, H - g) : new Rect(W - g - pw, g, W - g, H - g);
-            tr = side == 0 ? new Rect(0, H / 2 - dp(40), tw, H / 2 + dp(40)) : new Rect(W - tw, H / 2 - dp(40), W, H / 2 + dp(40));
-            fr = hidden ? new Rect(side == 0 ? tw + g : g, g, side == 0 ? W - g : W - tw - g, H - g)
-                    : side == 0 ? new Rect(pr.right + g, g, W - g, H - g) : new Rect(g, g, pr.left - g, H - g);
+        if (R - L >= B - T) {
+            int pw = Math.max(dp(230), Math.round((R - L) * 0.32f)), tw = dp(30), m = (T + B) / 2, in = Math.max(g, A - dp(20));
+            pr = side == 0 ? new Rect(L + g, T, L + g + pw, B) : new Rect(R - g - pw, T, R - g, B);
+            tr = side == 0 ? new Rect(L, m - dp(44), L + tw, m + dp(44)) : new Rect(R - tw, m - dp(44), R, m + dp(44));
+            fr = hidden ? new Rect(side == 0 ? tr.right + A : L + g, T, side == 0 ? R - g : tr.left - A, B)
+                    : side == 0 ? new Rect(pr.right + in, T, R - g, B) : new Rect(L + g, T, pr.left - in, B);
         } else {
-            int top = dp(34), ph = Math.round(H * 0.42f), th = dp(40);
-            pr = side == 0 ? new Rect(g, H - dp(30) - ph, W - g, H - dp(30)) : new Rect(g, top, W - g, top + ph);
-            tr = side == 0 ? new Rect(W / 2 - dp(50), H - dp(30) - th, W / 2 + dp(50), H - dp(30)) : new Rect(W / 2 - dp(50), top, W / 2 + dp(50), top + th);
-            fr = hidden ? new Rect(g, side == 0 ? top : top + th + g, W - g, side == 0 ? tr.top - g : H - dp(30))
-                    : side == 0 ? new Rect(g, top, W - g, pr.top - g) : new Rect(g, pr.bottom + g, W - g, H - dp(30));
+            int ph = Math.round((B - T) * 0.42f), th = dp(36), c = (L + R) / 2, in = Math.max(g, A - dp(20));
+            pr = side == 0 ? new Rect(L + g, B - ph, R - g, B) : new Rect(L + g, T, R - g, T + ph);
+            tr = side == 0 ? new Rect(c - dp(50), B - th, c + dp(50), B) : new Rect(c - dp(50), T, c + dp(50), T + th);
+            fr = hidden ? new Rect(L + g, side == 0 ? T : tr.bottom + A, R - g, side == 0 ? tr.top - A : B)
+                    : side == 0 ? new Rect(L + g, T, R - g, pr.top - in) : new Rect(L + g, pr.bottom + in, R - g, B);
         }
+        hole = new Rect(fr);
+        for (Rect x : new Rect[]{pr, fr, tr}) x.offset(-o[0], -o[1]);
         put(panel, pr); put(frame, fr); put(tab, tr);
         panel.setVisibility(hidden ? View.GONE : View.VISIBLE);
         tab.setVisibility(hidden ? View.VISIBLE : View.GONE);
         texts();
-        if (move && open && pkg != null) h.postDelayed(new Runnable() { public void run() { launch("acomodar"); } }, 60);
+        if (move && open && pkg != null && !hole.equals(sent)) h.postDelayed(new Runnable() { public void run() { launch("acomodar"); } }, 60);
         h.postDelayed(new Runnable() { public void run() { centers(); } }, 300);
     }
 
@@ -218,12 +223,6 @@ public class VentanaPrueba extends Activity {
         Log.i("VENT", "btn tab " + (a[0] + tab.getWidth() / 2) + " " + (a[1] + tab.getHeight() / 2));
     }
 
-    private Rect hole() {
-        int[] a = new int[2];
-        frame.getLocationOnScreen(a);
-        return new Rect(a[0], a[1], a[0] + frame.getWidth(), a[1] + frame.getHeight());
-    }
-
     private void openApp(String p) {
         if (getPackageManager().getLaunchIntentForPackage(p) == null) {
             note(p + " no instalada");
@@ -241,21 +240,23 @@ public class VentanaPrueba extends Activity {
 
     private void launch(String why) {
         if (!MapWin.possible()) { note("Android " + Build.VERSION.RELEASE + ": sin ventanas libres"); texts(); return; }
-        Rect r = hole();
-        open = true;
+        final Rect r = new Rect(hole);
+        boolean first = "abrir".equals(why);
+        open = true; sent = r; lastLaunch = SystemClock.elapsedRealtime();
         flag();
-        final int before = "abrir".equals(why) ? MapWin.mark(this) : 0;
-        int use = how == MapWin.TASK && !MapWin.taskKnown(pkg) ? MapWin.DOUBLE : how;
-        String e = "acomodar".equals(why) ? MapWin.move(this, pkg, r, form, use) : MapWin.open(this, pkg, r, form);
-        note(why + " " + pkg + " forma " + (form + 1) + ("acomodar".equals(why) ? " modo " + use : "") + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
+        final int before = first ? MapWin.mark(this) : 0;
+        final boolean had = MapWin.known(this, pkg);
+        String e = first ? MapWin.open(this, pkg, r, form) : MapWin.move(this, pkg, r, form);
+        note(why + " " + pkg + " forma " + (form + 1) + (had ? " tarea " + MapWin.from(this, pkg) : " sin número") + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { open = false; flag(); }
-        if ("abrir".equals(why)) {
+        if (!first && !had && Build.VERSION.SDK_INT < 36) tip = "Esa app ya estaba abierta y Android no deja moverla. Ciérrala en Recientes y ábrela otra vez aquí.";
+        if (first) {
             final String p = pkg;
             h.postDelayed(new Runnable() { public void run() {
-                MapWin.learn(VentanaPrueba.this, p, before);
-                note("tarea: marca " + before + (MapWin.taskKnown(p) ? " → " + MapWin.taskFrom + "-" + MapWin.taskTo : " → no se supo")
+                boolean fresh = MapWin.learn(VentanaPrueba.this, p, before);
+                note("tarea: marca " + before + (fresh ? " → nueva " + MapWin.from(VentanaPrueba.this, p) : had ? " → la misma " + MapWin.from(VentanaPrueba.this, p) : " → no se supo")
                         + (MapWin.lastError == null ? "" : " " + MapWin.lastError));
-                texts();
+                if (p.equals(pkg) && open && !hole.equals(r)) launch("acomodar");   // el panel se movió mientras abría
             } }, 1500);
             h.postDelayed(new Runnable() { public void run() { check(2); } }, 2000);
             h.postDelayed(new Runnable() { public void run() { check(5); } }, 5000);
@@ -263,13 +264,23 @@ public class VentanaPrueba extends Activity {
         texts();
     }
 
-    /** Si Android detuvo esta pantalla, la app la tapó entera: no hubo ventana. */
+    /** Si Android detuvo esta pantalla, la app la tapó entera: no hubo ventana. Con su número se intenta pasarla a la ventana. */
     private void check(int s) {
         note("a los " + s + " s: " + (stopped ? "PANTALLA COMPLETA (no hubo ventana)" : "StradaOS sigue visible debajo"));
-        tip = !stopped ? null : MapWin.taskKnown(pkg) ? "Se abrió a pantalla completa. Prueba otra «Forma» o mira «Opciones de desarrollador»."
+        boolean k = MapWin.known(this, pkg);
+        tip = !stopped ? null : k ? "Se abrió a pantalla completa. Prueba otra «Forma» o mira «Opciones de desarrollador»."
                 : "Esa app ya estaba abierta. Ciérrala en Recientes y vuelve a tocar el botón.";
+        if (stopped && k && s == 2) launch("rescatar");
         texts();
     }
+
+    /** StradaOS volvió al frente: el usuario cerró o minimizó la ventana. Se deja de moverla (antes se volvía a abrir sola). */
+    private final Runnable closed = new Runnable() { public void run() {
+        if (!open) return;
+        long t = SystemClock.elapsedRealtime() - lastLaunch;
+        if (t < 2500) { h.postDelayed(this, 2600 - t); return; }
+        open = false; sent = null; tip = null; flag(); note("la ventana se cerró"); texts(); bars();
+    } };
 
     /** Android 7 a 9: al tocar StradaOS, la ventana se va detrás; se vuelve a traer. En 10+ basta con no pedir el foco. */
     private void after() {
@@ -288,7 +299,6 @@ public class VentanaPrueba extends Activity {
                 + (tip != null ? "\n" + tip : pkg == null ? "" : "\n" + last()));
         String[] f = {"Android", "Huawei", "Oppo/OnePlus", "solo tamaño"};
         formBtn.setText("Forma " + (form + 1) + ": " + f[form]);
-        moveBtn.setText("Acomodar: " + new String[]{"simple", "doble", "reabrir", "automático"}[how]);
         guardBtn.setText("Mantener al frente: " + (guard ? "sí" : "no"));
         tab.setText(side == 0 ? "›" : "‹");
     }
@@ -354,6 +364,10 @@ public class VentanaPrueba extends Activity {
         if (f != focused) { focused = f; note("foco " + f); }
         if (f) bars();
     }
-    @Override public void onTopResumedActivityChanged(boolean top) { note("al frente " + top); }
+    @Override public void onTopResumedActivityChanged(boolean top) {
+        note("al frente " + top);
+        h.removeCallbacks(closed);
+        if (top && open) h.postDelayed(closed, 900);
+    }
     @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); d = getResources().getDisplayMetrics().density; }
 }

@@ -34,10 +34,30 @@ recorre() { # $1 = prefijo, $2 = 1 si Maps ya estaba abierta a pantalla completa
   orden mover; paso "$1-03-derecha" 6
   toca toque; paso "$1-04-toque" 3
   orden ocultar 1; paso "$1-05-oculto" 6
-  orden ocultar 0; paso "$1-06-mostrar" 6
+  pestana "$1"; paso "$1-06-mostrar" 6
   orden mover; paso "$1-07-izquierda" 6
 }
+# Toca la pestañita de verdad: con la ventana pegada (10 dp) y con la distancia buena
+pestana() {
+  N=$(adb logcat -d -s VENT:I | grep -c ' mostrar'); toca tab; sleep 3; M=$(adb logcat -d -s VENT:I | grep -c ' mostrar')
+  echo "$1 | pestañita a la distancia actual: $([ "$M" -gt "$N" ] && echo RESPONDE || echo 'NO responde')" | tee -a "$OUT/resumen.txt"; }
+# Como en la Huawei: Maps, luego otra app, y otra vez Maps; al final Maps se pasa a pantalla completa y se vuelve a pedir
+OTRA=com.android.settings; [ "$API" = 29 ] && OTRA=com.android.contacts
+vuelve() {
+  foto "vuelve-00-antes" 8
+  adb shell am broadcast -a com.stradaos.VENT --es a abrir --es p $MAPS >/dev/null; paso "vuelve-01-maps" 12
+  adb shell am broadcast -a com.stradaos.VENT --es a abrir --es p $OTRA >/dev/null; paso "vuelve-02-otra" 8
+  adb shell am broadcast -a com.stradaos.VENT --es a abrir --es p $MAPS >/dev/null; paso "vuelve-03-maps" 8
+  orden mover; paso "vuelve-04-mover" 6
+  orden aire 10; orden ocultar 1; sleep 5; pestana "vuelve-pegada"; orden aire 34; orden ocultar 1; sleep 5; pestana "vuelve-buena"
+  paso "vuelve-05-mostrar" 5
+  adb shell am start --windowingMode 1 -n $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $MAPS | tr -d '\r' | tail -1) >/dev/null 2>&1; foto "vuelve-06-completa" 5
+  adb shell am start -n $A >/dev/null; sleep 4
+  adb shell am broadcast -a com.stradaos.VENT --es a abrir --es p $MAPS >/dev/null; paso "vuelve-07-otra-vez" 8
+}
 adb shell am start -n $A >/dev/null; recorre normal
+adb shell am force-stop $P; adb shell am force-stop $MAPS
+adb shell am start -n $A >/dev/null; vuelve
 adb shell am force-stop $P; adb shell am force-stop $MAPS
 # Maps ya abierta a pantalla completa antes de pedir la ventana
 adb shell monkey -p $MAPS -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
