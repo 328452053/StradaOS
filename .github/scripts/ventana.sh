@@ -3,6 +3,7 @@
 # $1 = API, $2 = carpeta de salida
 API=$1; OUT=$2; mkdir -p "$OUT"
 P=com.stradaos.launcher.debug; A=$P/com.stradaos.launcher.VentanaPrueba; MAPS=com.google.android.apps.maps
+[ "$API" = 29 ] && MAPS=com.android.settings   # el Maps viejo de esa imagen se cierra por memoria
 espera() { adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done; sleep 12; }
 foto() { sleep "${2:-1}"; adb exec-out screencap -p > "$OUT/$1.png"; echo "== $1"; {
   echo "== $1"; adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ *(\* )?(Task|TaskRecord|Hist|Stack|RootTask).*|mode=|mBounds|ResumedActivity" | grep -iE "maps|stradaos|mode=freeform|ResumedActivity|settings" | head -24; } >> "$OUT/estado.txt"; }
@@ -21,7 +22,7 @@ adb shell pm grant $MAPS android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell input keyevent 82; adb logcat -c
 orden() { adb shell am broadcast -a com.stradaos.VENT --es a "$1" --ei n "${2:-0}" >/dev/null; }
 hueco() { # dónde quedó Maps y dónde debía quedar
-  R=$(adb shell dumpsys window windows | tr -d '\r' | grep -A40 "Window{.*maps/" | grep -oE "(mFrame|frame|mBounds)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -2 | tr '\n' ' ')
+  R=$(adb shell dumpsys window windows | tr -d '\r' | grep -A40 "Window{.*$MAPS/" | grep -oE "(mFrame|frame|mBounds)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -2 | tr '\n' ' ')
   Q=$(adb logcat -d -s VENT:I | tr -d '\r' | grep -oE " en \[.*" | tail -1)
   echo "$1 | Maps: $R | pedido:$Q" | tee -a "$OUT/resumen.txt"; }
 paso() { foto "$1" "$2"; hueco "$1"; }

@@ -46,7 +46,7 @@ public class VentanaPrueba extends Activity {
     private float d;
     private int side, form, taps, how = MapWin.TASK;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
     private boolean hidden, guard = true, stopped, open, focused;
-    private String pkg;
+    private String pkg, tip;
     private long t0;
 
     @Override protected void onCreate(Bundle b) {
@@ -230,7 +230,7 @@ public class VentanaPrueba extends Activity {
             Toast.makeText(this, "Esa app no está instalada. Usa «Abrir otra app…»", Toast.LENGTH_LONG).show();
             return;
         }
-        pkg = p;
+        pkg = p; tip = null;
         try {
             android.content.ComponentName cn = getPackageManager().getLaunchIntentForPackage(p).getComponent();
             android.content.pm.ActivityInfo ai = getPackageManager().getActivityInfo(cn, 0);
@@ -266,6 +266,8 @@ public class VentanaPrueba extends Activity {
     /** Si Android detuvo esta pantalla, la app la tapó entera: no hubo ventana. */
     private void check(int s) {
         note("a los " + s + " s: " + (stopped ? "PANTALLA COMPLETA (no hubo ventana)" : "StradaOS sigue visible debajo"));
+        tip = !stopped ? null : MapWin.taskKnown(pkg) ? "Se abrió a pantalla completa. Prueba otra «Forma» o mira «Opciones de desarrollador»."
+                : "Esa app ya estaba abierta. Ciérrala en Recientes y vuelve a tocar el botón.";
         texts();
     }
 
@@ -283,7 +285,7 @@ public class VentanaPrueba extends Activity {
     private void texts() {
         boolean ok = MapWin.supported(this);
         status.setText("Ventanas libres: " + (ok ? "sí" : MapWin.possible() ? "no declaradas (prueba igual)" : "este Android no puede")
-                + (pkg == null ? "" : "\n" + last()));
+                + (tip != null ? "\n" + tip : pkg == null ? "" : "\n" + last()));
         String[] f = {"Android", "Huawei", "Oppo/OnePlus", "solo tamaño"};
         formBtn.setText("Forma " + (form + 1) + ": " + f[form]);
         moveBtn.setText("Acomodar: " + new String[]{"simple", "doble", "reabrir", "automático"}[how]);
