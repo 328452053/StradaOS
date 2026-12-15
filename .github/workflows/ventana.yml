@@ -1,12 +1,12 @@
 name: Ventana de Maps sobre el mapa (tema Cristal)
 
-# En la rama wip-cristal (y a mano cuando esté en main): abre Google Maps en una ventana libre sobre la pantalla de prueba, toca, mueve y oculta el panel, y deja las
+# En la rama wip-cristal (y a mano cuando esté en main): abre Google Maps en el lugar del mapa de StradaOS Prueba, en Cristal y en todos los temas, y deja las
 # fotos en la rama «ventana-capturas».
 on:
   workflow_dispatch:
   push:
     branches: [ wip-cristal ]
-    paths: [ '.github/workflows/ventana.yml', '.github/scripts/ventana.sh', 'app/src/debug/**', '**/MapWin.java' ]
+    paths: [ '.github/workflows/ventana.yml', '.github/scripts/ventana.sh', '**/MapWin.java' ]
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
   emulador:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:

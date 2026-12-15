@@ -16,7 +16,7 @@ import android.view.View;
 import android.view.WindowInsets;
 
 /**
- * Tema «Cristal»: abre una app de mapa (Waze, Google Maps u otra) en una ventana libre sobre el hueco del mapa.
+ * Abre una app de mapa (Waze, Google Maps u otra) en una ventana libre sobre el hueco del mapa, en cualquier tema (2.53).
  * Android 9+ (API 28; en Android 8 la ventana esconde StradaOS). No usa métodos ocultos: agrega el modo de ventana al Bundle de ActivityOptions, que Android lee
  * igual; si la pantalla no lo soporta, lo ignora y la app se abre a pantalla completa.
  */
@@ -74,7 +74,7 @@ final class MapWin {
         try {
             ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
             android.util.Size z = am.getAppTaskThumbnailSize();
-            Intent i = new Intent(Intent.ACTION_VIEW).setClass(a, a.getClass())
+            Intent i = new Intent(Intent.ACTION_VIEW).setClass(a, MapMark.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
             int id = am.addAppTask(a, i, null, Bitmap.createBitmap(Math.max(1, z.getWidth()), Math.max(1, z.getHeight()), Bitmap.Config.ARGB_8888));
             for (ActivityManager.AppTask t : am.getAppTasks()) {
