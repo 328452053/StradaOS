@@ -44,7 +44,7 @@ public class VentanaPrueba extends Activity {
     private android.content.BroadcastReceiver remote;
     private View frame;
     private float d;
-    private int side, form, taps, how = Build.VERSION.SDK_INT >= 29 ? MapWin.DOUBLE : MapWin.SAME;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
+    private int side, form, taps, how = MapWin.TASK;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
     private boolean hidden, guard = true, stopped, open, focused;
     private String pkg;
     private long t0;
@@ -132,7 +132,8 @@ public class VentanaPrueba extends Activity {
         String a = i.getStringExtra("a");
         int n = i.getIntExtra("n", 0);
         note("orden " + a + " " + n);
-        if ("mover".equals(a)) { side = 1 - side; arrange(true); }
+        if ("abrir".equals(a)) openApp(i.getStringExtra("p"));
+        else if ("mover".equals(a)) { side = 1 - side; arrange(true); }
         else if ("ocultar".equals(a)) { hidden = n == 1; arrange(true); }
         else if ("como".equals(a)) { how = n; texts(); }
         else if ("forma".equals(a)) { form = n; texts(); }
@@ -230,6 +231,11 @@ public class VentanaPrueba extends Activity {
             return;
         }
         pkg = p;
+        try {
+            android.content.ComponentName cn = getPackageManager().getLaunchIntentForPackage(p).getComponent();
+            android.content.pm.ActivityInfo ai = getPackageManager().getActivityInfo(cn, 0);
+            note(cn.flattenToShortString() + " launchMode " + ai.launchMode + " v" + getPackageManager().getPackageInfo(p, 0).versionName);
+        } catch (Throwable ignored) { }
         launch("abrir");
     }
 
@@ -238,10 +244,19 @@ public class VentanaPrueba extends Activity {
         Rect r = hole();
         open = true;
         flag();
-        String e = "acomodar".equals(why) ? MapWin.move(this, pkg, r, form, how) : MapWin.open(this, pkg, r, form);
-        note(why + " " + pkg + " forma " + (form + 1) + ("acomodar".equals(why) ? " modo " + how : "") + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
+        final int before = "abrir".equals(why) ? MapWin.mark(this) : 0;
+        int use = how == MapWin.TASK && !MapWin.taskKnown(pkg) ? MapWin.DOUBLE : how;
+        String e = "acomodar".equals(why) ? MapWin.move(this, pkg, r, form, use) : MapWin.open(this, pkg, r, form);
+        note(why + " " + pkg + " forma " + (form + 1) + ("acomodar".equals(why) ? " modo " + use : "") + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { open = false; flag(); }
         if ("abrir".equals(why)) {
+            final String p = pkg;
+            h.postDelayed(new Runnable() { public void run() {
+                MapWin.learn(VentanaPrueba.this, p, before);
+                note("tarea: marca " + before + (MapWin.taskKnown(p) ? " → " + MapWin.taskFrom + "-" + MapWin.taskTo : " → no se supo")
+                        + (MapWin.lastError == null ? "" : " " + MapWin.lastError));
+                texts();
+            } }, 1500);
             h.postDelayed(new Runnable() { public void run() { check(2); } }, 2000);
             h.postDelayed(new Runnable() { public void run() { check(5); } }, 5000);
         }
@@ -271,7 +286,7 @@ public class VentanaPrueba extends Activity {
                 + (pkg == null ? "" : "\n" + last()));
         String[] f = {"Android", "Huawei", "Oppo/OnePlus", "solo tamaño"};
         formBtn.setText("Forma " + (form + 1) + ": " + f[form]);
-        moveBtn.setText("Acomodar: " + new String[]{"simple", "doble", "reabrir"}[how]);
+        moveBtn.setText("Acomodar: " + new String[]{"simple", "doble", "reabrir", "automático"}[how]);
         guardBtn.setText("Mantener al frente: " + (guard ? "sí" : "no"));
         tab.setText(side == 0 ? "›" : "‹");
     }

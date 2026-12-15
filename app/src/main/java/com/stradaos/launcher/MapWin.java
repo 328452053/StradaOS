@@ -1,9 +1,12 @@
 package com.stradaos.launcher;
 
+import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.ActivityOptions;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.os.Build;
 import android.os.Bundle;
@@ -39,15 +42,54 @@ final class MapWin {
     }
 
     /**
-     * Android 10+ no mueve una ventana ya abierta cuando se vuelve a abrir la app con otro tamaño. Dos salidas:
-     * DOUBLE la pasa un instante a pantalla completa y enseguida al hueco nuevo (no reinicia la app);
-     * RESTART la vuelve a abrir desde cero en el hueco nuevo. SAME solo la vuelve a pedir (Android 7 a 9).
+     * Android 7 a 15 no mueve una ventana ya abierta cuando se vuelve a pedir la app con otro tamaño: solo acepta el hueco
+     * nuevo si se le dice el número de la tarea (TASK, ActivityManager.moveTaskToFront con el permiso REORDER_TASKS).
+     * DOUBLE la pasa un instante a pantalla completa y al hueco; RESTART la abre desde cero; SAME la vuelve a pedir (Android 16).
      */
-    static final int SAME = 0, DOUBLE = 1, RESTART = 2, MOVES = 3;
+    static final int SAME = 0, DOUBLE = 1, RESTART = 2, TASK = 3, MOVES = 4;
+
+    /** Número de tarea de la ventana abierta (lo averigua open() con dos marcas propias); 0 si no se sabe. */
+    static int taskFrom, taskTo;
+    static String taskPkg;
+
+    static boolean taskKnown(String pkg) { return taskFrom > 0 && pkg != null && pkg.equals(taskPkg); }
+
+    /**
+     * Android numera las tareas en orden. Se crea una tarea propia vacía (no se ve), se anota su número y se quita. Una marca
+     * antes de abrir la app y otra después encierran el número de la tarea nueva.
+     */
+    static int mark(Activity a) {
+        try {
+            ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
+            android.util.Size z = am.getAppTaskThumbnailSize();
+            Intent i = new Intent(Intent.ACTION_VIEW).setClass(a, a.getClass())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+            int id = am.addAppTask(a, i, null, Bitmap.createBitmap(Math.max(1, z.getWidth()), Math.max(1, z.getHeight()), Bitmap.Config.ARGB_8888));
+            for (ActivityManager.AppTask t : am.getAppTasks()) {
+                ActivityManager.RecentTaskInfo ti = t.getTaskInfo();
+                if (ti != null && ti.persistentId == id && id != a.getTaskId()) t.finishAndRemoveTask();
+            }
+            return id;
+        } catch (Throwable e) { lastError = String.valueOf(e); return -1; }
+    }
+    static String lastError;
+
+    /** Con la marca de antes de abrir: si entre las dos hubo tareas nuevas, esas son las de la app. */
+    static void learn(Activity a, String pkg, int before) {
+        int after = mark(a);
+        if (before <= 0 || after <= before + 1 || after > before + 4) return;   // ya estaba abierta, o no se supo
+        taskPkg = pkg; taskFrom = before + 1; taskTo = after - 1;
+    }
 
     static String move(Context c, String pkg, Rect r, int form, int how) {
         if (how == SAME) return open(c, pkg, r, form);
         try {
+            if (how == TASK) {
+                if (!taskKnown(pkg)) return "no se sabe el número de tarea";
+                ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+                for (int t = taskFrom; t <= taskTo; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, options(form, r));
+                return null;
+            }
             Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
             if (i == null) return "no instalada";
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);

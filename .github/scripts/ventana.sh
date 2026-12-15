@@ -25,20 +25,22 @@ hueco() { # dónde quedó Maps y dónde debía quedar
   Q=$(adb logcat -d -s VENT:I | tr -d '\r' | grep -oE " en \[.*" | tail -1)
   echo "$1 | Maps: $R | pedido:$Q" | tee -a "$OUT/resumen.txt"; }
 paso() { foto "$1" "$2"; hueco "$1"; }
-recorre() { # $1 = prefijo
+recorre() { # $1 = prefijo, $2 = 1 si Maps ya estaba abierta a pantalla completa
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1
   foto "$1-00-antes" 8
-  [ "$API" -lt 28 ] && orden forma 3
-  toca maps; paso "$1-01-abierta" 16
+  adb shell am broadcast -a com.stradaos.VENT --es a abrir --es p $MAPS >/dev/null; paso "$1-01-abierta" 16
   toca toque; paso "$1-02-toque" 3
-  orden como 1; orden mover; paso "$1-03-doble-derecha" 6
+  orden mover; paso "$1-03-derecha" 6
   toca toque; paso "$1-04-toque" 3
-  orden mover; paso "$1-05-doble-izquierda" 6
-  orden como 2; orden mover; paso "$1-06-reabrir-derecha" 8
-  orden ocultar 1; paso "$1-07-reabrir-oculto" 8
-  orden ocultar 0; sleep 6; orden como 0; orden mover; paso "$1-08-simple-izquierda" 5
-  T=$(adb shell dumpsys activity activities | tr -d '\r' | grep -E "Hist|Run" | grep maps/ | grep -oE " t[0-9]+" | head -1 | tr -dc 0-9); orden tarea "$T"; paso "$1-09-por-tarea" 5
+  orden ocultar 1; paso "$1-05-oculto" 6
+  orden ocultar 0; paso "$1-06-mostrar" 6
+  orden mover; paso "$1-07-izquierda" 6
 }
 adb shell am start -n $A >/dev/null; recorre normal
+adb shell am force-stop $P; adb shell am force-stop $MAPS
+# Maps ya abierta a pantalla completa antes de pedir la ventana
+adb shell monkey -p $MAPS -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 8
+adb shell am start -n $A >/dev/null; recorre previa
 adb logcat -d -s VENT:I | tr -d '\r' | grep -v ' btn ' > "$OUT/informe-normal.txt"
 adb shell am force-stop $P; adb shell am force-stop $MAPS
 # Igual, pero como pantalla de inicio (así está StradaOS en los radios)
