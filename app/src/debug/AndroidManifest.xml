@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solo en StradaOS Prueba: prueba rápida de la ventana de Waze/Maps sobre el mapa (tema Cristal). No va en la versión normal. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name="com.stradaos.launcher.VentanaPrueba" android:label="Prueba ventana" android:exported="true"
+            android:launchMode="singleTask" android:taskAffinity="com.stradaos.ventana"
+            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Apagado: el emulador lo enciende para probar la ventana con la pantalla de inicio debajo -->
+        <activity-alias android:name="com.stradaos.launcher.VentanaInicio" android:targetActivity="com.stradaos.launcher.VentanaPrueba"
+            android:enabled="false" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>
