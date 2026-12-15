@@ -2407,3 +2407,34 @@ Consumo promedio en cero	Consumo médio zerado
 Reiniciar el escáner al conectar	Reiniciar o scanner ao conectar
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Seu scanner desconectava ao ser reiniciado: o StradaOS conecta sem reiniciá-lo. Ative para tentar de novo
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	O normal. Desative se seu scanner conecta e desconecta sem parar
+# 2.53: Cristal y mapa del inicio
+Acercar	Aproximar
+Alejar	Afastar
+Centrar	Centralizar
+Anterior	Anterior
+Mostrar el panel	Mostrar o painel
+Ocultar el panel	Ocultar o painel
+Pasar el panel al otro lado	Passar o painel para o outro lado
+También deslizándolo con el dedo hacia el otro lado	Também deslizando-o com o dedo para o outro lado
+Vidrio en vivo	Vidro ao vivo
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	O mapa é desfocado quadro a quadro atrás do vidro. Desligue se a sua central estiver lenta
+Con {} el mapa llena toda la pantalla	Com {}, o mapa ocupa a tela inteira
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	O mapa em tela cheia com vidro líquido por cima. Um painel grande com cinco abas: o player com a capa grande e a linha do tempo em onda, suas manutenções, o clima, doze atalhos para seus apps e a velocidade com os dados do motor. Passe-o para o outro lado ou esconda-o com o dedo e tudo se reorganiza. Embaixo, um velocímetro de traços com o limite da via e, ao lado, a barra de apps com a hora.
+Mapa del inicio	Mapa da tela inicial
+Mapa de StradaOS	Mapa do StradaOS
+Qué mapa se ve	Qual mapa aparece
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	O do StradaOS ou um app como Waze ou Google Maps, que abre sozinho ao ligar
+Para poner otra app hace falta Android 9 o más nuevo	Para usar outro app é preciso Android 9 ou mais novo
+Falta encender las ventanas libres	Falta ativar as janelas livres
+Toca para ver cómo	Toque para ver como
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Para ver outro app no lugar do mapa, o Android precisa permitir janelas livres. Ativa-se uma única vez:\n\n1. Nas configurações da central → Sobre, toque 7 vezes em “Número da versão”.\n2. Volte e entre em “Opções do desenvolvedor”.\n3. Ative “Ativar janelas de forma livre” (ou “Janelas flutuantes”).\n4. Desligue e ligue a central.\n\nAlgumas centrais não têm essa opção: nelas fica o mapa do StradaOS.
+Opciones de desarrollador	Opções do desenvolvedor
+Probar de todas formas	Tentar mesmo assim
+Tamaño de la ventana	Tamanho da janela
+Amplia: cubre también la tarjeta de al lado del mapa	Ampla: cobre também o cartão ao lado do mapa
+Amplia	Ampla
+Solo el mapa	Só o mapa
+Botón para cambiar de mapa	Botão para trocar de mapa
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Toque para alternar entre o nosso mapa e o app, arraste para mover, segure para escolher outro
+Restablecer su lugar	Restaurar a posição
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	O app abriu em tela cheia. Feche-o em Recentes e tente de novo pelo StradaOS

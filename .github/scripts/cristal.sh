@@ -42,7 +42,8 @@ back() { adb shell input keyevent 4; sleep 2; }
 GEO=$!
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 25
 go idioma:es 6; go tema:oscuro 6
-go ultimo-aceite 3
+go pref:hide_navbar=true 5
+go pref:speed_unit=kmh 3; go pref:oil_on=true 3; go pref:car_name=Kia_Picanto 3
 go tema-premium:cristal 12; go inicio 14
 go pista-demo:Noches_de_carretera 4; go vel:62 4
 shot 01-oscuro

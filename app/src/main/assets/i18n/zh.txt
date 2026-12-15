@@ -2404,3 +2404,34 @@ Consumo promedio en cero	平均油耗已重置
 Reiniciar el escáner al conectar	连接时重置扫描仪
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	你的扫描仪在重置时会断开：StradaOS 现在不重置直接连接。开启可再次尝试
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	常规设置。如果扫描仪不停地连接又断开，请关闭
+# 2.53: Cristal y mapa del inicio
+Acercar	放大
+Alejar	缩小
+Centrar	居中
+Anterior	上一首
+Mostrar el panel	显示面板
+Ocultar el panel	隐藏面板
+Pasar el panel al otro lado	把面板移到另一侧
+También deslizándolo con el dedo hacia el otro lado	也可以用手指把它滑到另一侧
+Vidrio en vivo	实时玻璃
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	地图在玻璃后面逐帧模糊。如果屏幕运行缓慢，请关闭
+Con {} el mapa llena toda la pantalla	使用 {} 时，地图占满整个屏幕
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。
+Mapa del inicio	主屏幕地图
+Mapa de StradaOS	StradaOS 地图
+Qué mapa se ve	显示哪个地图
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	StradaOS 地图，或 Waze、Google Maps 等开机后自动打开的应用
+Para poner otra app hace falta Android 9 o más nuevo	显示其他应用需要 Android 9 或更高版本
+Falta encender las ventanas libres	自由窗口尚未开启
+Toca para ver cómo	点按查看方法
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	要在地图位置显示其他应用，Android 必须允许自由窗口。只需开启一次：\n\n1. 在车机设置 → 关于中，连续点按“版本号”7 次。\n2. 返回并进入“开发者选项”。\n3. 开启“启用可自由调整的窗口”（或“悬浮窗口”）。\n4. 关闭并重新启动车机。\n\n有些车机没有此选项：那里会保留 StradaOS 地图。
+Opciones de desarrollador	开发者选项
+Probar de todas formas	仍然尝试
+Tamaño de la ventana	窗口大小
+Amplia: cubre también la tarjeta de al lado del mapa	宽：同时覆盖地图旁边的卡片
+Amplia	宽
+Solo el mapa	仅地图
+Botón para cambiar de mapa	切换地图按钮
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	点按在我们的地图和应用之间切换，拖动可移动，长按可选择其他应用
+Restablecer su lugar	重置位置
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	应用以全屏方式打开了。请在最近任务中关闭它，然后从 StradaOS 重试

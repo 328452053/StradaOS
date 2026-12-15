@@ -2389,3 +2389,34 @@ Consumo promedio en cero	Átlagfogyasztás nullázva
 Reiniciar el escáner al conectar	Szkenner újraindítása csatlakozáskor
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	A szkenner újraindításkor bontotta a kapcsolatot: a StradaOS újraindítás nélkül csatlakozik. Kapcsold be az újrapróbáláshoz
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Alapbeállítás. Kapcsold ki, ha a szkenner folyton csatlakozik és lecsatlakozik
+# 2.53: Cristal y mapa del inicio
+Acercar	Nagyítás
+Alejar	Kicsinyítés
+Centrar	Középre
+Anterior	Előző
+Mostrar el panel	Panel megjelenítése
+Ocultar el panel	Panel elrejtése
+Pasar el panel al otro lado	Panel áthelyezése a másik oldalra
+También deslizándolo con el dedo hacia el otro lado	Ujjal a másik oldalra húzva is
+Vidrio en vivo	Élő üveg
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	A térkép képkockánként elmosódik az üveg mögött. Kapcsold ki, ha lassú a kijelződ
+Con {} el mapa llena toda la pantalla	A(z) {} témával a térkép kitölti a teljes képernyőt
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	Teljes képernyős térkép, rajta folyékony üveggel. Nagy panel öt füllel: a lejátszó nagy borítóval és hullámzó idővonallal, a karbantartásaid, az időjárás, tizenkét alkalmazás-parancsikon, valamint a sebesség a motoradatokkal. Húzd át a másik oldalra vagy rejtsd el az ujjaddal, és minden átrendeződik. Alul vonalas sebességmérő az út sebességkorlátozásával, oldalt az alkalmazássáv az órával.
+Mapa del inicio	Kezdőképernyő térképe
+Mapa de StradaOS	StradaOS-térkép
+Qué mapa se ve	Melyik térkép látszik
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	A StradaOS térképe vagy egy alkalmazás, például Waze vagy Google Maps, amely bekapcsoláskor magától megnyílik
+Para poner otra app hace falta Android 9 o más nuevo	Másik alkalmazáshoz Android 9 vagy újabb szükséges
+Falta encender las ventanas libres	A szabad ablakok ki vannak kapcsolva
+Toca para ver cómo	Koppints a lépésekhez
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Ahhoz, hogy a térkép helyén másik alkalmazás látszódjon, az Androidnak engedélyeznie kell a szabad ablakokat. Csak egyszer kell bekapcsolni:\n\n1. A kijelző beállításai → Névjegy menüben koppints 7-szer a „Buildszám” sorra.\n2. Lépj vissza, és nyisd meg a „Fejlesztői beállítások” menüt.\n3. Kapcsold be a „Szabad formájú ablakok engedélyezése” (vagy „Lebegő ablakok”) lehetőséget.\n4. Kapcsold ki, majd be a kijelzőt.\n\nNéhány kijelzőn nincs ilyen lehetőség: ott marad a StradaOS térképe.
+Opciones de desarrollador	Fejlesztői beállítások
+Probar de todas formas	Próbáld meg mégis
+Tamaño de la ventana	Ablak mérete
+Amplia: cubre también la tarjeta de al lado del mapa	Széles: a térkép melletti kártyát is eltakarja
+Amplia	Széles
+Solo el mapa	Csak a térkép
+Botón para cambiar de mapa	Térképváltó gomb
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Koppints rá a térképünk és az alkalmazás közti váltáshoz, húzd az áthelyezéshez, tartsd nyomva másik választásához
+Restablecer su lugar	Helyének visszaállítása
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Az alkalmazás teljes képernyőn nyílt meg. Zárd be a Legutóbbiak között, és próbáld újra a StradaOS-ből

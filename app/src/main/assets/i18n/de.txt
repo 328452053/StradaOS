@@ -2404,3 +2404,34 @@ Consumo promedio en cero	Durchschnittsverbrauch zurückgesetzt
 Reiniciar el escáner al conectar	Scanner beim Verbinden zurücksetzen
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Dein Scanner trennte sich beim Zurücksetzen: StradaOS verbindet sich ohne Zurücksetzen. Einschalten, um es erneut zu versuchen
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Normalfall. Schalte es aus, wenn sich dein Scanner ständig verbindet und trennt
+# 2.53: Cristal y mapa del inicio
+Acercar	Vergrößern
+Alejar	Verkleinern
+Centrar	Zentrieren
+Anterior	Zurück
+Mostrar el panel	Panel einblenden
+Ocultar el panel	Panel ausblenden
+Pasar el panel al otro lado	Panel auf die andere Seite verschieben
+También deslizándolo con el dedo hacia el otro lado	Auch durch Wischen auf die andere Seite
+Vidrio en vivo	Live-Glas
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	Die Karte wird hinter dem Glas Bild für Bild weichgezeichnet. Schalte es aus, wenn dein Gerät langsam ist
+Con {} el mapa llena toda la pantalla	Mit {} füllt die Karte den ganzen Bildschirm
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	Die Karte im Vollbild mit flüssigem Glas darüber. Ein großes Panel mit fünf Reitern: der Player mit großem Cover und wellenförmiger Zeitleiste, deine Wartungen, das Wetter, zwölf App-Verknüpfungen und die Geschwindigkeit mit den Motordaten. Wische es auf die andere Seite oder blende es aus, und alles ordnet sich neu. Unten ein Strich-Tacho mit dem Tempolimit und an der Seite die App-Leiste mit der Uhrzeit.
+Mapa del inicio	Karte auf dem Startbildschirm
+Mapa de StradaOS	StradaOS-Karte
+Qué mapa se ve	Welche Karte angezeigt wird
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Die von StradaOS oder eine App wie Waze oder Google Maps, die beim Einschalten von selbst startet
+Para poner otra app hace falta Android 9 o más nuevo	Für eine andere App ist Android 9 oder neuer nötig
+Falta encender las ventanas libres	Freie Fenster sind noch ausgeschaltet
+Toca para ver cómo	Tippen, um zu sehen, wie
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Damit eine andere App anstelle der Karte erscheint, muss Android freie Fenster erlauben. Das schaltest du nur einmal ein:\n\n1. Tippe in den Geräteeinstellungen → Über das Gerät 7-mal auf „Build-Nummer“.\n2. Geh zurück und öffne die „Entwickleroptionen“.\n3. Schalte „Freiform-Fenster zulassen“ (oder „Schwebende Fenster“) ein.\n4. Starte das Gerät neu.\n\nManche Geräte haben diese Option nicht: Dort bleibt die StradaOS-Karte.
+Opciones de desarrollador	Entwickleroptionen
+Probar de todas formas	Trotzdem versuchen
+Tamaño de la ventana	Fenstergröße
+Amplia: cubre también la tarjeta de al lado del mapa	Breit: verdeckt auch die Karte neben der Landkarte
+Amplia	Breit
+Solo el mapa	Nur die Karte
+Botón para cambiar de mapa	Schaltfläche zum Kartenwechsel
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tippen wechselt zwischen unserer Karte und der App, Ziehen verschiebt ihn, Halten wählt eine andere
+Restablecer su lugar	Position zurücksetzen
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Die App wurde im Vollbild geöffnet. Schließe sie unter „Zuletzt verwendet“ und versuche es von StradaOS aus erneut

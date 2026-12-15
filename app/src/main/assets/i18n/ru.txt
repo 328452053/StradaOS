@@ -2405,3 +2405,34 @@ Consumo promedio en cero	Средний расход сброшен
 Reiniciar el escáner al conectar	Перезапускать сканер при подключении
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Ваш сканер отключался при перезапуске: StradaOS подключается без перезапуска. Включите, чтобы попробовать снова
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Обычный режим. Выключите, если сканер постоянно подключается и отключается
+# 2.53: Cristal y mapa del inicio
+Acercar	Приблизить
+Alejar	Отдалить
+Centrar	По центру
+Anterior	Предыдущий
+Mostrar el panel	Показать панель
+Ocultar el panel	Скрыть панель
+Pasar el panel al otro lado	Перенести панель на другую сторону
+También deslizándolo con el dedo hacia el otro lado	Можно и смахнуть её пальцем на другую сторону
+Vidrio en vivo	Живое стекло
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	Карта размывается кадр за кадром за стеклом. Отключите, если экран работает медленно
+Con {} el mapa llena toda la pantalla	В теме {} карта занимает весь экран
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	Карта на весь экран, а поверх неё жидкое стекло. Большая панель с пятью вкладками: плеер с крупной обложкой и волнистой шкалой времени, обслуживание, погода, двенадцать ярлыков приложений и скорость с данными двигателя. Смахните её на другую сторону или спрячьте, и всё перестроится. Внизу штриховой спидометр с ограничением скорости, а сбоку панель приложений с часами.
+Mapa del inicio	Карта главного экрана
+Mapa de StradaOS	Карта StradaOS
+Qué mapa se ve	Какая карта показывается
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Карта StradaOS или приложение вроде Waze или Google Maps, которое само открывается при включении
+Para poner otra app hace falta Android 9 o más nuevo	Для другого приложения нужен Android 9 или новее
+Falta encender las ventanas libres	Свободные окна выключены
+Toca para ver cómo	Нажмите, чтобы узнать как
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Чтобы вместо карты показывалось другое приложение, Android должен разрешать свободные окна. Включается один раз:\n\n1. В настройках экрана → «Об устройстве» нажмите 7 раз на «Номер сборки».\n2. Вернитесь и откройте «Для разработчиков».\n3. Включите «Разрешить окна произвольной формы» (или «Плавающие окна»).\n4. Выключите и включите экран.\n\nНа некоторых экранах этой опции нет: там остаётся карта StradaOS.
+Opciones de desarrollador	Для разработчиков
+Probar de todas formas	Всё равно попробовать
+Tamaño de la ventana	Размер окна
+Amplia: cubre también la tarjeta de al lado del mapa	Широкое: закрывает и карточку рядом с картой
+Amplia	Широкое
+Solo el mapa	Только карта
+Botón para cambiar de mapa	Кнопка переключения карты
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Нажмите, чтобы переключаться между нашей картой и приложением, перетащите, чтобы переместить, удерживайте, чтобы выбрать другое
+Restablecer su lugar	Сбросить положение
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Приложение открылось на весь экран. Закройте его в «Недавних» и попробуйте снова из StradaOS

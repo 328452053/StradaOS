@@ -2404,3 +2404,34 @@ Consumo promedio en cero	تمت إعادة ضبط متوسط الاستهلاك
 Reiniciar el escáner al conectar	إعادة تشغيل الماسح عند الاتصال
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	كان الماسح ينقطع عند إعادة تشغيله: يتصل StradaOS دون إعادة تشغيله. فعّله للمحاولة مرة أخرى
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	الوضع المعتاد. أوقفه إذا كان الماسح يتصل وينقطع باستمرار
+# 2.53: Cristal y mapa del inicio
+Acercar	تكبير
+Alejar	تصغير
+Centrar	توسيط
+Anterior	السابق
+Mostrar el panel	إظهار اللوحة
+Ocultar el panel	إخفاء اللوحة
+Pasar el panel al otro lado	نقل اللوحة إلى الجانب الآخر
+También deslizándolo con el dedo hacia el otro lado	أو اسحبها بإصبعك إلى الجانب الآخر
+Vidrio en vivo	زجاج حي
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	تُطمس الخريطة إطارًا بإطار خلف الزجاج. أوقفه إذا كانت شاشتك بطيئة
+Con {} el mapa llena toda la pantalla	مع {} تملأ الخريطة الشاشة كلها
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	الخريطة بملء الشاشة وفوقها زجاج سائل. لوحة كبيرة بخمس علامات تبويب: المشغّل بغلاف كبير وشريط زمني متموج، وصياناتك، والطقس، واثنا عشر اختصارًا لتطبيقاتك، والسرعة مع بيانات المحرك. انقلها إلى الجانب الآخر أو أخفها بإصبعك فيُعاد ترتيب كل شيء. في الأسفل عداد سرعة بخطوط مع حد السرعة، وعلى الجانب شريط التطبيقات مع الساعة.
+Mapa del inicio	خريطة الشاشة الرئيسية
+Mapa de StradaOS	خريطة StradaOS
+Qué mapa se ve	أي خريطة تظهر
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	خريطة StradaOS أو تطبيق مثل Waze أو Google Maps يُفتح تلقائيًا عند التشغيل
+Para poner otra app hace falta Android 9 o más nuevo	لعرض تطبيق آخر يلزم Android 9 أو أحدث
+Falta encender las ventanas libres	النوافذ الحرة غير مفعّلة
+Toca para ver cómo	المس لمعرفة الطريقة
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	لعرض تطبيق آخر مكان الخريطة يجب أن يسمح Android بالنوافذ الحرة. تُفعَّل مرة واحدة فقط:\n\n1. في إعدادات الشاشة ← حول، المس «رقم الإصدار» 7 مرات.\n2. ارجع وادخل إلى «خيارات المطور».\n3. فعّل «تمكين النوافذ الحرة» (أو «النوافذ العائمة»).\n4. أطفئ الشاشة ثم شغّلها.\n\nبعض الشاشات لا تتضمن هذا الخيار: تبقى فيها خريطة StradaOS.
+Opciones de desarrollador	خيارات المطور
+Probar de todas formas	جرّب على أي حال
+Tamaño de la ventana	حجم النافذة
+Amplia: cubre también la tarjeta de al lado del mapa	واسعة: تغطي أيضًا البطاقة المجاورة للخريطة
+Amplia	واسعة
+Solo el mapa	الخريطة فقط
+Botón para cambiar de mapa	زر تبديل الخريطة
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	المسه للتبديل بين خريطتنا والتطبيق، واسحبه لنقله، واضغط مطولًا لاختيار تطبيق آخر
+Restablecer su lugar	إعادة موضعه
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	فُتح التطبيق بملء الشاشة. أغلقه من التطبيقات الأخيرة وحاول مجددًا من StradaOS
