@@ -99,7 +99,10 @@ final class MapWin {
         return known(c, pkg) ? place(c, pkg, r, form) : open(c, pkg, r, form);
     }
 
-    /** Trae StradaOS al frente: la ventana de la app anterior queda escondida detrás y no tapa el panel. */
+    /**
+     * Trae StradaOS al frente: la ventana de la app queda escondida detrás, sin cerrarse. Se usa al cambiar de app y SIEMPRE
+     * antes de mostrar un diálogo o menú de StradaOS (Android pinta la ventana por encima de ellos); al cerrarlo, move() la devuelve.
+     */
     static void cover(Activity a) {
         try { ((ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE)).moveTaskToFront(a.getTaskId(), ActivityManager.MOVE_TASK_NO_USER_ACTION); }
         catch (Throwable ignored) { }

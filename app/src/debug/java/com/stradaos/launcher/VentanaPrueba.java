@@ -135,6 +135,7 @@ public class VentanaPrueba extends Activity {
         if ("abrir".equals(a)) openApp(i.getStringExtra("p"));
         else if ("mover".equals(a)) { side = 1 - side; arrange(true); }
         else if ("ocultar".equals(a)) { hidden = n == 1; arrange(true); }
+        else if ("elegir".equals(a)) pick();
         else if ("aire".equals(a)) { air = n; arrange(true); }
         else if ("forma".equals(a)) { form = n; texts(); }
     }
@@ -319,8 +320,13 @@ public class VentanaPrueba extends Activity {
         } });
         CharSequence[] n = new CharSequence[l.size()];
         for (int i = 0; i < n.length; i++) n[i] = l.get(i).loadLabel(getPackageManager());
+        // La ventana de Maps taparía la lista: se esconde mientras se elige y vuelve si no se elige nada
+        final boolean back = open && pkg != null;
+        if (back) { open = false; h.removeCallbacks(closed); flag(); MapWin.cover(this); note("lista: ventana escondida"); }
         new AlertDialog.Builder(this).setTitle("App para la ventana").setItems(n, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface x, int i) { openApp(l.get(i).activityInfo.packageName); }
+        }).setOnCancelListener(new DialogInterface.OnCancelListener() {
+            public void onCancel(DialogInterface x) { if (back) launch("volver"); }
         }).show();
     }
 

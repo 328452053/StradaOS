@@ -54,6 +54,8 @@ vuelve() {
   adb shell am start --windowingMode 1 -n $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $MAPS | tr -d '\r' | tail -1) >/dev/null 2>&1; foto "vuelve-06-completa" 5
   adb shell am start -n $A >/dev/null; sleep 4
   adb shell am broadcast -a com.stradaos.VENT --es a abrir --es p $MAPS >/dev/null; paso "vuelve-07-otra-vez" 8
+  orden elegir; foto "vuelve-08-lista" 4
+  adb shell input keyevent 4; paso "vuelve-09-atras" 5
 }
 adb shell am start -n $A >/dev/null; recorre normal
 adb shell am force-stop $P; adb shell am force-stop $MAPS
