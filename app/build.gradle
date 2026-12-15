@@ -37,8 +37,8 @@ android {
         minSdk play ? 23 : 16
         // 28 a propósito: mantiene el comportamiento probado en pantallas viejas y nuevas (Play exige 36).
         targetSdk play ? 36 : 28
-        versionCode 89
-        versionName '2.51.0'
+        versionCode 90
+        versionName '2.52.0'
         manifestPlaceholders = [appLabel: 'StradaOS']
     }
 
