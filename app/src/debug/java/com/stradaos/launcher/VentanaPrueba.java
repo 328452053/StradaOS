@@ -250,7 +250,7 @@ public class VentanaPrueba extends Activity {
         String e = first ? MapWin.open(this, pkg, r, form) : MapWin.move(this, pkg, r, form);
         note(why + " " + pkg + " forma " + (form + 1) + (had ? " tarea " + MapWin.from(this, pkg) : " sin número") + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { open = false; flag(); }
-        if (!first && !had && Build.VERSION.SDK_INT < 36) tip = "Esa app ya estaba abierta y Android no deja moverla. Ciérrala en Recientes y ábrela otra vez aquí.";
+        if (!first && !had) tip = "Esa app ya estaba abierta y Android no deja moverla. Ciérrala en Recientes y ábrela otra vez aquí.";
         if (first) {
             final String p = pkg;
             h.postDelayed(new Runnable() { public void run() {

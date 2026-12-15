@@ -94,18 +94,9 @@ final class MapWin {
         return true;
     }
 
-    /** Lleva la ventana ya abierta a ese hueco. Sin su número, solo Android 16+ la mueve (pasándola un instante a completa). */
+    /** Lleva la ventana ya abierta a ese hueco. Sin su número (se abrió por fuera de StradaOS) Android no la mueve. */
     static String move(Context c, String pkg, Rect r, int form) {
-        if (known(c, pkg)) return place(c, pkg, r, form);
-        if (Build.VERSION.SDK_INT >= 36) try {
-            Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
-            if (i == null) return "no instalada";
-            Bundle b = ActivityOptions.makeBasic().toBundle();
-            if (b == null) b = new Bundle();
-            b.putInt("android.activity.windowingMode", 1);
-            c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION), b);
-        } catch (Throwable e) { return String.valueOf(e); }
-        return open(c, pkg, r, form);
+        return known(c, pkg) ? place(c, pkg, r, form) : open(c, pkg, r, form);
     }
 
     /** Trae StradaOS al frente: la ventana de la app anterior queda escondida detrás y no tapa el panel. */
