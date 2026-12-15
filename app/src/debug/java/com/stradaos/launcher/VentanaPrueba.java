@@ -136,6 +136,12 @@ public class VentanaPrueba extends Activity {
         else if ("mover".equals(a)) { side = 1 - side; arrange(true); }
         else if ("ocultar".equals(a)) { hidden = n == 1; arrange(true); }
         else if ("elegir".equals(a)) pick();
+        else if ("medida".equals(a)) {   // hueco del tamaño del mapa de otro tema («x,y,ancho,alto» en píxeles)
+            String[] m = i.getStringExtra("m").split(",");
+            int x = Integer.parseInt(m[0]), y = Integer.parseInt(m[1]);
+            hole = new Rect(x, y, x + Integer.parseInt(m[2]), y + Integer.parseInt(m[3]));
+            openApp(i.getStringExtra("p"));
+        }
         else if ("aire".equals(a)) { air = n; arrange(true); }
         else if ("forma".equals(a)) { form = n; texts(); }
     }

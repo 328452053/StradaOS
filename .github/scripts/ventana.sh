@@ -75,5 +75,12 @@ adb shell cmd package set-home-activity --user 0 $P/com.stradaos.launcher.Ventan
 adb shell pm disable $P/com.stradaos.launcher.Main 2>&1 | tail -1
 adb logcat -c; adb shell input keyevent 3; sleep 4; adb shell input keyevent 3; recorre inicio
 adb logcat -d -s VENT:I | tr -d '\r' | grep -v ' btn ' > "$OUT/informe-inicio.txt"
+# El mapa del tema clásico (420×380 en el lienzo de 1024×600), dejando 22 libres por lado, en tres pantallas de radio
+chica() { # nombre ancho alto dpi x,y,w,h
+  adb shell am force-stop $MAPS; adb shell wm size $2x$3; adb shell wm density $4; sleep 6; adb shell input keyevent 3; sleep 5; adb logcat -c
+  adb shell am broadcast -a com.stradaos.VENT --es a medida --es m "$5" --es p $MAPS >/dev/null; paso "chica-$1" 16; }
+chica 1024x600 1024 600 160 350,86,376,336
+chica 1280x720 1280 720 240 438,103,470,403
+chica 800x480 800 480 160 273,69,294,265
 adb logcat -d -b crash | tail -40 > "$OUT/cierres.txt"
 exit 0
