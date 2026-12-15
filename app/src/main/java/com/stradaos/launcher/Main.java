@@ -972,6 +972,19 @@ public class Main extends Activity {
                 }
                 // 2.46: Mirage Glass. mirage-fondo abre la ventana del fondo; mirage-tocar:x,y toca el video de su ventana;
                 // mirage-ampliar abre el panel ampliado (le presta el video) y celular-cerrar lo devuelve
+                // 2.53: Cristal. cristal:music|maint|wx|apps|car abre esa pestaña; cristal:izq|der|ocultar|mostrar mueve el panel
+                // («cristal:der+» con la animación); cristal:info anota cómo se hace el vidrio
+                else if (v.startsWith("cristal:")) {
+                    String a = v.substring(8);
+                    boolean an = a.endsWith("+");
+                    if (an) a = a.substring(0, a.length() - 1);
+                    if (crPanel == null) android.util.Log.w("StradaCristal", "el tema no es Cristal");
+                    else if ("izq".equals(a) || "der".equals(a)) crGo("der".equals(a), false, an);
+                    else if ("ocultar".equals(a) || "mostrar".equals(a)) crGo(crRight(), "ocultar".equals(a), an);
+                    else if ("info".equals(a)) android.util.Log.i("StradaCristal", "vidrio " + crStage.info() + (liveMap != null ? "\n" + liveMap.diag() : ""));
+                    else if (an) crShow(a);
+                    else crSelect(a, false);
+                }
                 else if ("mirage-fondo".equals(v)) mirageWallDialog();
                 else if (v.startsWith("mirage-tocar:")) {
                     String[] a = v.substring(13).split(",");
@@ -1681,6 +1694,11 @@ public class Main extends Activity {
         mapH = cardH;
         insL = insR = 0;
         }
+        if (premium && Prem.cristal() && !vertical) {
+            // Cristal: el mapa va de borde a borde, también en pantallas más altas (1280×800) o apenas más anchas
+            ex = Math.max(0f, W / s - 1024);
+            boardH = dh = H / s;
+        }
         if (vertical) dh = boardH;
         if (premium) premiumMetrics(); else layoutColumns();
         getWindow().setBackgroundDrawable(new ColorDrawable(sim > 0 ? Color.BLACK : premium ? Prem.base(LIGHT) : BG));
@@ -1716,6 +1734,11 @@ public class Main extends Activity {
         mgClock = false; mgGauge = null; mgStatusTv = null; mgMapCorners = null; mgWinCard = null; mgNavRow = null; mgWxIc = null; mgWxTv = null;
         mgWxDesc = null; mgWxHiLo = null; mgMaintTv = null; mgMaintLeftTv = null; mgMaintIc = null; mgSpeedHead = null;
         if (mgLink != null) { mgLink.removeSurface(); mgLink = null; }
+        crClock = false; crStage = null; crPanel = null; crHandle = null; crObdBox = null; crStripBox = null; crNavBox = null; crSearch = null;
+        crPill = null; crCtl = null; crStripV = null; crBig = null; crWave = null; crEq = null; crMini = null; crTabDot = null; crHideIc = null;
+        crShowIc = null; crTitle = null; crAmTv = null; crWxTv = null; crWxIc = null; crBody = null; crMaintBox = null; crWxBox = null;
+        crAppsBox = null; crObdTiles = null; crPanes.clear(); crTabIcs.clear(); crTileTv.clear();
+        if (crAnim != null) { crAnim.cancel(); crAnim = null; }
         ckClock = false; ckGauge = null; ckLogo = null; ckRing = null; ckHoleMask = null; ckTap = null; ckDot = null;
         ckMapUi = null; ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
         if (ckAnim != null) { ckAnim.cancel(); ckAnim = null; }
@@ -3285,7 +3308,9 @@ public class Main extends Activity {
         // 2.35 «Mapa y video»: la tarjeta es un carrusel. La página del mapa lleva todo lo de siempre (botones, clima,
         // navegación); la del video, solo el video (sin el mapa de adorno: alrededor se ve el fondo del tema).
         // Mirage Glass: la ventana muestra el mapa o el celular (sin el carrusel de video)
-        final boolean carousel = !(premium && Prem.mirage()) && "both".equals(prefs.getString("center_card", "map"));
+        // Cristal: el mapa llena la pantalla debajo de todo (tampoco va en el carrusel)
+        final boolean crT = premium && Prem.cristal();
+        final boolean carousel = !(premium && Prem.mirage()) && !crT && "both".equals(prefs.getString("center_card", "map"));
         // Sport Cockpit: siempre con el carrusel (aunque sea de una página) para deslizar entre Cabina y Mapa
         final boolean ckPager = premium && Prem.cockpit();
         if (carousel || ckPager) {
@@ -3306,14 +3331,20 @@ public class Main extends Activity {
             centerPager.addPage(vp);
             }
         }
+        if (crT) {
+            // el vidrio necesita el mapa aparte, sin lo que flota encima
+            crStage = new Cristal.Stage(this, s, SDK >= 31 && prefs.getBoolean("cr_live", true), Cristal.base(MAP_LIGHT));
+            card.addView(crStage, new FrameLayout.LayoutParams(-1, -1));
+            card = crStage;
+        }
         // fondo decorativo mientras no hay GPS; encima, el mapa en vivo (Faro: sin dibujo de relleno, el área queda limpia)
-        if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, 20 * s), new FrameLayout.LayoutParams(-1, -1));
-        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); buildAaCardRest(card); startCenterPager(); return; }
-        liveMap = new LiveMapView(this, s, 20 * s);
+        if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, crT ? 0 : 20 * s), new FrameLayout.LayoutParams(-1, -1));
+        if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); if (crT) return; buildAaCardRest(card); startCenterPager(); return; }
+        liveMap = new LiveMapView(this, s, crT ? 0 : 20 * s);
         card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
         // Aurora: esquinas redondas de verdad sobre el fondo y el mapa un poco translúcido
         // (Mirage Glass: el mapa va nítido dentro del vidrio; sus esquinas las tapa Mirage.Corners)
-        if (premium && premBg != null && !Prem.mirage()) liveMap.setBackdrop(premBg, premBgHolder, Prem.mapAlpha(MAP_LIGHT));
+        if (premium && premBg != null && !Prem.mirage() && !crT) liveMap.setBackdrop(premBg, premBgHolder, Prem.mapAlpha(MAP_LIGHT));
         if (premium && Prem.faroFam()) { liveMap.setAttribution(14 * s, (Prem.cards() ? 82 : 70) * s); liveMap.setTone(Faro.mapTone(MAP_LIGHT)); }
         // Cobalto: el mapa se difumina hasta donde empieza el reproductor (abajo, hacia las tarjetas, en vertical)
         if (premium && Prem.cob() && !mapOnly && premBg != null) liveMap.setFade(vertical ? 2 : 1, (vertical ? 150 : Math.max(260, mapW * 0.5f)) * s);
@@ -3328,10 +3359,11 @@ public class Main extends Activity {
                 return true;
             }
         });
-        liveMap.setOwnButtons(premium && Prem.faroFam());   // Faro y Carbono ya tienen + − y centrar
+        liveMap.setOwnButtons(premium && (Prem.faroFam() || crT));   // Faro, Carbono y Cristal ya tienen + − y centrar
         liveMap.setDragExplores(!carousel && !ckPager);
         liveMap.exploreListener = new LiveMapView.Listener() { public void onExplore(boolean on) { applyCenterOverlays(); } };
         seedLastLocation();
+        if (crT) return;   // Cristal pone lo suyo encima (buildCristal)
 
         buildAaCardRest(card);
         startCenterPager();
@@ -3730,6 +3762,7 @@ public class Main extends Activity {
         renderCardsWx();
         renderCockpitWx();
         renderMirageWx();
+        crRenderWx();
         if (panelWx == null) return;
         Weather.Now n = weatherNow;
         if (n == null) {
@@ -4151,7 +4184,7 @@ public class Main extends Activity {
                 eta = eta + " (+" + dMin + " min)";
                 navEtaTv.setTextColor(dMin >= 8 ? RED : 0xFFF5A623);
             } else {
-                navEtaTv.setTextColor(MUTED);
+                navEtaTv.setTextColor(crNavBox != null ? Cristal.text(LIGHT) : MUTED);
             }
             navEtaTv.setText(eta);
         }
@@ -4794,6 +4827,7 @@ public class Main extends Activity {
         premPillH = noDock ? 0 : vertical ? 68 : 64;
         dockTop = noDock ? boardH : boardH - 16 - premPillH;
         premHeadY = 60;
+        if (Prem.cristal()) { cristalMetrics(); return; }
         if (Prem.mirage()) { mirageMetrics(); return; }
         if (Prem.cockpit()) { cockpitMetrics(); return; }
         if (Prem.cards()) { cardsMetrics(); return; }
@@ -4821,6 +4855,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
+        if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.mirage()) { buildMirage(); setGps(false, 0); return; }
         if (Prem.cockpit()) { buildCockpit(); setGps(false, 0); return; }
         if (Prem.cards()) { buildCards(); setGps(false, 0); return; }
@@ -5473,6 +5508,7 @@ public class Main extends Activity {
     }
 
     private void renderFaroMaint() {
+        if (crMaintBox != null) { crRenderMaint(); return; }
         if (mgMaintTv != null) { renderMirageMaint(); return; }
         if (ckMaintBox != null) { renderCockpitMaint(); return; }
         if (cdMaintBox != null) { renderCardsMaint(); return; }
@@ -6591,6 +6627,1100 @@ public class Main extends Activity {
                 }
             })
             .show();
+    }
+
+    // ───────────────────────── tema de pago «Cristal» (2.53) ─────────────────────────
+    // El mapa llena la pantalla y todo lo demás flota encima en vidrio (Cristal.Glass): la barra de apps a la izquierda
+    // (abajo en vertical), el panel grande con sus pestañas, la guía o el buscador, el clima con Wi-Fi y Bluetooth, los
+    // botones del mapa y el velocímetro de rayas. El panel pasa de lado o se esconde; lo demás se reacomoda en el espacio
+    // libre con un solo movimiento (crGo) y el mapa corre su centro (LiveMapView.setPads) sin volver a armar la pantalla.
+
+    private static final float CR_M = 14;
+    private Cristal.Stage crStage;
+    private Cristal.Glass crPanel, crHandle, crObdBox, crStripBox;
+    private View crNavBox, crSearch, crPill, crCtl;
+    private Cristal.Speed crStripV, crBig;
+    private Cristal.Wave crWave;
+    private Cristal.Eq crEq;
+    private Cristal.Cover crMini;
+    private View crTabDot, crHideIc, crShowIc;
+    private TextView crTitle, crAmTv, crWxTv;
+    private Faro.Icon crWxIc;
+    private FrameLayout crBody, crMaintBox, crWxBox, crAppsBox, crObdTiles;
+    private final java.util.LinkedHashMap<String, FrameLayout> crPanes = new java.util.LinkedHashMap<String, FrameLayout>();
+    private final List<ImageView> crTabIcs = new ArrayList<ImageView>();
+    private String crTab = "music";
+    private boolean crClock, crHid;
+    private android.animation.ValueAnimator crAnim;
+    private float crRailX, crRailW, crPX0, crPX1, crPY, crPW, crPH, crStripW, crStripH, crCtlY, crHW, crHH, crEdgeL, crEdgeR, crDockY, crDockH, crNavW, crPillW, crBodyW, crBodyH;
+    /** Dónde está cada pieza ahora: panel x/y/opacidad, pestañita x/y/opacidad, guía x, clima x, botones x, velocímetro x/y, márgenes del mapa izq/der/abajo. */
+    private final float[] crNow = new float[14];
+
+    private boolean crRight() { return !vertical && "right".equals(prefs.getString("cr_side", "left")); }
+
+    /** ¿Se ve el velocímetro de abajo? (sin GPS en el carro, «Velocidad y servicio» apagado). */
+    private boolean crStripOn() { return carSpeed; }
+
+    private void cristalMetrics() {
+        float W0 = premW(), H = boardH;
+        premHeadH = 0;
+        premWide = false;
+        premPillH = 0;
+        dockTop = H;
+        crHid = prefs.getBoolean("cr_hidden", false);
+        // las pestañas del panel del vehículo y del celular salen de los bordes: se les deja su sitio
+        boolean vh = obdOn() && prefs.getBoolean("obd_handle", true), ph = phoneOn() && prefs.getBoolean("link_handle", true);
+        float tabL = !vertical && ((vh && vehicleLeft()) || (ph && phoneLeft())) ? 18 : 0;
+        float tabR = !vertical && ((vh && !vehicleLeft()) || (ph && !phoneLeft())) ? 16 : 0;
+        if (vertical) {
+            crDockH = 84;
+            crDockY = H - 16 - crDockH;
+            crRailX = 16; crRailW = W0 - 32;
+            crPW = W0 - 32;
+            crPH = Math.min(452, Math.max(360, H * 0.42f));
+            crPX0 = crPX1 = 16;
+            crPY = crDockY - CR_M - crPH;
+            crStripW = 456; crStripH = 86;
+            crHW = 172; crHH = 54;
+            crEdgeL = 16; crEdgeR = W0 - 16;
+            crNavW = 340;
+            crCtlY = Math.max(190, (crPY - crStripH - CR_M) - 3 * 54 - 20);
+        } else {
+            crDockY = CR_M; crDockH = H - 2 * CR_M;
+            crRailX = 10 + tabL; crRailW = 66;
+            crPW = 330 + Math.min(80, ex * 0.16f);
+            crPH = H - 2 * CR_M;
+            crPY = CR_M;
+            crPX0 = crRailX + crRailW + 10;
+            crPX1 = W0 - CR_M - tabR - crPW;
+            crStripW = 380; crStripH = 74;
+            crHW = 52; crHH = 156;
+            crEdgeL = crPX0; crEdgeR = W0 - CR_M - tabR;
+            crNavW = 262;
+            crCtlY = H - 270;
+        }
+        mapX = 0; mapY = 0; mapW = W0; mapH = H;
+        cardH = mapH; rowY = 0; insL = insR = 0;
+        carX = audX = 16; audW = 248;
+    }
+
+    /** Dónde va cada pieza con el panel de un lado u otro, a la vista o escondido. */
+    private float[] crPlaces(boolean right, boolean hid) {
+        float H = boardH;
+        boolean strip = crStripOn() || (obdOn() && obdBarOn());
+        float sh = crStripOn() ? crStripH : 0;
+        if (vertical) {
+            float mid = premW() / 2, hy = crDockY - CR_M - crHH;
+            float bottom = hid ? hy : crPY, sy = bottom - CR_M - crStripH;
+            return new float[]{crPX0, hid ? H + 30 : crPY, hid ? 0 : 1, mid - crHW / 2, hid ? hy : hy + 40, hid ? 1 : 0,
+                crEdgeL, crEdgeR - crPillW, crEdgeR - 48, mid - crStripW / 2, sy, 0, 0, H - (strip ? sy + crStripH - sh : bottom) + 10};
+        }
+        float fl = crEdgeL, fr = crEdgeR;   // lo libre, de lado a lado
+        if (hid) { if (right) fr -= crHW + CR_M; else fl += crHW + CR_M; }
+        else if (right) fr = crPX1 - CR_M;
+        else fl = crPX0 + crPW + CR_M;
+        float px = right ? (hid ? premW() + 60 : crPX1) : (hid ? -crPW - 60 : crPX0);
+        float hx = right ? crEdgeR - crHW + (hid ? 0 : 40) : crEdgeL - (hid ? 0 : 40);
+        return new float[]{px, crPY, hid ? 0 : 1, hx, (H - crHH) / 2, hid ? 1 : 0,
+            fl, fr - crPillW, right && !hid ? fl : fr - 44, (fl + fr) / 2 - crStripW / 2, H - CR_M - crStripH, fl, premW() - fr, strip ? CR_M + sh + 8 : 0};
+    }
+
+    /** Pone todo en la posición p (unidades del lienzo). */
+    private void crApply(float[] p) {
+        System.arraycopy(p, 0, crNow, 0, p.length);
+        if (crPanel != null) {
+            float a = Math.max(0, Math.min(1, p[2]));
+            crPanel.setTranslationX(p[0] * s); crPanel.setTranslationY(p[1] * s); crPanel.setAlpha(a);
+            crPanel.setVisibility(a <= 0.01f ? View.INVISIBLE : View.VISIBLE);
+        }
+        if (crHandle != null) {
+            float a = Math.max(0, Math.min(1, p[5]));
+            crHandle.setTranslationX(p[3] * s); crHandle.setTranslationY(p[4] * s); crHandle.setAlpha(a);
+            crHandle.setVisibility(a <= 0.01f ? View.INVISIBLE : View.VISIBLE);
+        }
+        if (crNavBox != null) crNavBox.setTranslationX(p[6] * s);
+        if (crSearch != null) crSearch.setTranslationX(p[6] * s);
+        if (crPill != null) crPill.setTranslationX(p[7] * s);
+        if (crCtl != null) crCtl.setTranslationX(p[8] * s);
+        if (crStripBox != null) { crStripBox.setTranslationX(p[9] * s); crStripBox.setTranslationY(p[10] * s); }
+        if (crObdBox != null) { crObdBox.setTranslationX(p[9] * s); crObdBox.setTranslationY((p[10] + (crStripOn() ? -8 - 38 : crStripH - 38)) * s); }
+        if (liveMap != null) {
+            liveMap.setPads(p[11] * s, p[12] * s, vertical ? p[13] * s : 0);
+            liveMap.setBottomCover(p[13] * s);
+            liveMap.setAttributionCentered((p[11] + (mapW - p[11] - p[12]) / 2) * s, (boardH - 4) * s);
+        }
+        for (View v : new View[]{crPanel, crHandle, crNavBox, crSearch, crPill, crCtl, crStripBox, crObdBox}) crDirty(v);
+    }
+
+    /** El vidrio se vuelve a pintar donde quedó (lo que se ve detrás cambia con el lugar). */
+    private static void crDirty(View v) {
+        if (v == null) return;
+        if (v instanceof Cristal.Glass) v.invalidate();
+        else if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) crDirty(((ViewGroup) v).getChildAt(i));
+    }
+
+    /** Pasa el panel de lado, lo esconde o lo muestra, con todo lo demás acompañando. */
+    private void crGo(boolean right, boolean hid, boolean anim) {
+        crHid = hid;
+        SharedPreferences.Editor e = prefs.edit().putBoolean("cr_hidden", hid);
+        if (!vertical) e.putString("cr_side", right ? "right" : "left");   // en vertical el panel va abajo: el lado no cambia
+        e.apply();
+        crArrows();
+        if (crAnim != null) { crAnim.cancel(); crAnim = null; }
+        final float[] to = crPlaces(crRight(), hid);
+        if (!anim) { crApply(to); return; }
+        final float[] from = crNow.clone();
+        // la pestañita sale y entra por su lado, sin cruzar la pantalla
+        if (from[5] < 0.02f) { from[3] = to[3] + (vertical ? 0 : crRight() ? 40 : -40); from[4] = to[4] + (vertical ? 40 : 0); }
+        if (from[2] < 0.02f && !hid) { float[] h0 = crPlaces(crRight(), true); from[0] = h0[0]; from[1] = h0[1]; }
+        crAnim = android.animation.ValueAnimator.ofFloat(0, 1);
+        crAnim.setDuration(dur(750));
+        crAnim.setInterpolator(new android.view.animation.LinearInterpolator());
+        final Cristal.Spring sp = new Cristal.Spring();
+        crAnim.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            final float[] p = new float[from.length];
+            public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                float t = (Float) a.getAnimatedValue(), k = sp.getInterpolation(t), f = Math.min(1, t * 1.9f);
+                for (int i = 0; i < p.length; i++) p[i] = from[i] + (to[i] - from[i]) * (i == 2 || i == 5 ? f : k);
+                crApply(p);
+                if (t >= 1f) crMoved();
+            }
+        });
+        crAnim.start();
+    }
+
+    /** El panel llegó a su lugar (la ventana de Waze o Maps se acomoda al espacio nuevo). */
+    private void crMoved() { }
+
+    private void crArrows() {
+        boolean r = crRight();
+        if (crHideIc != null) crHideIc.setRotation(vertical ? 90 : r ? 0 : 180);
+        if (crShowIc != null) crShowIc.setRotation(vertical ? -90 : r ? 180 : 0);
+    }
+
+    private Cristal.Glass crGlass(float r) { return new Cristal.Glass(this, s, r, LIGHT, Cristal.veil(LIGHT, MAP_LIGHT), crStage); }
+
+    private TextView crTv(String t, float size, boolean muted, boolean bold) {
+        TextView v = tv(t, size, muted ? Cristal.muted(LIGHT) : Cristal.text(LIGHT), true);
+        if (bold) v.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        return v;
+    }
+
+    private ImageView crIcon(String name, float size, int color) {
+        ImageView v = icon(name, size);
+        v.setColorFilter(color);
+        return v;
+    }
+
+    /** Botón redondo de vidrio chico con un ícono de los de siempre. */
+    private FrameLayout crBtn(String name, float box, float ic, android.graphics.drawable.Drawable bg, int color) {
+        FrameLayout f = new FrameLayout(this);
+        f.setBackground(bg);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (ic * s), (int) (ic * s));
+        lp.gravity = Gravity.CENTER;
+        f.addView(crIcon(name, ic, color), lp);
+        return f;
+    }
+
+    private void buildCristal() {
+        premHeadViews.clear();
+        faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null;
+        carbMaintBox = null; carbSetOpen = null;
+        topSpeedTv = null; topOilTv = null; topIconName = null; weatherBox = null;
+        topNavPill = null; topNavIc = null; topNavDistTv = null;
+        aaBtnTv = null; aaSubTv = null; cpSubTv = null; premTopRow = null;
+        wifiIc = null; btIc = null;
+        oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null; chipTv = null;
+        greetTv = tv("", 13, MUTED, false);
+        dateTv = tv("", 13, MUTED, false);      // la fecha va en el clima; la barra muestra la hora
+        speedTv = tv("0", 12, TEXT, true);      // no se ven, pero showSpeed los actualiza
+        gpsDot = new View(this);
+        gpsTv = tv("GPS", 11, MUTED, false);
+        carTv = tv(prefs.getString("car_name", "Mi vehículo"), 13, MUTED, true);
+        board.setClipChildren(false);           // las sombras del vidrio salen de su pieza
+        buildAaCard();                          // el mapa, a pantalla completa (crStage)
+        crClock = true;
+        crPanes.clear();
+        crTabIcs.clear();
+        crBuildNav();
+        crBuildPill();
+        crBuildCtl();
+        crBuildStrip();
+        crBuildRail();
+        crBuildPanel();
+        crBuildHandle();
+        crArrows();
+        crApply(crPlaces(crRight(), crHid));
+        if (liveMap != null) liveMap.setFloating(crNavBox, crSearch, crPill, crCtl, crStripBox, crObdBox, crPanel, crHandle);
+        crRenderWx();
+        crRenderMaint();
+        crRenderApps();
+        crRenderObd();
+        updateOilBadge();
+        updateNavHud();
+        updateMapTag();
+    }
+
+    /** Arriba a la izquierda de lo libre: la guía (verde) con el tiempo debajo o, sin ruta, «Ir a…». */
+    private void crBuildNav() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setClipChildren(false);
+        Cristal.Glass card = new Cristal.Glass(this, s, 24, false, Cristal.NAV, crStage);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding((int) (14 * s), (int) (12 * s), (int) (14 * s), (int) (12 * s));
+        navTurnIc = new Nav.ManeuverView(this);
+        row.addView(navTurnIc, new LinearLayout.LayoutParams((int) (44 * s), (int) (44 * s)));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding((int) (12 * s), 0, 0, 0);
+        navDistTv = tv("", 25, 0xFFFFFFFF, true);
+        navDistTv.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        navStepTv = tv("", 14, 0xEBFFFFFF, true);
+        navStepTv.setSingleLine(false);
+        navStepTv.setMaxLines(2);
+        navStepTv.setPadding(0, (int) (3 * s), 0, 0);
+        col.addView(navDistTv);
+        col.addView(navStepTv);
+        row.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+        card.addView(row, new FrameLayout.LayoutParams(-1, -2));
+        box.addView(card, new LinearLayout.LayoutParams(-1, -2));
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openNavMenu(); } });
+        Cristal.Glass eta = crGlass(17).flat();
+        LinearLayout er = new LinearLayout(this);
+        er.setGravity(Gravity.CENTER_VERTICAL);
+        er.setPadding((int) (13 * s), 0, (int) (4 * s), 0);
+        navEtaTv = crTv("", 13, false, true);
+        er.addView(navEtaTv, new LinearLayout.LayoutParams(-2, -2));
+        TextView stop = crTv("✕", 13, true, true);
+        stop.setGravity(Gravity.CENTER);
+        stop.setContentDescription(I18n.t("Detener navegación"));
+        er.addView(stop, new LinearLayout.LayoutParams((int) (38 * s), -1));
+        eta.addView(er, new FrameLayout.LayoutParams(-2, -1));
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-2, (int) (34 * s));
+        elp.topMargin = (int) (8 * s);
+        box.addView(eta, elp);
+        navEtaTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            boolean clock = !prefs.getBoolean("nav_eta_clock", false);
+            prefs.edit().putBoolean("nav_eta_clock", clock).apply();
+            updateNavHud();
+            toast(clock ? "Mostrando hora de llegada" : "Mostrando tiempo restante");
+        }});
+        stop.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { stopInternalNav(); } });
+        navHud = box;
+        crNavBox = box;
+        navLaneBox = null; navLaneView = null; speedSignTv = null;
+        camBadgeTv = tv("", 12, Color.WHITE, true);
+        camBadgeTv.setBackground(round(0xFFD92B2B, 12));
+        camBadgeTv.setPadding((int) (10 * s), (int) (5 * s), (int) (10 * s), (int) (5 * s));
+        camBadgeTv.setVisibility(View.GONE);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, -2);
+        clp.topMargin = (int) (8 * s);
+        box.addView(camBadgeTv, clp);
+        FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams((int) (crNavW * s), -2);
+        blp.gravity = Gravity.TOP | Gravity.LEFT;
+        blp.topMargin = (int) ((vertical ? 16 : CR_M) * s);
+        board.addView(box, blp);
+        box.setVisibility(View.GONE);
+
+        Cristal.Glass search = crGlass(23);
+        LinearLayout sr = new LinearLayout(this);
+        sr.setGravity(Gravity.CENTER_VERTICAL);
+        sr.setPadding((int) (16 * s), 0, (int) (18 * s), 0);
+        faroPillIc = new Faro.Icon(this, Faro.I_SEARCH, Cristal.text(LIGHT));
+        faroPillIc.setStroke(2.1f);
+        sr.addView(faroPillIc, new LinearLayout.LayoutParams((int) (18 * s), (int) (18 * s)));
+        faroPillTv = crTv("", 15, false, true);
+        faroPillTv.setMaxWidth((int) ((crNavW - 60) * s));
+        faroPillTv.setPadding((int) (10 * s), 0, 0, 0);
+        sr.addView(faroPillTv);
+        search.addView(sr, new FrameLayout.LayoutParams(-2, -1));
+        FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams(-2, (int) (46 * s));
+        slp.gravity = Gravity.TOP | Gravity.LEFT;
+        slp.topMargin = (int) ((vertical ? 16 : CR_M) * s);
+        board.addView(search, slp);
+        search.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if (liveMap == null || !liveMap.hasFix()) { fixGps(); return; }
+            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+        }});
+        search.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("nav_app", "Navegación"); return true; } });
+        crSearch = search;
+        mapTagBox = search;
+        mapTagTv = tv("", 13, TEXT, true);      // no se ve: updateFaroPill copia su texto mientras no hay GPS
+        navSearchBtn = null;
+    }
+
+    /** Arriba a la derecha: la temperatura (abre el clima), los datos del motor, Wi-Fi y Bluetooth. */
+    private void crBuildPill() {
+        Cristal.Glass g = crGlass(22);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int n = 0;
+        boolean wx = prefs.getBoolean("weather_on", true);
+        crWxTv = null; crWxIc = null;
+        if (wx) {
+            LinearLayout w = new LinearLayout(this);
+            w.setGravity(Gravity.CENTER);
+            crWxIc = new Faro.Icon(this, Faro.I_CLOUD, Cristal.text(LIGHT));
+            crWxIc.setStroke(1.9f);
+            w.addView(crWxIc, new LinearLayout.LayoutParams((int) (22 * s), (int) (22 * s)));
+            crWxTv = crTv("--°", 16, false, true);
+            crWxTv.setPadding((int) (8 * s), 0, 0, 0);
+            w.addView(crWxTv);
+            row.addView(w, new LinearLayout.LayoutParams((int) (84 * s), -1));
+            w.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { crShow("wx"); } });
+        }
+        LinearLayout st = new LinearLayout(this);
+        st.setGravity(Gravity.CENTER_VERTICAL);
+        if (prefs.getBoolean("status_icons", true)) {
+            int col = Cristal.text(LIGHT);
+            addObdBtn(st);
+            if (obdBtnIc != null) { obdBtnIc.setColorFilter(col); n++; }
+            wifiIc = statusIcon(st, "wifi", new Runnable() { public void run() { toggleWifi(); } },
+                new Runnable() { public void run() { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); } });
+            btIc = statusIcon(st, "bluetooth", new Runnable() { public void run() { toggleBt(); } },
+                new Runnable() { public void run() {
+                    if (clwBt) openSlot(1);
+                    else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
+                } });
+            wifiIc.setColorFilter(col); btIc.setColorFilter(col);
+            n += 2;
+        }
+        row.addView(st, new LinearLayout.LayoutParams(-2, -1));
+        crPillW = 16 + (wx ? 84 : 0) + n * 36;
+        row.setPadding((int) (8 * s), 0, (int) (8 * s), 0);
+        g.addView(row, new FrameLayout.LayoutParams(-1, -1));
+        if (!wx && n == 0) { crPillW = 0; g.setVisibility(View.GONE); }
+        place(board, g, 0, vertical ? 16 : CR_M, Math.max(1, crPillW), 44);
+        crPill = g;
+    }
+
+    /** Acercar, alejar y volver al carro. */
+    private void crBuildCtl() {
+        FrameLayout box = new FrameLayout(this);
+        box.setClipChildren(false);
+        float b = vertical ? 48 : 44;
+        int[] ic = {Faro.I_PLUS, Faro.I_MINUS, Faro.I_LOCATE};
+        String[] nm = {"Acercar", "Alejar", "Centrar"};
+        for (int i = 0; i < 3; i++) {
+            final int k = i;
+            Cristal.Glass g = crGlass(b / 2);
+            Faro.Icon v = new Faro.Icon(this, ic[i], i == 2 ? RED : Cristal.text(LIGHT));
+            v.setStroke(2.2f);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (21 * s), (int) (21 * s));
+            lp.gravity = Gravity.CENTER;
+            g.addView(v, lp);
+            g.setContentDescription(I18n.t(nm[i]));
+            g.setOnClickListener(new View.OnClickListener() { public void onClick(View x) {
+                if (liveMap == null) return;
+                if (k == 2) liveMap.autoZoom(); else liveMap.zoomBy(k == 0 ? 1 : -1);
+            }});
+            place(box, g, 0, i * (b + 10), b, b);
+        }
+        place(board, box, 0, crCtlY, b, 3 * b + 20);
+        if (liveMap == null) box.setVisibility(View.GONE);
+        crCtl = box;
+    }
+
+    /** Abajo: el velocímetro de rayas con el límite y, encima, los datos del motor si se pidieron en la barra. */
+    private void crBuildStrip() {
+        crStripBox = null; crStripV = null; crObdBox = null;
+        if (crStripOn()) {
+            crStripBox = crGlass(26);
+            crStripV = new Cristal.Speed(this, s * crStripH / 74f, true, LIGHT, RED);
+            crStripV.setUnit(useMph());
+            crStripBox.addView(crStripV, new FrameLayout.LayoutParams(-1, -1));
+            place(board, crStripBox, 0, 0, crStripW, crStripH);
+            crStripBox.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { crShow("car"); } });
+            crLimit();
+        }
+        if (obdOn() && obdBarOn()) {
+            crObdBox = crGlass(19);
+            place(board, crObdBox, 0, 0, crStripW, 38);
+            obdBarAttach(crObdBox, new View[0], null, crStripW - 14, 3, 32, false);
+            if (obdBar != null) obdBar.setColors(Cristal.text(LIGHT), Cristal.muted(LIGHT));
+        }
+    }
+
+    private void crLimit() {
+        int l = limitShown();
+        if (crStripV != null) crStripV.setLimit(l, limitOver);
+        if (crBig != null) crBig.setLimit(l, limitOver);
+    }
+
+    /** Un botón de la barra: la app con su ícono, o la función en su círculo de color. */
+    private View crDockItem(String target, float isz) {
+        boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
+        Drawable d = target.startsWith("app:") ? appIcon(target.substring(4)) : appStyle ? fnAppIcon(target.substring(3)) : null;
+        FrameLayout f = new FrameLayout(this);
+        View ic;
+        float z;
+        if (d != null) {
+            ImageView iv = new ImageView(this);
+            iv.setImageDrawable(d);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            ic = iv;
+            z = isz * 0.94f;
+        } else {
+            String fn = target.startsWith("fn:") ? target.substring(3) : "apps";
+            boolean plain = "apps".equals(fn) || "settings".equals(fn);
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(plain ? Cristal.off(LIGHT) : Cristal.tint(fn, RED));
+            f.setBackground(g);
+            z = isz * 0.46f;
+            if ("apps".equals(fn)) { Faro.Icon a = new Faro.Icon(this, Faro.I_APPS, Cristal.text(LIGHT)); a.setStroke(2f); ic = a; }
+            else ic = crIcon("nav".equals(fn) ? "navigation" : dockFn(fn)[2], z, plain ? Cristal.text(LIGHT) : 0xFFFFFFFF);
+        }
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (z * s), (int) (z * s));
+        lp.gravity = Gravity.CENTER;
+        f.addView(ic, lp);
+        return f;
+    }
+
+    /** La barra de apps: la hora, el mapa, tus botones y, al final, todas las apps y los ajustes. */
+    private void crBuildRail() {
+        Cristal.Glass g = crGlass(33);
+        place(board, g, crRailX, crDockY, crRailW, crDockH);
+        g.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { } });   // lo que cae en la barra no llega al mapa
+        float isz = Math.min(vertical ? 58 : 52, (vertical ? 52 : 46) * cardsIconK());
+        // hora
+        timeTv = crTv("", 18, false, true);
+        timeTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, (vertical ? 21 : 18) * s);
+        timeTv.setGravity(Gravity.CENTER);
+        timeTv.setEllipsize(null);
+        crAmTv = crTv("", 11, true, true);
+        crAmTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, (vertical ? 12.5f : 11) * s);
+        crAmTv.setGravity(Gravity.CENTER);
+        // los botones que eligió el usuario, sin repetir «Apps» ni «Ajustes», que van fijos
+        final List<Integer> idx = new ArrayList<Integer>();
+        if (!noDock) for (int i = 0; i < dockCount; i++) {
+            String t = dockTarget(i);
+            if (!"fn:apps".equals(t) && !"fn:settings".equals(t) && !"fn:nav".equals(t)) idx.add(i);
+        }
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(vertical ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        list.setGravity(Gravity.CENTER);
+        int n = idx.size() + 1;
+        float a0, avail;
+        if (vertical) {
+            place(g, timeTv, 14, crDockH / 2 - 22, 66, 25);
+            place(g, crAmTv, 14, crDockH / 2 + 5, 66, 17);
+            a0 = 88; avail = crRailW - a0 - 2 * 60 - 14;
+        } else {
+            place(g, timeTv, 0, 16, crRailW, 22);
+            place(g, crAmTv, 0, 38, crRailW, 15);
+            View line = new View(this);
+            line.setBackgroundColor(Cristal.off(LIGHT));
+            place(g, line, crRailW / 2 - 13, 62, 26, 1);
+            a0 = 72; avail = crDockH - a0 - 2 * 56 - 16;
+        }
+        float step = Math.min(isz + 12, avail / n);
+        boolean roll = step < 44;
+        if (roll) step = 48;
+        float is = Math.min(isz, step - 6);
+        for (int k = 0; k < n; k++) {
+            final int i = k == 0 ? -1 : idx.get(k - 1);
+            View v = crDockItem(k == 0 ? "fn:nav" : dockTarget(i), is);
+            v.setContentDescription(k == 0 ? I18n.t("Navegación") : I18n.t(dockName(i)));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (is * s), (int) (is * s));
+            int m = (int) ((step - is) / 2 * s);
+            if (vertical) lp.leftMargin = lp.rightMargin = m; else lp.topMargin = lp.bottomMargin = m;
+            list.addView(v, lp);
+            v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { if (i < 0) openNavApp(); else runDock(i); } });
+            v.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View x) {
+                if (i < 0) pickFor("nav_app", "Navegación"); else dockMenu(i, null);
+                return true;
+            }});
+        }
+        if (roll) {
+            FrameLayout sc = vertical ? new android.widget.HorizontalScrollView(this) : new android.widget.ScrollView(this);
+            sc.setVerticalScrollBarEnabled(false);
+            sc.setHorizontalScrollBarEnabled(false);
+            sc.addView(list, new FrameLayout.LayoutParams(vertical ? -2 : -1, vertical ? -1 : -2));
+            if (vertical) place(g, sc, a0, 0, avail, crDockH); else place(g, sc, 0, a0, crRailW, avail);
+        } else if (vertical) place(g, list, a0, 0, avail, crDockH);
+        else {
+            list.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+            place(g, list, 0, a0, crRailW, avail);
+        }
+        // fijos: todas las apps y ajustes
+        float fs = vertical ? 50 : 46;
+        for (int k = 0; k < 2; k++) {
+            final boolean apps = k == 0;
+            View v = crDockItem(apps ? "fn:apps" : "fn:settings", fs);
+            if (!apps) v.setBackground(null);
+            v.setContentDescription(I18n.t(apps ? "Apps" : "Ajustes"));
+            if (vertical) place(g, v, crRailW - 14 - 2 * fs - 8 + k * (fs + 8), (crDockH - fs) / 2, fs, fs);
+            else place(g, v, (crRailW - fs) / 2, crDockH - 12 - 2 * fs - 8 + k * (fs + 8), fs, fs);
+            v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { if (apps) openDrawer(); else openSettings(); } });
+        }
+    }
+
+    /** La pestañita que queda al esconder el panel: carátula, barritas de música y la flecha. */
+    private void crBuildHandle() {
+        Cristal.Glass g = crGlass(27);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(vertical ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        c.setGravity(Gravity.CENTER);
+        crMini = null; crEq = null;
+        if (showPlayer) {
+            crMini = new Cristal.Cover(this, s, 10, RED);
+            c.addView(crMini, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
+            crEq = new Cristal.Eq(this, s, RED);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (18 * s), (int) (17 * s));
+            lp.setMargins((int) ((vertical ? 16 : 0) * s), (int) ((vertical ? 0 : 15) * s), (int) ((vertical ? 16 : 0) * s), (int) ((vertical ? 0 : 15) * s));
+            c.addView(crEq, lp);
+        }
+        ImageView ch = crIcon("chevron_right", 24, Cristal.text(LIGHT));
+        c.addView(ch, new LinearLayout.LayoutParams((int) (24 * s), (int) (24 * s)));
+        crShowIc = ch;
+        g.addView(c, new FrameLayout.LayoutParams(-1, -1));
+        g.setContentDescription(I18n.t("Mostrar el panel"));
+        place(board, g, 0, 0, crHW, crHH);
+        g.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { crGo(crRight(), false, true); } });
+        crHandle = g;
+        if (playerArt instanceof Cristal.Cover && crMini != null) {
+            final Cristal.Cover big = (Cristal.Cover) playerArt;
+            big.onArt(new Runnable() { public void run() { if (crMini != null) crMini.setArt(big.shown()); } });
+            crMini.setArt(big.shown());
+        }
+        crPlaying();
+    }
+
+    /** El panel grande con sus pestañas. */
+    private void crBuildPanel() {
+        final Cristal.Glass g = crGlass(34);
+        crPanel = g;
+        place(board, g, 0, 0, crPW, crPH);
+        g.setSwipe(new Cristal.Glass.Swipe() { public void to(boolean right) {
+            if (vertical) { crNext(right ? -1 : 1); return; }
+            boolean r = crRight();
+            if (right == r) crGo(r, true, true); else crGo(!r, false, true);
+        }});
+        List<String[]> tabs = new ArrayList<String[]>();
+        if (showPlayer) tabs.add(new String[]{"music", "music_note", "Reproductor de música"});
+        tabs.add(new String[]{"maint", "build", "Mantenimientos"});
+        if (prefs.getBoolean("weather_on", true)) tabs.add(new String[]{"wx", "filter_drama", "Clima"});
+        tabs.add(new String[]{"apps", "apps", "Accesos directos (apps)"});
+        tabs.add(new String[]{"car", "speed", "Velocidad"});
+        float ts = vertical ? 50 : 44, gap = vertical ? 8 : 10, tx = vertical ? 18 : 10, ty = vertical ? 16 : 66;
+        crTabDot = new View(this);
+        crTabDot.setBackground(Cristal.Pane.soft(s, ts / 2, LIGHT));
+        place(g, crTabDot, tx, ty, ts, ts);
+        int i = 0;
+        for (final String[] t : tabs) {
+            FrameLayout b = new FrameLayout(this);
+            ImageView iv = crIcon(t[1], 22, Cristal.muted(LIGHT));
+            iv.setTag(t[0]);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
+            lp.gravity = Gravity.CENTER;
+            b.addView(iv, lp);
+            b.setContentDescription(I18n.t(t[2]));
+            place(g, b, tx + (vertical ? i * (ts + gap) : 0), ty + (vertical ? 0 : i * (ts + gap)), ts, ts);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { crShow(t[0]); } });
+            crTabIcs.add(iv);
+            i++;
+        }
+        float bx = vertical ? 20 : 64, by = vertical ? 80 : 62;
+        crBodyW = crPW - bx - (vertical ? 20 : 14);
+        crBodyH = crPH - by - (vertical ? 18 : 16);
+        // arriba: el nombre de la pestaña, pasar de lado y esconder
+        int txt = Cristal.text(LIGHT);
+        float hb = vertical ? 44 : 36, hx = crPW - 14 - hb, hy = vertical ? 19 : 14;
+        FrameLayout hide = crBtn("chevron_right", hb, 22, Cristal.Pane.soft(s, hb / 2, LIGHT), txt);
+        crHideIc = hide.getChildAt(0);
+        hide.setContentDescription(I18n.t("Ocultar el panel"));
+        place(g, hide, hx, hy, hb, hb);
+        hide.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { crGo(crRight(), true, true); } });
+        if (!vertical) {
+            FrameLayout swap = new FrameLayout(this);
+            swap.setBackground(Cristal.Pane.soft(s, hb / 2, LIGHT));
+            Mirage.Swap sw = new Mirage.Swap(this, txt);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (20 * s), (int) (20 * s));
+            lp.gravity = Gravity.CENTER;
+            swap.addView(sw, lp);
+            swap.setContentDescription(I18n.t("Pasar el panel al otro lado"));
+            place(g, swap, hx - hb - 6, hy, hb, hb);
+            swap.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { crGo(!crRight(), false, true); } });
+        }
+        crTitle = crTv("", 12, true, true);
+        crTitle.setGravity(Gravity.CENTER_VERTICAL);
+        if (!vertical) place(g, crTitle, bx, hy, crBodyW - 2 * hb - 14, hb);
+        crBody = new FrameLayout(this);
+        crBody.setClipChildren(false);
+        g.setClipChildren(false);
+        place(g, crBody, bx, by, crBodyW, crBodyH);
+        for (String[] t : tabs) {
+            FrameLayout f = new FrameLayout(this);
+            f.setClipChildren(false);
+            crBody.addView(f, new FrameLayout.LayoutParams(-1, -1));
+            crPanes.put(t[0], f);
+            if ("music".equals(t[0])) crPaneMusic(f, crBodyW, crBodyH);
+            else if ("maint".equals(t[0])) crMaintBox = f;
+            else if ("wx".equals(t[0])) crWxBox = f;
+            else if ("apps".equals(t[0])) crAppsBox = f;
+            else crPaneCar(f, crBodyW, crBodyH);
+        }
+        if (!showPlayer) clearPlayerViews();
+        crTab = prefs.getString("cr_tab", "music");
+        if (!crPanes.containsKey(crTab)) crTab = crPanes.keySet().iterator().next();
+        crSelect(crTab, false);
+    }
+
+    private void crNext(int d) {
+        List<String> k = new ArrayList<String>(crPanes.keySet());
+        int i = k.indexOf(crTab) + d;
+        if (i >= 0 && i < k.size()) crSelect(k.get(i), true);
+    }
+
+    /** Abre una pestaña (y el panel, si estaba escondido). */
+    private void crShow(String tab) {
+        if (!crPanes.containsKey(tab)) return;
+        boolean was = crHid;
+        crSelect(tab, !was);
+        if (was) crGo(crRight(), false, true);
+    }
+
+    private void crSelect(String tab, boolean anim) {
+        FrameLayout in = crPanes.get(tab);
+        if (in == null) return;
+        final FrameLayout out = tab.equals(crTab) ? null : crPanes.get(crTab);
+        crTab = tab;
+        prefs.edit().putString("cr_tab", tab).apply();
+        int i = 0, at = 0;
+        for (String k : crPanes.keySet()) { if (k.equals(tab)) at = i; i++; }
+        for (int k = 0; k < crTabIcs.size(); k++) crTabIcs.get(k).setColorFilter(k == at ? Cristal.text(LIGHT) : Cristal.muted(LIGHT));
+        float off = at * (vertical ? 58 : 54) * s;
+        Cristal.Spring sp = new Cristal.Spring();
+        crTabDot.animate().cancel();
+        if (anim) {
+            if (vertical) crTabDot.animate().translationX(off).setDuration(dur(520)).setInterpolator(sp);
+            else crTabDot.animate().translationY(off).setDuration(dur(520)).setInterpolator(sp);
+        } else if (vertical) crTabDot.setTranslationX(off); else crTabDot.setTranslationY(off);
+        crTitleText();
+        for (FrameLayout p : crPanes.values()) {
+            p.animate().cancel();
+            if (p != in && p != out) p.setVisibility(View.INVISIBLE);
+        }
+        in.setVisibility(View.VISIBLE);
+        in.bringToFront();
+        if (!anim) {
+            if (out != null) out.setVisibility(View.INVISIBLE);
+            in.setAlpha(1); in.setTranslationY(0); in.setScaleX(1); in.setScaleY(1);
+            if (SDK >= 31) CristalLive.fog(in, 0);
+            return;
+        }
+        in.setAlpha(0); in.setTranslationY(18 * s); in.setScaleX(0.965f); in.setScaleY(0.965f);
+        in.animate().alpha(1).translationY(0).scaleX(1).scaleY(1).setDuration(dur(520)).setInterpolator(new android.view.animation.DecelerateInterpolator(2f)).withLayer();
+        if (out != null) out.animate().alpha(0).translationY(-12 * s).setDuration(dur(220)).withLayer().withEndAction(new Runnable() { public void run() {
+            if (out != crPanes.get(crTab)) out.setVisibility(View.INVISIBLE);
+            out.setTranslationY(0);
+        }});
+        if (SDK >= 31) {
+            final FrameLayout fi = in;
+            android.animation.ValueAnimator fog = android.animation.ValueAnimator.ofFloat(7 * s, 0);
+            fog.setDuration(420);
+            fog.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+                public void onAnimationUpdate(android.animation.ValueAnimator a) {
+                    try { CristalLive.fog(fi, (Float) a.getAnimatedValue()); } catch (Throwable ignored) { }
+                }
+            });
+            fog.start();
+        }
+    }
+
+    private void crTitleText() {
+        if (crTitle == null) return;
+        String t = "music".equals(crTab) ? I18n.t("Reproduciendo") : "maint".equals(crTab) ? I18n.t("Mantenimientos") : "wx".equals(crTab) ? I18n.t("Clima")
+            : "apps".equals(crTab) ? I18n.t("Apps") : I18n.t("Velocidad");
+        if ("wx".equals(crTab) && weatherNow != null && weatherNow.city != null && weatherNow.city.length() > 0) t = weatherNow.city;
+        crTitle.setText(t.toUpperCase(I18n.loc));
+    }
+
+    /** Reproductor: la carátula a todo el ancho, la canción, la línea de tiempo en ola y tres botones grandes. */
+    private void crPaneMusic(FrameLayout f, float w, float hh) {
+        int txt = Cristal.text(LIGHT);
+        Cristal.Cover cov = new Cristal.Cover(this, s, vertical ? 26 : 30, RED);
+        playerArt = cov;
+        trackTv = crTv("Nada sonando", vertical ? 24 : 23, false, true);
+        artistTv = crTv("Radio, Bluetooth o USB", 15.5f, true, false);
+        sourceTv = crTv("", 10.5f, false, true);
+        sourceTv.setBackground(round(Cristal.off(LIGHT), 10));
+        sourceTv.setPadding((int) (8 * s), (int) (4 * s), (int) (8 * s), (int) (4 * s));
+        timePosTv = tv("", 12, MUTED, false);
+        crWave = new Cristal.Wave(this, s, RED, Cristal.off(LIGHT), LIGHT);
+        cdPosTv = crTv("", 13, true, true);
+        cdDurTv = crTv("", 13, true, true);
+        cdDurTv.setGravity(Gravity.RIGHT);
+        LinearLayout ar = new LinearLayout(this);
+        ar.setGravity(Gravity.CENTER_VERTICAL);
+        ar.addView(artistTv, new LinearLayout.LayoutParams(0, -2, 1f));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
+        slp.leftMargin = (int) (8 * s);
+        ar.addView(sourceTv, slp);
+        float big = vertical ? 84 : 88, sm = 66;
+        FrameLayout prev = crBtn("skip_previous", sm, 36, Cristal.Pane.soft(s, sm / 2, LIGHT), txt);
+        FrameLayout next = crBtn("skip_next", sm, 36, Cristal.Pane.soft(s, sm / 2, LIGHT), txt);
+        FrameLayout play = crBtn("play_arrow", big, 46, new Cristal.Pane(s, big / 2, RED | 0xFF000000, false), 0xFFFFFFFF);
+        playIc = (ImageView) play.getChildAt(0);
+        prev.setContentDescription(I18n.t("Anterior"));
+        next.setContentDescription(I18n.t("Siguiente"));
+        prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+        play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+        next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
+        float th = 30 * Math.max(1, FONT), ah = 26 * Math.max(1, FONT);
+        if (vertical) {
+            float A = Math.min(190, hh - big - 70);
+            place(f, cov, 0, 0, A, A);
+            place(f, trackTv, A + 22, A / 2 - th - 2, w - A - 22, th);
+            place(f, ar, A + 22, A / 2 + 4, w - A - 22, ah);
+            float by = hh - big, wy = A + (by - A - 20) / 2;
+            place(f, crWave, -8, wy, w + 16, 22);
+            place(f, cdPosTv, 0, by + big / 2 - 9, 70, 18);
+            place(f, cdDurTv, w - 70, by + big / 2 - 9, 70, 18);
+            place(f, play, (w - big) / 2, by, big, big);
+            place(f, prev, (w - big) / 2 - 30 - sm, by + (big - sm) / 2, sm, sm);
+            place(f, next, (w + big) / 2 + 30, by + (big - sm) / 2, sm, sm);
+        } else {
+            float rest = th + 4 + ah + 22 + 6 + 18 + big, A = Math.min(w, hh - rest - 36), g = (hh - A - rest) / 3;
+            place(f, cov, (w - A) / 2, 0, A, A);
+            float y = A + g;
+            place(f, trackTv, 0, y, w, th);
+            place(f, ar, 0, y + th + 4, w, ah);
+            y += th + 4 + ah + g;
+            place(f, crWave, -8, y, w + 16, 22);
+            place(f, cdPosTv, 0, y + 28, 70, 18);
+            place(f, cdDurTv, w - 70, y + 28, 70, 18);
+            float by = hh - big;
+            place(f, prev, 0, by + (big - sm) / 2, sm, sm);
+            place(f, play, (w - big) / 2, by, big, big);
+            place(f, next, w - sm, by + (big - sm) / 2, sm, sm);
+        }
+        View.OnClickListener open = new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } };
+        View.OnLongClickListener diag = new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } };
+        cov.setOnClickListener(open); cov.setOnLongClickListener(diag);
+        trackTv.setOnClickListener(open); ar.setOnClickListener(open);
+        renderTrack();
+    }
+
+    /** La ola y las barritas andan solo mientras suena. */
+    private void crPlaying() {
+        if (crWave == null && crEq == null) return;
+        boolean on = playingState != null ? playingState : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive();
+        if (crWave != null) crWave.setPlaying(on);
+        if (crEq != null) crEq.setPlaying(on);
+        if (sourceTv != null) sourceTv.setVisibility(sourceTv.getText().length() > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    /** Los mantenimientos más cercanos, cada uno con lo que falta y su barra. */
+    private void crRenderMaint() {
+        if (crMaintBox == null) return;
+        final FrameLayout box = crMaintBox;
+        box.removeAllViews();
+        float w = crBodyW, hh = crBodyH, btn = 46, f1 = Math.max(1, FONT);
+        TextView h1 = crTv("", 22, false, true);
+        h1.setText(prefs.getString("car_name", I18n.t("Mi vehículo")));
+        place(box, h1, 0, 2, w, 28 * f1);
+        final List<org.json.JSONObject> l = maint();
+        List<double[]> items = new ArrayList<double[]>();
+        if (oilOn()) items.add(new double[]{(oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)), -1});
+        for (int i = 0; i < l.size(); i++) items.add(new double[]{taskFrac(l.get(i)), i});
+        java.util.Collections.sort(items, new java.util.Comparator<double[]>() {
+            public int compare(double[] a, double[] b) { return Double.compare(a[0], b[0]); }
+        });
+        float y = 28 * f1 + 14, rh = 46 + 18 * f1, gap = 10;
+        int fit = Math.max(1, (int) ((hh - btn - 8 - y + gap) / (rh + gap)));
+        for (int k = 0; k < items.size() && k < fit; k++) {
+            double fr = items.get(k)[0];
+            final int idx = (int) items.get(k)[1];
+            String name, left, ic;
+            if (idx < 0) {
+                float lk = oilNextKm() - odoKm();
+                name = I18n.t("Cambio de aceite");
+                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                ic = "water_drop";
+            } else {
+                org.json.JSONObject o = l.get(idx);
+                name = taskName(o);
+                left = fr <= 0 ? I18n.t("¡Ya toca!") : taskLeftText(o);
+                ic = taskIcon(o);
+            }
+            int uc = Faro.urgency(fr, LIGHT);
+            FrameLayout r = new FrameLayout(this);
+            r.setBackground(Cristal.Pane.soft(s, 20, LIGHT));
+            LinearLayout top = new LinearLayout(this);
+            top.setGravity(Gravity.CENTER_VERTICAL);
+            top.addView(crIcon(ic, 18, Cristal.text(LIGHT)), new LinearLayout.LayoutParams((int) (18 * s), (int) (18 * s)));
+            TextView nt = crTv("", 15, false, true);
+            nt.setText(name);
+            nt.setPadding((int) (9 * s), 0, (int) (8 * s), 0);
+            top.addView(nt, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView lt = crTv("", 13, true, true);
+            lt.setText(left);
+            if (fr < 0.15) lt.setTextColor(uc);
+            top.addView(lt);
+            place(r, top, 14, 10, w - 28, 22 * f1);
+            View bg = new View(this), fg = new View(this);
+            bg.setBackground(round(Cristal.off(LIGHT), 3));
+            fg.setBackground(round(uc, 3));
+            float bw = w - 28, by = rh - 18;
+            place(r, bg, 14, by, bw, 6);
+            place(r, fg, 14, by, bw * (float) Math.max(0.04, Math.min(1, 1 - fr)), 6);
+            place(box, r, 0, y + k * (rh + gap), w, rh);
+            r.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (idx < 0) oilMenu(); else taskMenu(idx); } });
+        }
+        if (items.isEmpty()) {
+            TextView t = crTv("Sin mantenimientos programados", 15, true, false);
+            t.setSingleLine(false);
+            place(box, t, 0, y, w, 44 * f1);
+        }
+        TextView all = crTv(items.isEmpty() ? "Toca para agregar uno" : "Ver todo", 14.5f, false, true);
+        all.setGravity(Gravity.CENTER);
+        all.setBackground(Cristal.Pane.soft(s, btn / 2, LIGHT));
+        place(box, all, 0, hh - btn, w, btn);
+        all.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_MAINT); } });
+    }
+
+    /** Clima: la temperatura grande, las próximas horas y los días que siguen. */
+    private void crRenderWx() {
+        Weather.Now n = weatherNow;
+        if (crWxIc != null) crWxIc.set(n != null ? Faro.weatherIcon(n.code, n.day) : Faro.I_CLOUD);
+        if (crWxTv != null) crWxTv.setText(n != null ? deg(n.temp) : "--°");
+        if (crWxBox == null) return;
+        crTitleText();
+        FrameLayout box = crWxBox;
+        box.removeAllViews();
+        float w = crBodyW, hh = crBodyH, f1 = Math.max(1, FONT);
+        if (n == null) {
+            TextView t = crTv(Double.isNaN(wLat) ? "Esperando la ubicación…" : "Cargando…", 16, true, false);
+            place(box, t, 0, 8, w, 24 * f1);
+            return;
+        }
+        Faro.Icon ic = new Faro.Icon(this, Faro.weatherIcon(n.code, n.day), n.day ? (LIGHT ? 0xFFE39A00 : 0xFFFFC861) : Cristal.text(LIGHT));
+        place(box, ic, 0, 4, 66, 66);
+        TextView t = crTv("", 1, false, true);
+        t.setText(deg(n.temp));
+        t.setTextSize(TypedValue.COMPLEX_UNIT_PX, 54 * s);
+        place(box, t, 80, 0, w - 80, 60);
+        TextView d = crTv("", 14, true, false);
+        d.setText(I18n.t(Weather.describe(n.code)));
+        place(box, d, 80, 60, w - 80, 20 * f1);
+        float y = 60 + 20 * f1 + 12;
+        Weather.Day td = n.today();
+        if (td != null) {
+            String hl = I18n.t("Máx " + deg(td.hi) + " · Mín " + deg(td.lo));
+            if (td.rain >= 0) hl += " · " + I18n.t("Lluvia " + I18n.integer(td.rain) + " %");
+            TextView h2 = crTv("", 14, false, false);
+            h2.setText(hl);
+            place(box, h2, 0, y, w, 20 * f1);
+            y += 20 * f1 + 12;
+        }
+        int cols = Math.min(vertical ? 8 : 4, n.hours.size() - 1);
+        if (cols > 0) {
+            LinearLayout hr = new LinearLayout(this);
+            hr.setBackground(Cristal.Pane.soft(s, 20, LIGHT));
+            hr.setPadding((int) (6 * s), 0, (int) (6 * s), 0);
+            for (int i = 1; i <= cols; i++) {
+                Weather.Hour h1 = n.hours.get(i);
+                LinearLayout c = new LinearLayout(this);
+                c.setOrientation(LinearLayout.VERTICAL);
+                c.setGravity(Gravity.CENTER);
+                TextView a = crTv("", 11.5f, true, false);
+                a.setText(hourLabel(h1.hour));
+                a.setGravity(Gravity.CENTER);
+                c.addView(a, new LinearLayout.LayoutParams(-1, -2));
+                Faro.Icon hi = new Faro.Icon(this, Faro.weatherIcon(h1.code, h1.day), Cristal.text(LIGHT));
+                LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+                ilp.topMargin = ilp.bottomMargin = (int) (6 * s);
+                c.addView(hi, ilp);
+                TextView b = crTv("", 16, false, true);
+                b.setText(deg(h1.temp));
+                b.setGravity(Gravity.CENTER);
+                c.addView(b, new LinearLayout.LayoutParams(-1, -2));
+                hr.addView(c, new LinearLayout.LayoutParams(0, -1, 1f));
+            }
+            float ch = 62 + 32 * f1;
+            place(box, hr, 0, y, w, ch);
+            y += ch + 10;
+        }
+        // los días que quepan (dejando el renglón del atardecer)
+        int[] sun = Double.isNaN(sunLat) ? null : sunTimes(sunLat, sunLon, Calendar.getInstance());
+        float rh = 30 * f1, sunH = sun != null ? 24 * f1 : 0;
+        for (int i = 1; i < n.days.size() && y + rh + sunH <= hh; i++) {
+            Weather.Day dd = n.days.get(i);
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            TextView a = crTv("", 14, false, true);
+            a.setText(dayLabel(dd.date));
+            r.addView(a, new LinearLayout.LayoutParams(0, -2, 1f));
+            Faro.Icon di = new Faro.Icon(this, Faro.weatherIcon(dd.code, true), Cristal.text(LIGHT));
+            r.addView(di, new LinearLayout.LayoutParams((int) (21 * s), (int) (21 * s)));
+            TextView b = crTv("", 14, true, true);
+            b.setText(deg(dd.hi) + "  " + deg(dd.lo));
+            b.setGravity(Gravity.RIGHT);
+            r.addView(b, new LinearLayout.LayoutParams((int) (84 * s), -2));
+            place(box, r, 2, y, w - 4, rh);
+            y += rh;
+        }
+        if (sun != null && y + sunH <= hh + 2) {
+            Calendar c = Calendar.getInstance();
+            c.set(Calendar.HOUR_OF_DAY, sun[1] / 60);
+            c.set(Calendar.MINUTE, sun[1] % 60);
+            String fm = prefs.getString("clock", "auto");
+            boolean h24 = "24".equals(fm) || ("auto".equals(fm) && android.text.format.DateFormat.is24HourFormat(this));
+            TextView a = crTv("", 13, true, false);
+            a.setText(I18n.t("Atardecer") + ": " + I18n.sdf(h24 ? "HH:mm" : "h:mm a").format(c.getTime()));
+            place(box, a, 2, hh - sunH, w - 4, sunH);
+        }
+        box.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
+    }
+
+    private String dayLabel(String iso) {
+        try {
+            String n = I18n.sdf("EEEE").format(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).parse(iso));
+            return n.substring(0, 1).toUpperCase(I18n.loc) + n.substring(1);
+        } catch (Throwable e) { return iso; }
+    }
+
+    private static final String[] CR_SLOTS = {"nav", "music", "phone", "obd", "aa", "carplay", "nav_home", "nav_work", "radio", "files", "web", "settings"};
+
+    private String crSlot(int i) {
+        String t = prefs.getString("cr_app_" + i, null);
+        if (t != null && t.startsWith("app:")) {
+            ComponentName cn = ComponentName.unflattenFromString(t.substring(4));
+            if (cn != null && installed(cn.getPackageName())) return t;
+            t = null;
+        }
+        return t != null ? t : "fn:" + CR_SLOTS[i];
+    }
+
+    /** Doce accesos; cada uno se cambia dejándolo presionado. */
+    private void crRenderApps() {
+        if (crAppsBox == null) return;
+        FrameLayout box = crAppsBox;
+        box.removeAllViews();
+        int cols = vertical ? 6 : 3;
+        float cw = crBodyW / cols, f1 = Math.max(1, FONT), t = Math.min(vertical ? 66 : 58, cw - 20), ch = Math.min(t + 46, crBodyH / (12f / cols));
+        for (int k = 0; k < 12; k++) {
+            final int i = k;
+            final String tg = crSlot(i);
+            FrameLayout c = new FrameLayout(this);
+            View v = crDockItem(tg, t);
+            place(c, v, (cw - t) / 2, 4, t, t);
+            TextView n = crTv("", 12, false, false);
+            n.setText(tg.startsWith("app:") ? labelOf(tg.substring(4)) : I18n.t(dockFn(tg.substring(3))[1]));
+            n.setGravity(Gravity.CENTER);
+            place(c, n, 2, t + 10, cw - 4, 17 * f1);
+            place(box, c, (k % cols) * cw, (k / cols) * ch, cw, ch);
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View x) {
+                if (tg.startsWith("app:")) launchComponent(tg.substring(4)); else runFn(tg.substring(3));
+            }});
+            c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View x) { crSlotMenu(i); return true; } });
+        }
+    }
+
+    private void crSlotMenu(final int i) {
+        final TargetCb save = new TargetCb() { public void on(String target) {
+            if (target == null) return;
+            prefs.edit().putString("cr_app_" + i, target).apply();
+            crRenderApps();
+        }};
+        final String tg = crSlot(i);
+        new TB(this, dlg())
+            .setTitle(tg.startsWith("app:") ? labelOf(tg.substring(4)) : dockFn(tg.substring(3))[1])
+            .setItems(new CharSequence[]{"Cambiar app o función", "Restablecer"}, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w == 1) { prefs.edit().remove("cr_app_" + i).apply(); crRenderApps(); return; }
+                    List<String[]> extra = new ArrayList<String[]>();
+                    extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
+                    pickApp("Acceso directo", extra, null, true, new TargetCb() { public void on(String target) {
+                        if (!"fns".equals(target)) { save.on(target); return; }
+                        List<String[]> fns = new ArrayList<String[]>();
+                        for (String[] f : DOCK_FNS) fns.add(new String[]{"fn:" + f[0], f[1], f[2]});
+                        pickApp("Acceso directo", fns, null, false, save);
+                    }});
+                }
+            }).show();
+    }
+
+    /** La velocidad en grande con sus rayas y los datos del motor. */
+    private void crPaneCar(FrameLayout f, float w, float hh) {
+        crBig = null;
+        float y = 0;
+        if (carSpeed) {
+            float sh = vertical ? 138 : 158;
+            crBig = new Cristal.Speed(this, s, false, LIGHT, RED);
+            crBig.setUnit(useMph());
+            place(f, crBig, 0, 0, w, sh);
+            y = sh + 18;
+        }
+        crObdTiles = new FrameLayout(this);
+        place(f, crObdTiles, 0, y, w, hh - y);
+        crTilesH = hh - y;
+        crLimit();
+    }
+    private float crTilesH;
+    private final List<TextView> crTileTv = new ArrayList<TextView>();
+    private List<String> crTileKeys = new ArrayList<String>();
+
+    /** Los mismos datos que se eligen para la barra de arriba, en casillas; sin escáner, el botón para ponerlo. */
+    private void crRenderObd() {
+        if (crObdTiles == null) return;
+        FrameLayout box = crObdTiles;
+        box.removeAllViews();
+        crTileTv.clear();
+        float w = crBodyW, f1 = Math.max(1, FONT);
+        if (!obdOn()) {
+            crTileKeys = new ArrayList<String>();
+            TextView t = crTv("Enciende el monitor del motor en «Escáner OBD-II»", 14, true, false);
+            t.setSingleLine(false);
+            place(box, t, 0, 0, w, 44 * f1);
+            TextView b = crTv("Escáner OBD-II", 14.5f, false, true);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(Cristal.Pane.soft(s, 23, LIGHT));
+            place(box, b, 0, 44 * f1 + 10, w, 46);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { settingsSub = null; showSettings(C_VEHICLE); } });
+            return;
+        }
+        crTileKeys = ObdBar.chosen(prefs);
+        int cols = vertical ? Math.max(1, crTileKeys.size()) : 2;
+        float gap = 9, cw = (w - gap * (cols - 1)) / cols, ch = 30 + 34 * f1;
+        for (int k = 0; k < crTileKeys.size(); k++) {
+            FrameLayout c = new FrameLayout(this);
+            c.setBackground(Cristal.Pane.soft(s, 18, LIGHT));
+            TextView a = crTv(ObdBar.label(crTileKeys.get(k)), 12, true, false);
+            place(c, a, 12, 10, cw - 20, 16 * f1);
+            TextView v = crTv("", 20, false, true);
+            place(c, v, 12, 14 + 16 * f1, cw - 20, 26 * f1);
+            crTileTv.add(v);
+            place(box, c, (k % cols) * (cw + gap), (k / cols) * (ch + gap), cw, ch);
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { openVehiclePanel(); } });
+            c.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View x) { openObdBarSettings(); return true; } });
+        }
+        int rows = (crTileKeys.size() + cols - 1) / cols;
+        float y = rows * (ch + gap) + 4;
+        if (y + 46 <= crTilesH) {
+            TextView b = crTv("Panel del vehículo", 14.5f, false, true);
+            b.setGravity(Gravity.CENTER);
+            b.setBackground(Cristal.Pane.soft(s, 23, LIGHT));
+            place(box, b, 0, vertical ? y + 4 : crTilesH - 46, w, 46);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openVehiclePanel(); } });
+        }
+        crTickObd();
+    }
+
+    private void crTickObd() {
+        for (int i = 0; i < crTileTv.size() && i < crTileKeys.size(); i++) {
+            String v = ObdBar.value(crTileKeys.get(i)), u = ObdBar.unitOf(crTileKeys.get(i)), all = v + " " + u;
+            TextView t = crTileTv.get(i);
+            if (all.contentEquals(t.getText())) continue;
+            android.text.SpannableString ss = new android.text.SpannableString(all);
+            ss.setSpan(new android.text.style.RelativeSizeSpan(0.62f), v.length(), all.length(), 0);
+            ss.setSpan(new android.text.style.ForegroundColorSpan(Cristal.muted(LIGHT)), v.length(), all.length(), 0);
+            t.setText(ss);
+        }
     }
 
     // ───────────────────────── tema premium «Mirage Glass» (2.46, Bloque 32) ─────────────────────────
@@ -9315,6 +10445,7 @@ public class Main extends Activity {
         if (Cards.ID.equals(id)) { Cards.Thumb t = new Cards.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Cockpit.ID.equals(id)) { Cockpit.Thumb t = new Cockpit.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Mirage.ID.equals(id)) { Mirage.Thumb t = new Mirage.Thumb(this, s, portrait, light); t.selected = sel; return t; }
+        if (Cristal.ID.equals(id)) { Cristal.Thumb t = new Cristal.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         Aurora.Thumb t = new Aurora.Thumb(this, s, portrait, light); t.selected = sel; return t;
     }
 
@@ -11022,6 +12153,13 @@ public class Main extends Activity {
                 timeTv.setText(ss);
             }
         }
+        if (crClock && crAmTv != null) {
+            // Cristal: la hora en la barra y debajo «p. m.» o, con 24 horas, el día
+            String tt = timeTv.getText().toString();
+            int sp = tt.indexOf(' ');
+            if (!h24 && sp > 0) { timeTv.setText(tt.substring(0, sp)); crAmTv.setText(tt.substring(sp + 1)); }
+            else crAmTv.setText(I18n.sdf("EEE d").format(now));
+        }
         String d = I18n.sdf(ckClock || mgClock || (vertical && !(premium && !mapOnly)) || (obdShortDate && obdBarOn()) ? "EEE d MMM" : I18n.datePattern()).format(now);
         dateTv.setText(d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1));
         greetTv.setText(greetingText());
@@ -11155,6 +12293,8 @@ public class Main extends Activity {
         if (faroGauge != null) faroGauge.setRpm(r);
         if (ckGauge != null) ckGauge.setRpm(r);
         if (mgGauge != null) mgGauge.setRpm(r);
+        if (crStripV != null) crStripV.setRpm(r);
+        if (crBig != null) crBig.setRpm(r);
         if (carbRpm != null) carbRpm.set(r);
     }
 
@@ -11272,6 +12412,7 @@ public class Main extends Activity {
 
     /** La señal redonda del límite sobre el mapa (con y sin ruta). */
     private void paintLimitSign() {
+        crLimit();   // Cristal: va al lado de las rayas
         if (speedSignTv == null) return;
         int val = limitShown();
         if (val <= 0 || ckGauge != null || faroGauge != null) { speedSignTv.setVisibility(View.GONE); return; }   // Faro y Sport Cockpit: va en su velocímetro
@@ -11348,6 +12489,9 @@ public class Main extends Activity {
             faroGauge.setLimit(limitShown());
         }
         if (mgGauge != null) mgGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+        if (crStripV != null) crStripV.setSpeed(kmh < 2 ? 0 : v, ok);
+        if (crBig != null) crBig.setSpeed(kmh < 2 ? 0 : v, ok);
+        crLimit();
         if (mgSpeedHead != null) mgSpeedHead.setText(I18n.t("Velocidad") + " · " + (fromObd ? "OBD" : "GPS"));
         if (ckGauge != null) {
             ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
@@ -11484,6 +12628,7 @@ public class Main extends Activity {
         boolean on = playingState != null ? playingState : am.isMusicActive();
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
         if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+        crPlaying();
     }
 
     // ───────────────────────── pista en reproducción ─────────────────────────
@@ -12011,6 +13156,7 @@ public class Main extends Activity {
             playerArt.setArt(null);
             playerArt.setProgress(-1);
             if (faroBar != null) faroBar.set(-1);
+            if (crWave != null) crWave.set(0);
             if (cdPosTv != null) { cdPosTv.setText(""); cdDurTv.setText(""); }
         } else {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
@@ -12026,6 +13172,7 @@ public class Main extends Activity {
                     : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive();
             playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+            crPlaying();
         }
     }
 
@@ -12097,6 +13244,7 @@ public class Main extends Activity {
             playerArt.setProgress(p / (float) durMs);
             timePosTv.setText(fmt(p) + "  /  " + fmt(durMs));
             if (faroBar != null) faroBar.set(p / (float) durMs);
+            if (crWave != null) crWave.set(p / (float) durMs);
         } else if (durMs > 0) {
             playerArt.setProgress(-1);
             timePosTv.setText(fmt(durMs));
@@ -12111,6 +13259,7 @@ public class Main extends Activity {
     private final Runnable progressTick = new Runnable() {
         public void run() {
             updateProgress();
+            crTickObd();
             h.postDelayed(this, 1000);
         }
     };
@@ -12977,7 +14126,7 @@ public class Main extends Activity {
 
     /** Se encendieron o apagaron los datos: Mirage vuelve a armar la tarjeta de la hora (cambia su tamaño); los demás, solo se muestran u ocultan. */
     private void obdBarChanged() {
-        if (premium && Prem.mirage()) rebuild();
+        if (premium && (Prem.mirage() || Prem.cristal())) rebuild();
         else showObdBar();
     }
 
@@ -13897,8 +15046,18 @@ public class Main extends Activity {
         String id = themeId();
         if (id == null) return null;
         boolean au = Aurora.ID.equals(id), cob = Cobalto.ID.equals(id), fa = Faro.ID.equals(id), cb = Carbono.ID.equals(id),
-            cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), mg = Mirage.ID.equals(id);
+            cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), mg = Mirage.ID.equals(id), cr = Cristal.ID.equals(id);
         String r = null;
+        if (cr) {
+            // Cristal: el reproductor va en el panel (que pasa de lado) y el velocímetro es el de rayas
+            if ("show_car".equals(opt)) r = "{} no tiene tarjeta del vehículo";
+            else if ("speedo".equals(opt) || "map_gauge".equals(opt)) r = "{} tiene su propio velocímetro";
+            else if ("nav_btn".equals(opt)) r = "Con {} se navega con «Ir a…» del mapa";
+            else if ("oil_home".equals(opt)) r = "{} tiene su propia tarjeta de mantenimientos";
+            else if ("dock_labels".equals(opt)) r = "La barra de {} no tiene espacio para los nombres";
+            else if ("center_card".equals(opt)) r = "Con {} el mapa llena toda la pantalla";
+            return r == null ? null : r.replace("{}", Prem.name(id));
+        }
         if (mg) {
             // Mirage Glass: usa el velocímetro (sus 3 estilos), los nombres de la barra y ocultar el reproductor
             if ("player_side".equals(opt)) r = "Con {} las tarjetas tienen un lugar fijo";
@@ -14324,7 +15483,7 @@ public class Main extends Activity {
         final String tid = themeId();
         LinearLayout lay = section(body, "Tarjetas");
         // una sola fila para el lado del reproductor: el del diseño clásico o el propio de Premium Cards y Sport Cockpit
-        final String psKey = Cockpit.ID.equals(tid) ? "ck_player" : Cards.ID.equals(tid) ? "cards_player" : "player_side";
+        final String psKey = Cristal.ID.equals(tid) ? "cr_side" : Cockpit.ID.equals(tid) ? "ck_player" : Cards.ID.equals(tid) ? "cards_player" : "player_side";
         boolean psLeft = "left".equals(prefs.getString(psKey, "player_side".equals(psKey) ? "right" : "left"));
         segmented(lay, "Reproductor de música", Cockpit.ID.equals(tid) ? "Los mantenimientos van del otro lado." : "Ponlo del lado del conductor para tenerlo a la mano",
             new String[]{"Izquierda", "Derecha"}, psLeft ? 0 : 1, new IntCb() { public void on(int i) {
@@ -14479,6 +15638,18 @@ public class Main extends Activity {
             segmented(pn, "Ventana del celular", "Sin celular conectado muestra el mapa en vivo", new String[]{"Izquierda", "Derecha"},
                 Mirage.windowLeft() ? 0 : 1, new IntCb() { public void on(int i) {
                     prefs.edit().putString("mg_win", i == 1 ? "right" : "left").apply(); rebuild(); showSettings(settingsCat);
+                }});
+            return;
+        }
+        if (Cristal.ID.equals(pid)) {
+            LinearLayout pn = section(body, "Ajustes de " + Prem.name(pid));
+            segmented(pn, "Panel", "También deslizándolo con el dedo hacia el otro lado", new String[]{"Izquierda", "Derecha"},
+                "right".equals(prefs.getString("cr_side", "left")) ? 1 : 0, new IntCb() { public void on(int i) {
+                    prefs.edit().putString("cr_side", i == 1 ? "right" : "left").putBoolean("cr_hidden", false).apply(); rebuild(); showSettings(settingsCat);
+                }});
+            if (SDK >= 31) toggle(pn, "Vidrio en vivo", "El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta",
+                prefs.getBoolean("cr_live", true), new IntCb() { public void on(int i) {
+                    prefs.edit().putBoolean("cr_live", i == 1).apply(); rebuild(); showSettings(settingsCat);
                 }});
             return;
         }
@@ -17751,6 +18922,10 @@ public class Main extends Activity {
             phandle.setConnected(srv != null && srv.state == LinkServer.CONNECTED);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (26 * s), (int) (120 * s));
             lp.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | Gravity.CENTER_VERTICAL;
+            if (premium && Prem.cristal() && vertical) {   // Cristal en vertical: el panel va abajo, la pestaña sube a lo libre
+                lp.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP;
+                lp.topMargin = (int) (190 * s);
+            }
             at = settingsView != null && settingsView.getParent() == root ? root.indexOfChild(settingsView) : -1;
             if (at >= 0) root.addView(phandle, at, lp);
             else root.addView(phandle, lp);
@@ -17872,6 +19047,10 @@ public class Main extends Activity {
             vhandle = new VehiclePanel.Handle(this, s, left, new Runnable() { public void run() { openVehiclePanel(); } });
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (26 * s), (int) (120 * s));
             lp.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | Gravity.CENTER_VERTICAL;
+            if (premium && Prem.cristal() && vertical) {   // Cristal en vertical: el panel va abajo, la pestaña sube a lo libre
+                lp.gravity = (left ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP;
+                lp.topMargin = (int) (190 * s);
+            }
             at = settingsView != null && settingsView.getParent() == root ? root.indexOfChild(settingsView) : -1;
             if (at >= 0) root.addView(vhandle, at, lp);
             else root.addView(vhandle, lp);
@@ -17906,6 +19085,7 @@ public class Main extends Activity {
         try { odoFromObd(); } catch (Throwable ignored) { }
         if (speedFromObd || !Float.isNaN(obdKmh())) showSpeed();   // velocímetro del inicio con la velocidad del escáner
         showRpm();
+        crTickObd();
         java.util.HashSet<String> now = new java.util.HashSet<String>();
         boolean fresh = false;
         synchronized (Obd.alerts) {

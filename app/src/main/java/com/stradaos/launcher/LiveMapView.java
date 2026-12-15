@@ -490,7 +490,7 @@ public class LiveMapView extends View {
                 bottom = Math.min(bottom, fB - rad + (float) Math.sqrt(Math.max(0, rad * rad - k * k)));
             }
         }
-        float w = getWidth(), cx = focusOn ? (fL + fR) / 2f : leftInset + (w - leftInset - rightInset) / 2f;
+        float w = getWidth(), cx = focusOn ? (fL + fR) / 2f : midX(w);
         float mid = focusOn ? (fT + fB) / 2f : h / 2f;
         if (!bottomBlock.isEmpty() && bottomBlock.top > mid && bottomBlock.left < cx + 60 * s && bottomBlock.right > cx - 60 * s)
             bottom = Math.min(bottom, bottomBlock.top - 6 * s);
@@ -516,7 +516,7 @@ public class LiveMapView extends View {
         roadR.setEmpty();
         String n = RoadName.current();
         if (n == null) return;
-        float l = leftInset + 8 * s, r = w - rightInset - 8 * s;
+        float l = leftInset + padL + 8 * s, r = w - rightInset - padR - 8 * s;
         float bottom = roadBottom(h), top = 6 * s;
         if (focusOn) { l = Math.max(l, fL + 6 * s); r = Math.min(r, fR - 6 * s); top = fT + 6 * s; }
         float padX = 12 * s, ph = ROAD_PH;
@@ -530,7 +530,7 @@ public class LiveMapView extends View {
             float in = Math.max(holeInset(py), holeInset(py + ph));
             l = Math.max(l, fL + in + 4 * s); r = Math.min(r, fR - in - 4 * s);
         }
-        float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset) * 0.7f));
+        float maxW = Math.min(r - l, Math.min(380 * s, (w - leftInset - rightInset - padL - padR) * 0.7f));
         if (maxW < 90 * s) return;
         roadTxt.setTextSize(14 * s);
         String t = android.text.TextUtils.ellipsize(n, new android.text.TextPaint(roadTxt), maxW - 2 * padX, android.text.TextUtils.TruncateAt.END).toString();
@@ -573,7 +573,7 @@ public class LiveMapView extends View {
                                 float vL, float vT, float vR, float vB, float w, float h, long now) {
         CrossNames.Label[] ls = CrossNames.labels();
         if (ls.length == 0) return;
-        float l = Math.max(vL, leftInset) + 6 * s, r = Math.min(vR, w - rightInset) - 6 * s;
+        float l = Math.max(vL, leftInset + padL) + 6 * s, r = Math.min(vR, w - rightInset - padR) - 6 * s;
         float top = vT + (tilted ? (vB - vT) * 0.16f : 6 * s);
         // 2.50 r3: el panel de abajo tal como está ahora (coverB); ctlBottom es el lugar de los botones de «Explorar»
         float bottom = Math.min(vB, h - coverB) - 6 * s;
@@ -686,6 +686,33 @@ public class LiveMapView extends View {
         rightInset = px;
         buildCorners(getWidth(), getHeight());
         invalidate();
+    }
+
+    // Cristal: el mapa llena la pantalla y el panel de vidrio flota encima. A diferencia de los de arriba, estos márgenes
+    // no tapan nada: solo corren el centro del carro (y los nombres de las calles) hacia lo que queda libre.
+    private float padL, padR, padB;
+
+    void setPads(float l, float r, float b) {
+        l = Math.max(0, l); r = Math.max(0, r); b = Math.max(0, b);
+        if (l == padL && r == padR && b == padB) return;
+        padL = l; padR = r; padB = b;
+        invalidate();
+    }
+
+    /** El centro de lo que se ve, de lado a lado. */
+    private float midX(float w) {
+        float l = leftInset + padL, r = rightInset + padR;
+        return l + (w - l - r) / 2f;
+    }
+
+    /** Cristal: cuenta los cuadros dibujados, para saber si el mapa cambió desde la última foto del vidrio. */
+    int drawSeq;
+    private boolean snapping;
+
+    /** Cristal: pinta el mapa tal como está en otro lienzo (la foto chica para el vidrio), sin pedir otro cuadro. */
+    void snapshot(Canvas c) {
+        snapping = true;
+        try { onDraw(c); } finally { snapping = false; }
     }
 
     private File tileFile(int pv, int layer, int z, int x, int y) {
@@ -1201,7 +1228,7 @@ public class LiveMapView extends View {
     private void zoomAt(int dz, float px, float py) {
         int nz = Math.max(MINZ, Math.min(maxZoom(), zoom + dz));
         if (nz == zoom) return;
-        float cx = leftInset + (getWidth() - leftInset - rightInset) / 2f, cy = getHeight() / 2f;
+        float cx = midX(getWidth()), cy = getHeight() / 2f;
         double k0 = 256 * s * (double) (1 << zoom), k1 = 256 * s * (double) (1 << nz);
         double wxp = eX + (px - cx) / k0, wyp = eY + (py - cy) / k0;
         eX = wxp - (px - cx) / k1; eY = wyp - (py - cy) / k1;
@@ -1365,12 +1392,13 @@ public class LiveMapView extends View {
         if (bd) c.drawRect(0, 0, w, h, back);
         else c.drawColor(MapStyle.background(Main.MAP_LIGHT));
         long now = SystemClock.uptimeMillis();
-        if (lastDrawAt > 0 && now - lastDrawAt < 250) {   // cuadro seguido del anterior: cuenta para la fluidez
+        if (!snapping) drawSeq++;
+        if (!snapping && lastDrawAt > 0 && now - lastDrawAt < 250) {   // cuadro seguido del anterior: cuenta para la fluidez
             int k = viewTilt ? 1 : 0;
             fpsMs[k] += now - lastDrawAt; fpsN[k]++;
             if (fpsN[k] > 600) { fpsMs[k] /= 2; fpsN[k] /= 2; }
         }
-        lastDrawAt = now;
+        if (!snapping) lastDrawAt = now;
         boolean moving = step(now);
         final boolean ex = exploring;
         if (ex) { zv = zFrom = zoom; fadeLv = -1; backing = false; }   // explorando, el zoom cambia de golpe como siempre
@@ -1415,7 +1443,8 @@ public class LiveMapView extends View {
             float ts = 256 * s * (float) Math.pow(2, zv - lv);   // tamaño de tesela en pantalla
             boolean rot = !ex && headingUp && !Float.isNaN(dBr);   // explorando: norte arriba
             float mapBr = rot ? dBr + backBr * bk : 0;             // al volver al carro, el giro también se desliza
-            float cx = leftInset + (w - leftInset - rightInset) / 2f, cy = ex ? h / 2f : Nav.active != null ? (rot ? h * 0.54f : h * 0.50f) : h * 0.42f;
+            float hb = h - padB;   // Cristal en vertical: el panel tapa la parte de abajo
+            float cx = midX(w), cy = ex ? h / 2f : Nav.active != null ? (rot ? hb * 0.54f : hb * 0.50f) : hb * 0.42f;
             if (focusOn && !ex) {
                 float fh = fB - fT;
                 cx = (fL + fR) / 2f;
@@ -1584,6 +1613,7 @@ public class LiveMapView extends View {
             c.drawPath(corners, corner);
         }
         drawButtons(c, w, h);
+        if (snapping) return;
         if (moving || zooming || fading || backing || (carLow && !ex && lowMoving) || tiltMoving) postInvalidateDelayed(FRAME_MS);
     }
 
