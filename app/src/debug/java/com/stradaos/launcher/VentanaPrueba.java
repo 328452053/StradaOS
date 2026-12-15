@@ -40,10 +40,11 @@ public class VentanaPrueba extends Activity {
     private final StringBuilder log = new StringBuilder();
     private FrameLayout root;
     private LinearLayout panel;
-    private TextView status, tab, tapBtn, formBtn, guardBtn;
+    private TextView status, tab, tapBtn, formBtn, guardBtn, moveBtn;
+    private android.content.BroadcastReceiver remote;
     private View frame;
     private float d;
-    private int side, form, taps;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
+    private int side, form, taps, how = Build.VERSION.SDK_INT >= 29 ? MapWin.DOUBLE : MapWin.SAME;          // side: 0 izquierda (o abajo), 1 derecha (o arriba)
     private boolean hidden, guard = true, stopped, open, focused;
     private String pkg;
     private long t0;
@@ -86,6 +87,7 @@ public class VentanaPrueba extends Activity {
         status.setTextColor(Color.WHITE);
         status.setTextSize(13);
         status.setPadding(dp(4), 0, dp(4), dp(8));
+        status.setLines(4);
         col.addView(status);
         btn(col, "waze", "Abrir Waze", 0xFF1C8FD8, new Runnable() { public void run() { openApp("com.waze"); } });
         btn(col, "maps", "Abrir Google Maps", 0xFF1AA25B, new Runnable() { public void run() { openApp("com.google.android.apps.maps"); } });
@@ -96,6 +98,7 @@ public class VentanaPrueba extends Activity {
         btn(col, "mover", "Mover el panel", 0xFF3A4660, new Runnable() { public void run() { side = 1 - side; note("mover → " + side); arrange(true); } });
         btn(col, "ocultar", "Ocultar el panel", 0xFF3A4660, new Runnable() { public void run() { hidden = true; note("ocultar"); arrange(true); } });
         formBtn = btn(col, "forma", "", 0xFF3A4660, new Runnable() { public void run() { form = (form + 1) % MapWin.FORMS; note("forma " + (form + 1)); texts(); } });
+        moveBtn = btn(col, "como", "", 0xFF3A4660, new Runnable() { public void run() { how = (how + 1) % MapWin.MOVES; note("acomodar " + how); texts(); } });
         guardBtn = btn(col, "proteger", "", 0xFF3A4660, new Runnable() { public void run() { guard = !guard; note("protección " + guard); flag(); texts(); after(); } });
         btn(col, "dev", "Opciones de desarrollador", 0xFF3A4660, new Runnable() { public void run() { dev(); } });
         btn(col, "informe", "Enviar informe", 0xFF7A4BD6, new Runnable() { public void run() { share(); } });
@@ -118,8 +121,32 @@ public class VentanaPrueba extends Activity {
                 if (r - l != or - ol || bo - t != ob - ot) h.post(new Runnable() { public void run() { arrange(open); } });
             }
         });
+        // El emulador maneja la prueba con avisos: así puede mover el panel aunque la ventana lo tape
+        remote = new android.content.BroadcastReceiver() { public void onReceive(android.content.Context c, Intent i) { order(i); } };
+        registerReceiver(remote, new android.content.IntentFilter("com.stradaos.VENT"));
         note(device());
         texts();
+    }
+
+    private void order(Intent i) {
+        String a = i.getStringExtra("a");
+        int n = i.getIntExtra("n", 0);
+        note("orden " + a + " " + n);
+        if ("mover".equals(a)) { side = 1 - side; arrange(true); }
+        else if ("ocultar".equals(a)) { hidden = n == 1; arrange(true); }
+        else if ("como".equals(a)) { how = n; texts(); }
+        else if ("forma".equals(a)) { form = n; texts(); }
+        else if ("tarea".equals(a)) {   // solo para saber si Android deja acomodarla por su número de tarea
+            try {
+                ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).moveTaskToFront(n, 0, MapWin.options(form, hole()));
+                note("tarea " + n + " → " + hole().toShortString());
+            } catch (Throwable e) { note("tarea: " + e); }
+        }
+    }
+
+    @Override protected void onDestroy() {
+        super.onDestroy();
+        try { unregisterReceiver(remote); } catch (Throwable ignored) { }
     }
 
     private int dp(float v) { return Math.round(v * d); }
@@ -211,8 +238,8 @@ public class VentanaPrueba extends Activity {
         Rect r = hole();
         open = true;
         flag();
-        String e = MapWin.open(this, pkg, r, form);
-        note(why + " " + pkg + " forma " + (form + 1) + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
+        String e = "acomodar".equals(why) ? MapWin.move(this, pkg, r, form, how) : MapWin.open(this, pkg, r, form);
+        note(why + " " + pkg + " forma " + (form + 1) + ("acomodar".equals(why) ? " modo " + how : "") + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { open = false; flag(); }
         if ("abrir".equals(why)) {
             h.postDelayed(new Runnable() { public void run() { check(2); } }, 2000);
@@ -244,6 +271,7 @@ public class VentanaPrueba extends Activity {
                 + (pkg == null ? "" : "\n" + last()));
         String[] f = {"Android", "Huawei", "Oppo/OnePlus", "solo tamaño"};
         formBtn.setText("Forma " + (form + 1) + ": " + f[form]);
+        moveBtn.setText("Acomodar: " + new String[]{"simple", "doble", "reabrir"}[how]);
         guardBtn.setText("Mantener al frente: " + (guard ? "sí" : "no"));
         tab.setText(side == 0 ? "›" : "‹");
     }

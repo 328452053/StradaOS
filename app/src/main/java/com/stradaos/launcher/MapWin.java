@@ -38,6 +38,31 @@ final class MapWin {
         return possible() && (feature(c) || global(c, "enable_freeform_support") == 1);
     }
 
+    /**
+     * Android 10+ no mueve una ventana ya abierta cuando se vuelve a abrir la app con otro tamaño. Dos salidas:
+     * DOUBLE la pasa un instante a pantalla completa y enseguida al hueco nuevo (no reinicia la app);
+     * RESTART la vuelve a abrir desde cero en el hueco nuevo. SAME solo la vuelve a pedir (Android 7 a 9).
+     */
+    static final int SAME = 0, DOUBLE = 1, RESTART = 2, MOVES = 3;
+
+    static String move(Context c, String pkg, Rect r, int form, int how) {
+        if (how == SAME) return open(c, pkg, r, form);
+        try {
+            Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
+            if (i == null) return "no instalada";
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            if (how == RESTART) i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            else {
+                Bundle b = ActivityOptions.makeBasic().toBundle();
+                if (b == null) b = new Bundle();
+                b.putInt(Build.VERSION.SDK_INT >= 28 ? "android.activity.windowingMode" : "android.activity.launchStackId", 1);
+                c.startActivity(new Intent(i), b);
+            }
+            c.startActivity(i, options(form, r));
+            return null;
+        } catch (Throwable e) { return String.valueOf(e); }
+    }
+
     static Bundle options(int form, Rect r) {
         ActivityOptions o = ActivityOptions.makeBasic();
         o.setLaunchBounds(r);

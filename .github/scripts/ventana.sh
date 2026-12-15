@@ -19,15 +19,24 @@ adb install -r -g app-prueba.apk | tail -1
 adb shell pm grant $MAPS android.permission.ACCESS_FINE_LOCATION 2>/dev/null
 adb shell pm grant $MAPS android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell input keyevent 82; adb logcat -c
+orden() { adb shell am broadcast -a com.stradaos.VENT --es a "$1" --ei n "${2:-0}" >/dev/null; }
+hueco() { # dónde quedó Maps y dónde debía quedar
+  R=$(adb shell dumpsys window windows | tr -d '\r' | grep -A40 "Window{.*maps/" | grep -oE "(mFrame|frame|mBounds)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -2 | tr '\n' ' ')
+  Q=$(adb logcat -d -s VENT:I | tr -d '\r' | grep -oE " en \[.*" | tail -1)
+  echo "$1 | Maps: $R | pedido:$Q" | tee -a "$OUT/resumen.txt"; }
+paso() { foto "$1" "$2"; hueco "$1"; }
 recorre() { # $1 = prefijo
-  foto "$1-0-antes" 4
-  toca maps; foto "$1-1-abierta" 14
-  toca toque; foto "$1-2-toque" 3
-  toca mover; foto "$1-3-movida" 5
-  toca toque; foto "$1-4-toque" 3
-  toca ocultar; foto "$1-5-oculto" 5
-  toca tab; foto "$1-6-mostrar" 5
-  toca proteger; toca toque; foto "$1-7-sin-proteccion" 3
+  foto "$1-00-antes" 8
+  [ "$API" -lt 28 ] && orden forma 3
+  toca maps; paso "$1-01-abierta" 16
+  toca toque; paso "$1-02-toque" 3
+  orden como 1; orden mover; paso "$1-03-doble-derecha" 6
+  toca toque; paso "$1-04-toque" 3
+  orden mover; paso "$1-05-doble-izquierda" 6
+  orden como 2; orden mover; paso "$1-06-reabrir-derecha" 8
+  orden ocultar 1; paso "$1-07-reabrir-oculto" 8
+  orden ocultar 0; sleep 6; orden como 0; orden mover; paso "$1-08-simple-izquierda" 5
+  T=$(adb shell dumpsys activity activities | tr -d '\r' | grep -E "Hist|Run" | grep maps/ | grep -oE " t[0-9]+" | head -1 | tr -dc 0-9); orden tarea "$T"; paso "$1-09-por-tarea" 5
 }
 adb shell am start -n $A >/dev/null; recorre normal
 adb logcat -d -s VENT:I | tr -d '\r' | grep -v ' btn ' > "$OUT/informe-normal.txt"
@@ -36,7 +45,9 @@ adb shell am force-stop $P; adb shell am force-stop $MAPS
 adb shell pm enable $P/com.stradaos.launcher.VentanaInicio 2>&1 | tail -1
 for pk in $(adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tr -d '\r' | grep / | cut -d/ -f1 | sort -u); do
   case "$pk" in *$P*|*com.android.settings*) ;; *) adb shell pm disable-user --user 0 "$pk" >/dev/null 2>&1 ;; esac; done
-adb shell cmd package set-home-activity $P/com.stradaos.launcher.VentanaInicio 2>&1 | tail -1
+adb shell cmd package set-home-activity --user 0 $P/com.stradaos.launcher.VentanaInicio 2>&1 | tail -1
+[ "$API" -ge 29 ] && adb shell cmd role add-role-holder android.app.role.HOME $P 2>&1 | tail -1
+adb shell pm disable $P/com.stradaos.launcher.Main 2>&1 | tail -1
 adb logcat -c; adb shell input keyevent 3; sleep 4; adb shell input keyevent 3; recorre inicio
 adb logcat -d -s VENT:I | tr -d '\r' | grep -v ' btn ' > "$OUT/informe-inicio.txt"
 adb logcat -d -b crash | tail -40 > "$OUT/cierres.txt"
