@@ -32,7 +32,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 26, arch: x86 }
           - { api: 28, arch: x86 }
           - { api: 29, arch: x86 }
           - { api: 31, arch: x86_64 }

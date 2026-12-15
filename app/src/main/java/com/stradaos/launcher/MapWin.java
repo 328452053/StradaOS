@@ -17,7 +17,7 @@ import android.view.WindowInsets;
 
 /**
  * Tema «Cristal»: abre una app de mapa (Waze, Google Maps u otra) en una ventana libre sobre el hueco del mapa.
- * Android 7+ (API 24). No usa métodos ocultos: agrega el modo de ventana al Bundle de ActivityOptions, que Android lee
+ * Android 9+ (API 28; en Android 8 la ventana esconde StradaOS). No usa métodos ocultos: agrega el modo de ventana al Bundle de ActivityOptions, que Android lee
  * igual; si la pantalla no lo soporta, lo ignora y la app se abre a pantalla completa.
  */
 final class MapWin {
@@ -26,7 +26,7 @@ final class MapWin {
     /** Formas de pedir la ventana: la de Android, la de Huawei/Honor, la de Oppo/Realme/OnePlus y solo con el tamaño. */
     static final int FREE = 0, HUAWEI = 1, ZOOM = 2, BOUNDS = 3, FORMS = 4;
 
-    static boolean possible() { return Build.VERSION.SDK_INT >= 24; }
+    static boolean possible() { return Build.VERSION.SDK_INT >= 28; }
 
     /** El fabricante declara ventanas libres. */
     static boolean feature(Context c) {
@@ -51,7 +51,7 @@ final class MapWin {
     static final int AIR = 34;
 
     /**
-     * Número de tarea de cada app abierta en ventana. Android 7 a 15 no mueve una ventana ya abierta cuando se vuelve a pedir la
+     * Número de tarea de cada app abierta en ventana. Android no mueve una ventana ya abierta cuando se vuelve a pedir la
      * app con otro tamaño: solo con su número (ActivityManager.moveTaskToFront, permiso REORDER_TASKS). Se guarda por app y
      * vale hasta que la pantalla se reinicie; si el usuario cerró la app, el número viejo no hace nada.
      */
@@ -94,10 +94,24 @@ final class MapWin {
         return true;
     }
 
-    /** Lleva la ventana ya abierta a ese hueco. Sin su número, solo Android 16+ la mueve. */
+    /** Lleva la ventana ya abierta a ese hueco. Sin su número, solo Android 16+ la mueve (pasándola un instante a completa). */
     static String move(Context c, String pkg, Rect r, int form) {
-        if (!known(c, pkg)) return open(c, pkg, r, form);
-        return place(c, pkg, r, form);
+        if (known(c, pkg)) return place(c, pkg, r, form);
+        if (Build.VERSION.SDK_INT >= 36) try {
+            Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
+            if (i == null) return "no instalada";
+            Bundle b = ActivityOptions.makeBasic().toBundle();
+            if (b == null) b = new Bundle();
+            b.putInt("android.activity.windowingMode", 1);
+            c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION), b);
+        } catch (Throwable e) { return String.valueOf(e); }
+        return open(c, pkg, r, form);
+    }
+
+    /** Trae StradaOS al frente: la ventana de la app anterior queda escondida detrás y no tapa el panel. */
+    static void cover(Activity a) {
+        try { ((ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE)).moveTaskToFront(a.getTaskId(), ActivityManager.MOVE_TASK_NO_USER_ACTION); }
+        catch (Throwable ignored) { }
     }
 
     private static String place(Context c, String pkg, Rect r, int form) {
@@ -127,8 +141,7 @@ final class MapWin {
         Bundle b = o.toBundle();
         if (b == null) b = new Bundle();
         if (form == BOUNDS) return b;
-        if (Build.VERSION.SDK_INT >= 28) b.putInt("android.activity.windowingMode", form == HUAWEI ? 102 : form == ZOOM ? 100 : 5);
-        else b.putInt("android.activity.launchStackId", 2);   // Android 7 y 8: la pila de ventanas libres
+        b.putInt("android.activity.windowingMode", form == HUAWEI ? 102 : form == ZOOM ? 100 : 5);
         return b;
     }
 

@@ -229,6 +229,7 @@ public class VentanaPrueba extends Activity {
             Toast.makeText(this, "Esa app no está instalada. Usa «Abrir otra app…»", Toast.LENGTH_LONG).show();
             return;
         }
+        if (open && !p.equals(pkg)) MapWin.cover(this);
         pkg = p; tip = null;
         try {
             android.content.ComponentName cn = getPackageManager().getLaunchIntentForPackage(p).getComponent();
@@ -256,7 +257,8 @@ public class VentanaPrueba extends Activity {
                 boolean fresh = MapWin.learn(VentanaPrueba.this, p, before);
                 note("tarea: marca " + before + (fresh ? " → nueva " + MapWin.from(VentanaPrueba.this, p) : had ? " → la misma " + MapWin.from(VentanaPrueba.this, p) : " → no se supo")
                         + (MapWin.lastError == null ? "" : " " + MapWin.lastError));
-                if (p.equals(pkg) && open && !hole.equals(r)) launch("acomodar");   // el panel se movió mientras abría
+                // El panel se movió mientras abría, o Android 9 a 11 la puso corrida
+                if (p.equals(pkg) && open && MapWin.known(VentanaPrueba.this, p) && (!hole.equals(r) || Build.VERSION.SDK_INT < 31)) launch("acomodar");
             } }, 1500);
             h.postDelayed(new Runnable() { public void run() { check(2); } }, 2000);
             h.postDelayed(new Runnable() { public void run() { check(5); } }, 5000);
@@ -271,6 +273,7 @@ public class VentanaPrueba extends Activity {
         tip = !stopped ? null : k ? "Se abrió a pantalla completa. Prueba otra «Forma» o mira «Opciones de desarrollador»."
                 : "Esa app ya estaba abierta. Ciérrala en Recientes y vuelve a tocar el botón.";
         if (stopped && k && s == 2) launch("rescatar");
+        if (stopped && !k && s == 2) Toast.makeText(this, tip, Toast.LENGTH_LONG).show();   // se ve encima de la app
         texts();
     }
 
