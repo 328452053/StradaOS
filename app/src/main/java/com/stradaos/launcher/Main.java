@@ -7914,7 +7914,7 @@ public class Main extends Activity {
         int i = 0;
         for (final String[] t : tabs) {
             FrameLayout b = new FrameLayout(this);
-            ImageView iv = crIcon(t[1], 22, Cristal.dim(LIGHT));
+            ImageView iv = crIcon(t[1], 22, Cristal.text(LIGHT));
             iv.setTag(t[0]);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
             lp.gravity = Gravity.CENTER;
@@ -7993,7 +7993,7 @@ public class Main extends Activity {
         prefs.edit().putString("cr_tab", tab).apply();
         int i = 0, at = 0;
         for (String k : crPanes.keySet()) { if (k.equals(tab)) at = i; i++; }
-        for (int k = 0; k < crTabIcs.size(); k++) crTabIcs.get(k).setColorFilter(k == at ? Cristal.text(LIGHT) : Cristal.dim(LIGHT));
+        for (int k = 0; k < crTabIcs.size(); k++) crTabIcs.get(k).setAlpha(k == at ? 1f : 0.55f);
         float off = at * (vertical ? 58 : 54) * s;
         Cristal.Spring sp = new Cristal.Spring();
         crTabDot.animate().cancel();
