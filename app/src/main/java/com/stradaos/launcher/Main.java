@@ -768,7 +768,7 @@ public class Main extends Activity {
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         // 2.53: el botón Inicio trae StradaOS al frente y tapa la ventana de Waze o Maps: no es que la cerraran, se vuelve a poner
-        if (winShown) { winShown = false; h.removeCallbacks(winClosed); winSoon(300); }
+        if (winShown) { winShown = false; winOver = winFloats(); h.removeCallbacks(winClosed); winSoon(300); }
         closeDrawer();
         // 2.49 (#125): el botón Inicio de la pantalla (con StradaOS ya delante) vuelve al tablero: cierra Ajustes y paneles
         // 2.51: «Volver a StradaOS» de la página de la prueba (stradaos://probar): no cierra nada, solo pregunta el código
@@ -1012,17 +1012,6 @@ public class Main extends Activity {
                     else if ("cambiar".equals(a)) winToggle();
                     else if ("elegir".equals(a)) winPick();
                     else if ("ayuda".equals(a)) winHelp();
-                    else if (a.startsWith("probar=")) {   // TEMPORAL
-                        final String how = a.substring(7);
-                        h.postDelayed(new Runnable() { public void run() {
-                            winShown = false; winWant = false; winFocus(true);
-                            String r = MapWin.probe(Main.this, winPkg(), how, winHole());
-                            android.util.Log.i("StradaVentana", "probar " + how + ": " + r);
-                            for (String ms : how.substring(2).split(",")) h.postDelayed(new Runnable() { public void run() { MapWin.cover(Main.this); } }, Long.parseLong(ms));
-                            winLook();
-                        } }, 2500);
-                        return;
-                    }
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
@@ -6767,7 +6756,7 @@ public class Main extends Activity {
                 if (winShown) winCover();
             } else if (!winShown) winOpen(r);
             else if (!r.equals(winSent)) winPut(r);
-        } else if (winShown) winCover();
+        } else if (winShown || winOver) winCover();
         winLook();
     }
 
@@ -6787,24 +6776,11 @@ public class Main extends Activity {
         if (p == null) return;
         winLast = p;
         winShown = true;
+        winOver = false;
         winSent = r;
         winAt = SystemClock.elapsedRealtime();
         if (videoCard != null) videoCard.setActive(false);
         winFocus(false);
-        if (p.equals(winBehind) && MapWin.known(this, p)) {
-            // está detrás a pantalla completa: se vuelve ventana con su número, sin pasar por pantalla completa. Si no aparece
-            // (la cerraron en Recientes), se abre como la primera vez
-            winBehind = null;
-            winPut(r);
-            h.postDelayed(new Runnable() { public void run() {
-                if (!winShown || !p.equals(winLast) || (SDK >= 29 && !winTop)) return;
-                android.util.Log.i("StradaVentana", "no volvió: se abre de nuevo");
-                winAt = SystemClock.elapsedRealtime();
-                MapWin.open(Main.this, p, winSent, winForm());
-            } }, 1200);
-            return;
-        }
-        winBehind = null;
         final int before = MapWin.known(this, p) ? 0 : MapWin.mark(this);
         winMark = before;
         String e = MapWin.open(this, p, r, winForm());
@@ -6837,32 +6813,32 @@ public class Main extends Activity {
             .matches(".*(samsung|xiaomi|redmi|poco|oppo|realme|oneplus|vivo|iqoo|huawei|honor|tecno|infinix|nubia|meizu).*");
     }
 
-    private String winBehind;      // la app que quedó detrás a pantalla completa
-    private long winHiddenAt;
-    private boolean winTop = true; // StradaOS es lo de arriba (Android 10+)
+    private long winHiddenAt, winStillAt;
+    private boolean winOver;       // quedó a la vista sin que winShown lo diga (botón Inicio donde las ventanas flotan)
     private int winMark;           // marca de antes de abrir, mientras no se sepa el número de la app
 
     /** Se deja de ver la app, sin cerrarla. */
     private void winCover() {
-        winShown = false;
+        winShown = winOver = false;
         winFocus(true);
         winHiddenAt = SystemClock.elapsedRealtime();
-        winHide();
+        winHide(false);
         if (videoCard != null && videoBig == null && centerPager != null && centerPager.page() == 1) videoCard.setActive(true);
         immersive();
     }
 
-    private void winHide() {
+    /** other: la segunda forma, para las pantallas donde la primera no sirvió. */
+    private void winHide(boolean other) {
         boolean f = winFloats();
         String e = null;
         if (f && winLast != null) {
             if (winMark > 0 && !MapWin.known(this, winLast)) MapWin.learn(this, winLast, winMark);
             winMark = 0;
-            e = MapWin.full(this, winLast);
-            winBehind = winLast;
+            e = MapWin.full(this, winLast, other);
         }
         MapWin.cover(this);
-        android.util.Log.i("StradaVentana", "escondida" + (f ? " (a pantalla completa, detrás)" : "") + (e == null ? "" : " ERROR " + e));
+        if (other) h.postDelayed(new Runnable() { public void run() { if (!winShown) MapWin.cover(Main.this); } }, 400);
+        android.util.Log.i("StradaVentana", "escondida" + (f ? " (a pantalla completa, detrás)" : "") + (other ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
     }
 
     /** Un toque en StradaOS con la app ya escondida: ¿algo sigue tapando una parte de la pantalla? */
@@ -6873,9 +6849,9 @@ public class Main extends Activity {
         Guard.log("Ventana del mapa: sigue encima después de esconderla (" + (f ? "a pantalla completa" : "StradaOS al frente") + ")");
         android.util.Log.i("StradaVentana", "sigue encima");
         winHiddenAt = 0;
-        if (f) return;
-        prefs.edit().putInt("map_win_floats", 1).apply();
-        winHide();
+        winStillAt = SystemClock.elapsedRealtime();
+        if (!f) prefs.edit().putInt("map_win_floats", 1).apply();
+        winHide(f);
     }
 
     private boolean winWasBusy;
@@ -6892,6 +6868,7 @@ public class Main extends Activity {
 
     /** El botón redondo: cambia entre nuestro mapa y la app. */
     private void winToggle() {
+        if (!winWant && SystemClock.elapsedRealtime() - winStillAt < 700) return;   // este mismo toque ya la escondió
         winWant = !winWant;
         winFails = 0;
         winSoon(0);
@@ -6904,6 +6881,7 @@ public class Main extends Activity {
         if (t < 2500) { h.postDelayed(this, 2600 - t); return; }
         android.util.Log.i("StradaVentana", "la cerró el usuario");
         winShown = false;
+        winHiddenAt = SystemClock.elapsedRealtime();   // si en realidad sigue a la vista, el próximo toque la esconde (winStill)
         winWant = false;
         winFocus(true);
         winLook();
@@ -6912,7 +6890,6 @@ public class Main extends Activity {
 
     /** Android 10+: qué pantalla es la de arriba (el método no existe antes; nadie lo llama). */
     public void onTopResumedActivityChanged(boolean top) {
-        winTop = top;
         h.removeCallbacks(winClosed);
         if (top && winShown) h.postDelayed(winClosed, 900);
     }

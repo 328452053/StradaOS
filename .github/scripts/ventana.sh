@@ -67,7 +67,7 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   go ventana:flota=0 3; hook ventana:info 3; paso f0-encima
   hook ventana:info 3; boton 5; paso f1-antes-del-arreglo         # así lo vio Andrés: Maps sigue encima
   hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); adb shell input tap 60 640; sleep 5; paso f2-aprende-con-un-toque
-  go inicio 3; go ventana:flota=1 3
+  go inicio 4
   hook ventana:info 3; boton 6; paso f3-vuelve-la-app
   adb shell screenrecord --time-limit 22 /data/local/tmp/f.mp4 & V=$!
   sleep 2; hook ventana:info 2; boton 4; hook ventana:info 2; boton 5; wait $V

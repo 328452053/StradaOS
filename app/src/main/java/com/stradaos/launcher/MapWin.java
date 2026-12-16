@@ -109,59 +109,27 @@ final class MapWin {
     }
 
     /**
-     * La pasa a pantalla completa, para que StradaOS la pueda tapar (cover, justo después) donde las ventanas libres flotan
-     * siempre encima. Los dos pedidos van seguidos y sin animación.
+     * La pasa a pantalla completa, para que StradaOS la pueda tapar (cover, enseguida) donde las ventanas libres flotan siempre
+     * encima. Medido el 16 dic. en Android 12, 14 y 16 con la ventana siempre encima: con su número, los dos pedidos seguidos y
+     * SIN animación propia (makeCustomAnimation lo estropea en Android 16) cambia de un cuadro al otro, sin destello.
+     * start: pidiendo la app otra vez, que es la forma que queda si no se sabe su número (en Android 12 y 14 no la cambia).
      */
-    static String full(Activity a, String pkg) {
+    static String full(Activity a, String pkg, boolean start) {
         try {
             android.graphics.Point z = new android.graphics.Point();
             a.getWindowManager().getDefaultDisplay().getRealSize(z);
-            Bundle b = ActivityOptions.makeCustomAnimation(a, 0, 0).setLaunchBounds(new Rect(0, 0, z.x, z.y)).toBundle();
-            if (b == null) b = new Bundle();
+            Bundle b = options(FREE, new Rect(0, 0, z.x, z.y));
             b.putInt("android.activity.windowingMode", 1);
-            if (!known(a, pkg)) {   // no se sabe su número: se pide la app otra vez, ahora a pantalla completa
+            if (start || !known(a, pkg)) {
                 Intent i = a.getPackageManager().getLaunchIntentForPackage(pkg);
                 if (i == null) return "no instalada";
-                a.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION), b);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                a.startActivity(i, b);
                 return null;
             }
             ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
             for (int t = from(a, pkg), n = to(a, pkg); t <= n; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, b);
             return null;
-        } catch (Throwable e) { return String.valueOf(e); }
-    }
-
-    /** TEMPORAL: formas de esconder una ventana que flota siempre encima (se borra al elegir una). */
-    static String probe(Activity a, String pkg, String how, Rect hole) {
-        try {
-            android.graphics.Point z = new android.graphics.Point();
-            a.getWindowManager().getDefaultDisplay().getRealSize(z);
-            Rect full = new Rect(0, 0, z.x, z.y), off = new Rect(z.x - 2, z.y - 2, z.x - 2 + hole.width(), z.y - 2 + hole.height());
-            Rect tiny = new Rect(z.x - 40, z.y - 40, z.x, z.y);
-            boolean start = how.startsWith("s");
-            char k = how.charAt(1);
-            ActivityOptions o = k == 'c' ? ActivityOptions.makeCustomAnimation(a, 0, 0).setLaunchBounds(full) : ActivityOptions.makeBasic();
-            if (k == 'f' || k == 'g') o.setLaunchBounds(full);
-            if (k == 'e') o.setLaunchBounds(new Rect());
-            if (k == 'o' || k == 'p') o.setLaunchBounds(off);
-            if (k == 't') o.setLaunchBounds(tiny);
-            if (k == 'd') o.setLaunchDisplayId(0);
-            Bundle b = o.toBundle();
-            if (b == null) b = new Bundle();
-            if (k == 'f' || k == 'c' || k == 'm' || k == 'e' || k == 'd') b.putInt("android.activity.windowingMode", 1);
-            if (k == 'o' || k == 't') b.putInt("android.activity.windowingMode", 5);
-            if (k == 'n') b = null;
-            if (start) {
-                Intent i = a.getPackageManager().getLaunchIntentForPackage(pkg);
-                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
-                if (how.endsWith("A")) i.addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT);
-                if (how.endsWith("R")) i.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
-                a.startActivity(i, b);
-            } else {
-                ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
-                for (int t = from(a, pkg), n = to(a, pkg); t <= n; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, b);
-            }
-            return "ok " + (b == null ? "sin opciones" : b.toString());
         } catch (Throwable e) { return String.valueOf(e); }
     }
 
