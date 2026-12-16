@@ -190,6 +190,30 @@ public class LiveMapView extends View {
         if (android.os.Build.VERSION.SDK_INT >= 26 && max >= 190L * 1024 * 1024) return (max >= 250L * 1024 * 1024 ? 96 : 64) * 1024 * 1024;
         return (int) Math.max(20L * 1024 * 1024, Math.min(40L * 1024 * 1024, max / 8));
     }
+    /**
+     * 2.53 (Cristal): el mapa llena la pantalla y, con las teselas aún sin guardar, aparecían de golpe una por una (y detrás del
+     * vidrio se veía como un parpadeo). Con soft, cada una entra en SOFT_MS encima de lo que ya se veía.
+     */
+    boolean soft;
+    private static final int SOFT_MS = 260;
+    private final HashMap<Long, Long> born = new HashMap<Long, Long>();
+
+    private void arrived(long k) {
+        if (!soft) return;
+        if (born.size() > 400) born.clear();
+        born.put(k, SystemClock.uptimeMillis());
+    }
+
+    /** Cuánto se ve ya la tesela recién llegada (0 a 1). */
+    private float shown(long k, long now) {
+        if (!soft || born.isEmpty()) return 1f;
+        Long at = born.get(k);
+        if (at == null) return 1f;
+        float f = (now - at) / (float) SOFT_MS;
+        if (f >= 1f) { born.remove(k); return 1f; }
+        return Math.max(0f, f);
+    }
+
     private final HashSet<Long> pending = new HashSet<Long>();
     private final HashSet<Long> failed = new HashSet<Long>();
     private final LinkedList<Long> queue = new LinkedList<Long>();
@@ -1556,7 +1580,17 @@ public class LiveMapView extends View {
                         tile.setFilterBitmap(rot || tilted || b.getWidth() != dst.width());
                         Paint tp = tile;
                         if (toned) { tileTone.setAlpha(tile.getAlpha()); tileTone.setFilterBitmap(tile.isFilterBitmap()); tp = tileTone; }
-                        c.drawBitmap(b, null, dst, tp);
+                        float in = shown(key(fromFile ? L_FILE : L_BASE, fromFile ? 0 : provider, lv, wx, ty), now);
+                        if (in < 1f) {
+                            boolean fl = tp.isFilterBitmap();
+                            drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom);
+                            int al = tp.getAlpha();
+                            tp.setFilterBitmap(fl);
+                            tp.setAlpha(Math.round(al * in));
+                            c.drawBitmap(b, null, dst, tp);
+                            tp.setAlpha(al);
+                            fading = true;
+                        } else c.drawBitmap(b, null, dst, tp);
                         if (trTpl != null && lv >= 11) {
                             Bitmap tr = getTraffic(lv, wx, ty, trPv, ask);
                             if (tr != null) c.drawBitmap(tr, null, dst, tile);
@@ -1566,7 +1600,7 @@ public class LiveMapView extends View {
                             Bitmap l = get(lv, wx, ty, L_LABELS, ask);
                             if (l != null) c.drawBitmap(l, null, dst, toned ? tileTone : tile);
                         }
-                    } else if (!drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom)) {
+                    } else if (!drawFallback(c, fm, lv, wx, ty, left, top, ts, zv > zoom) && !soft) {
                         c.drawLine(dst.left, dst.top, dst.right, dst.top, grid);
                         c.drawLine(dst.left, dst.top, dst.left, dst.bottom, grid);
                     }
@@ -2421,7 +2455,7 @@ public class LiveMapView extends View {
                                         final long fk0 = k;
                                         ui.post(new Runnable() { public void run() {
                                             synchronized (queue) { pending.remove(fk0); }
-                                            mem.put(fk0, ab); invalidate();
+                                            mem.put(fk0, ab); arrived(fk0); invalidate();
                                         }});
                                         continue;
                                     }
@@ -2456,7 +2490,7 @@ public class LiveMapView extends View {
                 ui.post(new Runnable() {
                     public void run() {
                         synchronized (queue) { pending.remove(fk); }
-                        if (fb != null) { mem.put(fk, fb); invalidate(); }
+                        if (fb != null) { mem.put(fk, fb); arrived(fk); invalidate(); }
                         else retryLater(fk);
                     }
                 });

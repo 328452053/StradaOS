@@ -2416,7 +2416,7 @@ También deslizándolo con el dedo hacia el otro lado	也可以用手指把它�
 Vidrio en vivo	实时玻璃
 El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	地图在玻璃后面逐帧模糊。如果屏幕运行缓慢，请关闭
 Con {} el mapa llena toda la pantalla	使用 {} 时，地图占满整个屏幕
-El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	全屏地图，上面覆盖液态玻璃。一个带五个标签页的大面板：大封面和波浪时间线的播放器、保养项目、天气、十二个应用快捷方式，以及带发动机数据的车速。用手指把它滑到另一侧或隐藏，其他内容会自动重新排列。下方是带道路限速的刻度车速表，侧边是带时间的应用栏。在 Android 9 或更高版本上，还可以在地图位置显示 Waze、Google 地图或其他应用。
 Mapa del inicio	主屏幕地图
 Mapa de StradaOS	StradaOS 地图
 Qué mapa se ve	显示哪个地图

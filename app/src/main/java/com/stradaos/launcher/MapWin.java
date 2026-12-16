@@ -131,6 +131,40 @@ final class MapWin {
         } catch (Throwable e) { return String.valueOf(e); }
     }
 
+    /** TEMPORAL: formas de esconder una ventana que flota siempre encima (se borra al elegir una). */
+    static String probe(Activity a, String pkg, String how, Rect hole) {
+        try {
+            android.graphics.Point z = new android.graphics.Point();
+            a.getWindowManager().getDefaultDisplay().getRealSize(z);
+            Rect full = new Rect(0, 0, z.x, z.y), off = new Rect(z.x - 2, z.y - 2, z.x - 2 + hole.width(), z.y - 2 + hole.height());
+            Rect tiny = new Rect(z.x - 40, z.y - 40, z.x, z.y);
+            boolean start = how.startsWith("s");
+            char k = how.charAt(1);
+            ActivityOptions o = ActivityOptions.makeBasic();
+            if (k == 'f' || k == 'g') o.setLaunchBounds(full);
+            if (k == 'e') o.setLaunchBounds(new Rect());
+            if (k == 'o' || k == 'p') o.setLaunchBounds(off);
+            if (k == 't') o.setLaunchBounds(tiny);
+            if (k == 'd') o.setLaunchDisplayId(0);
+            Bundle b = o.toBundle();
+            if (b == null) b = new Bundle();
+            if (k == 'f' || k == 'm' || k == 'e' || k == 'd') b.putInt("android.activity.windowingMode", 1);
+            if (k == 'o' || k == 't') b.putInt("android.activity.windowingMode", 5);
+            if (k == 'n') b = null;
+            if (start) {
+                Intent i = a.getPackageManager().getLaunchIntentForPackage(pkg);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                if (how.endsWith("A")) i.addFlags(Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT);
+                if (how.endsWith("R")) i.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                a.startActivity(i, b);
+            } else {
+                ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
+                for (int t = from(a, pkg), n = to(a, pkg); t <= n; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, b);
+            }
+            return "ok " + (b == null ? "sin opciones" : b.toString());
+        } catch (Throwable e) { return String.valueOf(e); }
+    }
+
     private static String place(Context c, String pkg, Rect r, int form) {
         try {
             ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);

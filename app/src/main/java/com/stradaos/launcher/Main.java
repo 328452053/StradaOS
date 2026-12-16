@@ -1012,6 +1012,7 @@ public class Main extends Activity {
                     else if ("cambiar".equals(a)) winToggle();
                     else if ("elegir".equals(a)) winPick();
                     else if ("ayuda".equals(a)) winHelp();
+                    else if (a.startsWith("probar=")) { android.util.Log.i("StradaVentana", "probar " + a + ": " + MapWin.probe(Main.this, winPkg(), a.substring(7), winHole())); return; }
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
@@ -3399,6 +3400,7 @@ public class Main extends Activity {
         if (!(premium && Prem.faroFam())) card.addView(new MapView(this, s, crT ? 0 : 20 * s), new FrameLayout.LayoutParams(-1, -1));
         if (!prefs.getBoolean("map_live", true)) { liveMap = null; seedLastLocation(); if (crT) return; buildAaCardRest(card); startCenterPager(); return; }
         liveMap = new LiveMapView(this, s, crT ? 0 : 20 * s);
+        liveMap.soft = crT && SDK >= 21;
         card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
         // Aurora: esquinas redondas de verdad sobre el fondo y el mapa un poco translúcido
         // (Mirage Glass: el mapa va nítido dentro del vidrio; sus esquinas las tapa Mirage.Corners)
@@ -6955,11 +6957,11 @@ public class Main extends Activity {
 
     /** Al encender (o al despertar después de un buen rato): la app elegida, cuando terminen la bienvenida y la app de arranque. */
     private void winBoot(long delay) {
-        if (!(premium && Prem.cristal()) || winPkg() == null || !winOk()) return;
+        if (winPkg() == null || !winOk()) return;
         if (welcome != null) delay = Math.max(delay, welcome.remaining() + 500);
         if (prefs.getString("boot_app", "").length() > 0 && SystemClock.elapsedRealtime() < 5 * 60000L) delay = Math.max(delay, 8000);
         h.postDelayed(new Runnable() { public void run() {
-            if (isFinishing()) return;
+            if (isFinishing() || !(premium && Prem.cristal())) return;
             winWant = true;
             winFails = 0;
             winSoon(0);

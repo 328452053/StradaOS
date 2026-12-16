@@ -772,7 +772,8 @@ if part 3; then
   step premium-cristal-horizontal sim:0 7
   step premium-cristal-ajustes ajustes:11 4
   # ── 2.53: Waze o Maps en el lugar del mapa. En este emulador no hay ventanas libres: se revisa que nada cambie, el
-  # selector, la ayuda y los ajustes (la ventana de verdad se prueba en ventana.yml) ──
+  # selector, la ayuda y los ajustes, que solo salen con Cristal (la ventana de verdad se prueba en ventana.yml) ──
+  step ventana-cristal tema-premium:cristal 8
   step ventana-ajustes ajustes:7 4
   step ventana-elegir ventana:elegir 4 1
   step ventana-ayuda ventana:ayuda 4 1
