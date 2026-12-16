@@ -7201,15 +7201,22 @@ public class Main extends Activity {
         float al = board.getLeft() + a.left * s, at = board.getTop() + a.top * s, ar = board.getLeft() + a.right * s, ab = board.getTop() + a.bottom * s;
         float wx = fx * W - z / 2, wy = fy * H - z / 2, best = Float.MAX_VALUE, bx = Math.max(m, Math.min(W - z - m, wx)), by = Math.max(m, Math.min(H - z - m, wy));
         android.graphics.RectF c = new android.graphics.RectF();
-        // tres vueltas: con un respiro alrededor; justo; y, si no hay nada libre, al menos fuera de la ventana
-        for (int pass = 0; pass < 3 && best == Float.MAX_VALUE; pass++) {
+        // cuatro vueltas: con un respiro alrededor; justo; dentro de una tarjeta que se toca entera, sin tapar sus botones
+        // (Cards: el reproductor); y, si no hay nada libre, al menos fuera de la ventana
+        for (int pass = 0; pass < 4 && best == Float.MAX_VALUE; pass++) {
+            if (pass == 2) {
+                hard.clear(); soft.clear();
+                winScan(board, o, W * H * 0.4f, hard, soft);
+                if (vhandle != null) winAdd(vhandle, o, hard);
+                if (phandle != null) winAdd(phandle, o, hard);
+            }
             float e = pass == 0 ? 4 * s : 0, m2 = pass == 0 ? m : 2 * s;
             for (float y = m2; y <= H - z - m2 + 0.5f; y += st) for (float x = m2; x <= W - z - m2 + 0.5f; x += st) {
                 float cost = (float) Math.hypot(x - wx, y - wy);
                 if (cost >= best) continue;
                 c.set(x - e, y - e, x + z + e, y + z + e);
                 boolean bad = no != null && no.intersects(x, y, x + z, y + z);
-                if (!bad && pass < 2) for (android.graphics.RectF q : hard) if (android.graphics.RectF.intersects(q, c)) { bad = true; break; }
+                if (!bad && pass < 3) for (android.graphics.RectF q : hard) if (android.graphics.RectF.intersects(q, c)) { bad = true; break; }
                 if (bad) continue;
                 float near = Math.min(Math.min(x, W - z - x), Math.min(y, H - z - y));
                 if (x >= al && y >= at && x + z <= ar && y + z <= ab) near = Math.min(near, Math.min(Math.min(x - al, ar - x - z), Math.min(y - at, ab - y - z)));
