@@ -45,13 +45,15 @@ final class Cristal {
     static int base(boolean l) { return l ? 0xFFE3E8EE : 0xFF0B1320; }
     static int text(boolean l) { return l ? 0xFF0C1118 : 0xFFF4F6FB; }
     static int muted(boolean l) { return l ? 0xC80E141E : 0xC4E2E9F5; }
+    /** Las pestañas sin elegir. */
+    static int dim(boolean l) { return l ? 0x910E141E : 0x8CE2E9F5; }
     /** Lo apagado: las rayas sin llenar, el resto de la línea de tiempo, las barras de los mantenimientos. */
     static int off(boolean l) { return l ? 0x2E0E141E : 0x3DE2E9F5; }
 
     /** El velo del vidrio. Con el mapa en otro modo que la interfaz (claro debajo de vidrio oscuro) va más cargado. */
     static int veil(boolean l, boolean mapLight) {
         boolean cross = l != mapLight;
-        return l ? (cross ? 0xB8FFFFFF : 0x73FFFFFF) : (cross ? 0xB0141A28 : 0x80141A28);
+        return l ? (cross ? 0xB8FFFFFF : 0x73FFFFFF) : (cross ? 0xB8121826 : 0x99121826);
     }
 
     /** Verde de la tarjeta de la guía. */

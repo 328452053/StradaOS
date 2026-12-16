@@ -40,10 +40,11 @@ go() { adb shell am start -n $ACT --es prueba "$1" >/dev/null; sleep "${2:-5}"; 
 back() { adb shell input keyevent 4; sleep 2; }
 ( while true; do adb emu geo fix -74.0836 4.6533 2600 8 10 >/dev/null 2>&1; sleep 2; done ) &
 GEO=$!
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 25
 go idioma:es 6; go tema:oscuro 6
 go pref:hide_navbar=true 5
-go pref:speed_unit=kmh 3; go pref:oil_on=true 3; go pref:car_name=Kia_Picanto 3
+go pref:speed_unit=kmh 3; go pref:oil_on=true 3; go inicio 2
 go tema-premium:cristal 12; go inicio 14
 go pista-demo:Noches_de_carretera 4; go vel:62 4
 shot 01-oscuro

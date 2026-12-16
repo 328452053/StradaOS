@@ -2103,6 +2103,8 @@ public class Main extends Activity {
 
     /** Arriba: Wi-Fi y Bluetooth (atenuado = encendido sin conexión; tachado = apagado). */
     private void updateStatusIcons() {
+        h.removeCallbacks(crPillFit);
+        if (crPill != null) h.post(crPillFit);
         if (wifiIc != null) setStatusIcon(wifiIc, wifiState(), "wifi", "wifi_off", "wifi");
         if (btIc != null) setStatusIcon(btIc, btState(), "bluetooth", "bluetooth_disabled", "bluetooth_connected");
     }
@@ -7348,7 +7350,7 @@ public class Main extends Activity {
         } else {
             crDockY = CR_M; crDockH = H - 2 * CR_M;
             crRailX = 10 + tabL; crRailW = 66;
-            crPW = 330 + Math.min(80, ex * 0.16f);
+            crPW = 330 + Math.min(18, ex * 0.1f);   // más ancho, la carátula ya no llenaría la tarjeta
             crPH = H - 2 * CR_M;
             crPY = CR_M;
             crPX0 = crRailX + crRailW + 10;
@@ -7465,6 +7467,13 @@ public class Main extends Activity {
         TextView v = tv(t, size, muted ? Cristal.muted(LIGHT) : Cristal.text(LIGHT), true);
         if (bold) v.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         return v;
+    }
+
+    /** Achica la letra hasta que el texto quepa en w (sin bajar de min); lo que no quepa ni así se corta con «…». */
+    private void crFit(TextView v, float w, float min) {
+        String t = String.valueOf(v.getText());
+        float z = v.getTextSize(), need = v.getPaint().measureText(t);
+        if (need > w * s) v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Math.max(min * s, z * w * s / need * 0.98f));
     }
 
     private ImageView crIcon(String name, float size, int color) {
@@ -7649,6 +7658,8 @@ public class Main extends Activity {
             n += 2;
         }
         row.addView(st, new LinearLayout.LayoutParams(-2, -1));
+        crPillSt = st;
+        crPillWx = wx;
         crPillW = 16 + (wx ? 84 : 0) + n * 36;
         row.setPadding((int) (8 * s), 0, (int) (8 * s), 0);
         g.addView(row, new FrameLayout.LayoutParams(-1, -1));
@@ -7656,6 +7667,23 @@ public class Main extends Activity {
         place(board, g, 0, vertical ? 16 : CR_M, Math.max(1, crPillW), 44);
         crPill = g;
     }
+
+    private LinearLayout crPillSt;
+    private boolean crPillWx;
+    /** La píldora mide lo que muestra: un equipo sin Bluetooth (o sin Wi-Fi) no deja el hueco vacío. */
+    private final Runnable crPillFit = new Runnable() { public void run() {
+        if (crPill == null || crPillSt == null) return;
+        int n = 0;
+        for (int i = 0; i < crPillSt.getChildCount(); i++) if (crPillSt.getChildAt(i).getVisibility() == View.VISIBLE) n++;
+        float w = n == 0 && !crPillWx ? 0 : 16 + (crPillWx ? 84 : 0) + n * 36;
+        if (w == crPillW) return;
+        crPillW = w;
+        ViewGroup.LayoutParams lp = crPill.getLayoutParams();
+        lp.width = (int) (Math.max(1, w) * s);
+        crPill.setLayoutParams(lp);
+        crPill.setVisibility(w == 0 ? View.GONE : winReady() && winWant ? View.INVISIBLE : View.VISIBLE);
+        if (crAnim == null || !crAnim.isRunning()) crApply(crPlaces(crRight(), crHid));
+    }};
 
     /** Acercar, alejar y volver al carro. */
     private void crBuildCtl() {
@@ -7876,7 +7904,7 @@ public class Main extends Activity {
         int i = 0;
         for (final String[] t : tabs) {
             FrameLayout b = new FrameLayout(this);
-            ImageView iv = crIcon(t[1], 22, Cristal.muted(LIGHT));
+            ImageView iv = crIcon(t[1], 22, Cristal.dim(LIGHT));
             iv.setTag(t[0]);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
             lp.gravity = Gravity.CENTER;
@@ -7955,7 +7983,7 @@ public class Main extends Activity {
         prefs.edit().putString("cr_tab", tab).apply();
         int i = 0, at = 0;
         for (String k : crPanes.keySet()) { if (k.equals(tab)) at = i; i++; }
-        for (int k = 0; k < crTabIcs.size(); k++) crTabIcs.get(k).setColorFilter(k == at ? Cristal.text(LIGHT) : Cristal.muted(LIGHT));
+        for (int k = 0; k < crTabIcs.size(); k++) crTabIcs.get(k).setColorFilter(k == at ? Cristal.text(LIGHT) : Cristal.dim(LIGHT));
         float off = at * (vertical ? 58 : 54) * s;
         Cristal.Spring sp = new Cristal.Spring();
         crTabDot.animate().cancel();
@@ -8274,8 +8302,10 @@ public class Main extends Activity {
             View v = crDockItem(tg, t);
             place(c, v, (cw - t) / 2, 4, t, t);
             TextView n = crTv("", 12, false, false);
-            n.setText(tg.startsWith("app:") ? labelOf(tg.substring(4)) : I18n.t(dockFn(tg.substring(3))[1]));
+            String fn = tg.startsWith("fn:") ? tg.substring(3) : "";
+            n.setText(fn.length() == 0 ? labelOf(tg.substring(4)) : I18n.t("web".equals(fn) ? "Navegador" : "obd".equals(fn) ? "Vehículo" : dockFn(fn)[1]));
             n.setGravity(Gravity.CENTER);
+            crFit(n, cw - 4, 9.5f);
             place(c, n, 2, t + 10, cw - 4, 17 * f1);
             place(box, c, (k % cols) * cw, (k / cols) * ch, cw, ch);
             c.setOnClickListener(new View.OnClickListener() { public void onClick(View x) {
@@ -8355,6 +8385,7 @@ public class Main extends Activity {
             FrameLayout c = new FrameLayout(this);
             c.setBackground(Cristal.Pane.soft(s, 18, LIGHT));
             TextView a = crTv(ObdBar.label(crTileKeys.get(k)), 12, true, false);
+            crFit(a, cw - 22, 9);
             place(c, a, 12, 10, cw - 20, 16 * f1);
             TextView v = crTv("", 20, false, true);
             place(c, v, 12, 14 + 16 * f1, cw - 20, 26 * f1);

@@ -773,11 +773,11 @@ if part 3; then
   step premium-cristal-ajustes ajustes:11 4
   # ── 2.53: Waze o Maps en el lugar del mapa. En este emulador no hay ventanas libres: se revisa que nada cambie, el
   # selector, la ayuda y los ajustes (la ventana de verdad se prueba en ventana.yml) ──
-  step ventana-ajustes ajustes:8 4
+  step ventana-ajustes ajustes:7 4
   step ventana-elegir ventana:elegir 4 1
   step ventana-ayuda ventana:ayuda 4 1
   step ventana-ajustes-clasico tema-premium: 6
-  step ventana-ajustes-mapa ajustes:8 4
+  step ventana-ajustes-mapa ajustes:7 4
   step ventana-inicio inicio 3
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
