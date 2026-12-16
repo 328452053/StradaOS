@@ -7066,6 +7066,18 @@ public class Main extends Activity {
             winBtn.setContentDescription(on ? I18n.t("Mapa de StradaOS") : winLabel());
         }
         winBtnPlace(!fresh);
+        winBtnSoon();
+    }
+
+    private boolean winDrag;
+    private final Runnable winBtnAgain = new Runnable() { public void run() {
+        if (winBtn != null && winBtn.getParent() == root && !winDrag) winBtnPlace(true);
+    }};
+
+    /** Las píldoras y los textos crecen después de armar la pantalla: se revisa otra vez que el botón no tape nada. */
+    private void winBtnSoon() {
+        h.removeCallbacks(winBtnAgain);
+        if (winBtn != null) h.postDelayed(winBtnAgain, 700);
     }
 
     private FrameLayout winBtnMake() {
@@ -7092,6 +7104,7 @@ public class Main extends Activity {
             public boolean onTouch(View v, MotionEvent e) {
                 int a = e.getActionMasked();
                 if (a == MotionEvent.ACTION_DOWN) {
+                    winDrag = true;
                     v.animate().cancel();
                     x0 = e.getRawX(); y0 = e.getRawY(); tx = v.getTranslationX(); ty = v.getTranslationY();
                     drag = held = false;
@@ -7110,6 +7123,7 @@ public class Main extends Activity {
                         crDirty(v);
                     }
                 } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                    winDrag = false;
                     h.removeCallbacks(hold);
                     v.animate().scaleX(1).scaleY(1).setDuration(160);
                     if (drag) {
@@ -18229,6 +18243,7 @@ public class Main extends Activity {
         }
         String cpApp = carPlayApp();
         if (cpSubTv != null) cpSubTv.setText(cpApp != null ? labelOf(cpApp) : I18n.t("Pantalla o adaptador"));
+        winBtnSoon();
         updatePlayIcon();
     }
 

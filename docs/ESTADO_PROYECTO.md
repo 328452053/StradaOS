@@ -17,6 +17,7 @@
   - Ajustes → Mapa y clima → «Mapa del inicio»; en Android 8 o menos sale atenuado; si faltan las ventanas libres, sale cómo encenderlas y «Probar de todas formas».
   - Se quitó la pantalla «Prueba ventana» (`app/src/debug`); `ventana.yml` prueba ahora la app de verdad (Cristal y los 8 temas, Android 9, 10, 12, 14 y 16) y `cristal.yml` saca capturas del tema (4.2, 9, 12 y 14). Ganchos: `cristal:…`, `ventana:…`.
   - 30 textos × 12 idiomas (i18n 0 errores).
+  - **Visto en la regresión (Android 6, emulador):** se cayó el `mediaserver` del propio sistema (hilo `FastMixer`) y `LinkDecoder` quedó repitiendo «salida IllegalStateException» sin imagen hasta cerrar la sesión. No es de esta rama ni cierra la app. Mejora pendiente para Link: volver a crear el decodificador tras varios errores seguidos.
   - **Compilar aquí sin Gradle:** `android.jar` sale por git de `Sable/android-platforms` (clon parcial, solo `/android-35/android.jar`) y `javac -source 8 -bootclasspath android.jar` revisa todo el código en 6 s antes de subir.
   - **Al aprobar:** versionCode 91 → 2.53.0, notas, README/página (tema nuevo, capturas `web-cristal`), unir a `main` (instala worker y página), regresión, release, `play.yml` aab, producto `tema_cristal`.
 - **(Historia del bloque) Tema de pago nuevo «Cristal» con mapa + apps de mapa encima (15 dic. 2026, bocetos APROBADOS por Andrés).** Canvas: https://claude.ai/artifact/Mtp4c483B61QxeBi3JFtCv (tableros Main = oscuro interactivo, A-Claro, A-Vertical; B-Isla y C-Halo quedan solo como referencia). Decidido:
