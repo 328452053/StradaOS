@@ -6984,6 +6984,10 @@ public class Main extends Activity {
 
     private void winFrameLook(boolean on) {
         boolean cr = premium && Prem.cristal();
+        // Cobalto y Mirage: el mapa es más grande que el marco y asomaba por un lado o por debajo
+        if (premium && (Prem.cob() || Prem.mirage()) && !mirageShowsPhone()) {
+            for (View x : new View[]{mapClipView, mgMapCorners}) if (x != null) x.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
+        }
         if (!on || cr) {
             if (winFrame != null && winFrame.getParent() instanceof ViewGroup) ((ViewGroup) winFrame.getParent()).removeView(winFrame);
             winFrame = null;
@@ -7008,8 +7012,9 @@ public class Main extends Activity {
         c.addView(iv, new LinearLayout.LayoutParams((int) (64 * s), (int) (64 * s)));
         TextView t = tv("", 15, MUTED, true);
         t.setText(winLabel());
+        t.setGravity(Gravity.CENTER);
         t.setPadding(0, (int) (10 * s), 0, 0);
-        c.addView(t);
+        c.addView(t, new LinearLayout.LayoutParams(-1, -2));
         f.addView(c, new FrameLayout.LayoutParams(-1, -1));
         f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (!winShown) winSoon(0); } });
         if (SDK >= 21) f.setElevation(30 * s);   // encima de las tarjetas con sombra de los temas
@@ -7209,7 +7214,7 @@ public class Main extends Activity {
         if (v == null || v.getVisibility() != View.VISIBLE || v.getAlpha() < 0.05f || v == winFrame || v == winBtn) return;
         boolean big = v.getWidth() * (float) v.getHeight() > area * 0.22f;
         if (v != board && !big && (v.isClickable() || v.hasOnClickListeners())) { winAdd(v, o, hard); return; }
-        if (v instanceof TextView ? ((TextView) v).getText().length() > 0 : v instanceof ImageView && !big) winAdd(v, o, soft);
+        if (v instanceof TextView ? ((TextView) v).getText().length() > 0 : !(v instanceof ViewGroup) && !big) winAdd(v, o, soft);
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) winScan(((ViewGroup) v).getChildAt(i), o, area, hard, soft);
     }
 
