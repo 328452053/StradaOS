@@ -510,12 +510,18 @@ final class LinkServer {
         }});
     }
 
+    private final Object viewLock = new Object();
+
     private void sendView() {
         final OutputStream o = out;
         if (o == null || state != CONNECTED) return;
-        final boolean on = showing;
+        // 2.53: en fila y con el estado del momento de escribir. Antes cada aviso llevaba el suyo en un hilo aparte: al ampliar
+        // el panel («escondido» y enseguida «a la vista») podían llegar al revés, el celular dejaba de mandar video y la
+        // pantalla se quedaba en «Conectando…» hasta cerrarlo (visto en la regresión, Android 14).
         thread("StradaLinkView", new Runnable() { public void run() {
-            try { Link.write(o, Link.VIEW, new byte[]{(byte) (on ? 1 : 0)}); } catch (Throwable ignored) { }
+            synchronized (viewLock) {
+                try { Link.write(o, Link.VIEW, new byte[]{(byte) (showing ? 1 : 0)}); } catch (Throwable ignored) { }
+            }
         }});
     }
 
