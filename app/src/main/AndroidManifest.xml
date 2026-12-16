@@ -64,6 +64,9 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
+        <!-- 2.53: marca para saber el número de la ventana de Waze o Maps (MapWin.mark); no se ve nunca -->
+        <activity android:name="com.stradaos.launcher.MapMark" android:exported="false" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay"/>
         <activity android:name="com.stradaos.launcher.ObdActivity" android:label="@string/obd_label"
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"/>

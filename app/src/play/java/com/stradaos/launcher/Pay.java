@@ -38,7 +38,7 @@ import java.util.List;
  * src/github/java/…/Pay.java, que no hace nada, y sigue con Ko-fi y los códigos STRD.
  *
  * Cada tema de pago es un producto de compra única en Play Console con el ID «tema_<id del tema>» (tema_faro,
- * tema_carbono, tema_cards, tema_cockpit, tema_mirage), 5 USD cada uno. La compra queda en la cuenta de Google:
+ * tema_carbono, tema_cards, tema_cockpit, tema_mirage, tema_cristal), 5 USD cada uno. La compra queda en la cuenta de Google:
  * sirve en todas las pantallas y celulares con esa cuenta y vuelve sola al reinstalar («Restaurar compras»).
  *
  * Los temas comprados se guardan en las preferencias («play_owned») para que funcionen sin internet; cada vez que Play

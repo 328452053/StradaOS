@@ -2404,3 +2404,31 @@ Consumo promedio en cero	Purata penggunaan diset semula
 Reiniciar el escáner al conectar	Set semula pengimbas semasa menyambung
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Pengimbas anda terputus apabila diset semula: StradaOS menyambung tanpa set semula. Hidupkan untuk cuba lagi
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Biasa. Matikan jika pengimbas anda asyik menyambung dan terputus
+# 2.53: Cristal y mapa del inicio
+Acercar	Zum masuk
+Alejar	Zum keluar
+Centrar	Pusatkan
+Anterior	Sebelumnya
+Mostrar el panel	Tunjukkan panel
+Ocultar el panel	Sembunyikan panel
+Pasar el panel al otro lado	Alihkan panel ke sebelah lain
+También deslizándolo con el dedo hacia el otro lado	Juga dengan meleretnya ke sebelah lain
+Vidrio en vivo	Kaca langsung
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	Peta dikaburkan bingkai demi bingkai di belakang kaca. Matikan jika skrin anda perlahan
+Con {} el mapa llena toda la pantalla	Dengan {}, peta memenuhi seluruh skrin
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	Peta skrin penuh dengan kaca cecair di atasnya. Panel besar dengan lima tab: pemain dengan kulit album besar dan garis masa beralun, penyelenggaraan anda, cuaca, dua belas pintasan ke aplikasi anda dan kelajuan bersama data enjin. Leret ke sebelah lain atau sembunyikannya dan semuanya disusun semula. Di bawah, meter kelajuan bergaris dengan had laju jalan, dan di sisi bar aplikasi dengan jam. Pada Android 9 atau lebih baharu, anda juga boleh melihat Waze, Google Maps atau aplikasi lain di tempat peta.
+Mapa del inicio	Peta skrin utama
+Mapa de StradaOS	Peta StradaOS
+Qué mapa se ve	Peta yang dipaparkan
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Peta StradaOS atau aplikasi seperti Waze atau Google Maps yang terbuka sendiri semasa dihidupkan
+Para poner otra app hace falta Android 9 o más nuevo	Untuk aplikasi lain, Android 9 atau lebih baharu diperlukan
+Falta encender las ventanas libres	Tetingkap bebas belum dihidupkan
+Toca para ver cómo	Ketik untuk melihat caranya
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Untuk melihat aplikasi lain di tempat peta, Android perlu membenarkan tetingkap bebas. Hidupkan sekali sahaja:\n\n1. Dalam tetapan skrin → Perihal, ketik “Nombor binaan” 7 kali.\n2. Kembali dan buka “Pilihan pembangun”.\n3. Hidupkan “Dayakan tetingkap bentuk bebas” (atau “Tetingkap terapung”).\n4. Matikan dan hidupkan semula skrin.\n\nSesetengah skrin tiada pilihan ini: peta StradaOS kekal di situ.
+Opciones de desarrollador	Pilihan pembangun
+Probar de todas formas	Cuba juga
+Botón para cambiar de mapa	Butang tukar peta
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Ketik untuk bertukar antara peta kami dan aplikasi, seret untuk mengalihkannya, tekan lama untuk memilih yang lain
+Restablecer su lugar	Tetapkan semula kedudukan
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Aplikasi dibuka dalam skrin penuh. Tutup di Terkini dan cuba lagi dari StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Supaya ia boleh dialihkan dan disembunyikan, tutup aplikasi peta di Terkini dan buka semula dari StradaOS

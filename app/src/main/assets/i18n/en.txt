@@ -2408,3 +2408,31 @@ Consumo promedio en cero	Average consumption reset
 Reiniciar el escáner al conectar	Reset the scanner when connecting
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Your scanner disconnected when reset: StradaOS connects without resetting it. Turn it on to try again
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	The usual. Turn it off if your scanner keeps connecting and disconnecting
+# 2.53: Cristal y mapa del inicio
+Acercar	Zoom in
+Alejar	Zoom out
+Centrar	Center
+Anterior	Previous
+Mostrar el panel	Show the panel
+Ocultar el panel	Hide the panel
+Pasar el panel al otro lado	Move the panel to the other side
+También deslizándolo con el dedo hacia el otro lado	You can also swipe it to the other side
+Vidrio en vivo	Live glass
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	The map is blurred frame by frame behind the glass. Turn it off if your head unit feels slow
+Con {} el mapa llena toda la pantalla	With {}, the map fills the whole screen
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	The map in full screen with liquid glass on top. A large panel with five tabs: the player with big cover art and a wave timeline, your maintenance, the weather, twelve shortcuts to your apps, and your speed with the engine data. Swipe it to the other side or hide it and everything rearranges. Below, a tick speedometer with the road’s speed limit, and on one side the app bar with the time. On Android 9 or newer you can also show Waze, Google Maps or another app in place of the map.
+Mapa del inicio	Home screen map
+Mapa de StradaOS	StradaOS map
+Qué mapa se ve	Which map is shown
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	The StradaOS map or an app like Waze or Google Maps, which opens by itself at startup
+Para poner otra app hace falta Android 9 o más nuevo	Showing another app here needs Android 9 or newer
+Falta encender las ventanas libres	Free-form windows are turned off
+Toca para ver cómo	Tap to see how
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the StradaOS map stays.
+Opciones de desarrollador	Developer options
+Probar de todas formas	Try anyway
+Botón para cambiar de mapa	Button to switch maps
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tap it to switch between our map and the app, drag it to move it, hold it to choose another app
+Restablecer su lugar	Reset its position
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	The app opened in full screen. Close it in Recents and try again from StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	To be able to move and hide it, close the map app in Recents and open it again from StradaOS

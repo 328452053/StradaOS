@@ -2404,3 +2404,31 @@ Consumo promedio en cero	Consommation moyenne remise à zéro
 Reiniciar el escáner al conectar	Réinitialiser le scanner à la connexion
 Tu escáner se desconectaba al reiniciarlo: StradaOS se conecta sin reiniciarlo. Actívalo para volver a probar	Votre scanner se déconnectait lors de la réinitialisation : StradaOS se connecte sans le réinitialiser. Activez pour réessayer
 Lo normal. Apágalo si tu escáner se conecta y se desconecta sin parar	Le comportement normal. Désactivez-le si votre scanner se connecte et se déconnecte sans arrêt
+# 2.53: Cristal y mapa del inicio
+Acercar	Zoom avant
+Alejar	Zoom arrière
+Centrar	Centrer
+Anterior	Précédent
+Mostrar el panel	Afficher le panneau
+Ocultar el panel	Masquer le panneau
+Pasar el panel al otro lado	Passer le panneau de l’autre côté
+También deslizándolo con el dedo hacia el otro lado	Aussi en le faisant glisser du doigt vers l’autre côté
+Vidrio en vivo	Verre en direct
+El mapa se desenfoca cuadro a cuadro detrás del vidrio. Apágalo si tu pantalla va lenta	La carte est floutée image par image derrière le verre. Désactivez-le si votre écran est lent
+Con {} el mapa llena toda la pantalla	Avec {}, la carte remplit tout l’écran
+El mapa a pantalla completa con vidrio líquido encima. Un panel grande con cinco pestañas: el reproductor con la carátula grande y la línea de tiempo en ola, tus mantenimientos, el clima, doce accesos a tus apps y la velocidad con los datos del motor. Pásalo de lado o escóndelo con el dedo y todo se reacomoda. Abajo, un velocímetro de rayas con el límite de la vía, y a un costado la barra de apps con la hora. En Android 9 o más nuevo también puedes ver Waze, Google Maps u otra app en el lugar del mapa.	La carte en plein écran avec du verre liquide par-dessus. Un grand panneau à cinq onglets : le lecteur avec la grande pochette et la barre de progression en vague, vos entretiens, la météo, douze raccourcis vers vos applis et la vitesse avec les données du moteur. Faites-le passer de l’autre côté ou masquez-le du doigt et tout se réorganise. En bas, un compteur à traits avec la limite de la route et, sur le côté, la barre d’applis avec l’heure. Sous Android 9 ou plus récent, vous pouvez aussi afficher Waze, Google Maps ou une autre appli à la place de la carte.
+Mapa del inicio	Carte de l’accueil
+Mapa de StradaOS	Carte de StradaOS
+Qué mapa se ve	Quelle carte s’affiche
+El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender	Celle de StradaOS ou une appli comme Waze ou Google Maps, qui s’ouvre toute seule au démarrage
+Para poner otra app hace falta Android 9 o más nuevo	Pour afficher une autre appli, il faut Android 9 ou plus récent
+Falta encender las ventanas libres	Les fenêtres libres sont désactivées
+Toca para ver cómo	Touchez pour voir comment
+Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Pour afficher une autre appli à la place de la carte, Android doit autoriser les fenêtres libres. À activer une seule fois :\n\n1. Dans les paramètres de l’écran → À propos, touchez 7 fois « Numéro de build ».\n2. Revenez et ouvrez « Options pour les développeurs ».\n3. Activez « Activer les fenêtres de forme libre » (ou « Fenêtres flottantes »).\n4. Éteignez et rallumez l’écran.\n\nCertains écrans n’ont pas cette option : la carte de StradaOS y reste.
+Opciones de desarrollador	Options pour les développeurs
+Probar de todas formas	Essayer quand même
+Botón para cambiar de mapa	Bouton pour changer de carte
+Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Touchez-le pour passer de notre carte à l’appli, faites-le glisser pour le déplacer, maintenez-le pour en choisir une autre
+Restablecer su lugar	Réinitialiser sa position
+La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	L’appli s’est ouverte en plein écran. Fermez-la dans Récents et réessayez depuis StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Pour pouvoir la déplacer et la masquer, fermez l’appli de carte dans Récents et rouvrez-la depuis StradaOS

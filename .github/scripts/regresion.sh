@@ -166,7 +166,7 @@ if part 1; then
   step premium-cards-rep-barra-abajo pref:cards_dock= 4
   step premium-cards-rep-izquierda pref:cards_player= 4
   # ── 2.42: Ajustes según el tema (opciones atenuadas) y Personalización con pestañas ──
-  for t in aurora cobalto faro carbono cards cockpit mirage; do
+  for t in aurora cobalto faro carbono cards cockpit mirage cristal; do
     step "tema-$t" "tema-premium:$t" 6
     step "ajustes-inicio-$t" ajustes:3 4
     scroll; scroll; shot "$(printf %03d $N)-ajustes-inicio-$t-medio"
@@ -247,7 +247,7 @@ if part 1; then
   # ── 2.47.2 (#124, #104): «Abajo» también sin ruta (3D, flecha acostada) ──
   step mapa-3d-abajo-sin-ruta calle-demo:Avenida_Carrera_68 4
   step mapa-3d-centro carro:centro 2
-  for t in faro carbono cards cockpit mirage aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  for t in faro carbono cards cockpit mirage cristal aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
   step mapa-3d-cockpit-mapa cabina:1 4
   step mapa-3d-cockpit-cabina cabina:0 3
   step mapa-3d-claro tema:claro 5
@@ -278,7 +278,7 @@ if part 1; then
   step cruces-centro carro:centro 2
   step cruces-2d mapa-3d:0 3
   step cruces-norte rumbo:0 3
-  for t in faro carbono cards cockpit mirage; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
+  for t in faro carbono cards cockpit mirage cristal; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
   step cruces-sin-premium tema-premium: 6
   step cruces-demo-fin cruces-demo:0 2
   step cruces-calle-fin calle-demo: 2
@@ -368,7 +368,7 @@ if part 1; then
   adb shell input swipe 330 200 700 200 250; sleep 3
   shot "$(printf %03d $N)-deslizar-mapa"
   # el carrusel en cada tema (página del video y del mapa)
-  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:mirage tema-premium: ; do
+  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:mirage tema-premium:cristal tema-premium: ; do
     n=${t#tema-premium:}; [ -z "$n" ] && n=clasico
     step "centro-$n" "$t" 6
     step "centro-$n-video" centro:video 6
@@ -585,7 +585,7 @@ if part 3; then
   step obd-vel-off obd-vel-demo:0 3
   # ── 2.52 (#105, #115): datos del motor en la barra de arriba de cada tema, su página, el botón y las unidades ──
   step obd-barra obd-barra:1 4
-  for t in aurora cobalto faro carbono cards cockpit mirage; do step "obd-barra-$t" "tema-premium:$t" 7; done
+  for t in aurora cobalto faro carbono cards cockpit mirage cristal; do step "obd-barra-$t" "tema-premium:$t" 7; done
   step obd-barra-sin-premium tema-premium: 6
   step obd-barra-clasico tema-gratis:1 6
   step obd-barra-ajustes obd-ajustes:obd_bar 5; scroll; scroll
@@ -736,6 +736,50 @@ if part 3; then
   step premium-mirage-normal pref:mg_glass= 4
   step premium-mirage-dim-normal pref:mg_dim= 4
   step premium-mirage-wall-normal pref:mg_wall= 5
+  # ── 2.53: Cristal (las cinco pestañas, el panel de lado y escondido con su animación, claro, modos de mapa cruzados, guía,
+  # datos del motor, sin barra / reproductor / clima / velocidad, muchos botones, letra grande, vertical y pantallas anchas) ──
+  step premium-cristal tema-premium:cristal 8
+  step premium-cristal-pista pista-demo:Night_Drive 3
+  for p in maint wx apps car music; do step "premium-cristal-$p" "cristal:$p+" 3; done
+  step premium-cristal-derecha cristal:der+ 3
+  step premium-cristal-ocultar cristal:ocultar+ 3
+  step premium-cristal-mostrar cristal:mostrar+ 3
+  step premium-cristal-izquierda cristal:izq+ 3
+  step premium-cristal-claro tema:claro 6
+  step premium-cristal-mapa-oscuro pref:map_theme=dark 5
+  step premium-cristal-mapa-igual pref:map_theme= 5
+  step premium-cristal-oscuro tema:oscuro 6
+  step premium-cristal-sin-barra pref:dock_mode=s:none 5
+  step premium-cristal-con-barra pref:dock_mode= 5
+  step premium-cristal-diez pref:dock_count=10 5
+  step premium-cristal-siete pref:dock_count= 5
+  step premium-cristal-sin-rep pref:show_player=false 5
+  step premium-cristal-con-rep pref:show_player=true 5
+  step premium-cristal-sin-clima pref:weather_on=false 5
+  step premium-cristal-con-clima pref:weather_on=true 5
+  step premium-cristal-sin-vel pref:car_speed=false 5
+  step premium-cristal-con-vel pref:car_speed=true 5
+  step premium-cristal-letra pref:font_size=3 5
+  step premium-cristal-letra-normal pref:font_size= 5
+  step premium-cristal-sin-mapa pref:map_live=false 5
+  step premium-cristal-con-mapa pref:map_live=true 6
+  step premium-cristal-foto pref:cr_live=false 5
+  step premium-cristal-vivo pref:cr_live= 5
+  step premium-cristal-ancha sim:5 6
+  step premium-cristal-vertical sim:6 7
+  step premium-cristal-vertical-oculto cristal:ocultar+ 3
+  step premium-cristal-vertical-mostrar cristal:wx+ 3
+  step premium-cristal-horizontal sim:0 7
+  step premium-cristal-ajustes ajustes:11 4
+  # ── 2.53: Waze o Maps en el lugar del mapa. En este emulador no hay ventanas libres: se revisa que nada cambie, el
+  # selector, la ayuda y los ajustes, que solo salen con Cristal (la ventana de verdad se prueba en ventana.yml) ──
+  step ventana-cristal tema-premium:cristal 8
+  step ventana-ajustes ajustes:7 4
+  step ventana-elegir ventana:elegir 4 1
+  step ventana-ayuda ventana:ayuda 4 1
+  step ventana-ajustes-clasico tema-premium: 6
+  step ventana-ajustes-mapa ajustes:7 4
+  step ventana-inicio inicio 3
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
   step desbloquear desbloquear:faro 5 1
@@ -749,6 +793,7 @@ if part 3; then
   adb shell input keyevent 4; sleep 2
   step probar-previa probar-previa:faro 4 1
   step probar-qr probar-qr:mirage 6 1
+  step probar-qr-cristal probar-qr:cristal 6 1
   step probar-codigo probar-codigo:faro 4 1
   step probar-activar probar-activar:faro 7
   step probar-galeria-activa pestana-temas:1 4
