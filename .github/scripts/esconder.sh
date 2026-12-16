@@ -22,11 +22,15 @@ go saltar 15; go idioma:es 4; go tema:oscuro 4; go tema-premium:cristal 8; go in
 adb push encima.jar /data/local/tmp/encima.jar >/dev/null
 adb shell "CLASSPATH=/data/local/tmp/encima.jar nohup app_process / Encima $MAPS > /data/local/tmp/encima.txt 2>&1 &" &
 go ventana:app=$MAPS 14; di "abierta"; foto 00-abierta
-for m in nada sm sf se sn sd so sp st sfA smR mm mf me md mo mp mt; do
-  if [ $m != nada ]; then go ventana:probar=$m 3; di "$m"; foto $m-1; fi
-  # StradaOS al frente, como lo hace la app
-  go ventana:cambiar 4; di "$m + StradaOS al frente"; foto $m-2
-  go ventana:cambiar 5; go ventana:info 2; di "$m, de vuelta"; foto $m-3
+boton() { go ventana:info 3; B=$(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado ' | tail -1 | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); adb shell input tap ${B%,*} ${B#*,}; sleep "${1:-6}"; }
+n=0
+for m in mf0 mf150 mf400 mc400 sf0 sf150 sf400 sn400 mf0,400 mo0; do
+  n=$((n+1))
+  adb shell screenrecord --time-limit 8 /data/local/tmp/v.mp4 & V=$!
+  sleep 1; adb shell am start -n $A --es prueba ventana:probar=$m >/dev/null; sleep 1; wait $V
+  adb pull /data/local/tmp/v.mp4 "$OUT/$n-$m.mp4" >/dev/null 2>&1
+  di "$m escondida"; foto $n-$m-1
+  boton 6; di "$m, de vuelta"; foto $n-$m-2
   adb shell pidof $P >/dev/null || { echo CIERRE | tee -a "$OUT/resumen.txt"; go inicio 8; }
 done
 adb shell cat /data/local/tmp/encima.txt | tr -d '\r' > "$OUT/encima.txt"

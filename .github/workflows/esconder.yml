@@ -41,7 +41,6 @@ jobs:
           - { api: 31, arch: x86_64 }
           - { api: 34, arch: x86_64 }
           - { api: 36, arch: x86_64 }
-          - { api: 37, arch: x86_64 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

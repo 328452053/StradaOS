@@ -1012,7 +1012,17 @@ public class Main extends Activity {
                     else if ("cambiar".equals(a)) winToggle();
                     else if ("elegir".equals(a)) winPick();
                     else if ("ayuda".equals(a)) winHelp();
-                    else if (a.startsWith("probar=")) { android.util.Log.i("StradaVentana", "probar " + a + ": " + MapWin.probe(Main.this, winPkg(), a.substring(7), winHole())); return; }
+                    else if (a.startsWith("probar=")) {   // TEMPORAL
+                        final String how = a.substring(7);
+                        h.postDelayed(new Runnable() { public void run() {
+                            winShown = false; winWant = false; winFocus(true);
+                            String r = MapWin.probe(Main.this, winPkg(), how, winHole());
+                            android.util.Log.i("StradaVentana", "probar " + how + ": " + r);
+                            for (String ms : how.substring(2).split(",")) h.postDelayed(new Runnable() { public void run() { MapWin.cover(Main.this); } }, Long.parseLong(ms));
+                            winLook();
+                        } }, 2500);
+                        return;
+                    }
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
@@ -7195,7 +7205,9 @@ public class Main extends Activity {
         winScan(board, o, W * H, hard, soft);
         if (vhandle != null) winAdd(vhandle, o, hard);
         if (phandle != null) winAdd(phandle, o, hard);
-        android.graphics.RectF no = winReady() && winWant ? winNo() : null;
+        // con nuestro mapa también se respeta el lugar de la ventana (así no se corre al cambiar), salvo que lo dejen sobre el mapa
+        android.graphics.RectF no = winReady() ? winNo() : null;
+        if (no != null && !winWant && no.contains(fx * W, fy * H)) no = null;
         android.graphics.RectF a = winArea();
         float al = board.getLeft() + a.left * s, at = board.getTop() + a.top * s, ar = board.getLeft() + a.right * s, ab = board.getTop() + a.bottom * s;
         float wx = fx * W - z / 2, wy = fy * H - z / 2, best = Float.MAX_VALUE, bx = Math.max(m, Math.min(W - z - m, wx)), by = Math.max(m, Math.min(H - z - m, wy));

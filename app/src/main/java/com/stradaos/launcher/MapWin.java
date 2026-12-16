@@ -140,7 +140,7 @@ final class MapWin {
             Rect tiny = new Rect(z.x - 40, z.y - 40, z.x, z.y);
             boolean start = how.startsWith("s");
             char k = how.charAt(1);
-            ActivityOptions o = ActivityOptions.makeBasic();
+            ActivityOptions o = k == 'c' ? ActivityOptions.makeCustomAnimation(a, 0, 0).setLaunchBounds(full) : ActivityOptions.makeBasic();
             if (k == 'f' || k == 'g') o.setLaunchBounds(full);
             if (k == 'e') o.setLaunchBounds(new Rect());
             if (k == 'o' || k == 'p') o.setLaunchBounds(off);
@@ -148,7 +148,7 @@ final class MapWin {
             if (k == 'd') o.setLaunchDisplayId(0);
             Bundle b = o.toBundle();
             if (b == null) b = new Bundle();
-            if (k == 'f' || k == 'm' || k == 'e' || k == 'd') b.putInt("android.activity.windowingMode", 1);
+            if (k == 'f' || k == 'c' || k == 'm' || k == 'e' || k == 'd') b.putInt("android.activity.windowingMode", 1);
             if (k == 'o' || k == 't') b.putInt("android.activity.windowingMode", 5);
             if (k == 'n') b = null;
             if (start) {
