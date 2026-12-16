@@ -1012,7 +1012,6 @@ public class Main extends Activity {
                     else if ("cambiar".equals(a)) winToggle();
                     else if ("elegir".equals(a)) winPick();
                     else if ("ayuda".equals(a)) winHelp();
-                    else if (a.startsWith("forma=")) winWay = Integer.parseInt(a.substring(6));
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
@@ -6828,30 +6827,21 @@ public class Main extends Activity {
         immersive();
     }
 
-    /** other: la segunda forma, para las pantallas donde la primera no sirvió. */
-    private int winWay;   // TEMPORAL
-    private void winCoverAt(long ms) { h.postDelayed(new Runnable() { public void run() { if (!winShown) MapWin.cover(Main.this); } }, ms); }
+    /**
+     * other: la segunda forma, para las pantallas donde la primera no sirvió. Comparadas el 16 dic. con toques de verdad (6 formas,
+     * 24 cambios en Android 16): la primera va sin destello; la segunda muestra un instante la app a pantalla completa.
+     */
     private void winHide(boolean other) {
-        if (winWay > 0 && winLast != null) {
-            String e = null;
-            if (winWay == 1) { e = MapWin.full(this, winLast, false); winCoverAt(0); }
-            if (winWay == 2) { e = MapWin.full(this, winLast, false); winCoverAt(120); }
-            if (winWay == 3) { e = MapWin.full(this, winLast, true); MapWin.cover(this); }
-            if (winWay == 4) { e = MapWin.full(this, winLast, true); winCoverAt(0); winCoverAt(350); }
-            if (winWay == 5) { e = MapWin.full(this, winLast, false) + MapWin.full(this, winLast, true); winCoverAt(0); winCoverAt(350); }
-            if (winWay == 6) { MapWin.cover(this); e = MapWin.full(this, winLast, false); MapWin.cover(this); }
-            android.util.Log.i("StradaVentana", "forma " + winWay + ": " + e);
-            return;
-        }
         boolean f = winFloats();
         String e = null;
+        MapWin.cover(this);
         if (f && winLast != null) {
             if (winMark > 0 && !MapWin.known(this, winLast)) MapWin.learn(this, winLast, winMark);
             winMark = 0;
             e = MapWin.full(this, winLast, other);
+            MapWin.cover(this);
+            h.postDelayed(new Runnable() { public void run() { if (!winShown && winStarted) MapWin.cover(Main.this); } }, 350);
         }
-        MapWin.cover(this);
-        if (other) h.postDelayed(new Runnable() { public void run() { if (!winShown) MapWin.cover(Main.this); } }, 400);
         android.util.Log.i("StradaVentana", "escondida" + (f ? " (a pantalla completa, detrás)" : "") + (other ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
     }
 
@@ -7101,6 +7091,7 @@ public class Main extends Activity {
             public boolean onTouch(View v, MotionEvent e) {
                 int a = e.getActionMasked();
                 if (a == MotionEvent.ACTION_DOWN) {
+                    if (getPackageName().endsWith(".debug")) android.util.Log.i("StradaVentana", "toque en el botón");
                     winDrag = true;
                     v.animate().cancel();
                     x0 = e.getRawX(); y0 = e.getRawY(); tx = v.getTranslationX(); ty = v.getTranslationY();

@@ -69,6 +69,16 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); adb shell input tap 60 640; sleep 5; paso f2-aprende-con-un-toque
   go inicio 4
   hook ventana:info 3; boton 6; paso f3-vuelve-la-app
+  # 12 cambios seguidos con el botón, sin nada más de por medio
+  corto() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | grep -E "$MAPS|stradaos" | head -1 | grep -q stradaos && echo nuestro || echo app; }
+  hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); A0=$(corto); ok=0
+  for k in $(seq 1 12); do
+    adb logcat -c; adb shell input tap ${B%,*} ${B#*,}; sleep 5; A1=$(corto)
+    if [ "$A1" != "$A0" ]; then ok=$((ok+1)); else echo "cambio $k no pasó ($A0): $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep StradaVentana: | sed 's/.*StradaVentana: //' | tr '\n' ';')" | tee -a "$OUT/resumen.txt"; fi
+    A0=$A1
+  done
+  echo "cambios seguidos bien: $ok de 12" | tee -a "$OUT/resumen.txt"
+  hook ventana:info 3; [ "$(corto)" = app ] || boton 6
   adb shell screenrecord --time-limit 22 /data/local/tmp/f.mp4 & V=$!
   sleep 2; hook ventana:info 2; boton 4; hook ventana:info 2; boton 5; wait $V
   adb pull /data/local/tmp/f.mp4 "$OUT/f-cambios.mp4" >/dev/null 2>&1
