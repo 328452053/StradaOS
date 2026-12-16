@@ -86,6 +86,8 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   go ventana:elegir 4; foto f7-elegir 1; adb shell input keyevent 4; sleep 5; paso f8-elegir-atras
   go ajustes:8 5; foto f9-ajustes 1; go inicio 5; paso f10-vuelve-de-ajustes
   hook ventana:info 3; boton 5; adb shell am force-stop $MAPS; sleep 2; hook ventana:info 3; boton 9; paso f11-la-cerraron
+  hook ventana:info 3; adb shell input tap 47 470; sleep 7; foto f12-otra-app 1; echo "f12 | arriba: $(arriba)" | tee -a "$OUT/resumen.txt"
+  adb shell input keyevent 4; sleep 2; adb shell am start -n $A >/dev/null; sleep 8; paso f13-vuelve-de-otra-app
   adb shell cat /data/local/tmp/encima.txt | tr -d '\r' | sort | uniq -c > "$OUT/encima.txt"
   adb shell pkill -f Encima
 fi
