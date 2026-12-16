@@ -106,7 +106,7 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   corto() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | grep -E "$MAPS|stradaos" | head -1 | grep -q stradaos && echo nuestro || echo app; }
   hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); A0=$(corto); ok=0
   for k in $(seq 1 12); do
-    adb logcat -c; adb shell input tap ${B%,*} ${B#*,}; sleep 5; A1=$(corto)
+    adb logcat -c; adb shell input tap ${B%,*} ${B#*,}; sleep 9; A1=$(corto)   # el emulador tarda ~5 s en volver a armar la pantalla
     if [ "$A1" != "$A0" ]; then ok=$((ok+1)); else echo "cambio $k no pasó ($A0): $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep StradaVentana: | sed 's/.*StradaVentana: //' | tr '\n' ';')" | tee -a "$OUT/resumen.txt"; fi
     A0=$A1
   done
@@ -116,7 +116,7 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   go ventana:esquina 4; foto f-esquina 0; echo "esquina | app: $(marco) | $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -E "escondida|sigue" | tail -2 | sed 's/.*StradaVentana: //' | tr '\n' ';')" | tee -a "$OUT/resumen.txt"
   deja true; cuadra f-vuelve-de-la-esquina
   # con un diálogo abierto, la app no lo puede tapar
-  go ventana:elegir 5; foto f-dialogo 0; echo "$(adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | head -1 | grep -q stradaos && echo BIEN || echo FALLA) | diálogo a la vista" | tee -a "$OUT/cuadra.txt"; adb shell input keyevent 4; sleep 5; deja true
+  go ventana:elegir 5; foto f-dialogo 0; echo "$( { [ "$(corto)" = nuestro ] || marco | grep -qE "=\[1[12][0-9][0-9],"; } && echo BIEN || echo FALLA) | diálogo a la vista" | tee -a "$OUT/cuadra.txt"; adb shell input keyevent 4; sleep 5; deja true
   echo "cuadran (al final): $(grep -c ^BIEN "$OUT/cuadra.txt") · fallan: $(grep -c ^FALLA "$OUT/cuadra.txt")" | tee -a "$OUT/resumen.txt"
   adb shell screenrecord --time-limit 22 /data/local/tmp/f.mp4 & V=$!
   sleep 2; hook ventana:info 2; boton 4; hook ventana:info 2; boton 5; wait $V

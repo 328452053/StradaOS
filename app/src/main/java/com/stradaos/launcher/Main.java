@@ -6807,6 +6807,12 @@ public class Main extends Activity {
         winSent = r;
         winAt = SystemClock.elapsedRealtime();
         winFocus(false);
+        if (winMark <= 0 && !MapWin.known(this, winLast)) {
+            // sin su número, MapWin.move la pide otra vez: si justo la habían cerrado se abre de nuevo, y hay que saber cuál es
+            final int before = winMark = MapWin.mark(this);
+            final String p = winLast;
+            h.postDelayed(new Runnable() { public void run() { if (before > 0 && winMark == before && p != null && p.equals(winLast)) winLearn(); } }, 1500);
+        }
         String e = MapWin.move(this, winLast, r, winForm());
         android.util.Log.i("StradaVentana", "acomodar en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
     }
