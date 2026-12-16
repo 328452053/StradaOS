@@ -2431,3 +2431,4 @@ Botón para cambiar de mapa	Pulsante per cambiare mappa
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Toccalo per passare dalla nostra mappa all’app, trascinalo per spostarlo, tienilo premuto per sceglierne un’altra
 Restablecer su lugar	Ripristina la posizione
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	L’app si è aperta a schermo intero. Chiudila da Recenti e riprova da StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Per poterla spostare e nascondere, chiudi l’app della mappa da Recenti e riaprila da StradaOS

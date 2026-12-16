@@ -120,17 +120,30 @@ public class LiveMapView extends View {
             return;
         }
         if (fileMap != null && fileMap.id.equals(p)) return;
-        if (fileMap != null) fileMap.close();
-        mem.evictAll();   // otro archivo: lo ya dibujado no sirve
-        labelMem.evictAll();
-        fileMap = null;
+        if (fileMap != null) {
+            fileMap.close();
+            fileMap = null;
+            mem.evictAll();   // otro archivo: lo ya dibujado no sirve
+            labelMem.evictAll();
+        }
+        // 2.53: mientras el archivo no abre (se borró, sin permiso, la USB aún no está) no se toca lo que se ve. Antes cada
+        // reintento de fileRetry vaciaba la memoria y el mapa de internet se apagaba y volvía a entrar: cada 10 s durante unos
+        // 5 minutos (S23 Ultra de Andrés, 16 dic.)
         try {
-            fileMap = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
+            OfflineMap m = Canal.PLAY && Store.isContent(p) ? OfflineMap.open(android.net.Uri.parse(p)) : OfflineMap.open(new File(p));
+            dropFileTiles();
+            fileMap = m;
             fileErr = null;
         } catch (Throwable e) {
             fileErr = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
             fileRetry(c);
         }
+    }
+
+    /** Quita de la memoria solo lo dibujado desde un archivo .map; las teselas de internet siguen sirviendo. */
+    private static void dropFileTiles() {
+        for (Long k : mem.snapshot().keySet()) if (((int) (k >>> 61) & 3) == L_FILE) mem.remove(k);
+        labelMem.evictAll();
     }
 
     // ── «Explorar» (2.35) ──

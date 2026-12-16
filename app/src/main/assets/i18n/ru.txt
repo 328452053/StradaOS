@@ -2432,3 +2432,4 @@ Botón para cambiar de mapa	Кнопка переключения карты
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Нажмите, чтобы переключаться между нашей картой и приложением, перетащите, чтобы переместить, удерживайте, чтобы выбрать другое
 Restablecer su lugar	Сбросить положение
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Приложение открылось на весь экран. Закройте его в «Недавних» и попробуйте снова из StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Чтобы его можно было перемещать и скрывать, закройте приложение карт в «Недавних» и снова откройте его из StradaOS

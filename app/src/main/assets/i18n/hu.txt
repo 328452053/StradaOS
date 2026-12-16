@@ -2416,3 +2416,4 @@ Botón para cambiar de mapa	Térképváltó gomb
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Koppints rá a térképünk és az alkalmazás közti váltáshoz, húzd az áthelyezéshez, tartsd nyomva másik választásához
 Restablecer su lugar	Helyének visszaállítása
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Az alkalmazás teljes képernyőn nyílt meg. Zárd be a Legutóbbiak között, és próbáld újra a StradaOS-ből
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Hogy áthelyezhető és elrejthető legyen, zárd be a térképalkalmazást a Legutóbbiak között, és nyisd meg újra a StradaOS-ből

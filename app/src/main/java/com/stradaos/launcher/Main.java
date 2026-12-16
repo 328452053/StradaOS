@@ -1006,13 +1006,15 @@ public class Main extends Activity {
                 // 2.53: Cristal. cristal:music|maint|wx|apps|car abre esa pestaña; cristal:izq|der|ocultar|mostrar mueve el panel
                 // («cristal:der+» con la animación); cristal:info anota cómo se hace el vidrio
                 // 2.53: ventana:app=PAQUETE la elige y la abre; cambiar / elegir / ayuda; boton=fx,fy suelta el botón ahí; info;
-                // flota=1|0|-1 (las ventanas de esta marca van siempre encima: sí, no, según la marca)
+                // flota=1|0|-1 (las ventanas de esta marca van siempre encima: sí, no, según la marca); olvida = borra los números; esquina = la esconde con el último recurso
                 else if (v.startsWith("ventana:")) {
                     String a = v.substring(8);
                     if (a.startsWith("app=")) winSet(a.substring(4));
                     else if ("cambiar".equals(a)) winToggle();
                     else if ("elegir".equals(a)) winPick();
                     else if ("ayuda".equals(a)) winHelp();
+                    else if ("esquina".equals(a)) { winWant = false; winCorner = true; winSoon(0); }
+                    else if ("olvida".equals(a)) { MapWin.forget(Main.this); winSure = winTold = false; }   // como si la app viniera abierta de antes
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
@@ -1024,7 +1026,7 @@ public class Main extends Activity {
                         int[] o = new int[2];
                         if (winBtn != null) winBtn.getLocationOnScreen(o);
                         android.graphics.Rect r = winHole();
-                        android.util.Log.i("StradaVentana", "estado quiere=" + winWant + " abierta=" + winShown + " despejado=" + (winSeen == null ? "?" : "" + winSeen.seen) + (winTop ? " arriba" : "") + " lista=" + winReady() + " ocupado=" + winBusy()
+                        android.util.Log.i("StradaVentana", "estado quiere=" + winWant + " abierta=" + winShown + " despejado=" + (winSeen == null ? "?" : "" + winSeen.seen) + (winTop ? " arriba" : "") + " tareas=" + MapWin.tasks(Main.this, winLast) + " lista=" + winReady() + " ocupado=" + winBusy()
                             + " hueco=" + (r == null ? "no" : r.toShortString()) + " boton=" + (winBtn == null ? "no" : (o[0] + winBtn.getWidth() / 2) + "," + (o[1] + winBtn.getHeight() / 2)));
                     } }, 900);
                 }
@@ -6775,6 +6777,7 @@ public class Main extends Activity {
     private void winOpen(final android.graphics.Rect r) {
         final String p = winPkg();
         if (p == null) return;
+        if (!p.equals(winLast)) winSure = false;
         winLast = p;
         winShown = true;
         winOver = false;
@@ -6783,14 +6786,16 @@ public class Main extends Activity {
         winAt = SystemClock.elapsedRealtime();
         if (videoCard != null) videoCard.setActive(false);
         winFocus(false);
-        final int before = MapWin.known(this, p) ? 0 : MapWin.mark(this);
+        // su número puede ser viejo si la app se pudo cerrar desde la última vez: se averigua otra vez
+        final int before = winSure && MapWin.known(this, p) ? 0 : MapWin.mark(this);
         winMark = before;
         String e = MapWin.open(this, p, r, winForm());
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { winShown = false; winWant = false; winFocus(true); winLook(); toast("No se pudo abrir la app"); return; }
         h.postDelayed(new Runnable() { public void run() {
-            if (before > 0 && winMark == before) { MapWin.learn(Main.this, p, before); winMark = 0; }
-            android.util.Log.i("StradaVentana", "tarea " + MapWin.from(Main.this, p));
+            if (before > 0 && winMark == before && p.equals(winLast)) winLearn();
+            android.util.Log.i("StradaVentana", "tarea " + MapWin.tasks(Main.this, p));
+            if (before > 0 && winShown && p.equals(winLast) && !MapWin.known(Main.this, p)) winTell();   // ya estaba abierta desde antes
             // Android 9 a 11 la abren corrida: se acomoda con su número
             if (winShown && p.equals(winLast) && MapWin.known(Main.this, p) && (SDK < 31 || !r.equals(winSent))) winPut(winSent);
         } }, 1500);
@@ -6819,6 +6824,27 @@ public class Main extends Activity {
     private int winStills;
     private boolean winOver;       // quedó a la vista sin que winShown lo diga (botón Inicio donde las ventanas flotan)
     private int winMark;           // marca de antes de abrir, mientras no se sepa el número de la app
+    private boolean winSure;       // el número guardado es el de la ventana de ahora: desde que se supo, nadie la pudo cerrar
+    private boolean winCorner;     // en esta pantalla solo se esconde sacándola por la esquina (MapWin.corner)
+    private boolean winTold;
+
+    /** Con la marca de antes de abrir, el número de la app (si se abrió de nuevo; si ya estaba abierta, vale el que se sabía). */
+    private void winLearn() {
+        if (winMark > 0 && winLast != null) {
+            int k = MapWin.learn(this, winLast, winMark);
+            if (k == 1) winCorner = winTold = false;
+            winSure = k >= 0 && SDK >= 29 && MapWin.known(this, winLast);   // Android 9 no avisa si la cierran: se averigua siempre
+        }
+        winMark = 0;
+    }
+
+    /** La app ya estaba abierta por fuera de StradaOS: Android no deja moverla ni, en algunas marcas, esconderla. */
+    private void winTell() {
+        android.util.Log.i("StradaVentana", "aviso: hay que cerrarla en Recientes (tareas " + MapWin.tasks(this, winLast) + ")");
+        if (winTold) return;
+        winTold = true;
+        Toast.makeText(this, I18n.t("Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS"), Toast.LENGTH_LONG).show();
+    }
 
     /** Se deja de ver la app, sin cerrarla. */
     private void winCover() {
@@ -6826,32 +6852,34 @@ public class Main extends Activity {
         winFocus(true);
         winHiddenAt = SystemClock.elapsedRealtime();
         winTries = 0;
-        winHide(false);
+        winHide(0);
         if (videoCard != null && videoBig == null && centerPager != null && centerPager.page() == 1) videoCard.setActive(true);
         immersive();
     }
 
     /**
-     * Dos formas de esconderla (MapWin.full): con su número, sin destello, y pidiéndola otra vez (other). Ninguna acierta siempre
-     * en Android 16 (16 dic.: depende de en qué ande el sistema), así que winCheckHidden mira si de verdad quedó detrás e insiste.
+     * Dos formas de esconderla (MapWin.full): con su número, sin destello (how 0), y pidiéndola otra vez (1). Ninguna acierta
+     * siempre en Android 16 (16 dic.: depende de en qué ande el sistema), así que winCheckHidden mira si de verdad quedó detrás e
+     * insiste. Si ninguna sirve, se saca por la esquina (2).
      */
-    private void winHide(boolean other) {
+    private void winHide(int how) {
         boolean f = winFloats();
         String e = null;
         MapWin.cover(this);
         if (f && winLast != null) {
-            if (winMark > 0 && !MapWin.known(this, winLast)) MapWin.learn(this, winLast, winMark);
-            winMark = 0;
-            e = MapWin.full(this, winLast, other);
+            winLearn();
+            if (how == 0 && winCorner) how = 2;
+            e = how == 2 ? MapWin.corner(this, winLast, winForm()) : MapWin.full(this, winLast, how == 1);
             MapWin.cover(this);
         }
+        winHow = e == null ? how : 0;
         h.removeCallbacks(winCheckHidden);
         h.postDelayed(winCheckHidden, winTries == 0 ? 450 : 700);
-        android.util.Log.i("StradaVentana", "escondida" + (f ? " (a pantalla completa, detrás)" : "") + (other ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
+        android.util.Log.i("StradaVentana", "escondida" + (!f ? "" : how == 2 ? " (por la esquina)" : " (a pantalla completa, detrás)") + (how == 1 ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
     }
 
     private boolean winTop = true;   // StradaOS es la de arriba (Android 10+)
-    private int winTries;
+    private int winTries, winHow;
     private MapSeen winSeen;         // Android 15+
 
     /** ¿La app sigue a la vista después de esconderla? */
@@ -6864,30 +6892,35 @@ public class Main extends Activity {
         if (winShown || winLast == null || isFinishing() || winOtherAt > winHiddenAt) return;   // volvió, o se abrió otra app
         if (winStarted && !winVisible()) {
             if (winTries > 0) android.util.Log.i("StradaVentana", "escondida al intento " + (winTries + 1));
+            if (winHow == 2 && SDK >= 35) winCorner = true;
             winTries = 0;
             return;
         }
         if (++winTries > (winStarted && winTop ? 3 : 6)) {   // con StradaOS arriba, lo que tapa podría ser la ventana de otra app
             winTries = 0;
-            Guard.log("Ventana del mapa: no se pudo esconder (" + android.os.Build.MANUFACTURER + ", API " + SDK + ")");
+            winCorner = false;
+            Guard.log("Ventana del mapa: no se pudo esconder (" + android.os.Build.MANUFACTURER + ", API " + SDK + ", tareas " + MapWin.tasks(Main.this, winLast) + ")");
+            if (winHow == 2) { MapWin.full(Main.this, winLast, false); MapWin.cover(Main.this); }   // la esquina tampoco: como estaba
+            winTell();
             return;
         }
         if (!winFloats()) prefs.edit().putInt("map_win_floats", 1).apply();   // traer StradaOS al frente no bastó: aquí flotan
         android.util.Log.i("StradaVentana", "sigue a la vista, intento " + (winTries + 1));
-        winHide(winTries % 2 == 1);
+        winHide(winTries == 3 ? 2 : winTries % 2);
     } };
 
     /** Un toque en StradaOS con la app ya escondida: ¿algo sigue tapando una parte de la pantalla? */
     private void winStill(MotionEvent e) {
         if (winShown || winLast == null || winHiddenAt == 0 || SystemClock.elapsedRealtime() - winHiddenAt < 800 || !winReady()) return;
         if ((e.getFlags() & MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED) == 0) return;
+        if (winHow == 2) return;   // la puntica que Android deja a la vista en la esquina
         boolean f = winFloats();
         Guard.log("Ventana del mapa: sigue encima después de esconderla (" + (f ? "a pantalla completa" : "StradaOS al frente") + ")");
         android.util.Log.i("StradaVentana", "sigue encima");
         winStillAt = winHiddenAt = SystemClock.elapsedRealtime();
-        if (++winStills > 3) return;   // no hay forma, o lo que tapa es otra cosa (un globo de chat, una llamada)
+        if (++winStills > 3) { if (!MapWin.known(this, winLast)) winTell(); return; }   // no hay forma, o lo que tapa es otra cosa (un globo de chat, una llamada)
         if (!f) prefs.edit().putInt("map_win_floats", 1).apply();
-        winHide(f);
+        winHide(!f ? 0 : winStills == 2 ? 2 : 1);
     }
 
     private boolean winWasBusy;
@@ -6917,6 +6950,7 @@ public class Main extends Activity {
         if (t < 2500) { h.postDelayed(this, 2600 - t); return; }
         if (SDK >= 35 && winSeen != null && winSeen.seen == 0) return;   // StradaOS tiene el foco, pero la ventana sigue ahí
         android.util.Log.i("StradaVentana", "la cerró el usuario");
+        winSure = false;
         winShown = false;
         winHiddenAt = SystemClock.elapsedRealtime();   // si en realidad sigue a la vista, el próximo toque la esconde (winStill)
         winWant = false;
@@ -6929,7 +6963,7 @@ public class Main extends Activity {
     public void onTopResumedActivityChanged(boolean top) {
         winTop = top;
         h.removeCallbacks(winClosed);
-        if (top && winShown) h.postDelayed(winClosed, 900);
+        if (top && winShown) { winSure = false; h.postDelayed(winClosed, 900); }   // quizá la cerraron con su X
     }
 
     @Override protected void onStart() {
@@ -6941,6 +6975,7 @@ public class Main extends Activity {
     @Override protected void onStop() {
         super.onStop();
         winStarted = false;
+        winSure = false;   // por fuera de StradaOS la pueden cerrar (Recientes) o abrir otra vez
         if (winHeld) { winHeld = false; pauseAll(); }
         if (!winShown) return;
         long t = SystemClock.elapsedRealtime();
@@ -6952,6 +6987,8 @@ public class Main extends Activity {
         if (on && t - winAt < 6000 && winOtherAt < winAt) {
             winFails++;
             final String p = winLast;
+            if (MapWin.known(this, p)) winLearn();
+            winSure = false;
             android.util.Log.i("StradaVentana", "pantalla completa (" + winFails + ")");
             if (winFails == 1 && MapWin.known(this, p)) {
                 h.postDelayed(new Runnable() { public void run() { if (!winStarted && winSent != null) MapWin.move(Main.this, p, winSent, winForm()); } }, 400);
@@ -6974,7 +7011,7 @@ public class Main extends Activity {
             if (!winLast.equals(q)) {
                 winShown = false;
                 winFocus(true);
-                MapWin.full(this, winLast, false);
+                if (winCorner) MapWin.corner(this, winLast, winForm()); else MapWin.full(this, winLast, false);
                 android.util.Log.i("StradaVentana", "detrás: se abre otra app");
             }
         }

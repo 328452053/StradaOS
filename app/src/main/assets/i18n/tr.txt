@@ -2433,3 +2433,4 @@ Botón para cambiar de mapa	Harita değiştirme düğmesi
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Haritamız ile uygulama arasında geçmek için dokun, taşımak için sürükle, başka birini seçmek için basılı tut
 Restablecer su lugar	Konumunu sıfırla
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Uygulama tam ekran açıldı. Son Uygulamalar’dan kapatıp StradaOS’tan yeniden dene
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Taşıyıp gizleyebilmek için harita uygulamasını Son Uygulamalar’dan kapatıp StradaOS’tan yeniden aç

@@ -2431,3 +2431,4 @@ Botón para cambiar de mapa	Butang tukar peta
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Ketik untuk bertukar antara peta kami dan aplikasi, seret untuk mengalihkannya, tekan lama untuk memilih yang lain
 Restablecer su lugar	Tetapkan semula kedudukan
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Aplikasi dibuka dalam skrin penuh. Tutup di Terkini dan cuba lagi dari StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Supaya ia boleh dialihkan dan disembunyikan, tutup aplikasi peta di Terkini dan buka semula dari StradaOS

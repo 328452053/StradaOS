@@ -2435,3 +2435,4 @@ Botón para cambiar de mapa	Button to switch maps
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tap it to switch between our map and the app, drag it to move it, hold it to choose another app
 Restablecer su lugar	Reset its position
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	The app opened in full screen. Close it in Recents and try again from StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	To be able to move and hide it, close the map app in Recents and open it again from StradaOS

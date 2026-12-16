@@ -51,20 +51,40 @@ final class MapWin {
     static final int AIR = 34;
 
     /**
-     * Número de tarea de cada app abierta en ventana. Android no mueve una ventana ya abierta cuando se vuelve a pedir la
-     * app con otro tamaño: solo con su número (ActivityManager.moveTaskToFront, permiso REORDER_TASKS). Se guarda por app y
-     * vale hasta que la pantalla se reinicie; si el usuario cerró la app, el número viejo no hace nada.
+     * Números de tarea de cada app abierta en ventana. Android no mueve una ventana ya abierta cuando se vuelve a pedir la
+     * app con otro tamaño: solo con su número (ActivityManager.moveTaskToFront, permiso REORDER_TASKS). Valen hasta que la
+     * pantalla se reinicie. Si el usuario cierra la app, al abrirla otra vez Android le da un número NUEVO y el viejo no hace
+     * nada: por eso, siempre que se pudo haber cerrado, se vuelve a averiguar (Main.winSure). Sin eso, la r2 dejaba de mover la
+     * ventana (S23 Ultra y Huawei) y de esconderla (S23 Ultra) después de cerrarla una vez (16 dic.).
+     * Se guardan rangos «desde-hasta», el más nuevo primero.
      */
     private static SharedPreferences store(Context c) {
         SharedPreferences p = c.getSharedPreferences("mapwin", 0);
         int boot = global(c, "boot_count");
-        if (p.getInt("boot", -2) != boot) p.edit().clear().putInt("boot", boot).apply();
+        if (p.getInt("boot", -2) != boot || p.getInt("v", 0) != 2) p.edit().clear().putInt("boot", boot).putInt("v", 2).apply();
         return p;
     }
 
-    static int from(Context c, String pkg) { return pkg == null ? 0 : store(c).getInt(pkg + ".a", 0); }
-    static int to(Context c, String pkg) { return pkg == null ? 0 : store(c).getInt(pkg + ".b", 0); }
-    static boolean known(Context c, String pkg) { return from(c, pkg) > 0; }
+    /** Para el registro: los números guardados («12-12,9-9»), o vacío. */
+    static String tasks(Context c, String pkg) { return pkg == null ? "" : store(c).getString(pkg, ""); }
+    static boolean known(Context c, String pkg) { return tasks(c, pkg).length() > 0; }
+    static void forget(Context c) { store(c).edit().clear().apply(); }
+
+    private static final int KEEP = 6;
+
+    /**
+     * El mismo pedido para todos los números guardados. Los de ventanas cerradas no hacen nada. El más viejo va de último: si la
+     * app nunca se cerró y entre las marcas apareció la tarea de otra cosa, la del mapa queda encima.
+     */
+    private static void each(Context c, String pkg, Bundle b) {
+        ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+        for (String r : tasks(c, pkg).split(",")) {
+            int i = r.indexOf('-');
+            if (i <= 0) continue;
+            for (int t = Integer.parseInt(r.substring(0, i)), n = Integer.parseInt(r.substring(i + 1)); t <= n; t++)
+                am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, b);
+        }
+    }
 
     /**
      * Android numera las tareas en orden. Se crea una tarea propia vacía (no se ve), se anota su número y se quita. Una marca
@@ -86,12 +106,16 @@ final class MapWin {
     }
     static String lastError;
 
-    /** Con la marca de antes de abrir: si entre las dos hubo tareas nuevas, esas son las de la app. false si no hubo nuevas. */
-    static boolean learn(Activity a, String pkg, int before) {
+    /** Con la marca de antes de abrir: si entre las dos hubo tareas nuevas, esas son las de la app (1). 0 si ya estaba abierta, -1 si no se supo. */
+    static int learn(Activity a, String pkg, int before) {
         int after = mark(a);
-        if (before <= 0 || after <= before + 1 || after > before + 4) return false;   // ya estaba abierta, o no se supo
-        store(a).edit().putInt(pkg + ".a", before + 1).putInt(pkg + ".b", after - 1).apply();
-        return true;
+        if (before <= 0 || after <= before || after > before + 4) return -1;
+        if (after == before + 1) return 0;
+        StringBuilder s = new StringBuilder().append(before + 1).append('-').append(after - 1);
+        int n = 1;
+        for (String r : tasks(a, pkg).split(",")) if (r.length() > 0 && n++ < KEEP) s.append(',').append(r);
+        store(a).edit().putString(pkg, s.toString()).apply();
+        return 1;
     }
 
     /** Lleva la ventana ya abierta a ese hueco. Sin su número (se abrió por fuera de StradaOS) Android no la mueve. */
@@ -127,16 +151,25 @@ final class MapWin {
                 a.startActivity(i, b);
                 return null;
             }
-            ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
-            for (int t = from(a, pkg), n = to(a, pkg); t <= n; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, b);
+            each(a, pkg, b);
             return null;
         } catch (Throwable e) { return String.valueOf(e); }
     }
 
+    /**
+     * Último recurso para esconderla donde flota siempre encima y no acepta pasar a pantalla completa: se saca por la esquina de
+     * abajo a la derecha. Mover la ventana con su número sí funciona en Samsung. Android deja a la vista una puntica (48 x 32 dp).
+     */
+    static String corner(Activity a, String pkg, int form) {
+        if (!known(a, pkg)) return "sin número";
+        android.graphics.Point z = new android.graphics.Point();
+        a.getWindowManager().getDefaultDisplay().getRealSize(z);
+        return place(a, pkg, new Rect(z.x - 1, z.y - 1, z.x - 1 + z.x / 2, z.y - 1 + z.y / 2), form);
+    }
+
     private static String place(Context c, String pkg, Rect r, int form) {
         try {
-            ActivityManager am = (ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
-            for (int t = from(c, pkg), z = to(c, pkg); t <= z; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, options(form, r));
+            each(c, pkg, options(form, r));
             return null;
         } catch (Throwable e) { return String.valueOf(e); }
     }

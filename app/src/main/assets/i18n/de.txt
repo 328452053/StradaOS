@@ -2431,3 +2431,4 @@ Botón para cambiar de mapa	Schaltfläche zum Kartenwechsel
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tippen wechselt zwischen unserer Karte und der App, Ziehen verschiebt ihn, Halten wählt eine andere
 Restablecer su lugar	Position zurücksetzen
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Die App wurde im Vollbild geöffnet. Schließe sie unter „Zuletzt verwendet“ und versuche es von StradaOS aus erneut
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Damit sie verschoben und ausgeblendet werden kann, schließe die Karten-App unter „Zuletzt verwendet“ und öffne sie erneut über StradaOS

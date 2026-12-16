@@ -2434,3 +2434,4 @@ Botón para cambiar de mapa	Botão para trocar de mapa
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Toque para alternar entre o nosso mapa e o app, arraste para mover, segure para escolher outro
 Restablecer su lugar	Restaurar a posição
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	O app abriu em tela cheia. Feche-o em Recentes e tente de novo pelo StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Para poder movê-lo e escondê-lo, feche o app de mapa em Recentes e abra-o de novo pelo StradaOS

@@ -2431,3 +2431,4 @@ Botón para cambiar de mapa	زر تبديل الخريطة
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	المسه للتبديل بين خريطتنا والتطبيق، واسحبه لنقله، واضغط مطولًا لاختيار تطبيق آخر
 Restablecer su lugar	إعادة موضعه
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	فُتح التطبيق بملء الشاشة. أغلقه من التطبيقات الأخيرة وحاول مجددًا من StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	لتتمكن من نقله وإخفائه، أغلق تطبيق الخرائط من التطبيقات الأخيرة وافتحه مجددًا من StradaOS

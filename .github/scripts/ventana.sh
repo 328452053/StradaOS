@@ -3,7 +3,7 @@
 # se abre, se acomoda al mover el panel de Cristal, se esconde con los diálogos y los Ajustes, vuelve y cambia con el botón
 # redondo; en los demás temas no debe aparecer. Con Android 14 y 16 se repite con la ventana SIEMPRE encima, como en Samsung
 # (encima/Encima.java). $1 = API, $2 = carpeta de salida
-API=$1; OUT=$2; mkdir -p "$OUT"
+API=${1%%.*}; OUT=$2; mkdir -p "$OUT"   # 37.0 → 37
 P=com.stradaos.launcher.debug; A=$P/com.stradaos.launcher.Main; MAPS=com.google.android.apps.maps
 [ "$API" = 29 ] && MAPS=com.android.settings   # el Maps viejo de esa imagen se cierra por memoria
 espera() { adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done; sleep 12; }

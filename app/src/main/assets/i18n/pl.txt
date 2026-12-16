@@ -2410,3 +2410,4 @@ Botón para cambiar de mapa	Przycisk zmiany mapy
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Dotknij, aby przełączać między naszą mapą a aplikacją, przeciągnij, aby przenieść, przytrzymaj, aby wybrać inną
 Restablecer su lugar	Przywróć położenie
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Aplikacja otworzyła się na pełnym ekranie. Zamknij ją w Ostatnich i spróbuj ponownie ze StradaOS
+Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Aby można ją było przesuwać i ukrywać, zamknij aplikację mapy w Ostatnich i otwórz ją ponownie ze StradaOS
