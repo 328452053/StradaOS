@@ -1,0 +1,37 @@
+veces que se armó la pantalla al empezar: 5
+1 recién instalado | 12-16 16:05:36.991  2341  2341 I StradaCristal: vidrio en vivo
+1 recién instalado | 12-16 16:05:36.991  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+1 recién instalado | 12-16 16:05:36.991  2341  2341 I StradaCristal: Vista: 2D · teselas en el último cuadro: 40
+1 recién instalado | 12-16 16:05:36.991  2341  2341 I StradaCristal: Memoria del mapa: 18 de 96 MB · repetidas: 0
+1 recién instalado | 12-16 16:05:36.991  2341  2341 I StradaCristal: Teselas descargadas: 73 · en caché: 73
+archivo que no abre | teselas repetidas en 45 s: antes 0, después 0 BIEN
+1b archivo que no abre | 12-16 16:06:35.062  2341  2341 I StradaCristal: vidrio en vivo
+1b archivo que no abre | 12-16 16:06:35.062  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+1b archivo que no abre | 12-16 16:06:35.062  2341  2341 I StradaCristal: Vista: 2D · teselas en el último cuadro: 40
+1b archivo que no abre | 12-16 16:06:35.062  2341  2341 I StradaCristal: Memoria del mapa: 21 de 96 MB · repetidas: 0
+1b archivo que no abre | 12-16 16:06:35.062  2341  2341 I StradaCristal: Teselas descargadas: 87 · en caché: 87
+2a memoria de 32 MB (antes) | 12-16 16:06:49.485  2341  2341 I StradaCristal: vidrio en vivo
+2a memoria de 32 MB (antes) | 12-16 16:06:49.485  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+2a memoria de 32 MB (antes) | 12-16 16:06:49.485  2341  2341 I StradaCristal: Vista: 2D · teselas en el último cuadro: 72
+2a memoria de 32 MB (antes) | 12-16 16:06:49.485  2341  2341 I StradaCristal: Memoria del mapa: 32 de 32 MB · repetidas: 0
+2a memoria de 32 MB (antes) | 12-16 16:06:49.485  2341  2341 I StradaCristal: Teselas descargadas: 131 · en caché: 131
+2b memoria de 32 MB (antes) | 12-16 16:07:37.332  2341  2341 I StradaCristal: vidrio en vivo
+2b memoria de 32 MB (antes) | 12-16 16:07:37.332  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+2b memoria de 32 MB (antes) | 12-16 16:07:37.332  2341  2341 I StradaCristal: Vista: 2D · teselas en el último cuadro: 72
+2b memoria de 32 MB (antes) | 12-16 16:07:37.332  2341  2341 I StradaCristal: Memoria del mapa: 32 de 32 MB · repetidas: 3
+2b memoria de 32 MB (antes) | 12-16 16:07:37.332  2341  2341 I StradaCristal: Teselas descargadas: 177 · en caché: 177
+3 32 MB, 3D | 12-16 16:08:13.470  2341  2341 I StradaCristal: vidrio en vivo
+3 32 MB, 3D | 12-16 16:08:13.470  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+3 32 MB, 3D | 12-16 16:08:13.470  2341  2341 I StradaCristal: Vista: 3D · teselas en el último cuadro: 40
+3 32 MB, 3D | 12-16 16:08:13.470  2341  2341 I StradaCristal: Memoria del mapa: 32 de 32 MB · repetidas: 3
+3 32 MB, 3D | 12-16 16:08:13.470  2341  2341 I StradaCristal: Teselas descargadas: 184 · en caché: 184
+4a memoria de 96 MB | 12-16 16:08:20.787  2341  2341 I StradaCristal: vidrio en vivo
+4a memoria de 96 MB | 12-16 16:08:20.787  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+4a memoria de 96 MB | 12-16 16:08:20.787  2341  2341 I StradaCristal: Vista: 2D · teselas en el último cuadro: 72
+4a memoria de 96 MB | 12-16 16:08:20.787  2341  2341 I StradaCristal: Memoria del mapa: 35 de 96 MB · repetidas: 3
+4a memoria de 96 MB | 12-16 16:08:20.787  2341  2341 I StradaCristal: Teselas descargadas: 192 · en caché: 192
+4b memoria de 96 MB | 12-16 16:09:08.418  2341  2341 I StradaCristal: vidrio en vivo
+4b memoria de 96 MB | 12-16 16:09:08.418  2341  2341 I StradaCristal: Proveedor: OSM Alemania
+4b memoria de 96 MB | 12-16 16:09:08.418  2341  2341 I StradaCristal: Vista: 2D · teselas en el último cuadro: 64
+4b memoria de 96 MB | 12-16 16:09:08.418  2341  2341 I StradaCristal: Memoria del mapa: 37 de 96 MB · repetidas: 4
+4b memoria de 96 MB | 12-16 16:09:08.418  2341  2341 I StradaCristal: Teselas descargadas: 192 · en caché: 192
