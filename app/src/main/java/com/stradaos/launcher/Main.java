@@ -6777,7 +6777,8 @@ public class Main extends Activity {
     private void winOpen(final android.graphics.Rect r) {
         final String p = winPkg();
         if (p == null) return;
-        if (!p.equals(winLast)) winSure = false;
+        boolean same = p.equals(winLast);
+        if (!same) winSure = false;
         winLast = p;
         winShown = true;
         winOver = false;
@@ -6787,7 +6788,8 @@ public class Main extends Activity {
         if (videoCard != null) videoCard.setActive(false);
         winFocus(false);
         // su número puede ser viejo si la app se pudo cerrar desde la última vez: se averigua otra vez
-        final int before = winSure && MapWin.known(this, p) ? 0 : MapWin.mark(this);
+        // (y si se pide dos veces seguidas, p. ej. abrirla y tocar Inicio, vale la marca de la primera: con una nueva se perdía)
+        final int before = same && winMark > 0 ? winMark : winSure && MapWin.known(this, p) ? 0 : MapWin.mark(this);
         winMark = before;
         String e = MapWin.open(this, p, r, winForm());
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));

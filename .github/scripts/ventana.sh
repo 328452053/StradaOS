@@ -24,6 +24,8 @@ adb shell pm grant $MAPS android.permission.POST_NOTIFICATIONS 2>/dev/null
 adb shell input keyevent 82; adb logcat -c
 ( while true; do adb emu geo fix -74.0836 4.6533 >/dev/null 2>&1; sleep 2; done ) &
 GEO=$!
+adb logcat -v time -s StradaVentana:I StradaCristal:I ActivityManager:E > "$OUT/registro-completo.txt" &
+RC=$!
 estado() { adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado ' | tail -1 | sed 's/.*estado //'; }
 marco() { adb shell dumpsys window windows | tr -d '\r' | grep -A40 "Window{.*$MAPS/" | grep -oE "(mFrame|frame)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -1; }
 arriba() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "ResumedActivity" | head -1 | grep -oE "[a-z.]+/[A-Za-z.]+" | head -1; }
@@ -129,7 +131,10 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   adb shell pkill -f Encima
 fi
 go ventana:app= 5; paso z3-sin-app
-kill $GEO
+kill $GEO $RC
+# «no responde»: por qué, y qué estaba haciendo el hilo principal
+adb shell 'for f in /data/anr/anr_*; do echo "== $f"; grep -m1 -A1 "Subject" $f; grep -m1 -A32 "\"main\" prio" $f; done' 2>/dev/null | tr -d '\r' > "$OUT/no-responde.txt"
+grep -h "Subject" "$OUT/no-responde.txt" | head -8 | tee -a "$OUT/resumen.txt"
 adb logcat -d -s StradaVentana:I | tr -d '\r' > "$OUT/registro.txt"
 adb logcat -d -v brief | grep -E "AndroidRuntime|FATAL" | head -40 > "$OUT/cierres.txt"
 cat "$OUT/cierres.txt"

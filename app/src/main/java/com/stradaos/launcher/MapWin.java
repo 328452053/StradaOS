@@ -91,6 +91,7 @@ final class MapWin {
      * antes de abrir la app y otra después encierran el número de la tarea nueva.
      */
     static int mark(Activity a) {
+        long t0 = android.os.SystemClock.uptimeMillis();
         try {
             ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
             android.util.Size z = am.getAppTaskThumbnailSize();
@@ -101,15 +102,17 @@ final class MapWin {
                 ActivityManager.RecentTaskInfo ti = t.getTaskInfo();
                 if (ti != null && ti.persistentId == id && id != a.getTaskId()) t.finishAndRemoveTask();
             }
+            markMs = android.os.SystemClock.uptimeMillis() - t0;
             return id;
         } catch (Throwable e) { lastError = String.valueOf(e); return -1; }
     }
     static String lastError;
+    private static long markMs;
 
     /** Con la marca de antes de abrir: si entre las dos hubo tareas nuevas, esas son las de la app (1). 0 si ya estaba abierta, -1 si no se supo. */
     static int learn(Activity a, String pkg, int before) {
         int after = mark(a);
-        android.util.Log.i("StradaVentana", "marcas " + before + " y " + after + (after <= 0 ? " " + lastError : ""));
+        android.util.Log.i("StradaVentana", "marcas " + before + " y " + after + (after <= 0 ? " " + lastError : "") + " (" + markMs + " ms)");
         if (before <= 0 || after <= before || after > before + 4) return -1;
         if (after == before + 1) return 0;
         StringBuilder s = new StringBuilder().append(before + 1).append('-').append(after - 1);
