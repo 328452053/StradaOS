@@ -2427,10 +2427,6 @@ Toca para ver cómo	点按查看方法
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	要在地图位置显示其他应用，Android 必须允许自由窗口。只需开启一次：\n\n1. 在车机设置 → 关于中，连续点按“版本号”7 次。\n2. 返回并进入“开发者选项”。\n3. 开启“启用可自由调整的窗口”（或“悬浮窗口”）。\n4. 关闭并重新启动车机。\n\n有些车机没有此选项：那里会保留 StradaOS 地图。
 Opciones de desarrollador	开发者选项
 Probar de todas formas	仍然尝试
-Tamaño de la ventana	窗口大小
-Amplia: cubre también la tarjeta de al lado del mapa	宽：同时覆盖地图旁边的卡片
-Amplia	宽
-Solo el mapa	仅地图
 Botón para cambiar de mapa	切换地图按钮
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	点按在我们的地图和应用之间切换，拖动可移动，长按可选择其他应用
 Restablecer su lugar	重置位置

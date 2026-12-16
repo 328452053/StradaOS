@@ -16,7 +16,7 @@ import android.view.View;
 import android.view.WindowInsets;
 
 /**
- * Abre una app de mapa (Waze, Google Maps u otra) en una ventana libre sobre el hueco del mapa, en cualquier tema (2.53).
+ * Abre una app de mapa (Waze, Google Maps u otra) en una ventana libre sobre el hueco del mapa del tema Cristal (2.53).
  * Android 9+ (API 28; en Android 8 la ventana esconde StradaOS). No usa métodos ocultos: agrega el modo de ventana al Bundle de ActivityOptions, que Android lee
  * igual; si la pantalla no lo soporta, lo ignora y la app se abre a pantalla completa.
  */
@@ -106,6 +106,29 @@ final class MapWin {
     static void cover(Activity a) {
         try { ((ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE)).moveTaskToFront(a.getTaskId(), ActivityManager.MOVE_TASK_NO_USER_ACTION); }
         catch (Throwable ignored) { }
+    }
+
+    /**
+     * La pasa a pantalla completa, para que StradaOS la pueda tapar (cover, justo después) donde las ventanas libres flotan
+     * siempre encima. Los dos pedidos van seguidos y sin animación.
+     */
+    static String full(Activity a, String pkg) {
+        try {
+            android.graphics.Point z = new android.graphics.Point();
+            a.getWindowManager().getDefaultDisplay().getRealSize(z);
+            Bundle b = ActivityOptions.makeCustomAnimation(a, 0, 0).setLaunchBounds(new Rect(0, 0, z.x, z.y)).toBundle();
+            if (b == null) b = new Bundle();
+            b.putInt("android.activity.windowingMode", 1);
+            if (!known(a, pkg)) {   // no se sabe su número: se pide la app otra vez, ahora a pantalla completa
+                Intent i = a.getPackageManager().getLaunchIntentForPackage(pkg);
+                if (i == null) return "no instalada";
+                a.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION), b);
+                return null;
+            }
+            ActivityManager am = (ActivityManager) a.getSystemService(Context.ACTIVITY_SERVICE);
+            for (int t = from(a, pkg), n = to(a, pkg); t <= n; t++) am.moveTaskToFront(t, ActivityManager.MOVE_TASK_NO_USER_ACTION, b);
+            return null;
+        } catch (Throwable e) { return String.valueOf(e); }
     }
 
     private static String place(Context c, String pkg, Rect r, int form) {

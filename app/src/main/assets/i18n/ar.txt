@@ -2427,10 +2427,6 @@ Toca para ver cómo	المس لمعرفة الطريقة
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	لعرض تطبيق آخر مكان الخريطة يجب أن يسمح Android بالنوافذ الحرة. تُفعَّل مرة واحدة فقط:\n\n1. في إعدادات الشاشة ← حول، المس «رقم الإصدار» 7 مرات.\n2. ارجع وادخل إلى «خيارات المطور».\n3. فعّل «تمكين النوافذ الحرة» (أو «النوافذ العائمة»).\n4. أطفئ الشاشة ثم شغّلها.\n\nبعض الشاشات لا تتضمن هذا الخيار: تبقى فيها خريطة StradaOS.
 Opciones de desarrollador	خيارات المطور
 Probar de todas formas	جرّب على أي حال
-Tamaño de la ventana	حجم النافذة
-Amplia: cubre también la tarjeta de al lado del mapa	واسعة: تغطي أيضًا البطاقة المجاورة للخريطة
-Amplia	واسعة
-Solo el mapa	الخريطة فقط
 Botón para cambiar de mapa	زر تبديل الخريطة
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	المسه للتبديل بين خريطتنا والتطبيق، واسحبه لنقله، واضغط مطولًا لاختيار تطبيق آخر
 Restablecer su lugar	إعادة موضعه

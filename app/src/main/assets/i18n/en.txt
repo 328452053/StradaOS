@@ -2431,10 +2431,6 @@ Toca para ver cómo	Tap to see how
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	To show another app in place of the map, Android must allow free-form windows. You only turn it on once:\n\n1. In the head unit’s settings → About, tap “Build number” 7 times.\n2. Go back and open “Developer options”.\n3. Turn on “Enable freeform windows” (or “Floating windows”).\n4. Restart the head unit.\n\nSome head units don’t have this option: there, the StradaOS map stays.
 Opciones de desarrollador	Developer options
 Probar de todas formas	Try anyway
-Tamaño de la ventana	Window size
-Amplia: cubre también la tarjeta de al lado del mapa	Wide: it also covers the card next to the map
-Amplia	Wide
-Solo el mapa	Map only
 Botón para cambiar de mapa	Button to switch maps
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tap it to switch between our map and the app, drag it to move it, hold it to choose another app
 Restablecer su lugar	Reset its position

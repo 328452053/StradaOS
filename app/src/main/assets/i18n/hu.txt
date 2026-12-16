@@ -2412,10 +2412,6 @@ Toca para ver cómo	Koppints a lépésekhez
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Ahhoz, hogy a térkép helyén másik alkalmazás látszódjon, az Androidnak engedélyeznie kell a szabad ablakokat. Csak egyszer kell bekapcsolni:\n\n1. A kijelző beállításai → Névjegy menüben koppints 7-szer a „Buildszám” sorra.\n2. Lépj vissza, és nyisd meg a „Fejlesztői beállítások” menüt.\n3. Kapcsold be a „Szabad formájú ablakok engedélyezése” (vagy „Lebegő ablakok”) lehetőséget.\n4. Kapcsold ki, majd be a kijelzőt.\n\nNéhány kijelzőn nincs ilyen lehetőség: ott marad a StradaOS térképe.
 Opciones de desarrollador	Fejlesztői beállítások
 Probar de todas formas	Próbáld meg mégis
-Tamaño de la ventana	Ablak mérete
-Amplia: cubre también la tarjeta de al lado del mapa	Széles: a térkép melletti kártyát is eltakarja
-Amplia	Széles
-Solo el mapa	Csak a térkép
 Botón para cambiar de mapa	Térképváltó gomb
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Koppints rá a térképünk és az alkalmazás közti váltáshoz, húzd az áthelyezéshez, tartsd nyomva másik választásához
 Restablecer su lugar	Helyének visszaállítása

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Waze/Maps en el lugar del mapa (MapWin, 2.53) dentro de StradaOS Prueba, en un emulador con ventanas libres encendidas:
-# se abre, se acomoda al mover el panel de Cristal, se esconde con los diálogos y los Ajustes, vuelve, cambia con el botón
-# redondo y se prueba en todos los temas. $1 = API, $2 = carpeta de salida
+# se abre, se acomoda al mover el panel de Cristal, se esconde con los diálogos y los Ajustes, vuelve y cambia con el botón
+# redondo; en los demás temas no debe aparecer. Con Android 14 y 16 se repite con la ventana SIEMPRE encima, como en Samsung
+# (encima/Encima.java). $1 = API, $2 = carpeta de salida
 API=$1; OUT=$2; mkdir -p "$OUT"
 P=com.stradaos.launcher.debug; A=$P/com.stradaos.launcher.Main; MAPS=com.google.android.apps.maps
 [ "$API" = 29 ] && MAPS=com.android.settings   # el Maps viejo de esa imagen se cierra por memoria
@@ -45,14 +46,39 @@ adb shell am start -a android.settings.SOUND_SETTINGS >/dev/null; sleep 6; adb s
 go ventana:boton=0.5,0.9 4; paso c14-boton-movido
 go tema:claro 7; paso c15-claro; go tema:oscuro 6
 vivo cristal
-for t in tema-gratis:1 tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:mirage; do
+# vertical (pantalla girada)
+adb shell wm size ${TAMV:-720x1280}; sleep 8; paso v1-vertical; boton 5; paso v2-vertical-nuestro; hook ventana:info 3; boton 6; paso v3-vertical-app
+adb shell wm size ${TAM:-1280x720}; sleep 8; paso v4-horizontal
+# solo en Cristal: en los demás temas, ni ventana ni botón ni ajuste
+for t in tema-gratis:1 tema-premium:aurora tema-premium:cards tema-premium:mirage; do
   n=$(echo $t | sed 's/tema-gratis:1/clasico/; s/tema-premium://')
-  go $t 10; paso t-$n; hook ventana:cambiar 5; paso t-$n-mapa; hook ventana:cambiar 6; vivo $n
+  go $t 10; go inicio 3; paso t-$n; vivo $n
 done
-go tema-gratis:1 8; go pref:map_win_size=map 7; paso t-clasico-solo-mapa; go pref:map_win_size= 5
+go ajustes:7 5; foto t-ajustes-sin-opcion 1; go inicio 3
+go tema-premium:cristal 10; go inicio 5; paso t-cristal-otra-vez
 # se abre sola al volver a encender StradaOS
 adb shell am force-stop $P; sleep 2; adb shell am start -n $A >/dev/null; sleep 16; paso z1-al-abrir
 adb shell am force-stop $P; adb shell am force-stop $MAPS; adb shell am start -n $A >/dev/null; sleep 20; paso z2-al-abrir-sin-la-app
+# como en Samsung: la ventana siempre encima
+if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
+  adb push encima.jar /data/local/tmp/encima.jar >/dev/null
+  adb shell "CLASSPATH=/data/local/tmp/encima.jar nohup app_process / Encima $MAPS > /data/local/tmp/encima.txt 2>&1 &" &
+  sleep 5
+  go ventana:flota=0 3; hook ventana:info 3; paso f0-encima
+  hook ventana:info 3; boton 5; paso f1-antes-del-arreglo         # así lo vio Andrés: Maps sigue encima
+  hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); adb shell input tap 60 640; sleep 5; paso f2-aprende-con-un-toque
+  go inicio 3; go ventana:flota=1 3
+  hook ventana:info 3; boton 6; paso f3-vuelve-la-app
+  adb shell screenrecord --time-limit 22 /data/local/tmp/f.mp4 & V=$!
+  sleep 2; hook ventana:info 2; boton 4; hook ventana:info 2; boton 5; wait $V
+  adb pull /data/local/tmp/f.mp4 "$OUT/f-cambios.mp4" >/dev/null 2>&1
+  paso f4-app; hook ventana:info 3; boton 5; paso f5-nuestro-mapa; hook ventana:info 3; boton 6; paso f6-la-app
+  go ventana:elegir 4; foto f7-elegir 1; adb shell input keyevent 4; sleep 5; paso f8-elegir-atras
+  go ajustes:8 5; foto f9-ajustes 1; go inicio 5; paso f10-vuelve-de-ajustes
+  hook ventana:info 3; boton 5; adb shell am force-stop $MAPS; sleep 2; hook ventana:info 3; boton 9; paso f11-la-cerraron
+  adb shell cat /data/local/tmp/encima.txt | tr -d '\r' | sort | uniq -c > "$OUT/encima.txt"
+  adb shell pkill -f Encima
+fi
 go ventana:app= 5; paso z3-sin-app
 kill $GEO
 adb logcat -d -s StradaVentana:I | tr -d '\r' > "$OUT/registro.txt"

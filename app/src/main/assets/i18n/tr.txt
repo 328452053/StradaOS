@@ -2429,10 +2429,6 @@ Toca para ver cómo	Nasıl yapıldığını görmek için dokun
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Haritanın yerinde başka bir uygulama görmek için Android’in serbest pencerelere izin vermesi gerekir. Yalnızca bir kez açılır:\n\n1. Ekranın ayarları → Hakkında bölümünde “Yapım numarası”na 7 kez dokun.\n2. Geri dön ve “Geliştirici seçenekleri”ne gir.\n3. “Serbest biçimli pencereleri etkinleştir”i (veya “Kayan pencereler”i) aç.\n4. Ekranı kapatıp aç.\n\nBazı ekranlarda bu seçenek yoktur: orada StradaOS haritası kalır.
 Opciones de desarrollador	Geliştirici seçenekleri
 Probar de todas formas	Yine de dene
-Tamaño de la ventana	Pencere boyutu
-Amplia: cubre también la tarjeta de al lado del mapa	Geniş: haritanın yanındaki kartı da kaplar
-Amplia	Geniş
-Solo el mapa	Yalnızca harita
 Botón para cambiar de mapa	Harita değiştirme düğmesi
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Haritamız ile uygulama arasında geçmek için dokun, taşımak için sürükle, başka birini seçmek için basılı tut
 Restablecer su lugar	Konumunu sıfırla

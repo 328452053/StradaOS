@@ -1,6 +1,6 @@
 name: Ventana de Maps sobre el mapa (tema Cristal)
 
-# En la rama wip-cristal (y a mano cuando esté en main): abre Google Maps en el lugar del mapa de StradaOS Prueba, en Cristal y en todos los temas, y deja las
+# En la rama wip-cristal (y a mano cuando esté en main): abre Google Maps en el lugar del mapa de StradaOS Prueba, en el tema Cristal, y deja las
 # fotos en la rama «ventana-capturas».
 on:
   workflow_dispatch:
@@ -21,8 +21,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon assembleDebug
       - run: cp app/build/outputs/apk/debug/*.apk app-prueba.apk
+      - name: Encima (la ventana siempre encima, como en Samsung)
+        run: |
+          mkdir -p enc && javac -source 8 -target 8 -d enc .github/scripts/encima/Encima.java
+          $(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)d8 --min-api 28 --output encima.jar enc/Encima.class
       - uses: actions/upload-artifact@v4
-        with: { name: apk, path: app-prueba.apk }
+        with:
+          name: apk
+          path: |
+            app-prueba.apk
+            encima.jar
 
   emulador:
     needs: build

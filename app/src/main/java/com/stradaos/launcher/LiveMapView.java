@@ -20,6 +20,7 @@ import android.view.View;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
 
@@ -167,11 +168,26 @@ public class LiveMapView extends View {
     // compartida entre vistas: al reconstruir el inicio (cambiar un ajuste) no se vuelve a dibujar todo
     // 2.43: ~20 MB como siempre; si la app tiene mucha memoria (pantallas densas, donde cada tesela del archivo pesa
     // hasta 4 veces más), hasta 40 MB: la vista inclinada muestra más teselas a la vez
-    private static final LruCache<Long, Bitmap> mem = new LruCache<Long, Bitmap>(memBytes()) {
+    static final LruCache<Long, Bitmap> mem = new LruCache<Long, Bitmap>(memBytes()) {
         @Override protected int sizeOf(Long k, Bitmap b) { return b.getRowBytes() * b.getHeight(); }
+        @Override protected void entryRemoved(boolean evicted, Long k, Bitmap old, Bitmap now) {
+            if (evicted && now == null) synchronized (dropped) { if (dropped.size() > 600) dropped.clear(); dropped.put(k, SystemClock.uptimeMillis()); }
+        }
     };
+    /** 2.53: teselas que salieron de la memoria y se volvieron a pedir antes de 15 s: si crece, la memoria no alcanza para lo que se ve. */
+    private static final HashMap<Long, Long> dropped = new HashMap<Long, Long>();
+    static int thrash;
+    private static void back(long k) {
+        synchronized (dropped) {
+            Long at = dropped.remove(k);
+            if (at != null && SystemClock.uptimeMillis() - at < 15000) thrash++;
+        }
+    }
     private static int memBytes() {
         long max = Runtime.getRuntime().maxMemory();
+        // 2.53: con Cristal el mapa llena la pantalla: hasta 64 teselas a la vez, y 850 KB cada una las del archivo en un
+        // celular denso. Desde Android 8 las imágenes no gastan la memoria de Java, así que se puede guardar más
+        if (android.os.Build.VERSION.SDK_INT >= 26 && max >= 190L * 1024 * 1024) return (max >= 250L * 1024 * 1024 ? 96 : 64) * 1024 * 1024;
         return (int) Math.max(20L * 1024 * 1024, Math.min(40L * 1024 * 1024, max / 8));
     }
     private final HashSet<Long> pending = new HashSet<Long>();
@@ -829,6 +845,7 @@ public class LiveMapView extends View {
                 + "\nNombre de la calle: " + (roadLabel ? RoadName.info() : "apagado")
                 + "\nCalles que cruzan: " + (crossLabels ? CrossNames.lastInfo : "apagado")
                 + "\nVista: " + (tilt3d ? "3D" : "2D") + " · teselas en el último cuadro: " + lastTiles
+                + "\nMemoria del mapa: " + (mem.size() >> 20) + " de " + (mem.maxSize() >> 20) + " MB · repetidas: " + thrash
                 + fps(0, "2D") + fps(1, "3D")
                 + (screenLabels && lblFrames > 0 ? "\nNombres al derecho: " + (Math.round(10.0 * lblMs / lblFrames) / 10.0) + " ms por cuadro" : "")
                 + "\nTeselas descargadas: " + okCount + " · en caché: " + cached
@@ -2294,6 +2311,7 @@ public class LiveMapView extends View {
         if (b != null || !ask) return b;
         synchronized (queue) {
             if (!pending.contains(k) && !failed.contains(k)) {
+                back(k);
                 pending.add(k);
                 queue.addFirst(k);
                 // explorando se piden muchas teselas seguidas: las más viejas (ya fuera de la vista) se descartan

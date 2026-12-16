@@ -2427,10 +2427,6 @@ Toca para ver cómo	Ketik untuk melihat caranya
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Untuk melihat aplikasi lain di tempat peta, Android perlu membenarkan tetingkap bebas. Hidupkan sekali sahaja:\n\n1. Dalam tetapan skrin → Perihal, ketik “Nombor binaan” 7 kali.\n2. Kembali dan buka “Pilihan pembangun”.\n3. Hidupkan “Dayakan tetingkap bentuk bebas” (atau “Tetingkap terapung”).\n4. Matikan dan hidupkan semula skrin.\n\nSesetengah skrin tiada pilihan ini: peta StradaOS kekal di situ.
 Opciones de desarrollador	Pilihan pembangun
 Probar de todas formas	Cuba juga
-Tamaño de la ventana	Saiz tetingkap
-Amplia: cubre también la tarjeta de al lado del mapa	Lebar: turut menutup kad di sebelah peta
-Amplia	Lebar
-Solo el mapa	Peta sahaja
 Botón para cambiar de mapa	Butang tukar peta
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Ketik untuk bertukar antara peta kami dan aplikasi, seret untuk mengalihkannya, tekan lama untuk memilih yang lain
 Restablecer su lugar	Tetapkan semula kedudukan

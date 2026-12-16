@@ -595,6 +595,7 @@ public class Main extends Activity {
             return true;
         }
         if (e.getAction() == MotionEvent.ACTION_DOWN) idleReset();
+        if (SDK >= 29 && e.getAction() == MotionEvent.ACTION_DOWN) winStill(e);
         if (winShown && SDK < 29) {
             winTouchAt = SystemClock.elapsedRealtime();
             if (e.getAction() == MotionEvent.ACTION_UP) { h.removeCallbacks(winAgain); h.postDelayed(winAgain, 80); }
@@ -997,21 +998,25 @@ public class Main extends Activity {
                     int n = Integer.parseInt(v.substring(12)) - 1;
                     if (n >= 0 && n < FREE_THEMES.length) applyFreeTheme(FREE_THEMES[n]);
                 }
+                // 2.53: mapa-mem:MB cambia la memoria de las teselas (para medir el mapa a pantalla completa)
+                else if (v.startsWith("mapa-mem:")) { if (SDK >= 21) LiveMapView.mem.resize(Integer.parseInt(v.substring(9)) * 1024 * 1024); }
                 // 2.46: Mirage Glass. mirage-fondo abre la ventana del fondo; mirage-tocar:x,y toca el video de su ventana;
                 // mirage-ampliar abre el panel ampliado (le presta el video) y celular-cerrar lo devuelve
                 // 2.53: Cristal. cristal:music|maint|wx|apps|car abre esa pestaña; cristal:izq|der|ocultar|mostrar mueve el panel
                 // («cristal:der+» con la animación); cristal:info anota cómo se hace el vidrio
-                // 2.53: ventana:app=PAQUETE la elige y la abre; cambiar / elegir / ayuda; boton=fx,fy suelta el botón ahí; info
+                // 2.53: ventana:app=PAQUETE la elige y la abre; cambiar / elegir / ayuda; boton=fx,fy suelta el botón ahí; info;
+                // flota=1|0|-1 (las ventanas de esta marca van siempre encima: sí, no, según la marca)
                 else if (v.startsWith("ventana:")) {
                     String a = v.substring(8);
                     if (a.startsWith("app=")) winSet(a.substring(4));
                     else if ("cambiar".equals(a)) winToggle();
                     else if ("elegir".equals(a)) winPick();
                     else if ("ayuda".equals(a)) winHelp();
+                    else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
                         float[] p = winSpot(Float.parseFloat(q[0]), Float.parseFloat(q[1]));
-                        prefs.edit().putString(winBtnKey(winWant), p[0] + "," + p[1]).apply();
+                        prefs.edit().putString(winBtnKey(), p[0] + "," + p[1]).apply();
                         winBtnPlace(true);
                     }
                     h.postDelayed(new Runnable() { public void run() {
@@ -1642,7 +1647,7 @@ public class Main extends Activity {
     // ───────────────────────── construcción de la UI ─────────────────────────
 
     private void build(int W, int H) {
-        winFrame = null; winBtn = null;
+        winBtn = null;
         build0(W, H);
         attachVehicle();
         attachPhone();
@@ -1650,6 +1655,7 @@ public class Main extends Activity {
     }
 
     private void build0(int W, int H) {
+        if (getPackageName().endsWith(".debug")) android.util.Log.i("StradaCristal", "armar " + W + "x" + H);
         root.removeAllViews();
         idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
         // versión de prueba: simular otra pantalla (p. ej. una ancha de 1920x720 en una tablet)
@@ -6683,9 +6689,9 @@ public class Main extends Activity {
     }
 
     // ───────────────────────── Waze, Google Maps u otra app en el lugar del mapa (2.53) ─────────────────────────
-    // Gratis y en todos los temas. La app elegida en Ajustes → Mapa y clima → «Mapa del inicio» se abre en una ventana libre
-    // (MapWin) encima del mapa, sola al encender. Un botón redondo que se arrastra por todo el inicio cambia entre nuestro
-    // mapa y la app. Solo en pantallas con ventanas libres (Android 9+).
+    // Solo en el tema Cristal (decisión de Andrés, 16 dic.: en los demás se perdía la gracia de ver StradaOS completo). La app
+    // elegida en Ajustes → Mapa y clima → «Mapa del inicio» se abre en una ventana libre (MapWin) encima del mapa, sola al
+    // encender. Un botón redondo que se arrastra por todo el inicio cambia entre nuestro mapa y la app. Android 9+.
     //
     // Tres reglas que salieron de las pruebas en equipos de verdad:
     // 1. Android pinta la ventana encima de TODO lo de StradaOS, también de sus diálogos: mientras haya algo abierto
@@ -6694,12 +6700,11 @@ public class Main extends Activity {
     // 3. Con la ventana abierta StradaOS no pide el foco (si no, al tocarlo la ventana se va detrás).
 
     /** Lo quiere ver el usuario (aunque ahora esté escondida por un diálogo) y lo que Android está mostrando. */
-    private boolean winWant, winShown, winAuto, winStarted, winHeld;
+    private boolean winWant, winShown, winStarted, winHeld;
     private String winLast;                 // la app que está en la ventana
     private android.graphics.Rect winSent;
     private long winAt, winOtherAt, winTouchAt;
     private int winFails;
-    private FrameLayout winFrame;           // lo que se ve alrededor de la ventana (y mientras la app abre)
     private FrameLayout winBtn;
     private boolean winBtnApp;              // qué muestra el botón: la app (estamos en nuestro mapa) o el mapa
     private int winForm = -1;
@@ -6716,10 +6721,10 @@ public class Main extends Activity {
     }
 
     private boolean winReady() {
+        if (!(premium && Prem.cristal())) return false;
         if (winPkg() == null || !winOk() || board == null || root == null || !prefs.getBoolean("setup_done", false)) return false;
         if (getPackageName().endsWith(".debug") && prefs.getInt("sim_screen", 0) > 0) return false;
-        if (SDK >= 24 && isInMultiWindowMode()) return false;
-        return !(premium && Prem.mirage() && mirageShowsPhone());   // Mirage con el celular en su ventana: manda el celular
+        return !(SDK >= 24 && isInMultiWindowMode());
     }
 
     /** Algo de StradaOS está abierto encima del inicio. */
@@ -6774,12 +6779,27 @@ public class Main extends Activity {
         winAt = SystemClock.elapsedRealtime();
         if (videoCard != null) videoCard.setActive(false);
         winFocus(false);
+        if (p.equals(winBehind) && MapWin.known(this, p)) {
+            // está detrás a pantalla completa: se vuelve ventana con su número, sin pasar por pantalla completa. Si no aparece
+            // (la cerraron en Recientes), se abre como la primera vez
+            winBehind = null;
+            winPut(r);
+            h.postDelayed(new Runnable() { public void run() {
+                if (!winShown || !p.equals(winLast) || (SDK >= 29 && !winTop)) return;
+                android.util.Log.i("StradaVentana", "no volvió: se abre de nuevo");
+                winAt = SystemClock.elapsedRealtime();
+                MapWin.open(Main.this, p, winSent, winForm());
+            } }, 1200);
+            return;
+        }
+        winBehind = null;
         final int before = MapWin.known(this, p) ? 0 : MapWin.mark(this);
+        winMark = before;
         String e = MapWin.open(this, p, r, winForm());
         android.util.Log.i("StradaVentana", "abrir " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         if (e != null) { winShown = false; winWant = false; winFocus(true); winLook(); toast("No se pudo abrir la app"); return; }
         h.postDelayed(new Runnable() { public void run() {
-            if (before > 0) MapWin.learn(Main.this, p, before);
+            if (before > 0 && winMark == before) { MapWin.learn(Main.this, p, before); winMark = 0; }
             android.util.Log.i("StradaVentana", "tarea " + MapWin.from(Main.this, p));
             // Android 9 a 11 la abren corrida: se acomoda con su número
             if (winShown && p.equals(winLast) && MapWin.known(Main.this, p) && (SDK < 31 || !r.equals(winSent))) winPut(winSent);
@@ -6794,14 +6814,56 @@ public class Main extends Activity {
         android.util.Log.i("StradaVentana", "acomodar en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
     }
 
-    /** StradaOS al frente: la app queda abierta detrás, sin verse. */
+    /**
+     * Samsung y otras marcas pintan sus ventanas SIEMPRE encima: traer StradaOS al frente no las tapa (S23 Ultra, 16 dic.: el
+     * botón redondo quedaba debajo de Maps). Ahí la app pasa a pantalla completa y StradaOS se le pone delante. También se
+     * aprende solo: si después de esconderla Android avisa, al tocar, que algo sigue tapando a StradaOS.
+     */
+    private boolean winFloats() {
+        int v = prefs.getInt("map_win_floats", -1);
+        return v >= 0 ? v == 1 : (android.os.Build.MANUFACTURER + " " + android.os.Build.BRAND).toLowerCase(java.util.Locale.US)
+            .matches(".*(samsung|xiaomi|redmi|poco|oppo|realme|oneplus|vivo|iqoo|huawei|honor|tecno|infinix|nubia|meizu).*");
+    }
+
+    private String winBehind;      // la app que quedó detrás a pantalla completa
+    private long winHiddenAt;
+    private boolean winTop = true; // StradaOS es lo de arriba (Android 10+)
+    private int winMark;           // marca de antes de abrir, mientras no se sepa el número de la app
+
+    /** Se deja de ver la app, sin cerrarla. */
     private void winCover() {
         winShown = false;
         winFocus(true);
-        MapWin.cover(this);
+        winHiddenAt = SystemClock.elapsedRealtime();
+        winHide();
         if (videoCard != null && videoBig == null && centerPager != null && centerPager.page() == 1) videoCard.setActive(true);
         immersive();
-        android.util.Log.i("StradaVentana", "escondida");
+    }
+
+    private void winHide() {
+        boolean f = winFloats();
+        String e = null;
+        if (f && winLast != null) {
+            if (winMark > 0 && !MapWin.known(this, winLast)) MapWin.learn(this, winLast, winMark);
+            winMark = 0;
+            e = MapWin.full(this, winLast);
+            winBehind = winLast;
+        }
+        MapWin.cover(this);
+        android.util.Log.i("StradaVentana", "escondida" + (f ? " (a pantalla completa, detrás)" : "") + (e == null ? "" : " ERROR " + e));
+    }
+
+    /** Un toque en StradaOS con la app ya escondida: ¿algo sigue tapando una parte de la pantalla? */
+    private void winStill(MotionEvent e) {
+        if (winShown || winLast == null || winHiddenAt == 0 || SystemClock.elapsedRealtime() - winHiddenAt < 800 || !winReady()) return;
+        if ((e.getFlags() & MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED) == 0) return;
+        boolean f = winFloats();
+        Guard.log("Ventana del mapa: sigue encima después de esconderla (" + (f ? "a pantalla completa" : "StradaOS al frente") + ")");
+        android.util.Log.i("StradaVentana", "sigue encima");
+        winHiddenAt = 0;
+        if (f) return;
+        prefs.edit().putInt("map_win_floats", 1).apply();
+        winHide();
     }
 
     private boolean winWasBusy;
@@ -6838,6 +6900,7 @@ public class Main extends Activity {
 
     /** Android 10+: qué pantalla es la de arriba (el método no existe antes; nadie lo llama). */
     public void onTopResumedActivityChanged(boolean top) {
+        winTop = top;
         h.removeCallbacks(winClosed);
         if (top && winShown) h.postDelayed(winClosed, 900);
     }
@@ -6892,7 +6955,7 @@ public class Main extends Activity {
 
     /** Al encender (o al despertar después de un buen rato): la app elegida, cuando terminen la bienvenida y la app de arranque. */
     private void winBoot(long delay) {
-        if (winPkg() == null || !winOk()) return;
+        if (!(premium && Prem.cristal()) || winPkg() == null || !winOk()) return;
         if (welcome != null) delay = Math.max(delay, welcome.remaining() + 500);
         if (prefs.getString("boot_app", "").length() > 0 && SystemClock.elapsedRealtime() < 5 * 60000L) delay = Math.max(delay, 8000);
         h.postDelayed(new Runnable() { public void run() {
@@ -6905,40 +6968,14 @@ public class Main extends Activity {
 
     // ── dónde va ──
 
-    /** El lugar de la ventana en unidades del lienzo: el mapa del tema y, si es chico, también la tarjeta de al lado. */
+    /** El lugar de la ventana en unidades del lienzo: lo que el panel y la barra de apps dejan libre. */
     private android.graphics.RectF winArea() {
-        float l = mapX, t = mapY, r = mapX + mapW, b = mapY + mapH;
-        boolean wide = !"map".equals(prefs.getString("map_win_size", "wide"));
-        if (premium && Prem.cristal()) {
-            float[] p = crPlaces(crRight(), crHid);
-            if (vertical) return new android.graphics.RectF(0, 0, premW(), (crHid ? p[4] : p[1]) - CR_M);
-            boolean rt = crRight();
-            l = !rt && !crHid ? crPX0 + crPW : !rt ? crEdgeL + crHW : crRailX + crRailW;
-            r = rt && !crHid ? crPX1 : rt ? crEdgeR - crHW : premW();
-            return new android.graphics.RectF(l, 0, r, boardH);
-        }
-        if (!premium) {
-            if (wide && showCar && !vertical) { l = Math.min(l, carX); r = Math.max(r, carX + 300); t = Math.min(t, rowY); b = Math.max(b, rowY + cardH); }
-            else if (vertical && showCar && !showPlayer) b = rowY - 12;   // la tarjeta del vehículo flota abajo del mapa
-        } else if (Prem.cards()) {
-            if (cdRight) r -= cdInsetNow; else l += cdInsetNow;
-            if (wide && !vertical) { l = Math.min(l, cdClkX); r = Math.max(r, cdClkX + cdClkW); }
-        } else if (Prem.carb()) {
-            if (cbOvH > 0) b = cbOvY - 10;
-            if (wide && !vertical) l = Math.min(l, cbVX);
-        } else if (Prem.faro()) {
-            if (wide && !vertical) l = faroColX;
-        } else if (Prem.cob()) {
-            if (wide && cobTempH > 0) t = premHeadY;
-            if (vertical) b = cobCardsY - 8; else if (!mapOnly) r = premW() - 16 - 2 * cobColW - 10;
-        } else if (Prem.mirage()) {
-            l = mgWinX; t = mgWinY; r = mgWinX + mgWinW; b = mgWinY + mgWinH;
-            if (wide && !vertical && Mirage.windowLeft() && "i".equals(mgShape)) {   // con la hora y el velocímetro; el reproductor y la barra quedan libres
-                r = mgColX + (showPlayer ? (mgColW - MG_GAP) / 2.25f : mgColW);
-                b = mgMidY + mgMidH;
-            }
-        } else if (Prem.cockpit()) { l = ckPX; t = Math.max(ckPY, 62); r = ckPX + ckPW; b = ckPY + ckPH; }   // deja libre la barra de arriba para el botón
-        return new android.graphics.RectF(l, t, r, b);
+        float[] p = crPlaces(crRight(), crHid);
+        if (vertical) return new android.graphics.RectF(0, 0, premW(), (crHid ? p[4] : p[1]) - CR_M);
+        boolean rt = crRight();
+        float l = !rt && !crHid ? crPX0 + crPW : !rt ? crEdgeL + crHW : crRailX + crRailW;
+        float r = rt && !crHid ? crPX1 : rt ? crEdgeR - crHW : premW();
+        return new android.graphics.RectF(l, 0, r, boardH);
     }
 
     /** El hueco en píxeles de la pantalla, sin las barras del sistema y con aire hacia lo que se toca. null si aún no hay medidas. */
@@ -6947,9 +6984,7 @@ public class Main extends Activity {
         android.graphics.RectF a = winArea();
         int[] o = new int[2];
         board.getLocationOnScreen(o);
-        float d = getResources().getDisplayMetrics().density, air = MapWin.AIR * d, gap = 12 * s, edge = 8 * d;
-        boolean cr = premium && Prem.cristal();
-        float in = cr ? air : Math.max(0, air - gap);
+        float d = getResources().getDisplayMetrics().density, in = MapWin.AIR * d, edge = 8 * d;
         float l = o[0] + a.left * s, t = o[1] + a.top * s, r = o[0] + a.right * s, b = o[1] + a.bottom * s;
         float W = board.getWidth(), H = board.getHeight();
         l += a.left <= 1 ? edge : in;
@@ -6968,7 +7003,7 @@ public class Main extends Activity {
 
     // ── lo que se ve en el inicio ──
 
-    /** Esconde lo que quedaría debajo de la ventana y pone el marco y el botón según el estado. */
+    /** Esconde lo que quedaría debajo de la ventana y pone el botón según el estado. */
     private void winLook() {
         boolean ready = winReady(), on = ready && winWant;
         if (crPanel != null) {
@@ -6978,48 +7013,7 @@ public class Main extends Activity {
             if (crNavBox != null) crNavBox.setAlpha(on ? 0 : 1);
             if (crSearch != null) { crSearch.setAlpha(on ? 0 : 1); crSearch.setEnabled(!on); }
         }
-        winFrameLook(on);
         winBtnLook(ready, on);
-    }
-
-    private void winFrameLook(boolean on) {
-        boolean cr = premium && Prem.cristal();
-        // Cobalto y Mirage: el mapa es más grande que el marco y asomaba por un lado o por debajo
-        if (premium && (Prem.cob() || Prem.mirage()) && !mirageShowsPhone()) {
-            for (View x : new View[]{mapClipView, mgMapCorners}) if (x != null) x.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
-        }
-        if (!on || cr) {
-            if (winFrame != null && winFrame.getParent() instanceof ViewGroup) ((ViewGroup) winFrame.getParent()).removeView(winFrame);
-            winFrame = null;
-            return;
-        }
-        android.graphics.RectF a = winArea();
-        if (winFrame != null && winFrame.getParent() == board) {
-            if (a.toShortString().equals(winFrame.getTag())) return;
-            board.removeView(winFrame);
-        }
-        FrameLayout f = new FrameLayout(this);
-        GradientDrawable g = round((CARD & 0x00FFFFFF) | 0xFF000000, 20);
-        g.setStroke(Math.max(1, (int) s), LIGHT ? 0x1F000000 : 0x1FFFFFFF);
-        f.setBackground(g);
-        f.setTag(a.toShortString());
-        f.setClickable(true);
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setGravity(Gravity.CENTER);
-        ImageView iv = new ImageView(this);
-        iv.setImageDrawable(winIcon());
-        c.addView(iv, new LinearLayout.LayoutParams((int) (64 * s), (int) (64 * s)));
-        TextView t = tv("", 15, MUTED, true);
-        t.setText(winLabel());
-        t.setGravity(Gravity.CENTER);
-        t.setPadding(0, (int) (10 * s), 0, 0);
-        c.addView(t, new LinearLayout.LayoutParams(-1, -2));
-        f.addView(c, new FrameLayout.LayoutParams(-1, -1));
-        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (!winShown) winSoon(0); } });
-        if (SDK >= 21) f.setElevation(30 * s);   // encima de las tarjetas con sombra de los temas
-        place(board, f, a.left, a.top, a.width(), a.height());
-        winFrame = f;
     }
 
     private Drawable winIcon() {
@@ -7033,8 +7027,8 @@ public class Main extends Activity {
 
     // ── el botón redondo ──
 
-    /** El botón mide 54; con la ventana abierta, 44: así cabe en la barra de arriba, que es lo que queda libre en varios temas. */
-    private float winB() { return winWant && winReady() ? 44 : 54; }
+    /** Lo que mide el botón: igual en los dos estados, para que no cambie al tocarlo. */
+    private static final int WIN_B = 44;
 
     private void winBtnLook(boolean ready, boolean on) {
         if (!ready) {
@@ -7047,7 +7041,7 @@ public class Main extends Activity {
             if (winBtn != null && winBtn.getParent() instanceof ViewGroup) ((ViewGroup) winBtn.getParent()).removeView(winBtn);
             winBtn = winBtnMake();
             int at = root.indexOfChild(board);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (winB() * s), (int) (winB() * s));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (WIN_B * s), (int) (WIN_B * s));
             lp.gravity = Gravity.TOP | Gravity.LEFT;
             root.addView(winBtn, Math.min(root.getChildCount(), at + 1), lp);
         }
@@ -7056,9 +7050,9 @@ public class Main extends Activity {
             ImageView iv = (ImageView) winBtn.getChildAt(0);
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) iv.getLayoutParams();
             ViewGroup.LayoutParams bl = winBtn.getLayoutParams();
-            bl.width = bl.height = (int) (winB() * s);
+            bl.width = bl.height = (int) (WIN_B * s);
             winBtn.setLayoutParams(bl);
-            float z = on ? 23 : 34;
+            float z = on ? 23 : 29;
             lp.width = lp.height = (int) (z * s);
             iv.setLayoutParams(lp);
             if (on) { iv.setImageBitmap(asset("ic/map.png")); iv.setColorFilter(RED); }
@@ -7129,7 +7123,7 @@ public class Main extends Activity {
                     if (drag) {
                         // donde lo sueltan, pegado al borde libre más cercano; se recuerda por tema, orientación y estado
                         float[] p = winSpot((v.getTranslationX() + v.getWidth() / 2f) / root.getWidth(), (v.getTranslationY() + v.getHeight() / 2f) / root.getHeight());
-                        prefs.edit().putString(winBtnKey(winWant), p[0] + "," + p[1]).apply();
+                        prefs.edit().putString(winBtnKey(), p[0] + "," + p[1]).apply();
                         winBtnPlace(true);
                     } else if (!held && a == MotionEvent.ACTION_UP) winToggle();
                 }
@@ -7139,33 +7133,34 @@ public class Main extends Activity {
         return f;
     }
 
-    private String winBtnKey(boolean open) {
-        return "mapbtn_" + (premium ? Prem.style : "clasico") + (vertical ? "_v" : "_h") + (open ? "_o" : "");
-    }
+    private String winBtnKey() { return "mapbtn_cristal" + (vertical ? "_v" : "_h"); }
 
-    /** Lo lleva a su sitio: el guardado (o el de fábrica), corrido si ahí taparía un botón o quedaría pegado a la ventana. */
+    /**
+     * Lo lleva a su sitio: el guardado, o el de fábrica. Es el mismo con nuestro mapa y con la app, para que tocarlo dos veces
+     * vaya y vuelva sin mover el dedo (en el S23 saltaba a un lugar que la ventana tapaba). Si lo dejaron sobre el mapa, con la
+     * app abierta va al de fábrica y después vuelve.
+     */
     private void winBtnPlace(boolean anim) {
         if (winBtn == null || root.getWidth() <= 0) return;
-        String v = prefs.getString(winBtnKey(winWant), null);
-        boolean crOpen = v == null && premium && Prem.cristal() && winWant && winReady();
-        if (v == null && !crOpen) v = prefs.getString(winBtnKey(false), null);
         float fx = -1, fy = -1;
-        try { String[] p = v.split(","); fx = Float.parseFloat(p[0]); fy = Float.parseFloat(p[1]); } catch (Throwable ignored) { }
-        if (fx < 0 || fx > 1 || fy < 0 || fy > 1 || Float.isNaN(fx) || Float.isNaN(fy)) {
-            // de fábrica: arriba a la derecha del mapa (en Cristal, debajo del clima)
-            float x = mapX + mapW - 40, y = mapY + 44;
-            if (crOpen) {
-                // con la ventana abierta: al pie de las pestañas del panel (al lado de ellas en vertical) o encima de la pestañita
-                float[] q = crPlaces(crRight(), crHid);
-                if (vertical) { x = crHid ? crEdgeL + 30 : q[0] + 380; y = crHid ? q[4] + crHH / 2 : q[1] + 41; }
-                else { x = crHid ? q[3] + crHW / 2 : q[0] + 33; y = crHid ? q[4] - 34 : q[1] + crPH - 44; }
-            } else if (premium && Prem.cristal()) { x = crEdgeR - 27; y = (vertical ? 16 : CR_M) + 44 + 14 + 27; }
-            else if (premium && Prem.cards() && cdRight) x -= cdInsetNow;
+        try { String[] p = prefs.getString(winBtnKey(), null).split(","); fx = Float.parseFloat(p[0]); fy = Float.parseFloat(p[1]); } catch (Throwable ignored) { }
+        boolean saved = fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1;
+        if (saved && winWant && winReady()) {
+            android.graphics.RectF no = winNo();
+            float z = WIN_B * s / 2, x = fx * root.getWidth(), y = fy * root.getHeight();
+            if (no != null && no.intersects(x - z, y - z, x + z, y + z)) saved = false;
+        }
+        if (!saved) {
+            // al pie de las pestañas del panel (al lado de ellas en vertical), o encima de la pestañita si está escondido
+            float[] q = crPlaces(crRight(), crHid);
+            float x, y;
+            if (vertical) { x = crHid ? crEdgeL + 30 : q[0] + 380; y = crHid ? q[4] + crHH / 2 : q[1] + 41; }
+            else { x = crHid ? q[3] + crHW / 2 : q[0] + 33; y = crHid ? q[4] - 34 : q[1] + crPH - 44; }
             fx = (board.getLeft() + x * s) / root.getWidth();
             fy = (board.getTop() + y * s) / root.getHeight();
         }
         float[] p = winSpot(fx, fy);
-        float tx = p[0] * root.getWidth() - winB() * s / 2, ty = p[1] * root.getHeight() - winB() * s / 2;
+        float tx = p[0] * root.getWidth() - WIN_B * s / 2, ty = p[1] * root.getHeight() - WIN_B * s / 2;
         winBtn.animate().cancel();
         winBtn.setScaleX(1); winBtn.setScaleY(1);
         if (anim && Math.hypot(tx - winBtn.getTranslationX(), ty - winBtn.getTranslationY()) > 2) {
@@ -7176,27 +7171,29 @@ public class Main extends Activity {
         } else { winBtn.setTranslationX(tx); winBtn.setTranslationY(ty); crDirty(winBtn); }
     }
 
+    /** La ventana con el borde que Android le reserva, en píxeles del inicio: ahí no puede ir nada que se toque. */
+    private android.graphics.RectF winNo() {
+        android.graphics.Rect hole = winHole();
+        if (hole == null) return null;
+        int[] sc = new int[2];
+        root.getLocationOnScreen(sc);
+        float air = MapWin.AIR * getResources().getDisplayMetrics().density;
+        return new android.graphics.RectF(hole.left - sc[0] - air + 1, hole.top - sc[1] - air + 1, hole.right - sc[0] + air - 1, hole.bottom - sc[1] + air - 1);
+    }
+
     /**
      * El sitio libre más cercano a (fx, fy) (fracciones de la pantalla): sin tapar nada que se toque, lejos de la ventana
      * si está abierta, y mejor en un borde (de la pantalla o del mapa) que en el medio.
      */
     private float[] winSpot(float fx, float fy) {
-        float W = root.getWidth(), H = root.getHeight(), z = winB() * s, m = 8 * s, st = 4 * s;
+        float W = root.getWidth(), H = root.getHeight(), z = WIN_B * s, m = 8 * s, st = 4 * s;
         List<android.graphics.RectF> hard = new ArrayList<android.graphics.RectF>(), soft = new ArrayList<android.graphics.RectF>();
         int[] o = new int[2];
         root.getLocationInWindow(o);
         winScan(board, o, W * H, hard, soft);
         if (vhandle != null) winAdd(vhandle, o, hard);
         if (phandle != null) winAdd(phandle, o, hard);
-        boolean on = winReady() && winWant;
-        android.graphics.Rect hole = on ? winHole() : null;
-        android.graphics.RectF no = null;
-        if (hole != null) {
-            int[] sc = new int[2];
-            root.getLocationOnScreen(sc);
-            float air = MapWin.AIR * getResources().getDisplayMetrics().density;
-            no = new android.graphics.RectF(hole.left - sc[0] - air + 1, hole.top - sc[1] - air + 1, hole.right - sc[0] + air - 1, hole.bottom - sc[1] + air - 1);
-        }
+        android.graphics.RectF no = winReady() && winWant ? winNo() : null;
         android.graphics.RectF a = winArea();
         float al = board.getLeft() + a.left * s, at = board.getTop() + a.top * s, ar = board.getLeft() + a.right * s, ab = board.getTop() + a.bottom * s;
         float wx = fx * W - z / 2, wy = fy * H - z / 2, best = Float.MAX_VALUE, bx = Math.max(m, Math.min(W - z - m, wx)), by = Math.max(m, Math.min(H - z - m, wy));
@@ -7238,7 +7235,7 @@ public class Main extends Activity {
 
     /** Lo que no se puede tapar (lo que se toca) y lo que es mejor no tapar (textos e íconos). */
     private void winScan(View v, int[] o, float area, List<android.graphics.RectF> hard, List<android.graphics.RectF> soft) {
-        if (v == null || v.getVisibility() != View.VISIBLE || v.getAlpha() < 0.05f || v == winFrame || v == winBtn) return;
+        if (v == null || v.getVisibility() != View.VISIBLE || v.getAlpha() < 0.05f || v == winBtn) return;
         boolean big = v.getWidth() * (float) v.getHeight() > area * 0.22f;
         if (v != board && !big && (v.isClickable() || v.hasOnClickListeners())) { winAdd(v, o, hard); return; }
         if (v instanceof TextView ? ((TextView) v).getText().length() > 0 : !(v instanceof ViewGroup) && !big) winAdd(v, o, soft);
@@ -7306,8 +7303,9 @@ public class Main extends Activity {
             .setNegativeButton("Cerrar", null).show();
     }
 
-    /** Ajustes → Mapa y clima. */
+    /** Ajustes → Mapa y clima (solo con el tema Cristal). */
     private void winSettings(LinearLayout body) {
+        if (!(premium && Prem.cristal())) return;
         LinearLayout c = section(body, "Mapa del inicio");
         String p = winPkg();
         row(c, "Qué mapa se ve", "El de StradaOS o una app como Waze o Google Maps, que se abre sola al encender", p == null ? I18n.t("Mapa de StradaOS") : winLabel(),
@@ -7315,10 +7313,6 @@ public class Main extends Activity {
         if (!MapWin.possible()) { dimLast(c, I18n.t("Para poner otra app hace falta Android 9 o más nuevo")); return; }
         if (p == null) return;
         if (!winOk()) row(c, "Falta encender las ventanas libres", "Toca para ver cómo", null, new Runnable() { public void run() { winHelp(); } });
-        if (!(premium && Prem.cristal()) && !vertical) segmented(c, "Tamaño de la ventana", "Amplia: cubre también la tarjeta de al lado del mapa", new String[]{"Amplia", "Solo el mapa"},
-            "map".equals(prefs.getString("map_win_size", "wide")) ? 1 : 0, new IntCb() { public void on(int i) {
-                prefs.edit().putString("map_win_size", i == 1 ? "map" : "wide").apply(); rebuild(); showSettings(settingsCat);
-            }});
         row(c, "Botón para cambiar de mapa", "Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra", "Restablecer su lugar",
             new Runnable() { public void run() {
                 SharedPreferences.Editor e = prefs.edit();

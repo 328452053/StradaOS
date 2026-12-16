@@ -2427,10 +2427,6 @@ Toca para ver cómo	Tippen, um zu sehen, wie
 Para ver otra app en el lugar del mapa, Android tiene que permitir ventanas libres. Se enciende una sola vez:\n\n1. En los ajustes de la pantalla → Acerca de, toca 7 veces «Número de compilación».\n2. Vuelve y entra a «Opciones de desarrollador».\n3. Enciende «Habilitar ventanas de forma libre» (o «Ventanas flotantes»).\n4. Apaga y enciende la pantalla.\n\nAlgunas pantallas no traen esa opción: ahí se queda el mapa de StradaOS.	Damit eine andere App anstelle der Karte erscheint, muss Android freie Fenster erlauben. Das schaltest du nur einmal ein:\n\n1. Tippe in den Geräteeinstellungen → Über das Gerät 7-mal auf „Build-Nummer“.\n2. Geh zurück und öffne die „Entwickleroptionen“.\n3. Schalte „Freiform-Fenster zulassen“ (oder „Schwebende Fenster“) ein.\n4. Starte das Gerät neu.\n\nManche Geräte haben diese Option nicht: Dort bleibt die StradaOS-Karte.
 Opciones de desarrollador	Entwickleroptionen
 Probar de todas formas	Trotzdem versuchen
-Tamaño de la ventana	Fenstergröße
-Amplia: cubre también la tarjeta de al lado del mapa	Breit: verdeckt auch die Karte neben der Landkarte
-Amplia	Breit
-Solo el mapa	Nur die Karte
 Botón para cambiar de mapa	Schaltfläche zum Kartenwechsel
 Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déjalo presionado para elegir otra	Tippen wechselt zwischen unserer Karte und der App, Ziehen verschiebt ihn, Halten wählt eine andere
 Restablecer su lugar	Position zurücksetzen
