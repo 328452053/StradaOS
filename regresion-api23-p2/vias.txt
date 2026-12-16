@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+12-16 16:05:02.412  2667  2687 W StradaVias: Overpass java.lang.Exception: HTTP 502
+12-16 16:06:04.955  2667  2856 W StradaVias: Overpass org.json.JSONException: Value <?xml of type java.lang.String cannot be converted to JSONObject
+12-16 16:07:07.439  2667  3191 W StradaVias: Overpass java.lang.Exception: HTTP 504

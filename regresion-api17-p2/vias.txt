@@ -1,0 +1,3 @@
+--------- beginning of /dev/log/system
+--------- beginning of /dev/log/main
+W/StradaVias( 2603): Overpass java.lang.Exception: HTTP 504
