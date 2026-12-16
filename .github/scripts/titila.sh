@@ -27,6 +27,13 @@ go idioma:es 3; go tema:oscuro 3; go pref:hide_navbar=true 2
 go tema-premium:cristal 1; go inicio 1; video 1-recien-instalado 45
 adb logcat -d -s StradaCristal:I | grep -c armar | sed 's/^/veces que se armó la pantalla al empezar: /' | tee -a "$OUT/resumen.txt"
 info "1 recién instalado"
+# 16 dic. (S23 Ultra): con un archivo .map elegido que no abre, el mapa se apagaba y volvía cada 10 s
+rep() { adb logcat -c; go cristal:info 2; adb logcat -d -s StradaCristal:I | tr -d '\r' | grep -oE "repetidas: [0-9]+" | tail -1 | grep -oE "[0-9]+"; }
+go mapa-archivo:/sdcard/no-existe.map 6; R0=$(rep); video 1b-archivo-que-no-abre 45; R1=$(rep)
+echo "archivo que no abre | teselas repetidas en 45 s: antes $R0, después $R1 $([ "${R1:-1}" = "${R0:-0}" ] && echo BIEN || echo FALLA)" | tee -a "$OUT/resumen.txt"
+info "1b archivo que no abre"
+go mapa-archivo: 5
+[ "$SOLO" = archivo ] && { kill $GEO; exit 0; }
 go rumbo:1 5; go mapa-mem:32 2; info "2a memoria de 32 MB (antes)"; video 2-memoria-32 45; info "2b memoria de 32 MB (antes)"
 go mapa-3d:1 4; video 3-memoria-32-3d 30; info "3 32 MB, 3D"
 go mapa-3d:0 3; go mapa-mem:96 2; info "4a memoria de 96 MB"; video 4-memoria-96 45; info "4b memoria de 96 MB"

@@ -30,6 +30,19 @@ arriba() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "Resumed
 paso() { hook ventana:info 3; foto "$1" 1; echo "$1 | $(estado) | app: $(marco) | arriba: $(arriba)" | tee -a "$OUT/resumen.txt"; }
 vivo() { adb shell pidof $P >/dev/null || echo "CIERRE en $1" | tee -a "$OUT/resumen.txt"; }
 boton() { B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); adb shell input tap ${B%,*} ${B#*,}; sleep "${1:-6}"; }
+# ¿La ventana está de verdad donde StradaOS la pidió? (izquierda y derecha, con 20 px de margen)
+cuadra() {
+  hook ventana:info 3
+  local H=$(estado | grep -oE "hueco=\[[0-9-]+,[0-9-]+\]\[[0-9-]+,[0-9-]+\]" | grep -oE "[0-9-]+" | tr '\n' ' ') M=$(marco | sed 's/Rect(//; s/ - /,/' | grep -oE "[0-9-]+" | tr '\n' ' ')
+  local r=$(python3 -c "
+h='$H'.split(); m='$M'.split()
+print('BIEN' if len(h)==4 and len(m)==4 and abs(int(h[0])-int(m[0]))<=20 and abs(int(h[2])-int(m[2]))<=20 else 'FALLA')")
+  echo "$r | $1 | pedido: $H| está: $M| $(estado | grep -oE 'tareas=[^ ]*')" | tee -a "$OUT/cuadra.txt"; foto "$1" 1
+}
+lados() { go cristal:der+ 5; cuadra "$1-derecha"; go cristal:ocultar+ 5; cuadra "$1-oculto"; go cristal:mostrar 4; go cristal:izq+ 5; cuadra "$1-izquierda"; }
+numero() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "Task(Record)?\{" | grep "$MAPS" | grep -oE "#[0-9]+" | head -1 | tr -d '#'; }
+pila() { adb shell am stack list 2>/dev/null | tr -d '\r' | grep -B6 "$MAPS" | grep -oE "(RootTask|Stack) id=[0-9]+" | tail -1 | grep -oE "[0-9]+"; }
+cerrar() { local n=$(pila); echo "cerrar $MAPS: pila $n, tarea $(numero)"; adb shell am stack remove "${n:-$(numero)}" 2>&1 | head -2; sleep "${1:-6}"; }   # como la X de la ventana
 go saltar 20; go idioma:es 5; go tema:oscuro 5
 go tema-premium:cristal 10; go inicio 8; go pista-demo:Noches_de_carretera 4
 foto c00-antes 1
@@ -59,6 +72,20 @@ go tema-premium:cristal 10; go inicio 5; paso t-cristal-otra-vez
 # se abre sola al volver a encender StradaOS
 adb shell am force-stop $P; sleep 2; adb shell am start -n $A >/dev/null; sleep 16; paso z1-al-abrir
 adb shell am force-stop $P; adb shell am force-stop $MAPS; adb shell am start -n $A >/dev/null; sleep 20; paso z2-al-abrir-sin-la-app
+# 16 dic. (r2, S23 Ultra y Huawei): después de cerrar Maps una vez, la ventana ya no seguía al panel
+go ventana:boton=0.5,0.9 3; go ventana:flota=-1 3
+lados g1-cerrada-y-reabierta
+cerrar; hook ventana:info 3; echo "tras la X | $(estado)" | tee -a "$OUT/cuadra.txt"
+for k in 1 2; do estado | grep -q "abierta=true" || { boton 8; hook ventana:info 3; }; done
+lados g2-cerrada-con-la-x
+# abierta por fuera de StradaOS (sin su número): avisa, y al cerrarla y volver a abrirla queda bien
+go ventana:olvida 3; go ventana:cambiar 5; go ventana:cambiar 8; foto g3-sin-numero 0; hook ventana:info 3; echo "sin número | $(estado)" | tee -a "$OUT/cuadra.txt"
+adb logcat -d -s StradaVentana:I | grep -q "aviso: hay que cerrarla" && echo "BIEN | avisa que hay que cerrarla" | tee -a "$OUT/cuadra.txt" || echo "FALLA | no avisó" | tee -a "$OUT/cuadra.txt"
+cerrar; hook ventana:info 3
+for k in 1 2; do estado | grep -q "abierta=true" || { boton 8; hook ventana:info 3; }; done
+lados g4-recuperada
+echo "cuadran: $(grep -c ^BIEN "$OUT/cuadra.txt") · fallan: $(grep -c ^FALLA "$OUT/cuadra.txt")" | tee -a "$OUT/resumen.txt"
+vivo g
 # como en Samsung: la ventana siempre encima
 if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   adb push encima.jar /data/local/tmp/encima.jar >/dev/null
@@ -69,6 +96,7 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); adb shell input tap 60 640; sleep 5; paso f2-aprende-con-un-toque
   go inicio 4
   hook ventana:info 3; boton 6; paso f3-vuelve-la-app
+  go ventana:flota=1 3   # en Android 14 no siempre lo aprende solo: sin esto no se probaba la forma de Samsung
   # 12 cambios seguidos con el botón, sin nada más de por medio
   corto() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | grep -E "$MAPS|stradaos" | head -1 | grep -q stradaos && echo nuestro || echo app; }
   hook ventana:info 3; B=$(estado | grep -oE "boton=[0-9]+,[0-9]+" | cut -d= -f2); A0=$(corto); ok=0
@@ -79,6 +107,10 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
   done
   echo "cambios seguidos bien: $ok de 12" | tee -a "$OUT/resumen.txt"
   hook ventana:info 3; [ "$(corto)" = app ] || boton 6
+  lados f-encima
+  # último recurso: sacarla por la esquina
+  go ventana:esquina 3; foto f-esquina 0; echo "esquina | $(hook ventana:info 3; estado) | app: $(marco)" | tee -a "$OUT/resumen.txt"
+  hook ventana:info 3; boton 7; cuadra f-vuelve-de-la-esquina
   adb shell screenrecord --time-limit 22 /data/local/tmp/f.mp4 & V=$!
   sleep 2; hook ventana:info 2; boton 4; hook ventana:info 2; boton 5; wait $V
   adb pull /data/local/tmp/f.mp4 "$OUT/f-cambios.mp4" >/dev/null 2>&1
