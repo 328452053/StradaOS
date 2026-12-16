@@ -6937,7 +6937,7 @@ public class Main extends Activity {
                 r = mgColX + (showPlayer ? (mgColW - MG_GAP) / 2.25f : mgColW);
                 b = mgMidY + mgMidH;
             }
-        } else if (Prem.cockpit()) { l = ckPX; t = ckPY; r = ckPX + ckPW; b = ckPY + ckPH; }
+        } else if (Prem.cockpit()) { l = ckPX; t = Math.max(ckPY, 62); r = ckPX + ckPW; b = ckPY + ckPH; }   // deja libre la barra de arriba para el botón
         return new android.graphics.RectF(l, t, r, b);
     }
 
@@ -7028,7 +7028,8 @@ public class Main extends Activity {
 
     // ── el botón redondo ──
 
-    private static final float WIN_B = 54;
+    /** El botón mide 54; con la ventana abierta, 44: así cabe en la barra de arriba, que es lo que queda libre en varios temas. */
+    private float winB() { return winWant && winReady() ? 44 : 54; }
 
     private void winBtnLook(boolean ready, boolean on) {
         if (!ready) {
@@ -7041,7 +7042,7 @@ public class Main extends Activity {
             if (winBtn != null && winBtn.getParent() instanceof ViewGroup) ((ViewGroup) winBtn.getParent()).removeView(winBtn);
             winBtn = winBtnMake();
             int at = root.indexOfChild(board);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (WIN_B * s), (int) (WIN_B * s));
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (winB() * s), (int) (winB() * s));
             lp.gravity = Gravity.TOP | Gravity.LEFT;
             root.addView(winBtn, Math.min(root.getChildCount(), at + 1), lp);
         }
@@ -7049,7 +7050,10 @@ public class Main extends Activity {
             winBtnApp = !on;
             ImageView iv = (ImageView) winBtn.getChildAt(0);
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) iv.getLayoutParams();
-            float z = on ? 26 : 34;
+            ViewGroup.LayoutParams bl = winBtn.getLayoutParams();
+            bl.width = bl.height = (int) (winB() * s);
+            winBtn.setLayoutParams(bl);
+            float z = on ? 23 : 34;
             lp.width = lp.height = (int) (z * s);
             iv.setLayoutParams(lp);
             if (on) { iv.setImageBitmap(asset("ic/map.png")); iv.setColorFilter(RED); }
@@ -7061,7 +7065,7 @@ public class Main extends Activity {
 
     private FrameLayout winBtnMake() {
         final FrameLayout f;
-        if (crStage != null) f = new Cristal.Glass(this, s, WIN_B / 2, LIGHT, Cristal.veil(LIGHT, MAP_LIGHT), crStage);
+        if (crStage != null) f = new Cristal.Glass(this, s, 27, LIGHT, Cristal.veil(LIGHT, MAP_LIGHT), crStage);
         else {
             f = new FrameLayout(this);
             GradientDrawable g = new GradientDrawable();
@@ -7130,13 +7134,13 @@ public class Main extends Activity {
         if (fx < 0 || fx > 1 || fy < 0 || fy > 1 || Float.isNaN(fx) || Float.isNaN(fy)) {
             // de fábrica: arriba a la derecha del mapa (en Cristal, debajo del clima)
             float x = mapX + mapW - 40, y = mapY + 44;
-            if (premium && Prem.cristal()) { x = crEdgeR - WIN_B / 2; y = (vertical ? 16 : CR_M) + 44 + 14 + WIN_B / 2; }
+            if (premium && Prem.cristal()) { x = crEdgeR - 27; y = (vertical ? 16 : CR_M) + 44 + 14 + 27; }
             else if (premium && Prem.cards() && cdRight) x -= cdInsetNow;
             fx = (board.getLeft() + x * s) / root.getWidth();
             fy = (board.getTop() + y * s) / root.getHeight();
         }
         float[] p = winSpot(fx, fy);
-        float tx = p[0] * root.getWidth() - WIN_B * s / 2, ty = p[1] * root.getHeight() - WIN_B * s / 2;
+        float tx = p[0] * root.getWidth() - winB() * s / 2, ty = p[1] * root.getHeight() - winB() * s / 2;
         winBtn.animate().cancel();
         winBtn.setScaleX(1); winBtn.setScaleY(1);
         if (anim && Math.hypot(tx - winBtn.getTranslationX(), ty - winBtn.getTranslationY()) > 2) {
@@ -7152,7 +7156,7 @@ public class Main extends Activity {
      * si está abierta, y mejor en un borde (de la pantalla o del mapa) que en el medio.
      */
     private float[] winSpot(float fx, float fy) {
-        float W = root.getWidth(), H = root.getHeight(), z = WIN_B * s, m = 8 * s, st = 8 * s;
+        float W = root.getWidth(), H = root.getHeight(), z = winB() * s, m = 8 * s, st = 4 * s;
         List<android.graphics.RectF> hard = new ArrayList<android.graphics.RectF>(), soft = new ArrayList<android.graphics.RectF>();
         int[] o = new int[2];
         root.getLocationInWindow(o);
@@ -7161,25 +7165,26 @@ public class Main extends Activity {
         if (phandle != null) winAdd(phandle, o, hard);
         boolean on = winReady() && winWant;
         android.graphics.Rect hole = on ? winHole() : null;
+        android.graphics.RectF no = null;
         if (hole != null) {
             int[] sc = new int[2];
             root.getLocationOnScreen(sc);
             float air = MapWin.AIR * getResources().getDisplayMetrics().density;
-            hard.add(new android.graphics.RectF(hole.left - sc[0] - air, hole.top - sc[1] - air, hole.right - sc[0] + air, hole.bottom - sc[1] + air));
+            no = new android.graphics.RectF(hole.left - sc[0] - air + 1, hole.top - sc[1] - air + 1, hole.right - sc[0] + air - 1, hole.bottom - sc[1] + air - 1);
         }
         android.graphics.RectF a = winArea();
         float al = board.getLeft() + a.left * s, at = board.getTop() + a.top * s, ar = board.getLeft() + a.right * s, ab = board.getTop() + a.bottom * s;
         float wx = fx * W - z / 2, wy = fy * H - z / 2, best = Float.MAX_VALUE, bx = Math.max(m, Math.min(W - z - m, wx)), by = Math.max(m, Math.min(H - z - m, wy));
         android.graphics.RectF c = new android.graphics.RectF();
-        for (int pass = 0; pass < 2 && best == Float.MAX_VALUE; pass++) {
-            float e = pass == 0 ? 4 * s : 0;                       // primero con un respiro alrededor; si no hay, justo
-            float m2 = pass == 0 ? m : 2 * s;
+        // tres vueltas: con un respiro alrededor; justo; y, si no hay nada libre, al menos fuera de la ventana
+        for (int pass = 0; pass < 3 && best == Float.MAX_VALUE; pass++) {
+            float e = pass == 0 ? 4 * s : 0, m2 = pass == 0 ? m : 2 * s;
             for (float y = m2; y <= H - z - m2 + 0.5f; y += st) for (float x = m2; x <= W - z - m2 + 0.5f; x += st) {
                 float cost = (float) Math.hypot(x - wx, y - wy);
                 if (cost >= best) continue;
                 c.set(x - e, y - e, x + z + e, y + z + e);
-                boolean bad = false;
-                for (android.graphics.RectF q : hard) if (android.graphics.RectF.intersects(q, c)) { bad = true; break; }
+                boolean bad = no != null && no.intersects(x, y, x + z, y + z);
+                if (!bad && pass < 2) for (android.graphics.RectF q : hard) if (android.graphics.RectF.intersects(q, c)) { bad = true; break; }
                 if (bad) continue;
                 float near = Math.min(Math.min(x, W - z - x), Math.min(y, H - z - y));
                 if (x >= al && y >= at && x + z <= ar && y + z <= ab) near = Math.min(near, Math.min(Math.min(x - al, ar - x - z), Math.min(y - at, ab - y - z)));
@@ -7203,7 +7208,7 @@ public class Main extends Activity {
     private void winScan(View v, int[] o, float area, List<android.graphics.RectF> hard, List<android.graphics.RectF> soft) {
         if (v == null || v.getVisibility() != View.VISIBLE || v.getAlpha() < 0.05f || v == winFrame || v == winBtn) return;
         boolean big = v.getWidth() * (float) v.getHeight() > area * 0.22f;
-        if (v == crPanel || (v != board && !big && (v.isClickable() || v.hasOnClickListeners()))) { winAdd(v, o, hard); return; }
+        if (v != board && !big && (v.isClickable() || v.hasOnClickListeners())) { winAdd(v, o, hard); return; }
         if (v instanceof TextView ? ((TextView) v).getText().length() > 0 : v instanceof ImageView && !big) winAdd(v, o, soft);
         if (v instanceof ViewGroup) for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) winScan(((ViewGroup) v).getChildAt(i), o, area, hard, soft);
     }
