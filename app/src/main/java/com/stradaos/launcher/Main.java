@@ -6868,13 +6868,13 @@ public class Main extends Activity {
         MapWin.cover(this);
         if (f && winLast != null) {
             winLearn();
-            if (how == 0 && winCorner) how = 2;
+            if (how == 0 && winCorner && MapWin.known(this, winLast)) how = 2;
             e = how == 2 ? MapWin.corner(this, winLast, winForm()) : MapWin.full(this, winLast, how == 1);
             MapWin.cover(this);
         }
         winHow = e == null ? how : 0;
         h.removeCallbacks(winCheckHidden);
-        h.postDelayed(winCheckHidden, winTries == 0 ? 450 : 700);
+        h.postDelayed(winCheckHidden, how == 2 ? 1000 : winTries == 0 ? 450 : 700);
         android.util.Log.i("StradaVentana", "escondida" + (!f ? "" : how == 2 ? " (por la esquina)" : " (a pantalla completa, detrás)") + (how == 1 ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
     }
 
@@ -6892,7 +6892,7 @@ public class Main extends Activity {
         if (winShown || winLast == null || isFinishing() || winOtherAt > winHiddenAt) return;   // volvió, o se abrió otra app
         if (winStarted && !winVisible()) {
             if (winTries > 0) android.util.Log.i("StradaVentana", "escondida al intento " + (winTries + 1));
-            if (winHow == 2 && SDK >= 35) winCorner = true;
+            if (SDK >= 35) winCorner = winHow == 2;
             winTries = 0;
             return;
         }

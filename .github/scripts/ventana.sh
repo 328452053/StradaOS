@@ -42,7 +42,10 @@ print('BIEN' if len(h)==4 and len(m)==4 and abs(int(h[0])-int(m[0]))<=20 and abs
 lados() { go cristal:der+ 5; cuadra "$1-derecha"; go cristal:ocultar+ 5; cuadra "$1-oculto"; go cristal:mostrar 4; go cristal:izq+ 5; cuadra "$1-izquierda"; }
 numero() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "Task(Record)?\{" | grep "$MAPS" | grep -oE "#[0-9]+" | head -1 | tr -d '#'; }
 pila() { adb shell am stack list 2>/dev/null | tr -d '\r' | grep -B6 "$MAPS" | grep -oE "(RootTask|Stack) id=[0-9]+" | tail -1 | grep -oE "[0-9]+"; }
-cerrar() { local n=$(pila); echo "cerrar $MAPS: pila $n, tarea $(numero)"; adb shell am stack remove "${n:-$(numero)}" 2>&1 | head -2; sleep "${1:-6}"; }   # como la X de la ventana
+cerrar() { local n=$(pila); echo "cerrar $MAPS: pila $n, tarea $(numero)"; adb shell am stack remove "${n:-$(numero)}" 2>&1 | head -2; sleep 3
+  local q=$(numero); if [ -n "$q" ]; then echo "no se cerró (tarea $q): por la fuerza"; adb shell am force-stop $MAPS; fi; sleep "${1:-4}"; }   # como la X de la ventana
+# deja a la vista la app (o nuestro mapa, con «false»), como la vería el usuario
+deja() { for k in 1 2 3; do hook ventana:info 3; estado | grep -q "quiere=$1 abierta=$1" && return; boton 8; done; echo "no quedó quiere=$1: $(estado)" | tee -a "$OUT/cuadra.txt"; }
 go saltar 20; go idioma:es 5; go tema:oscuro 5
 go tema-premium:cristal 10; go inicio 8; go pista-demo:Noches_de_carretera 4
 foto c00-antes 1
@@ -76,13 +79,13 @@ adb shell am force-stop $P; adb shell am force-stop $MAPS; adb shell am start -n
 go ventana:boton=0.5,0.9 3; go ventana:flota=-1 3
 lados g1-cerrada-y-reabierta
 cerrar; hook ventana:info 3; echo "tras la X | $(estado)" | tee -a "$OUT/cuadra.txt"
-for k in 1 2; do estado | grep -q "abierta=true" || { boton 8; hook ventana:info 3; }; done
+deja true
 lados g2-cerrada-con-la-x
 # abierta por fuera de StradaOS (sin su número): avisa, y al cerrarla y volver a abrirla queda bien
 go ventana:olvida 3; go ventana:cambiar 5; go ventana:cambiar 8; foto g3-sin-numero 0; hook ventana:info 3; echo "sin número | $(estado)" | tee -a "$OUT/cuadra.txt"
 adb logcat -d -s StradaVentana:I | grep -q "aviso: hay que cerrarla" && echo "BIEN | avisa que hay que cerrarla" | tee -a "$OUT/cuadra.txt" || echo "FALLA | no avisó" | tee -a "$OUT/cuadra.txt"
 cerrar; hook ventana:info 3
-for k in 1 2; do estado | grep -q "abierta=true" || { boton 8; hook ventana:info 3; }; done
+deja true
 lados g4-recuperada
 echo "cuadran: $(grep -c ^BIEN "$OUT/cuadra.txt") · fallan: $(grep -c ^FALLA "$OUT/cuadra.txt")" | tee -a "$OUT/resumen.txt"
 vivo g
@@ -106,11 +109,13 @@ if [ "$API" -ge 34 ] && [ -f encima.jar ]; then
     A0=$A1
   done
   echo "cambios seguidos bien: $ok de 12" | tee -a "$OUT/resumen.txt"
-  hook ventana:info 3; [ "$(corto)" = app ] || boton 6
-  lados f-encima
+  deja true; lados f-encima
   # último recurso: sacarla por la esquina
-  go ventana:esquina 3; foto f-esquina 0; echo "esquina | $(hook ventana:info 3; estado) | app: $(marco)" | tee -a "$OUT/resumen.txt"
-  hook ventana:info 3; boton 7; cuadra f-vuelve-de-la-esquina
+  go ventana:esquina 4; foto f-esquina 0; echo "esquina | app: $(marco) | $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -E "escondida|sigue" | tail -2 | sed 's/.*StradaVentana: //' | tr '\n' ';')" | tee -a "$OUT/resumen.txt"
+  deja true; cuadra f-vuelve-de-la-esquina
+  # con un diálogo abierto, la app no lo puede tapar
+  go ventana:elegir 5; foto f-dialogo 0; echo "$(adb shell dumpsys activity activities | tr -d '\r' | grep -E "^ +\* Task\{" | head -1 | grep -q stradaos && echo BIEN || echo FALLA) | diálogo a la vista" | tee -a "$OUT/cuadra.txt"; adb shell input keyevent 4; sleep 5; deja true
+  echo "cuadran (al final): $(grep -c ^BIEN "$OUT/cuadra.txt") · fallan: $(grep -c ^FALLA "$OUT/cuadra.txt")" | tee -a "$OUT/resumen.txt"
   adb shell screenrecord --time-limit 22 /data/local/tmp/f.mp4 & V=$!
   sleep 2; hook ventana:info 2; boton 4; hook ventana:info 2; boton 5; wait $V
   adb pull /data/local/tmp/f.mp4 "$OUT/f-cambios.mp4" >/dev/null 2>&1

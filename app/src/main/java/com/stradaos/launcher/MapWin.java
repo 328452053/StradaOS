@@ -109,6 +109,7 @@ final class MapWin {
     /** Con la marca de antes de abrir: si entre las dos hubo tareas nuevas, esas son las de la app (1). 0 si ya estaba abierta, -1 si no se supo. */
     static int learn(Activity a, String pkg, int before) {
         int after = mark(a);
+        android.util.Log.i("StradaVentana", "marcas " + before + " y " + after + (after <= 0 ? " " + lastError : ""));
         if (before <= 0 || after <= before || after > before + 4) return -1;
         if (after == before + 1) return 0;
         StringBuilder s = new StringBuilder().append(before + 1).append('-').append(after - 1);
