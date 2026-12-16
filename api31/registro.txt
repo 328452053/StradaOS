@@ -1,0 +1,47 @@
+--------- beginning of main
+12-16 00:15:04.009 I/StradaCristal( 2136): vidrio en vivo
+12-16 00:15:04.009 I/StradaCristal( 2136): Posición: 4.65330, -74.08360
+12-16 00:15:04.009 I/StradaCristal( 2136): Zoom: 17
+12-16 00:15:04.009 I/StradaCristal( 2136): Mapa sin conexión: ninguno
+12-16 00:15:04.009 I/StradaCristal( 2136): Proveedor: OSM Alemania
+12-16 00:15:04.009 I/StradaCristal( 2136): Tráfico en vivo: inactivo
+12-16 00:15:04.009 I/StradaCristal( 2136): Nombre de la calle: Photon · 1492 ms · sin vía con nombre a menos de 30 m · consultas: 1 · se ve: nada
+12-16 00:15:04.009 I/StradaCristal( 2136): Calles que cruzan: internet · 0 tramos · 0 cruces · 1 ms
+12-16 00:15:04.009 I/StradaCristal( 2136): Vista: 2D · teselas en el último cuadro: 42
+12-16 00:15:04.009 I/StradaCristal( 2136): Cuadros por segundo en movimiento (2D): 28
+12-16 00:15:04.009 I/StradaCristal( 2136): Teselas descargadas: 48 · en caché: 48
+12-16 00:15:04.009 I/StradaCristal( 2136): Errores seguidos: 0
+12-16 00:15:04.009 I/StradaCristal( 2136): Último error: —
+12-16 00:15:04.009 I/StradaCristal( 2136): 
+12-16 00:15:04.009 I/StradaCristal( 2136): Fuentes probadas:
+12-16 00:15:04.009 I/StradaCristal( 2136): • OSM Alemania: OK
+12-16 00:15:04.009 I/StradaCristal( 2136): • OSM Francia: sin probar
+12-16 00:15:04.009 I/StradaCristal( 2136): • OSM Humanitario: sin probar
+12-16 00:15:04.009 I/StradaCristal( 2136): • OpenTopoMap: sin probar
+12-16 00:15:04.009 I/StradaCristal( 2136): • Esri gris oscuro: sin probar
+12-16 00:15:04.009 I/StradaCristal( 2136): • OpenStreetMap: sin probar
+12-16 00:15:04.009 I/StradaCristal( 2136): TLS listo (TLSv1.2), 118 raíces
+12-16 00:15:04.009 I/StradaCristal( 2136): Android 12 (API 31)
+12-16 00:20:46.452 I/StradaCristal( 2136): vidrio en vivo
+12-16 00:20:46.452 I/StradaCristal( 2136): Posición: 4.65330, -74.08360
+12-16 00:20:46.452 I/StradaCristal( 2136): Zoom: 17
+12-16 00:20:46.452 I/StradaCristal( 2136): Mapa sin conexión: ninguno
+12-16 00:20:46.452 I/StradaCristal( 2136): Proveedor: OSM Alemania
+12-16 00:20:46.452 I/StradaCristal( 2136): Tráfico en vivo: inactivo
+12-16 00:20:46.452 I/StradaCristal( 2136): Nombre de la calle: Photon · 1492 ms · sin vía con nombre a menos de 30 m · consultas: 1 · se ve: nada
+12-16 00:20:46.452 I/StradaCristal( 2136): Calles que cruzan: internet · 0 tramos · 0 cruces · 1 ms
+12-16 00:20:46.452 I/StradaCristal( 2136): Vista: 2D · teselas en el último cuadro: 42
+12-16 00:20:46.452 I/StradaCristal( 2136): Cuadros por segundo en movimiento (2D): 27
+12-16 00:20:46.452 I/StradaCristal( 2136): Teselas descargadas: 76 · en caché: 76
+12-16 00:20:46.452 I/StradaCristal( 2136): Errores seguidos: 0
+12-16 00:20:46.452 I/StradaCristal( 2136): Último error: —
+12-16 00:20:46.452 I/StradaCristal( 2136): 
+12-16 00:20:46.452 I/StradaCristal( 2136): Fuentes probadas:
+12-16 00:20:46.452 I/StradaCristal( 2136): • OSM Alemania: OK
+12-16 00:20:46.452 I/StradaCristal( 2136): • OSM Francia: sin probar
+12-16 00:20:46.452 I/StradaCristal( 2136): • OSM Humanitario: sin probar
+12-16 00:20:46.452 I/StradaCristal( 2136): • OpenTopoMap: sin probar
+12-16 00:20:46.452 I/StradaCristal( 2136): • Esri gris oscuro: sin probar
+12-16 00:20:46.452 I/StradaCristal( 2136): • OpenStreetMap: sin probar
+12-16 00:20:46.452 I/StradaCristal( 2136): TLS listo (TLSv1.2), 118 raíces
+12-16 00:20:46.452 I/StradaCristal( 2136): Android 12 (API 31)

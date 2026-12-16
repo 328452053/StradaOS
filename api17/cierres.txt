@@ -1,0 +1,61 @@
+D/AndroidRuntime( 3798): 
+D/AndroidRuntime( 3798): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3798): CheckJNI is ON
+D/AndroidRuntime( 3798): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3798): Shutting down VM
+D/AndroidRuntime( 3813): 
+D/AndroidRuntime( 3813): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3813): CheckJNI is ON
+D/AndroidRuntime( 3813): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3813): Shutting down VM
+D/AndroidRuntime( 3837): 
+D/AndroidRuntime( 3837): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3837): CheckJNI is ON
+D/AndroidRuntime( 3837): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3837): Shutting down VM
+D/AndroidRuntime( 3850): 
+D/AndroidRuntime( 3850): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3850): CheckJNI is ON
+D/AndroidRuntime( 3850): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3850): Shutting down VM
+D/AndroidRuntime( 3870): 
+D/AndroidRuntime( 3870): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3870): CheckJNI is ON
+D/AndroidRuntime( 3870): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3870): Shutting down VM
+D/AndroidRuntime( 3885): 
+D/AndroidRuntime( 3885): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3885): CheckJNI is ON
+D/AndroidRuntime( 3885): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3885): Shutting down VM
+D/AndroidRuntime( 3905): 
+D/AndroidRuntime( 3905): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3905): CheckJNI is ON
+D/AndroidRuntime( 3905): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3905): Shutting down VM
+D/AndroidRuntime( 3921): 
+D/AndroidRuntime( 3921): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3921): CheckJNI is ON
+D/AndroidRuntime( 3921): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3921): Shutting down VM
+D/AndroidRuntime( 3936): 
+D/AndroidRuntime( 3936): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3936): CheckJNI is ON
+D/AndroidRuntime( 3936): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3936): Shutting down VM
+D/AndroidRuntime( 3951): 
+D/AndroidRuntime( 3951): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3951): CheckJNI is ON
+D/AndroidRuntime( 3951): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3951): Shutting down VM
+D/AndroidRuntime( 3975): 
+D/AndroidRuntime( 3975): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3975): CheckJNI is ON
+D/AndroidRuntime( 3975): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3975): Shutting down VM
+D/AndroidRuntime( 3992): 
+D/AndroidRuntime( 3992): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+D/AndroidRuntime( 3992): CheckJNI is ON
+D/AndroidRuntime( 3992): Calling main entry com.android.commands.am.Am
+D/AndroidRuntime( 3992): Shutting down VM
+files/crash.txt: No such file or directory

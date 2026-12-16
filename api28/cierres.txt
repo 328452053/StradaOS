@@ -1,0 +1,17 @@
+D/AndroidRuntime( 1707): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+I/AndroidRuntime( 2003): VM exiting with result code 0, cleanup skipped.
+D/AndroidRuntime( 2559): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+D/AndroidRuntime( 2559): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 2559): Shutting down VM
+D/AndroidRuntime( 2947): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+D/AndroidRuntime( 2947): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 2947): Shutting down VM
+D/AndroidRuntime( 4376): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 4376): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 4376): Shutting down VM
+D/AndroidRuntime( 4386): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 4386): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 4386): Shutting down VM
+D/AndroidRuntime( 4396): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 4396): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 4396): Shutting down VM
