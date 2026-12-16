@@ -7133,13 +7133,19 @@ public class Main extends Activity {
     private void winBtnPlace(boolean anim) {
         if (winBtn == null || root.getWidth() <= 0) return;
         String v = prefs.getString(winBtnKey(winWant), null);
-        if (v == null) v = prefs.getString(winBtnKey(false), null);
+        boolean crOpen = v == null && premium && Prem.cristal() && winWant && winReady();
+        if (v == null && !crOpen) v = prefs.getString(winBtnKey(false), null);
         float fx = -1, fy = -1;
         try { String[] p = v.split(","); fx = Float.parseFloat(p[0]); fy = Float.parseFloat(p[1]); } catch (Throwable ignored) { }
         if (fx < 0 || fx > 1 || fy < 0 || fy > 1 || Float.isNaN(fx) || Float.isNaN(fy)) {
             // de fábrica: arriba a la derecha del mapa (en Cristal, debajo del clima)
             float x = mapX + mapW - 40, y = mapY + 44;
-            if (premium && Prem.cristal()) { x = crEdgeR - 27; y = (vertical ? 16 : CR_M) + 44 + 14 + 27; }
+            if (crOpen) {
+                // con la ventana abierta: al pie de las pestañas del panel (al lado de ellas en vertical) o encima de la pestañita
+                float[] q = crPlaces(crRight(), crHid);
+                if (vertical) { x = crHid ? crEdgeL + 30 : q[0] + 380; y = crHid ? q[4] + crHH / 2 : q[1] + 41; }
+                else { x = crHid ? q[3] + crHW / 2 : q[0] + 33; y = crHid ? q[4] - 34 : q[1] + crPH - 44; }
+            } else if (premium && Prem.cristal()) { x = crEdgeR - 27; y = (vertical ? 16 : CR_M) + 44 + 14 + 27; }
             else if (premium && Prem.cards() && cdRight) x -= cdInsetNow;
             fx = (board.getLeft() + x * s) / root.getWidth();
             fy = (board.getTop() + y * s) / root.getHeight();
