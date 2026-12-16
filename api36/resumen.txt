@@ -1,0 +1,29 @@
+abierta | frame=[515,40][1270,680] 
+   #8 A=10161:com.google.android.apps.maps visible=true mode=freeform 
+   #6 A=10216:com.stradaos.launcher.debug visible=true mode=fullscreen 
+   #8 A=10161:com.google.android.apps.maps visible=true mode=freeform 
+   #6 A=10216:com.stradaos.launcher.debug visible=true mode=fullscreen 
+forma 1 vez 1 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 1 vez 2 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 1 vez 3 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 1 vez 4 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 2 vez 1 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 2 vez 2 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 2 vez 3 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 2 vez 4 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 3 vez 1 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 3 vez 2 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 3 vez 3 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 3 vez 4 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 4 vez 1 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 4 vez 2 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 4 vez 3 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 4 vez 4 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 5 vez 1 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 5 vez 2 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 5 vez 3 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: maps visible=true mode=freeform strada visible=true mode=fullscreen 
+forma 5 vez 4 | escondida: strada visible=true mode=fullscreen maps visible=false mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 6 vez 1 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 6 vez 2 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 6 vez 3 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
+forma 6 vez 4 | escondida: maps visible=true mode=freeform strada visible=true mode=fullscreen  | vuelve: strada visible=true mode=fullscreen maps visible=false mode=fullscreen 
