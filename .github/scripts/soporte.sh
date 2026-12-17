@@ -33,8 +33,9 @@ logn() { adb logcat -d -v time 2>/dev/null | tr -d '\r'; }
 cuenta() { logn | grep "$1" | grep -c -- "$2"; }
 # espera hasta $3 s a que la cuenta de «$2» en la etiqueta $1 pase de $4; anota cuánto tardó
 espera() { local t=0; while [ $t -lt $3 ]; do [ "$(cuenta "$1" "$2")" -gt "$4" ] && { echo $t; return 0; }; sleep 2; t=$((t+2)); done; echo no; return 1; }
-apagar() { if [ "$API" -ge 20 ]; then adb shell input keyevent 223; else adb shell input keyevent 26; fi; sleep 3; }
-prender() { if [ "$API" -ge 20 ]; then adb shell input keyevent 224; else adb shell input keyevent 26; fi; sleep 1; adb shell input keyevent 82; }
+# en Android 4.2 el emulador entero se congela con la pantalla apagada: se mandan solo los avisos que recibe la app
+apagar() { [ "$API" -lt 19 ] && { adb shell am broadcast -a android.intent.action.SCREEN_OFF >/dev/null; sleep 3; return; }; if [ "$API" -ge 20 ]; then adb shell input keyevent 223; else adb shell input keyevent 26; fi; sleep 3; }
+prender() { [ "$API" -lt 19 ] && { adb shell am broadcast -a android.intent.action.SCREEN_ON | tail -1 | grep -qi 'completed' || say "  aviso SCREEN_ON no permitido"; sleep 1; return; }; if [ "$API" -ge 20 ]; then adb shell input keyevent 224; else adb shell input keyevent 26; fi; sleep 1; adb shell input keyevent 82; }
 
 if [ "$PART" = 1 ]; then
 # ════ 1. caja de apps: antes y después, con muchas apps ════

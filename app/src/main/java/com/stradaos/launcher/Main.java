@@ -13946,7 +13946,12 @@ public class Main extends Activity {
         toast("Exportando… puede tardar un minuto");
         new Thread(new Runnable() { public void run() {
             final BtExport.Result fr = BtExport.writeUri(Main.this, apps, uri);
-            String name = uri.getLastPathSegment();
+            String name = null;        // 2.54: el nombre del archivo, no su número interno («Se guardó en: 1»)
+            try {
+                android.database.Cursor q = getContentResolver().query(uri, new String[]{"_display_name"}, null, null, null);
+                if (q != null) { if (q.moveToFirst()) name = q.getString(0); q.close(); }
+            } catch (Throwable ignored) { }
+            if (name == null) name = uri.getLastPathSegment();
             final String where = name != null ? name : uri.toString();
             h.post(new Runnable() { public void run() { btExportDone(fr, where, fr.error == null ? fr.written : -1); } });
         }}).start();
