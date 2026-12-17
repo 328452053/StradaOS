@@ -5,11 +5,14 @@ API=$1; APK=$2; OLD=$3; APPS=$4; OUT=${5:?falta la carpeta}; mkdir -p "$OUT"; R=
 PKG=com.stradaos.launcher.debug; ACT=$PKG/com.stradaos.launcher.Main; HERE=$(dirname "$0")
 say() { echo "$*" | tee -a $R; }
 PART=$6
+adb() { timeout 90 "$(which adb)" "$@"; }     # nada se queda esperando para siempre
 adb wait-for-device
 for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ] && break; sleep 3; done
 sleep 15; adb shell input keyevent 82 || true
 if [ "$API" -ge 18 ]; then adb shell wm size 1024x600; adb shell wm density 160
 else adb shell am display-size 1024x600; adb shell am display-density 160; fi
+# con la pantalla apagada el emulador viejo duerme el procesador y adb se queda colgado: se le pide que siga despierto
+[ "$API" -lt 28 ] && { adb root >/dev/null 2>&1; sleep 4; adb wait-for-device; adb shell 'echo strada > /sys/power/wake_lock' 2>&1 | head -1; }
 adb shell svc power stayon true     # si la pantalla se apaga sola, las teclas de apagar y prender quedan al revés
 sleep 5
 G=""; [ "$API" -ge 23 ] && G="-g"
