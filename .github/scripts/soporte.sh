@@ -86,10 +86,11 @@ kill $SIM; sleep 60; c=$(cuenta StradaOBD conectado:); say "  sin escáner 60 s:
 sim; apagar; prender; t=$(espera StradaOBD conectado: 30 $c); [ "$t" != no ] && say "BIEN vuelve el escáner y se enciende la pantalla: $t s" || say "FALLA vuelve el escáner"
 go inicio 3; n1=$(wc -l < /tmp/elm-log.jsonl); sleep 5; n2=$(wc -l < /tmp/elm-log.jsonl); say "  consultas en 5 s: $((n2-n1))"
 [ $((n2-n1)) -gt 5 ] && say "BIEN sigue leyendo" || say "FALLA no está leyendo"
-go pref:obd_autostart=false 4; go obd-matar 4; c=$(cuenta StradaOBD conectado:); apagar; prender; sleep 70
-[ "$(cuenta StradaOBD conectado:)" = "$c" ] && say "BIEN con el arranque apagado no se enciende" || say "FALLA se encendió con el arranque apagado"
-go pref:obd_autostart=true 3; go obd-off 3; c=$(cuenta StradaOBD conectado:); apagar; prender; sleep 10
-[ "$(cuenta StradaOBD conectado:)" = "$c" ] && say "BIEN apagado a mano no se enciende" || say "FALLA se encendió apagado a mano"
+go pref:obd_autostart=false 4; go obd-matar 4; adb logcat -c; m1=$(wc -l < /tmp/elm-log.jsonl); apagar; prender; sleep 70
+m2=$(wc -l < /tmp/elm-log.jsonl); say "  consultas al escáner con el arranque apagado: $((m2-m1))"; logn | grep StradaOBD | tee -a $R
+[ "$(cuenta StradaOBD conectado:)" = 0 ] && [ $m1 = $m2 ] && say "BIEN con el arranque apagado no se enciende" || say "FALLA se encendió con el arranque apagado"
+go pref:obd_autostart=true 3; go obd-off 3; adb logcat -c; apagar; prender; sleep 10
+[ "$(cuenta StradaOBD conectado:)" = 0 ] && say "BIEN apagado a mano no se enciende" || say "FALLA se encendió apagado a mano"
 kill $SIM 2>/dev/null
 
 # ════ 4. Bluetooth NWD, avisos de Z-Link y exportador ════
