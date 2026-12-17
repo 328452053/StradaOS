@@ -1,6 +1,6 @@
 # Estado del proyecto StradaOS
 
-Última actualización: 2026-12-16 (2.53.0 publicada) · Versión publicada: **2.53.0** (versionCode 91) en GitHub (Release v2.53.0) + .aab 91 ENTREGADO a Andrés el 16 dic. (FALTA que confirme la subida a la prueba cerrada de Play) · StradaOS Link 1.1.0 (GitHub) / **1.2.0 (código 8) en la prueba cerrada de Play**
+Última actualización: 2026-12-16 (2.53.0 publicada) · Versión publicada: **2.53.0** (versionCode 91) en GitHub (Release v2.53.0) + .aab 91 SUBIDO por Andrés a la prueba cerrada de Play el 16 dic. · StradaOS Link 1.1.0 (GitHub) / **1.2.0 (código 8) en la prueba cerrada de Play**
 
 ## Publicado
 - Release v2.8.0 en GitHub, firmado con la llave de publicación (secretos de GitHub). La firma coincide con las versiones instaladas a mano, así que se instala encima sin perder la configuración.
@@ -9,7 +9,7 @@
 - Donaciones: Ko-fi activo (`ko-fi.com/stradaos`) en el README, `.github/FUNDING.yml` y el botón «Donar» de la app.
 
 ## Pendientes, en orden
-- **2.53.0 PUBLICADA (16 dic. 2026, merge f67f687 de `wip-cristal` + update.json a90fac7, versionCode 91; firma 1B:8B:AE:C0…5D:99 verificada en el APK del Release; código de la app idéntico a la r3 b027ba7, regresión 49840566460 verde).** Andrés la probó en el S23 Ultra, la Huawei y el Picanto. Producto `tema_cristal` activo en Play Console (opción `compra`, retrocompatible, 174 países). `StradaOS-Play-2.53.0.aab` (play.yml 49880335610 sobre a90fac7) ENTREGADO el 16 dic.; FALTA que confirme la subida. Página: Cristal en la demostración de temas (6 idiomas; capturas con `capturas.yml` modo `cristal-253`).
+- **2.53.0 PUBLICADA (16 dic. 2026, merge f67f687 de `wip-cristal` + update.json a90fac7, versionCode 91; firma 1B:8B:AE:C0…5D:99 verificada en el APK del Release; código de la app idéntico a la r3 b027ba7, regresión 49840566460 verde).** Andrés la probó en el S23 Ultra, la Huawei y el Picanto. Producto `tema_cristal` activo en Play Console (opción `compra`, retrocompatible, 174 países). `StradaOS-Play-2.53.0.aab` (play.yml 49880335610 sobre a90fac7) ENTREGADO y SUBIDO a Play por Andrés el 16 dic. (confirmado por él). Página: Cristal en la demostración de temas (6 idiomas; capturas con `capturas.yml` modo `cristal-253`).
   - **Promo 2.53 ENTREGADA:** `docs/promo/2.53/` — fb-es-1…5 (1440×1800), es-1…5 y en-1…5 (2000×1125; las en sirven para Reddit y X), textos en `textos-2.53.md`, fuente en `fuente/` (usa `cap/` de la 2.44 para Link y las capturas de la rama `capturas-cristal-253`). La app de navegación de las imágenes es inventada, como en la 2.44.
   - **Falta:** borrar la rama `wip-cristal`; mejora anotada: el renglón «sin permiso para leer el archivo» debe pedir el permiso ahí mismo; siguiente bloque: #102 (GPX/KML).
 - **(Historia de la 2.53, ya publicada)** tema de pago «Cristal», con Waze/Maps en el lugar del mapa y botón redondo movible SOLO en ese tema.** CONSTRUIDO completo; **r3 PROBADA Y BIEN en el S23 Ultra y en la Huawei (Andrés, 16 dic., mediodía)**; falta que diga si se publica ya o después de probarla en el Picanto.
