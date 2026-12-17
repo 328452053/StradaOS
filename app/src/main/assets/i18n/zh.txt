@@ -2432,3 +2432,8 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	重置位置
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	应用以全屏方式打开了。请在最近任务中关闭它，然后从 StradaOS 重试
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	要移动和隐藏它，请在最近任务中关闭地图应用，然后从 StradaOS 重新打开
+Columnas	列数
+Tamaño del cajón de apps	应用抽屉大小
+Textos de sus notificaciones: {}	这些应用的通知文字：{}
+Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink 消息：{}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}

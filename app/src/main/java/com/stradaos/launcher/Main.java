@@ -221,9 +221,7 @@ public class Main extends Activity {
         applyTheme();
         applyAccent();
         // escáner OBD-II: si está encendido y elegido, el monitor arranca con StradaOS (alertas aunque no se mire)
-        if (obdOn() && prefs.contains("obd_addr") && prefs.getBoolean("obd_autostart", true) && !Obd.running()) {
-            try { ObdService.start(this); } catch (Throwable ignored) { }
-        }
+        obdEnsure("al abrir StradaOS", false);
 
         root = new FrameLayout(this) {
             @Override
@@ -251,7 +249,9 @@ public class Main extends Activity {
         } catch (Throwable ignored) { }
         if (prefs.contains("sun_lat")) { sunLat = prefs.getFloat("sun_lat", 0); sunLon = prefs.getFloat("sun_lon", 0); }
         if (!Double.isNaN(wLat)) sunSpot(wLat, wLon);
+        appsLocale = getResources().getConfiguration().locale;
         loadApps();
+        h.postDelayed(new Runnable() { public void run() { try { warmIcons(); } catch (Throwable ignored) { } } }, 12000);
         startOdo();
         if ("internal".equals(prefs.getString("nav_app", null)) && Nav.restore(this)) LiveMapView.headingUp = true;
         // mapa sin conexión: aviso al terminar la descarga y, si quedó a medias (se apagó el carro), continuarla
@@ -337,6 +337,11 @@ public class Main extends Activity {
             bf.addAction("android.bluetooth.a2dp-sink.profile.action.CONNECTION_STATE_CHANGED");
             registerReceiver(btConnReceiver, bf);
         } catch (Throwable ignored) { }
+        try {
+            IntentFilter of = new IntentFilter("android.bluetooth.adapter.action.STATE_CHANGED");
+            of.addAction("android.bluetooth.device.action.ACL_CONNECTED");
+            registerReceiver(obdBtReceiver, of);
+        } catch (Throwable ignored) { }
     }
 
     // ───────────────────────── audio Bluetooth ─────────────────────────
@@ -395,6 +400,7 @@ public class Main extends Activity {
                 try { st = i.getIntExtra("android.bluetooth.profile.extra.STATE", -1); } catch (Throwable ignored) { }
                 if (st != 2) return; // 2 = conectado
             }
+            if (isScanner(i)) return;      // 2.54: es el escáner OBD, no el celular (abría la app de música Bluetooth)
             BtBridge.log("celular conectado por Bluetooth");
             if (clwBt) { if (bt != null && btAutoOn()) bt.connect(); return; }
             if (!prefs.getBoolean("bt_open_connect", false)) return;
@@ -508,6 +514,7 @@ public class Main extends Activity {
         try { unregisterReceiver(usbOffReceiver); } catch (Throwable ignored) { }
         try { bt.disconnect(); } catch (Throwable ignored) { }
         try { unregisterReceiver(btConnReceiver); } catch (Throwable ignored) { }
+        try { unregisterReceiver(obdBtReceiver); } catch (Throwable ignored) { }
         h.removeCallbacks(btTicker);
         h.removeCallbacks(aaWait);
         try { if (mediaWatcher != null) mediaWatcher.stop(); } catch (Throwable ignored) { }
@@ -534,6 +541,7 @@ public class Main extends Activity {
         }
         if (videoCard != null) videoCard.onResume();
         Obd.addListener(obdWatch);
+        obdEnsure("de vuelta en StradaOS", true);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
         immersive();
@@ -753,10 +761,24 @@ public class Main extends Activity {
         if (hasFocus) immersive();
     }
 
+    private java.util.Locale appsLocale;
+
+    @Override public void onTrimMemory(int level) {
+        super.onTrimMemory(level);
+        // poca memoria con StradaOS a la vista (10, 15) o detrás y de los primeros en la lista para cerrar (80)
+        if (appCache != null && (level == 10 || level == 15 || level >= 80)) appCache.trim();
+    }
+
     /** Tema «Sistema»: la pantalla pasó a modo oscuro o claro (p. ej. al encender las luces): se cambia al instante. */
     @Override
     public void onConfigurationChanged(android.content.res.Configuration c) {
         super.onConfigurationChanged(c);
+        // el sistema cambió de idioma: los nombres de las apps también
+        if (appCache != null && c.locale != null && !c.locale.equals(appsLocale)) {
+            appsLocale = c.locale;
+            appCache.forget(null);
+            try { loadApps(); } catch (Throwable ignored) { }
+        }
         try {
             if (prefs == null || root == null || !themeUses("system")) return;
             int was = themeKey();
@@ -779,6 +801,16 @@ public class Main extends Activity {
         if (i != null && i.getBooleanExtra("vehiculo", false)) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
         if (i != null && i.getBooleanExtra("celular", false)) h.post(new Runnable() { public void run() { openPhonePanel(); } });
         testHook(i);
+    }
+
+    private void lateDialogTest() {
+        // 2.54: una ventana que se pide con StradaOS ya cerrada (como la lista de fotos de la K2001): no debe cerrar la app
+        new Handler().postDelayed(new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle("tarde").setMessage("tarde").show();
+            new ProgressDialogLite("tarde").dismiss();
+            Guard.note("ventana tarde: bien");
+        } }, 2500);
+        finish();
     }
 
     /**
@@ -819,6 +851,7 @@ public class Main extends Activity {
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
                 else if ("cajon".equals(v)) openDrawer();
+                else if ("cajon-tamano".equals(v)) { openDrawer(); drawerSize(); }
                 // 2.41 (PR #82): editor de íconos de la primera app del cajón, e íconos propios de prueba a todas
                 else if ("icono-editor".equals(v)) { List<ResolveInfo> l = iconTestApps(); if (!l.isEmpty()) editIcon(l.get(0)); }
                 else if (v.startsWith("icono-demo:")) iconDemo(v.endsWith("1"));
@@ -826,6 +859,10 @@ public class Main extends Activity {
                 else if ("al-encender".equals(v)) runBootApp(300);
                 else if ("obd-demo".equals(v)) obdDialogs().choose("demo", I18n.t("Auto simulado"));
                 else if ("obd-off".equals(v)) obdDialogs().turnOff();
+                else if ("obd-matar".equals(v)) ObdService.stop(Main.this);          // como la radio que cierra servicios
+                else if ("obd-colgar".equals(v)) { Obd.testHang = true; obdDialogs().reconnect(); }
+                else if ("obd-viejo".equals(v)) { Obd.testBeat(60000); obdEnsure("prueba", false); }
+                else if ("obd-ventana-tarde".equals(v)) lateDialogTest();
                 else if ("actualizacion-demo".equals(v)) {
                     // 2.35 r7: la ventana de «Nueva versión» con notas en español e inglés (sale la del idioma elegido)
                     Updates.Release r = new Updates.Release();
@@ -1557,6 +1594,7 @@ public class Main extends Activity {
     /** Al conectar algo por USB: si aún no se eligió cómo conectar el celular y hay varias opciones, se pregunta. */
     private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
+            if (obdAddr().startsWith("usb:")) obdEnsure("se conectó un cable USB", true);
             if (prefs.getString("conn_app", null) == null && prefs.getString("aa", null) == null && connCandidates().size() > 1 && hasWindowFocus())
                 chooseConnection(null);
             else guardUsb();
@@ -1637,11 +1675,15 @@ public class Main extends Activity {
     };
 
     private final BroadcastReceiver timeReceiver = new BroadcastReceiver() {
-        public void onReceive(Context c, Intent i) { updateClock(); }
+        public void onReceive(Context c, Intent i) {
+            updateClock();
+            obdEnsure("revisión de cada minuto", false);
+        }
     };
 
     private final BroadcastReceiver pkgReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
+            appCache().forget(i.getData() != null ? i.getData().getSchemeSpecificPart() : null);
             loadApps();
             refreshStates();
         }
@@ -4485,19 +4527,40 @@ public class Main extends Activity {
     }
 
     /** Ícono propio de la app para el tema que se ve (cajón → dejar presionada → «Editar ícono»); null = no tiene. */
-    private Drawable customIcon(String key) {
+    private Drawable customIcon(String key) { return customIcon(key, LIGHT); }
+
+    private Drawable customIcon(String key, boolean light) {
         try {
-            Bitmap b = AppIcons.get(this, key, LIGHT);
+            Bitmap b = AppIcons.get(this, key, light);
             return b != null ? new android.graphics.drawable.BitmapDrawable(getResources(), b) : null;
         } catch (Throwable e) { return null; }
     }
 
     /** Ícono de una app de la lista: el propio si tiene, si no el del pack si lo trae, si no el de siempre. */
-    private Drawable iconOf(ResolveInfo r) {
-        Drawable own = customIcon(AppIcons.key(r.activityInfo.packageName, r.activityInfo.name));
+    private Drawable iconOf(ResolveInfo r) { return iconOf(r, LIGHT); }
+
+    private Drawable iconOf(ResolveInfo r, boolean light) {
+        Drawable own = customIcon(AppIcons.key(r.activityInfo.packageName, r.activityInfo.name), light);
         if (own != null) return own;
         return stockIcon(r);
     }
+
+    /** 2.54: nombres e íconos de las apps en memoria (ver {@link AppCache}). */
+    private AppCache appCache;
+
+    private AppCache appCache() {
+        if (appCache == null) appCache = new AppCache(getResources(), new AppCache.Maker() {
+            public Drawable make(ResolveInfo r, boolean light) { return iconOf(r, light); }
+        });
+        return appCache;
+    }
+
+    private String nameOf(ResolveInfo r) { return appCache().label(getPackageManager(), r); }
+
+    /** Pone el ícono de una app sin hacer esperar a la pantalla. */
+    private void showIcon(ImageView iv, ResolveInfo r, int px) { appCache().show(iv, r, px, LIGHT, iconTag()); }
+
+    private String iconTag() { return prefs.getString("icon_pack", "") + "#" + AppIcons.version; }
 
     /** Ícono sin el propio: el del pack o el de siempre. */
     private Drawable stockIcon(ResolveInfo r) {
@@ -12063,7 +12126,6 @@ public class Main extends Activity {
             for (ResolveInfo r : apps) if (!list.contains(r)) list.add(r);
         }
         final int nx = extra == null ? 0 : extra.size();
-        final HashMap<Integer, Drawable> icons = new HashMap<Integer, Drawable>();
         BaseAdapter ad = new BaseAdapter() {
             public int getCount() { return nx + list.size(); }
             public Object getItem(int pos) { return pos; }
@@ -12080,13 +12142,11 @@ public class Main extends Activity {
                     t = tv(e[1], 17, LIGHT ? 0xFF1A1A1A : Color.WHITE, true);
                 } else {
                     ResolveInfo r = list.get(pos - nx);
-                    Drawable d = icons.get(pos);
-                    if (d == null) { try { d = iconOf(r); } catch (Throwable e) { d = null; } if (d != null) icons.put(pos, d); }
                     ImageView iv = new ImageView(Main.this);
-                    iv.setImageDrawable(d);
+                    showIcon(iv, r, (int) (36 * s));
                     iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                     row.addView(iv, new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s)));
-                    t = tv(String.valueOf(r.loadLabel(pm)), 17, LIGHT ? 0xFF1A1A1A : Color.WHITE, false);
+                    t = tv(nameOf(r), 17, LIGHT ? 0xFF1A1A1A : Color.WHITE, false);
                 }
                 t.setPadding((int) (16 * s), 0, 0, 0);
                 row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -13763,6 +13823,7 @@ public class Main extends Activity {
                 + "\nAndroid Auto conectado (para StradaOS): " + (aaRunning() ? "sí" : "no")
                 + "\nApps de Android Auto / CarPlay con notificación: " + Projection.describe(Projection.any)
                 + " · multimedia: " + Projection.describe(Projection.media)
+                + "\n" + Projection.report()
                 + "\n▶ sin nada sonando abre tu app de música: " + (projectionActive() ? "no (Android Auto / CarPlay conectado)" : "sí")
                 + "\n\nMúsica de cualquier app (Android 5+): " + (SDK < 21 ? "no aplica en este Android"
                     : "acceso a notificaciones " + (Modern.notificationAccess(this) ? "SÍ" : "NO") + " · lector conectado " + (MediaListener.connected ? "sí" : "no")
@@ -13775,6 +13836,7 @@ public class Main extends Activity {
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
                     : NowPlaying.avrcpCount + " avisos, el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.avrcpAt) / 1000)
                     + " s: " + NowPlaying.avrcpLast)
+                + "\n" + NowPlaying.nwdReport()
                 + (btSameSkips > 0 ? "\nBluetooth con la misma canción de otra fuente: " + btSameSkips : "")
                 + "\nApp Bluetooth conectada: " + (bt != null && bt.isConnected() ? "sí" : "no")
                 + "\nAudio Bluetooth automático: " + (clwBt ? (btAutoOn() ? "activado" : "desactivado") : "no aplica (otra marca)")
@@ -13883,13 +13945,10 @@ public class Main extends Activity {
         if (apps == null) return;
         toast("Exportando… puede tardar un minuto");
         new Thread(new Runnable() { public void run() {
-            BtExport.Result r;
-            try { r = BtExport.writeZip(Main.this, apps, getContentResolver().openOutputStream(uri)); }
-            catch (Throwable e) { r = new BtExport.Result(); r.error = String.valueOf(e); }
-            final BtExport.Result fr = r;
+            final BtExport.Result fr = BtExport.writeUri(Main.this, apps, uri);
             String name = uri.getLastPathSegment();
             final String where = name != null ? name : uri.toString();
-            h.post(new Runnable() { public void run() { btExportDone(fr, where, fr.error == null ? fr.bytes : -1); } });
+            h.post(new Runnable() { public void run() { btExportDone(fr, where, fr.error == null ? fr.written : -1); } });
         }}).start();
     }
 
@@ -13907,7 +13966,7 @@ public class Main extends Activity {
         if (isFinishing()) return;
         if (r.error != null || where == null) {
             new TB(Main.this, dlg()).raw().setTitle(I18n.t("No se pudo exportar"))
-                .setMessage(I18n.t("No se pudo guardar el archivo") + "\n\n" + r.error).setPositiveButton("OK", null).show();
+                .setMessage(I18n.t("No se pudo guardar el archivo") + "\n\n" + I18n.t(r.error)).setPositiveButton("OK", null).show();
             return;
         }
         String msg = I18n.t("Se guardó en:") + "\n" + where + "\n" + r.apps + " apps · " + mb(size) + "\n\n"
@@ -16615,6 +16674,7 @@ public class Main extends Activity {
         }
         row(fa, "Música Bluetooth", "La app que hace sonar el Bluetooth (se usa para pasar el sonido)", shortcutLabel("btaudio"), new Runnable() { public void run() { pickFor("btaudio", "Música Bluetooth"); } });
         LinearLayout dw = section(body, "Cajón de apps");
+        drawerSizeRows(dw, new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } });
         int nh = hiddenApps().size();
         row(dw, "Apps ocultas", "No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones", nh == 0 ? I18n.t("Ninguna") : String.valueOf(nh),
             new Runnable() { public void run() { manageHidden(new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } }); } });
@@ -17822,6 +17882,7 @@ public class Main extends Activity {
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
             if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) { screenOffAt = SystemClock.elapsedRealtime(); return; }
+            obdEnsure("se encendió la pantalla", true);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L) winBoot(1500);
             if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
                 if (welcomeOn()) showWelcome(-1);
@@ -18290,6 +18351,47 @@ public class Main extends Activity {
 
     // ───────────────────────── apps ─────────────────────────
 
+    /** Qué apps hay en la lista, para saber si cambió algo sin volver a armarla. */
+    private String appsSig;
+
+    private static String appsSig(List<ResolveInfo> l) {
+        List<String> k = new ArrayList<String>();
+        for (ResolveInfo r : l) k.add(compKey(r));
+        Collections.sort(k);
+        return k.toString();
+    }
+
+    /**
+     * 2.54: la caja abre con la lista que ya se tiene y las apps se revisan aparte (antes se leían todas, una por una,
+     * cada vez). Si algo cambió sin que Android avisara (una memoria que se montó tarde), la caja se pone al día sola.
+     */
+    private void recheckApps() {
+        final PackageManager pm = getPackageManager();
+        new Thread(null, new Runnable() { public void run() {
+            final List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+            try {
+                for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0))
+                    if (!getPackageName().equals(r.activityInfo.packageName)) l.add(r);
+                if (l.isEmpty() || appsSig(l).equals(appsSig)) return;
+                for (ResolveInfo r : l) nameOf(r);
+            } catch (Throwable e) { return; }
+            h.post(new Runnable() { public void run() {
+                if (isFinishing()) return;
+                loadApps();
+                if (drawer != null && !drawerMoving) { closeDrawer(); openDrawer(); }
+            } });
+        } }, "StradaApps", 512 * 1024).start();
+    }
+
+    /** Deja los íconos de la caja listos un rato después de encender, para que la primera vez también abra rápido. */
+    private void warmIcons() {
+        if (isFinishing() || apps.isEmpty() || uiS <= 0 || builtW <= 0) return;
+        java.util.HashSet<String> hid = hiddenApps();
+        List<ResolveInfo> l = new ArrayList<ResolveInfo>();
+        for (ResolveInfo r : apps) if (!hid.contains(compKey(r))) l.add(r);
+        appCache().warm(l, (int) (drawerIcon() * uiS), LIGHT, iconTag());
+    }
+
     private void loadApps() {
         apps.clear();
         Intent i = new Intent(Intent.ACTION_MAIN);
@@ -18299,7 +18401,8 @@ public class Main extends Activity {
             if (!getPackageName().equals(r.activityInfo.packageName)) apps.add(r);
         }
         final HashMap<ResolveInfo, String> labels = new HashMap<ResolveInfo, String>();
-        for (ResolveInfo r : apps) labels.put(r, String.valueOf(r.loadLabel(pm)));
+        for (ResolveInfo r : apps) labels.put(r, nameOf(r));
+        appsSig = appsSig(apps);
         Collections.sort(apps, new Comparator<ResolveInfo>() {
             public int compare(ResolveInfo a, ResolveInfo b) {
                 return labels.get(a).compareToIgnoreCase(labels.get(b));
@@ -18344,7 +18447,7 @@ public class Main extends Activity {
         if (labelKeys.length() > 0) {
             for (String k : labelKeys.split("\\|")) {
                 for (ResolveInfo r : apps) {
-                    String l = String.valueOf(r.loadLabel(pm)).toLowerCase(ES);
+                    String l = nameOf(r).toLowerCase(ES);
                     if (k.length() <= 2 ? l.equals(k) || l.startsWith(k + " ") : l.contains(k)) return r;
                 }
             }
@@ -18497,7 +18600,7 @@ public class Main extends Activity {
         for (ResolveInfo r : apps) {
             String pkg = r.activityInfo.packageName;
             if ("com.android.settings".equals(pkg)) { aospVisible = true; continue; }
-            String l = String.valueOf(r.loadLabel(pm)).toLowerCase(ES).trim();
+            String l = nameOf(r).toLowerCase(ES).trim();
             String pl = pkg.toLowerCase(ES);
             if (pl.contains("bluetooth") || l.contains("bluetooth") || l.contains("wifi") || l.contains("wi-fi")) continue;
             int score = 0;
@@ -18981,13 +19084,16 @@ public class Main extends Activity {
 
     private void openDrawer0() {
         if (drawer != null) return;
-        loadApps();
+        if (apps.isEmpty()) loadApps(); else recheckApps();
+        drawerMoving = false;
         drawer = new FrameLayout(this);
         drawer.setBackgroundColor((BG & 0x00FFFFFF) | 0xF5000000);
         drawer.setClickable(true);
 
         TextView title = tv("Aplicaciones  ·  Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")", 18, TEXT, true);
-        FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(-2, -2);
+        title.setSingleLine(false);
+        title.setMaxLines(2);
+        final FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(-2, -2);
         tlp.leftMargin = (int) (28 * s);
         tlp.topMargin = (int) (20 * s);
         drawer.addView(title, tlp);
@@ -19028,6 +19134,14 @@ public class Main extends Activity {
                     .show();
             }
         });
+        TextView siz = tv("Tamaño", 15, SOFT, false);
+        siz.setGravity(Gravity.CENTER);
+        siz.setBackground(round(BTN, 18));
+        siz.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
+        slp.rightMargin = (int) (10 * s);
+        bar.addView(siz, slp);
+        siz.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { drawerSize(); } });
         if (nHidden > 0) {
             TextView hid = tv(I18n.t("Ocultas: " + nHidden), 15, SOFT, false);
             hid.setGravity(Gravity.CENTER);
@@ -19054,9 +19168,18 @@ public class Main extends Activity {
             public void onClick(View v) { closeDrawer(); }
         });
 
-        final PackageManager pm = getPackageManager();
+        // en vertical o con letra grande el título y los botones no caben en una línea: los botones bajan a la segunda
+        int un = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        title.measure(un, un);
+        bar.measure(un, un);
+        boolean two = builtW > 0 && title.getMeasuredWidth() + bar.getMeasuredWidth() + 64 * s > builtW;
+        if (two) clp.topMargin = (int) (54 * s);
+        else tlp.rightMargin = bar.getMeasuredWidth() + (int) (34 * s);
+
+        final int cols = drawerCols();
+        final float icon = drawerIcon(), text = icon > 60 ? 15 : icon < 50 ? 12 : 13;
         GridView grid = new GridView(this);
-        grid.setNumColumns(vertical ? 4 : 6);
+        grid.setNumColumns(cols);
         grid.setVerticalSpacing((int) (18 * s));
         grid.setSelector(new ColorDrawable(Color.TRANSPARENT));
         grid.setAdapter(new BaseAdapter() {
@@ -19075,8 +19198,10 @@ public class Main extends Activity {
                     cell.setGravity(Gravity.CENTER_HORIZONTAL);
                     cell.setPadding(0, (int) (6 * s), 0, (int) (6 * s));
                     im = new ImageView(Main.this);
-                    cell.addView(im, new LinearLayout.LayoutParams((int) (56 * s), (int) (56 * s)));
-                    lb = tv("", 13, SOFT, false);
+                    cell.addView(im, new LinearLayout.LayoutParams((int) (icon * s), (int) (icon * s)));
+                    lb = tv("", text, SOFT, false);
+                    lb.setSingleLine(false);
+                    lb.setMaxLines(2);
                     lb.setGravity(Gravity.CENTER);
                     lb.setPadding((int) (4 * s), (int) (8 * s), (int) (4 * s), 0);
                     cell.addView(lb, new LinearLayout.LayoutParams(-1, -2));
@@ -19087,9 +19212,8 @@ public class Main extends Activity {
                     lb = (TextView) cell.getChildAt(1);
                 }
                 ResolveInfo r = shown.get(p);
-                Drawable d = iconOf(r);
-                im.setImageDrawable(d);
-                lb.setText(r.loadLabel(pm));
+                showIcon(im, r, (int) (icon * uiS));
+                lb.setText(nameOf(r));
                 return cell;
             }
         });
@@ -19101,6 +19225,7 @@ public class Main extends Activity {
                     // modo «Mover»: la app elegida pasa al lugar tocado
                     ResolveInfo m = moving[0];
                     moving[0] = null;
+                    drawerMoving = false;
                     shown.remove(m);
                     shown.add(Math.min(p, shown.size()), m);
                     saveManual(shown);
@@ -19115,13 +19240,14 @@ public class Main extends Activity {
             public boolean onItemLongClick(AdapterView<?> a, View v, int p, long id) {
                 final ResolveInfo r = shown.get(p);
                 new TB(Main.this, dlg())
-                    .setTitle(String.valueOf(r.loadLabel(pm)))
+                    .setTitle(nameOf(r))
                     .setItems(new String[]{"Ocultar del cajón", "Desinstalar", "Información de la app", "Mover", "Editar ícono"}, new DialogInterface.OnClickListener() {
                         public void onClick(DialogInterface d, int w) {
                             if (w == 4) { editIcon(r); return; }
                             if (w == 3) {
                                 moving[0] = r;
-                                titleTv.setText(I18n.t("Toca el lugar donde quieres poner «" + r.loadLabel(pm) + "»"));
+                                drawerMoving = true;
+                                titleTv.setText(I18n.t("Toca el lugar donde quieres poner «" + nameOf(r) + "»"));
                                 titleTv.setTextColor(RED);
                                 return;
                             }
@@ -19153,12 +19279,71 @@ public class Main extends Activity {
             }
         });
         FrameLayout.LayoutParams glp = new FrameLayout.LayoutParams(-1, -1);
-        glp.topMargin = (int) (76 * s);
+        glp.topMargin = (int) ((two ? 106 : 76) * s);
         glp.leftMargin = (int) (16 * s);
         glp.rightMargin = (int) (16 * s);
         drawer.addView(grid, glp);
 
         root.addView(drawer, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    // ── 2.54: tamaño de la caja de apps ──
+
+    /** Eligiendo el lugar de una app («Mover»): la caja no se vuelve a armar sola. */
+    private boolean drawerMoving;
+    static final int[] DRAWER_COLS = {0, 4, 5, 6, 7, 8};   // 0 = automático: 6 a lo ancho, 4 en vertical
+    static final float[] DRAWER_ICONS = {42, 56, 76};
+
+    private int drawerCols() {
+        int c = prefs.getInt("drawer_cols", 0);
+        return c >= 4 && c <= 8 ? c : vertical ? 4 : 6;
+    }
+
+    /** Lado del ícono en unidades del lienzo; nunca más ancho que su columna. */
+    private float drawerIcon() {
+        float k = DRAWER_ICONS[Math.max(0, Math.min(2, prefs.getInt("drawer_icon", 1)))];
+        if (builtW > 0 && uiS > 0) k = Math.min(k, (builtW / uiS - 32) / drawerCols() * 0.82f);
+        return k;
+    }
+
+    /** Las dos opciones, iguales en Ajustes y en la propia caja. */
+    private void drawerSizeRows(LinearLayout card, final Runnable after) {
+        String[] co = new String[DRAWER_COLS.length];
+        int sel = 0;
+        for (int i = 0; i < co.length; i++) {
+            co[i] = i == 0 ? "Automático" : String.valueOf(DRAWER_COLS[i]);
+            if (DRAWER_COLS[i] == prefs.getInt("drawer_cols", 0)) sel = i;
+        }
+        segmented(card, "Columnas", null, co, sel, new IntCb() { public void on(int i) {
+            prefs.edit().putInt("drawer_cols", DRAWER_COLS[i]).apply();
+            after.run();
+        }});
+        segmented(card, "Tamaño de los íconos", null, new String[]{"Pequeño", "Normal", "Grande"}, Math.max(0, Math.min(2, prefs.getInt("drawer_icon", 1))),
+            new IntCb() { public void on(int i) {
+                prefs.edit().putInt("drawer_icon", i).apply();
+                after.run();
+            }});
+    }
+
+    /** Ventana con las dos opciones: cada toque se ve al instante en la caja, detrás. */
+    private void drawerSize() {
+        final LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final Runnable[] fill = new Runnable[1];
+        fill[0] = new Runnable() { public void run() {
+            float keep = s;
+            s = uiS;
+            try {
+                box.removeAllViews();
+                box.setPadding((int) (24 * s), 0, (int) (24 * s), 0);
+                drawerSizeRows(box, new Runnable() { public void run() {
+                    if (drawer != null) { closeDrawer(); openDrawer(); }
+                    fill[0].run();
+                } });
+            } finally { s = keep; }
+        } };
+        fill[0].run();
+        new TB(this, dlg()).wide().setTitle("Tamaño del cajón de apps").setView(box).setPositiveButton("Listo", null).show();
     }
 
     // ── apps ocultas del cajón ──
@@ -19190,13 +19375,12 @@ public class Main extends Activity {
         final PackageManager pm = getPackageManager();
         final java.util.HashSet<String> sel = hiddenApps();
         final HashMap<ResolveInfo, String> labels = new HashMap<ResolveInfo, String>();
-        for (ResolveInfo r : apps) labels.put(r, String.valueOf(r.loadLabel(pm)));
+        for (ResolveInfo r : apps) labels.put(r, nameOf(r));
         // primero las que ya están ocultas, luego el resto (ya vienen en orden alfabético)
         final List<ResolveInfo> all = new ArrayList<ResolveInfo>();
         for (ResolveInfo r : apps) if (sel.contains(compKey(r))) all.add(r);
         for (ResolveInfo r : apps) if (!sel.contains(compKey(r))) all.add(r);
         final List<ResolveInfo> view = new ArrayList<ResolveInfo>(all);
-        final HashMap<String, Drawable> icons = new HashMap<String, Drawable>();
         final int fg = LIGHT ? 0xFF1A1A1A : Color.WHITE;
 
         final BaseAdapter ad = new BaseAdapter() {
@@ -19214,10 +19398,8 @@ public class Main extends Activity {
                 LinearLayout row = new LinearLayout(Main.this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setPadding((int) (8 * s), (int) (8 * s), (int) (8 * s), (int) (8 * s));
-                Drawable d = icons.get(k);
-                if (d == null) { try { d = iconOf(r); } catch (Throwable e) { d = null; } if (d != null) icons.put(k, d); }
                 ImageView iv = new ImageView(Main.this);
-                iv.setImageDrawable(d);
+                showIcon(iv, r, (int) (34 * s));
                 iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 row.addView(iv, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
                 TextView t = new TextView(Main.this);
@@ -19826,6 +20008,43 @@ public class Main extends Activity {
     };
 
     private boolean obdOn() { return prefs.getBoolean("obd_on", false); }
+
+    private String obdAddr() { return prefs.getString("obd_addr", ""); }
+
+    /**
+     * 2.54: el escáner se conecta solo. Si el monitor debería estar andando y no está (la pantalla despertó, la radio
+     * cerró el servicio), lo enciende; si está colgado, lo reinicia; y con «wake», si estaba esperando para volver a
+     * intentar, lo intenta ya. Con «Conectar al iniciar» apagado no enciende nada: solo cuida el que se encendió a mano.
+     */
+    private void obdEnsure(String why, boolean wake) {
+        try {
+            if (!obdOn() || obdAddr().length() == 0) return;
+            if (Obd.running()) { Obd.nudge(why, wake); return; }
+            if (!prefs.getBoolean("obd_autostart", true)) return;
+            Obd.log("se enciende solo (" + why + ")");
+            ObdService.start(this);
+        } catch (Throwable ignored) { }
+    }
+
+    /** El aviso de Bluetooth habla del escáner OBD elegido. */
+    private boolean isScanner(Intent i) {
+        String a = obdAddr();
+        if (!a.startsWith("bt:")) return false;
+        try {
+            android.bluetooth.BluetoothDevice d = i.getParcelableExtra(android.bluetooth.BluetoothDevice.EXTRA_DEVICE);
+            return d != null && a.substring(3).equalsIgnoreCase(d.getAddress());
+        } catch (Throwable e) { return false; }
+    }
+
+    /** Bluetooth encendido o escáner a la vista: se intenta en ese momento, sin esperar el turno. */
+    private final BroadcastReceiver obdBtReceiver = new BroadcastReceiver() {
+        public void onReceive(Context c, Intent i) {
+            if (!obdAddr().startsWith("bt:")) return;
+            if (String.valueOf(i.getAction()).endsWith("STATE_CHANGED")) {
+                if (i.getIntExtra("android.bluetooth.adapter.extra.STATE", -1) == 12) obdEnsure("se encendió el Bluetooth", true);   // 12 = encendido
+            } else if (isScanner(i)) obdEnsure("el escáner se conectó por Bluetooth", true);
+        }
+    };
 
     private ObdDialogs obdDialogs() {
         if (obdDlg == null) obdDlg = new ObdDialogs(this, new Runnable() { public void run() { obdChanged(); } });

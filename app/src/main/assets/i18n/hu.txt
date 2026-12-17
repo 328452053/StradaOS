@@ -2417,3 +2417,8 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Helyének visszaállítása
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	Az alkalmazás teljes képernyőn nyílt meg. Zárd be a Legutóbbiak között, és próbáld újra a StradaOS-ből
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Hogy áthelyezhető és elrejthető legyen, zárd be a térképalkalmazást a Legutóbbiak között, és nyisd meg újra a StradaOS-ből
+Columnas	Oszlopok
+Tamaño del cajón de apps	Alkalmazásfiók mérete
+Textos de sus notificaciones: {}	Az értesítéseik szövege: {}
+Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink jelzések: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}

@@ -81,6 +81,13 @@ public class Elm {
 
     void open(String addr) throws IOException {
         close();
+        if (Obd.testHang) {       // solo lo enciende la regresión en StradaOS Prueba
+            Obd.testHang = false;
+            Obd.log("prueba: conexión colgada");
+            for (long end = android.os.SystemClock.elapsedRealtime() + 90000; android.os.SystemClock.elapsedRealtime() < end; )
+                try { Thread.sleep(1000); } catch (InterruptedException ignored) { }
+            throw new IOException("prueba: conexión colgada");
+        }
         if ("demo".equals(addr)) {
             demo = new Demo();
         } else if (addr.startsWith("tcp:")) {
@@ -97,13 +104,26 @@ public class Elm {
             // los clones del ELM327 a veces solo aceptan la conexión insegura, otros solo el canal 1 por reflexión
             for (int i = 0; i < 3 && bt == null; i++) {
                 BluetoothSocket s = null;
+                Runnable limit = null;
+                Obd.beat();
                 try {
                     if (i == 0) s = d.createInsecureRfcommSocketToServiceRecord(SPP);
                     else if (i == 1) s = d.createRfcommSocketToServiceRecord(SPP);
                     else s = (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
+                    // 2.54: connect() no tiene límite de tiempo y al volver del reposo a veces no termina nunca: se corta
+                    // cerrando el socket desde otro hilo, que es la única forma
+                    final BluetoothSocket fs = s;
+                    limit = new Runnable() { public void run() {
+                        Obd.log("el Bluetooth no contestó en " + Obd.BT_LIMIT_MS / 1000 + " s: se corta el intento");
+                        Obd.aside(new Runnable() { public void run() { try { fs.close(); } catch (Throwable ignored) { } } });
+                    } };
+                    Obd.aux().postDelayed(limit, Obd.BT_LIMIT_MS);
                     s.connect();
+                    Obd.aux().removeCallbacks(limit);
+                    limit = null;
                     bt = s;
                 } catch (Throwable t) {
+                    if (limit != null) Obd.aux().removeCallbacks(limit);
                     try { if (s != null) s.close(); } catch (Throwable ignored) { }
                     last = t instanceof IOException ? (IOException) t : new IOException(t.toString());
                 }
@@ -139,6 +159,7 @@ public class Elm {
         if (saved > 0) order.add(saved);
         for (int b : BAUDS) if (b != saved) order.add(b);
         for (int b : order) {
+            Obd.beat();
             try {
                 usb.setBaud(b);
                 usb.drain();
@@ -179,6 +200,7 @@ public class Elm {
         for (int attempt = wifiFirst ? 0 : 1; attempt < 2; attempt++) {
             boolean viaWifi = attempt == 0;
             Socket s = null;
+            Obd.beat();
             try {
                 if (viaWifi) {
                     if (android.os.Build.VERSION.SDK_INT < 21 || ctx == null) continue;
@@ -199,6 +221,7 @@ public class Elm {
         try { target = InetAddress.getByName(host); } catch (Throwable ignored) { }
         for (InetAddress local : localAddresses(target)) {
             s = new Socket();
+            Obd.beat();
             try {
                 s.bind(new InetSocketAddress(local, 0));
                 s.connect(new InetSocketAddress(host, port), 4000);
@@ -377,6 +400,7 @@ public class Elm {
      * que el escáner sigue vivo. Solo lanza la excepción si tampoco contesta a eso.
      */
     private synchronized String soft(String c, int timeoutMs) throws IOException {
+        Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Sin conexión");
         String r;
@@ -581,6 +605,7 @@ public class Elm {
 
     /** Envía un comando y lee hasta el «>» del ELM327. Devuelve la respuesta en mayúsculas, sin espacios. */
     synchronized String cmd(String c, int timeoutMs) throws IOException {
+        Obd.beat();
         if (demo != null) return demo.answer(c);
         if (out == null) throw new IOException("Sin conexión");
         while (in.available() > 0) in.read();                      // restos de la respuesta anterior

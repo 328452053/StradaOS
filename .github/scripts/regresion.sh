@@ -393,7 +393,13 @@ fi
 if part 2; then
   # ── diálogos y pantallas sueltas ──
   for d in diag-reproductor diag-mapa clima cajon ocultas musica demo-aceite reposo; do step "$d" "$d" 5 1; done
-  step inicio inicio 3
+  # ── 2.54: tamaño de la caja de apps, ventana que se pide con StradaOS ya cerrada ──
+  step cajon-tamano cajon-tamano 4 1
+  step cajon-8 pref:drawer_cols=8 3; step cajon-8-grande pref:drawer_icon=2 3; step cajon-8-abierto cajon 4 1
+  step cajon-4 pref:drawer_cols=4 3; step cajon-4-abierto cajon 4 1
+  step cajon-auto pref:drawer_cols= 3; step cajon-auto-normal pref:drawer_icon= 3
+  step ventana-tarde obd-ventana-tarde 7
+  step inicio inicio 6
   # ── 2.47.2 (#121): alerta de velocidad (aviso rojo arriba), su ajuste y quitarla ──
   step vel-alerta vel-alerta:100:112 3
   step vel-alerta-ajuste ajustes:1 4
@@ -508,6 +514,12 @@ if part 2; then
   step musica-tw diag-reproductor 5 1
   adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --ei musicProgress 0 >/dev/null 2>&1; sleep 1
   step musica-tw-fin diag-reproductor 5 1
+  # ── 2.54: Bluetooth de fábrica NWD (com.bt) y avisos de Z-Link para el diagnóstico ──
+  adb shell am broadcast -a com.bt.ACTION_AVRCP_MUSIC_ID3 --es extra_avrcp_id3_title Cancion_NWD --es extra_avrcp_id3_artist Artista_NWD >/dev/null 2>&1
+  adb shell am broadcast -a com.zjinnova.zlink --es status CONNECTED >/dev/null 2>&1; sleep 1
+  step musica-nwd diag-reproductor 5 1
+  adb shell am broadcast -a com.bt.ACTION_AVRCP_RELEASE >/dev/null 2>&1; sleep 1
+  step musica-nwd-fin inicio 3
   # ── 2.36 (#76): carátula por internet: ajuste, prueba paso a paso (con red real del emulador) y búsqueda con una pista ──
   step caratulas-on pref:cover_online=true 3
   step ajustes-musica-caratulas ajustes:8 4
@@ -581,6 +593,12 @@ if part 3; then
   step obd-usb-sin-cable obd-addr:usb:1A86:7523 12
   step obd-usb-estado obd-ajustes:obd_conn 4
   step obd-demo-otra-vez obd-addr:demo 15
+  # 2.54: la radio cierra el servicio y al volver se enciende solo; conexión colgada y reinicio
+  step obd-matar obd-matar 3
+  step obd-vuelve inicio 4
+  step obd-colgar obd-colgar 3
+  step obd-colgada-reinicia obd-viejo 6
+  step obd-panel-tras-reinicio obd-panel 4 1
   step obd-vel obd-vel-demo:1 4
   step obd-vel-off obd-vel-demo:0 3
   # ── 2.52 (#105, #115): datos del motor en la barra de arriba de cada tema, su página, el botón y las unidades ──

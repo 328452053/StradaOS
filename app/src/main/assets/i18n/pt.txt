@@ -2435,3 +2435,8 @@ Tócalo para cambiar entre nuestro mapa y la app, arrástralo para moverlo, déj
 Restablecer su lugar	Restaurar a posição
 La app se abrió a pantalla completa. Ciérrala en Recientes y vuelve a intentarlo desde StradaOS	O app abriu em tela cheia. Feche-o em Recentes e tente de novo pelo StradaOS
 Para poder moverla y esconderla, cierra la app del mapa en Recientes y ábrela otra vez desde StradaOS	Para poder movê-lo e escondê-lo, feche o app de mapa em Recentes e abra-o de novo pelo StradaOS
+Columnas	Colunas
+Tamaño del cajón de apps	Tamanho da gaveta de apps
+Textos de sus notificaciones: {}	Textos das notificações delas: {}
+Avisos de Z-Link / NowaLink: {}	Avisos do Z-Link / NowaLink: {}
+Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
