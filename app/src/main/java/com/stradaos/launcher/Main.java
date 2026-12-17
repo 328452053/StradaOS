@@ -19200,8 +19200,7 @@ public class Main extends Activity {
                     im = new ImageView(Main.this);
                     cell.addView(im, new LinearLayout.LayoutParams((int) (icon * s), (int) (icon * s)));
                     lb = tv("", text, SOFT, false);
-                    lb.setSingleLine(false);
-                    lb.setMaxLines(2);
+                    if (cols >= 7) { lb.setSingleLine(false); lb.setMaxLines(2); }   // columnas angostas: el nombre en dos líneas
                     lb.setGravity(Gravity.CENTER);
                     lb.setPadding((int) (4 * s), (int) (8 * s), (int) (4 * s), 0);
                     cell.addView(lb, new LinearLayout.LayoutParams(-1, -2));

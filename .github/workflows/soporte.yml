@@ -56,9 +56,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 17, arch: x86 }
-          - { api: 23, arch: x86 }
-          - { api: 34, arch: x86_64 }
+          - { api: 17, arch: x86, part: 1 }
+          - { api: 17, arch: x86, part: 2 }
+          - { api: 23, arch: x86, part: 1 }
+          - { api: 23, arch: x86, part: 2 }
+          - { api: 34, arch: x86_64, part: 1 }
+          - { api: 34, arch: x86_64, part: 2 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -77,10 +80,10 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
-          script: bash .github/scripts/soporte.sh ${{ matrix.api }} ahora.apk antes.apk relleno out/api${{ matrix.api }}
+          script: bash .github/scripts/soporte.sh ${{ matrix.api }} ahora.apk antes.apk relleno out/api${{ matrix.api }}-p${{ matrix.part }} ${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'soporte-api${{ matrix.api }}', path: out/ }
+        with: { name: 'soporte-api${{ matrix.api }}-p${{ matrix.part }}', path: out/ }
 
   publicar:
     needs: emulador

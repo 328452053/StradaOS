@@ -348,6 +348,8 @@ public class Obd {
     private static volatile int gen;
     /** Última señal de vida del ciclo (elapsedRealtime): cada consulta, cada vuelta y cada intento de conexión. */
     private static volatile long beat;
+    /** La misma señal en uptimeMillis, que no corre con la pantalla en reposo: un reposo largo no parece un ciclo colgado. */
+    private static volatile long beatUp;
     /** Sin señales de vida por este tiempo, el ciclo está colgado. Ningún paso normal pasa de 30 s sin darlas. */
     static final long STUCK_MS = 45000;
     /** Límite de un intento de conexión Bluetooth: BluetoothSocket.connect() no trae uno y a veces no vuelve nunca. */
@@ -363,7 +365,12 @@ public class Obd {
     private static boolean alive(int g) { return running && g == gen; }
 
     /** El ciclo actual sigue trabajando (los colgados de antes no cuentan). */
-    static void beat() { if (Thread.currentThread() == thread) beat = android.os.SystemClock.elapsedRealtime(); }
+    static void beat() { if (Thread.currentThread() == thread) beatNow(); }
+
+    private static void beatNow() {
+        beat = android.os.SystemClock.elapsedRealtime();
+        beatUp = android.os.SystemClock.uptimeMillis();
+    }
 
     /** Reloj de los límites de tiempo. Lo que pueda tardar va en {@link #aside}. */
     static synchronized Handler aux() {
@@ -401,9 +408,10 @@ public class Obd {
     static synchronized void nudge(String why, boolean wake) {
         if (!running) return;
         long now = android.os.SystemClock.elapsedRealtime();
-        if (now - beat > STUCK_MS) {
-            if (loops.get() >= MAX_LOOPS) { log("conexión colgada (" + why + "): ya hay " + loops.get() + " intentos sin cerrar"); beat = now; return; }
-            // también pasa después de un reposo largo: la conexión vieja ya no sirve y así no hay que esperar a que falle
+        // con «wake» también cuenta el reposo: al despertar después de un rato la conexión vieja ya no sirve, y así no hay
+        // que esperar a que falle
+        if (android.os.SystemClock.uptimeMillis() - beatUp > STUCK_MS || (wake && now - beat > STUCK_MS)) {
+            if (loops.get() >= MAX_LOOPS) { log("conexión colgada (" + why + "): ya hay " + loops.get() + " intentos sin cerrar"); beatNow(); return; }
             log("sin señales del escáner hace " + (now - beat) / 1000 + " s: se reinicia (" + why + ")");
             Thread old = thread;
             gen++;                   // primero deja de ser el ciclo actual: que no anuncie «se perdió la conexión» al cerrarlo
@@ -423,6 +431,16 @@ public class Obd {
         log("se intenta ya (" + why + ")");
     }
 
+    /**
+     * Se cuida solo mientras está encendido, aunque solo quede vivo el servicio (StradaOS cerrada): antes de esto una
+     * conexión colgada esperaba a la revisión de cada minuto de Main (hasta 105 s en total).
+     */
+    private static final Runnable watch = new Runnable() { public void run() {
+        if (!running) return;
+        nudge("vigilancia", false);
+        ui.postDelayed(this, 15000);
+    } };
+
     /** Espera antes del siguiente intento; true si la cortó nudge(). */
     private static boolean pause(long ms) {
         synchronized (WAIT) {
@@ -441,7 +459,7 @@ public class Obd {
     /** Pone a andar un ciclo nuevo. Se llama con el candado de la clase. */
     private static void launch() {
         final int g = ++gen;
-        beat = android.os.SystemClock.elapsedRealtime();
+        beatNow();
         // 2.41: pila propia de 512 KB. En Android 4.x los hilos nacen con una pila muy chica y la regresión en 4.2 vio
         // una vez «double-overflow of stack» en este hilo al volver a la demo (cierre de la app); no cambia nada más.
         thread = new Thread(null, new Runnable() { public void run() {
@@ -453,7 +471,7 @@ public class Obd {
 
     // Solo para la regresión (StradaOS Prueba): el próximo intento de conexión se queda colgado, como un Bluetooth trabado.
     static volatile boolean testHang;
-    static void testBeat(long ms) { beat = android.os.SystemClock.elapsedRealtime() - ms; }
+    static void testBeat(long ms) { beatNow(); beat -= ms; beatUp -= ms; }
 
     static synchronized void start(Context c) {
         if (running) return;
@@ -469,10 +487,13 @@ public class Obd {
         initVoice();
         wasLive = false;
         launch();
+        ui.removeCallbacks(watch);
+        ui.postDelayed(watch, 15000);
     }
 
     static synchronized void stop() {
         running = false;
+        ui.removeCallbacks(watch);
         if (android.os.Build.VERSION.SDK_INT >= 21 && app != null) try { WifiNet.release(app); } catch (Throwable ignored) { }
         if (thread != null) thread.interrupt();
         thread = null;
