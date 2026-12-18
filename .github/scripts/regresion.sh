@@ -535,7 +535,7 @@ if part 2; then
     adb shell am start -n com.falso.zlink/.Z --es sonido 1 >/dev/null 2>&1; sleep 5
     zl_visto() {   # ¿se ve «Música del celular» en el inicio?
       adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
-      if grep -q "Música del celular" /tmp/ui.xml 2>/dev/null; then echo "$1: VISTO «Música del celular»" >> $ZT; else echo "$1: NO se ve «Música del celular»" >> $ZT; fi
+      if grep -qE "M(ú|&#250;)sica del celular" /tmp/ui.xml 2>/dev/null; then echo "$1: VISTO «Música del celular»" >> $ZT; else echo "$1: NO se ve «Música del celular»" >> $ZT; fi
     }
     step zlink-real inicio 4; zl_visto "sonido real del emulador"
     step zlink-real-diag diag-reproductor 5 1
