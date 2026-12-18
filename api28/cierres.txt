@@ -1,0 +1,26 @@
+D/AndroidRuntime( 4313): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 4313): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 4313): Shutting down VM
+I/AndroidRuntime( 4313): NOTE: attach of thread 'Binder:4313_1' failed
+D/AndroidRuntime( 5367): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 5367): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5367): Shutting down VM
+D/AndroidRuntime( 5409): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 5409): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5409): Shutting down VM
+D/AndroidRuntime( 5466): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 5466): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5466): Shutting down VM
+D/AndroidRuntime( 5826): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 5826): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5826): Shutting down VM
+D/AndroidRuntime( 5863): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 5863): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5863): Shutting down VM
+D/AndroidRuntime( 6718): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 6718): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6718): Shutting down VM
+D/AndroidRuntime( 7084): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+D/AndroidRuntime( 7084): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 7084): Shutting down VM
+I/AndroidRuntime( 7084): NOTE: attach of thread 'Binder:7084_1' failed

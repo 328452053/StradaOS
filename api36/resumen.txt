@@ -1,0 +1,44 @@
+c01-abierta | quiere=true abierta=true despejado=1 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=no | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c02-panel-oculto | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[194,40][1270,680] boton=121,239 | app: frame=[194,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c03-panel-derecha | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[126,40][844,680] boton=922,644 | app: frame=[126,40][844,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c04-panel-izquierda | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=106,620 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c05-boton-a-nuestro-mapa | quiere=false abierta=false despejado=1 arriba tareas=9-9 lista=true ocupado=false hueco=[531,30][1270,680] boton=135,641 | app: frame=[515,40][1270,680] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+c06-boton-a-la-app | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=130,644 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c07 | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=130,644
+c08-elegir-atras | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=130,644 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c10-vuelve-de-ajustes | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=130,644 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c12-vuelve-del-cajon | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=130,644 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c13-vuelve-de-otra-app | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=no | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c14-boton-movido | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+c15-claro | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+v1-vertical | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[10,40][710,628] boton=394,724 | app: frame=[10,40][710,628] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+v2-vertical-nuestro | quiere=false abierta=false despejado=0 arriba tareas=9-9 lista=true ocupado=false hueco=[10,30][710,628] boton=394,726 | app: frame=[0,0][720,1280] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+v3-vertical-app | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[10,40][710,628] boton=394,724 | app: frame=[10,40][710,628] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+v4-horizontal | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+t-clasico | quiere=true abierta=false despejado=1 arriba tareas=9-9 lista=false ocupado=false hueco=[537,30][1270,680] boton=no | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+t-aurora | quiere=true abierta=false despejado=1 arriba tareas=9-9 lista=false ocupado=false hueco=[537,30][1270,680] boton=no | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+t-cards | quiere=true abierta=false despejado=1 arriba tareas=9-9 lista=false ocupado=false hueco=[537,30][1270,680] boton=no | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+t-mirage | quiere=true abierta=false despejado=1 arriba tareas=9-9 lista=false ocupado=false hueco=[537,30][1270,680] boton=no | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+t-cristal-otra-vez | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=no | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+z1-al-abrir | quiere=true abierta=true despejado=0 tareas=9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=no | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+z2-al-abrir-sin-la-app | quiere=true abierta=true despejado=0 tareas=19-19,9-9 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+cuadran: 10 · fallan: 0
+f0-encima | quiere=true abierta=true despejado=0 tareas=40-40,37-37 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+f1-antes-del-arreglo | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f2-aprende-con-un-toque | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f3-vuelve-la-app | quiere=true abierta=true despejado=0 tareas=40-40,37-37 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538 | app: frame=[515,40][1270,680] | arriba: com.google.android.apps.maps/com.google.android.maps.MapsActivity
+cambio 4 no pasó (nuestro): 
+cambio 12 no pasó (app): 
+cambios seguidos bien: 10 de 12
+esquina | app: frame=[0,0][1280,720] | escondida (a pantalla completa, detrás) otra forma;escondida al intento 2;
+cuadran (al final): 14 · fallan: 1
+f4-app | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f5-nuestro-mapa | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f6-la-app | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f8-elegir-atras | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f10-vuelve-de-ajustes | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app: frame=[0,0][1280,720] | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f11-la-cerraron | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app:  | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f12 | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+f13-vuelve-de-otra-app | quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531 | app:  | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+z3-sin-app | quiere=false abierta=false despejado=1 arriba tareas= lista=false ocupado=true hueco=[531,30][1270,680] boton=no | app:  | arriba: com.stradaos.launcher.debug/com.stradaos.launcher.Main
+Subject: Input dispatching timed out (165d8f2 com.stradaos.launcher.debug/com.stradaos.launcher.Main is not responding. Waited 5000ms for FocusEvent(hasFocus=true)).

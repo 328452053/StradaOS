@@ -1,0 +1,40 @@
+D/AndroidRuntime( 5066): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 5066): Using default boot image
+I/AndroidRuntime( 5066): Leaving lock profiling enabled
+D/AndroidRuntime( 5066): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 5066): Shutting down VM
+I/AndroidRuntime( 5066): NOTE: attach of thread 'Binder:5066_2' failed
+D/AndroidRuntime( 6126): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6126): Using default boot image
+I/AndroidRuntime( 6126): Leaving lock profiling enabled
+D/AndroidRuntime( 6126): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6126): Shutting down VM
+D/AndroidRuntime( 6167): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6167): Using default boot image
+I/AndroidRuntime( 6167): Leaving lock profiling enabled
+D/AndroidRuntime( 6167): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6167): Shutting down VM
+D/AndroidRuntime( 6251): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6251): Using default boot image
+I/AndroidRuntime( 6251): Leaving lock profiling enabled
+D/AndroidRuntime( 6251): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6251): Shutting down VM
+D/AndroidRuntime( 6633): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6633): Using default boot image
+I/AndroidRuntime( 6633): Leaving lock profiling enabled
+D/AndroidRuntime( 6633): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6633): Shutting down VM
+I/AndroidRuntime( 6633): NOTE: attach of thread 'Binder:6633_1' failed
+D/AndroidRuntime( 6675): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 6675): Using default boot image
+I/AndroidRuntime( 6675): Leaving lock profiling enabled
+D/AndroidRuntime( 6675): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 6675): Shutting down VM
+I/AndroidRuntime( 6675): NOTE: attach of thread 'Binder:6675_1' failed
+D/AndroidRuntime( 7418): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 7418): Using default boot image
+I/AndroidRuntime( 7418): Leaving lock profiling enabled
+D/AndroidRuntime( 7418): Calling main entry com.android.commands.input.Input
+D/AndroidRuntime( 7418): Shutting down VM
+D/AndroidRuntime( 7659): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+I/AndroidRuntime( 7659): Using default boot image

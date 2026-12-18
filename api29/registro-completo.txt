@@ -1,0 +1,341 @@
+--------- beginning of main
+--------- beginning of system
+12-18 13:14:13.455 I/StradaCristal( 5101): armar 1280x720
+12-18 13:14:33.700 I/StradaCristal( 5101): armar 1280x720
+12-18 13:14:38.740 I/StradaCristal( 5101): armar 1280x720
+12-18 13:14:43.751 I/StradaCristal( 5101): armar 1280x720
+12-18 13:15:07.929 I/StradaCristal( 5101): armar 1280x720
+12-18 13:15:08.241 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:15:08.902 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:15:09.775 I/StradaVentana( 5101): marcas 4 y 6 (11 ms)
+12-18 13:15:09.895 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:09.968 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:15:22.879 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:15:24.380 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:24.384 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:15:24.942 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:15:27.438 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:15:28.638 I/StradaVentana( 5101): acomodar en [208,30][1270,710]
+12-18 13:15:29.116 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:29.140 I/StradaVentana( 5101): acomodar en [208,30][1270,710]
+12-18 13:15:32.490 I/StradaVentana( 5101): abrir com.android.settings en [208,30][1270,710]
+12-18 13:15:33.991 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:34.003 I/StradaVentana( 5101): acomodar en [208,30][1270,710]
+12-18 13:15:34.669 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[208,30][1270,710] boton=132,223
+12-18 13:15:37.038 I/StradaVentana( 5101): abrir com.android.settings en [208,30][1270,710]
+12-18 13:15:38.218 I/StradaVentana( 5101): acomodar en [134,30][820,710]
+12-18 13:15:38.606 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:38.657 I/StradaVentana( 5101): acomodar en [134,30][820,710]
+12-18 13:15:42.089 I/StradaVentana( 5101): abrir com.android.settings en [134,30][820,710]
+12-18 13:15:43.615 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:43.619 I/StradaVentana( 5101): acomodar en [134,30][820,710]
+12-18 13:15:44.222 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[134,30][820,710] boton=900,669
+12-18 13:15:46.858 I/StradaVentana( 5101): abrir com.android.settings en [134,30][820,710]
+12-18 13:15:48.074 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:15:48.405 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:48.409 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:15:51.932 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:15:53.439 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:53.449 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:15:54.046 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:15:56.653 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:15:58.154 I/StradaVentana( 5101): tarea 5-5
+12-18 13:15:58.165 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:15:58.767 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:15:59.663 I/StradaVentana( 5101): toque en el botón
+12-18 13:15:59.703 I/StradaVentana( 5101): escondida (por la esquina)
+12-18 13:16:07.216 I/StradaVentana( 5101): estado quiere=false abierta=false despejado=? arriba tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:16:12.079 I/StradaVentana( 5101): estado quiere=false abierta=false despejado=? arriba tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:16:12.999 I/StradaVentana( 5101): toque en el botón
+12-18 13:16:13.017 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:14.566 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:14.608 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:16:20.440 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:21.942 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:21.951 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:16:22.498 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:16:25.011 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:26.237 I/StradaVentana( 5101): escondida (por la esquina)
+12-18 13:16:26.532 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:27.122 I/StradaVentana( 5101): estado quiere=true abierta=false despejado=? arriba tareas=5-5 lista=true ocupado=true hueco=[547,30][1270,710] boton=141,669
+12-18 13:16:31.056 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:32.581 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:32.588 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:16:35.262 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:36.795 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:36.804 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:16:37.337 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:16:39.981 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:41.252 I/StradaVentana( 5101): escondida (por la esquina)
+12-18 13:16:41.488 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:47.453 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:48.975 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:49.044 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:16:50.212 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:51.719 I/StradaVentana( 5101): tarea 5-5
+12-18 13:16:51.724 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:16:52.286 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:16:54.849 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:16:56.166 I/StradaVentana( 5101): escondida (por la esquina)
+12-18 13:16:56.391 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:00.323 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:01.834 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:01.842 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:04.706 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:06.207 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:06.234 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:06.768 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:17:15.644 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:17.144 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:17.146 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:21.669 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:23.174 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:23.179 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:23.762 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=141,669
+12-18 13:17:26.324 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:27.849 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:27.851 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:28.503 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:17:30.345 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:31.859 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:31.863 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:32.454 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:17:35.088 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:36.280 I/StradaCristal( 5101): armar 1280x720
+12-18 13:17:36.604 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:36.606 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:42.149 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:43.652 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:43.654 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:44.223 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:17:46.939 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:17:48.093 I/StradaCristal( 5101): armar 1280x720
+12-18 13:17:48.440 I/StradaVentana( 5101): tarea 5-5
+12-18 13:17:48.444 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:17:53.031 I/StradaCristal( 5101): armar 720x1280
+12-18 13:17:53.417 I/StradaVentana( 5101): acomodar en [10,30][710,658]
+12-18 13:18:01.168 I/StradaVentana( 5101): abrir com.android.settings en [10,30][710,658]
+12-18 13:18:02.684 I/StradaVentana( 5101): tarea 5-5
+12-18 13:18:02.688 I/StradaVentana( 5101): acomodar en [10,30][710,658]
+12-18 13:18:03.226 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[10,30][710,658] boton=394,754
+12-18 13:18:05.834 I/StradaVentana( 5101): toque en el botón
+12-18 13:18:05.872 I/StradaVentana( 5101): escondida (por la esquina)
+12-18 13:18:13.299 I/StradaVentana( 5101): estado quiere=false abierta=false despejado=? arriba tareas=5-5 lista=true ocupado=false hueco=[10,30][710,658] boton=394,754
+12-18 13:18:18.491 I/StradaVentana( 5101): estado quiere=false abierta=false despejado=? arriba tareas=5-5 lista=true ocupado=false hueco=[10,30][710,658] boton=394,754
+12-18 13:18:19.564 I/StradaVentana( 5101): toque en el botón
+12-18 13:18:19.618 I/StradaVentana( 5101): abrir com.android.settings en [10,30][710,658]
+12-18 13:18:21.121 I/StradaVentana( 5101): tarea 5-5
+12-18 13:18:21.124 I/StradaVentana( 5101): acomodar en [10,30][710,658]
+12-18 13:18:26.039 I/StradaVentana( 5101): abrir com.android.settings en [10,30][710,658]
+12-18 13:18:27.556 I/StradaVentana( 5101): tarea 5-5
+12-18 13:18:27.566 I/StradaVentana( 5101): acomodar en [10,30][710,658]
+12-18 13:18:28.140 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[10,30][710,658] boton=394,754
+12-18 13:18:30.696 I/StradaCristal( 5101): armar 1280x720
+12-18 13:18:31.022 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:18:38.854 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:18:40.364 I/StradaVentana( 5101): tarea 5-5
+12-18 13:18:40.368 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:18:40.921 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:18:43.689 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:18:44.874 I/StradaCristal( 5101): armar 1280x720
+12-18 13:18:45.000 I/StradaVentana( 5101): escondida (por la esquina)
+12-18 13:18:45.189 I/StradaVentana( 5101): tarea 5-5
+12-18 13:18:58.849 I/StradaVentana( 5101): estado quiere=true abierta=false despejado=? arriba tareas=5-5 lista=false ocupado=false hueco=[547,30][1270,710] boton=no
+12-18 13:19:02.393 I/StradaCristal( 5101): armar 1280x720
+12-18 13:19:16.404 I/StradaVentana( 5101): estado quiere=true abierta=false despejado=? arriba tareas=5-5 lista=false ocupado=false hueco=[547,30][1270,710] boton=no
+12-18 13:19:20.699 I/StradaCristal( 5101): armar 1280x720
+12-18 13:19:34.694 I/StradaVentana( 5101): estado quiere=true abierta=false despejado=? arriba tareas=5-5 lista=false ocupado=false hueco=[547,30][1270,710] boton=no
+12-18 13:19:38.610 I/StradaCristal( 5101): armar 1280x720
+12-18 13:19:52.578 I/StradaVentana( 5101): estado quiere=true abierta=false despejado=? arriba tareas=5-5 lista=false ocupado=false hueco=[547,30][1270,710] boton=no
+12-18 13:20:05.879 I/StradaCristal( 5101): armar 1280x720
+12-18 13:20:15.999 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:20:17.566 I/StradaVentana( 5101): tarea 5-5
+12-18 13:20:17.600 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:20:19.740 I/StradaVentana( 5101): abrir com.android.settings en [547,30][1270,710]
+12-18 13:20:21.239 I/StradaVentana( 5101): tarea 5-5
+12-18 13:20:21.251 I/StradaVentana( 5101): acomodar en [547,30][1270,710]
+12-18 13:20:21.917 I/StradaVentana( 5101): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:20:27.104 I/StradaCristal( 7047): armar 1280x720
+12-18 13:20:29.013 I/StradaVentana( 7047): abrir com.android.settings en [547,30][1270,710]
+12-18 13:20:30.518 I/StradaVentana( 7047): marcas 8 y 9 (4 ms)
+12-18 13:20:30.518 I/StradaVentana( 7047): tarea 5-5
+12-18 13:20:30.521 I/StradaVentana( 7047): acomodar en [547,30][1270,710]
+12-18 13:20:42.739 I/StradaVentana( 7047): abrir com.android.settings en [547,30][1270,710]
+12-18 13:20:44.239 I/StradaVentana( 7047): tarea 5-5
+12-18 13:20:44.252 I/StradaVentana( 7047): acomodar en [547,30][1270,710]
+12-18 13:20:44.794 I/StradaVentana( 7047): estado quiere=true abierta=true despejado=? tareas=5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:20:48.468 I/StradaCristal( 7126): armar 1280x720
+12-18 13:20:50.301 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:20:51.873 I/StradaVentana( 7126): marcas 11 y 13 (4 ms)
+12-18 13:20:51.874 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:20:52.002 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:07.838 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:21:09.346 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:09.404 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:09.901 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:21:12.701 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:21:14.211 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:14.224 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:14.788 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:21:15.819 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:21:17.326 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:17.335 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:17.942 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:21:18.846 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:21:20.082 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:21:20.417 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:20.424 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:21:23.915 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:21:25.427 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:25.436 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:21:26.059 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=12-12,5-5 lista=true ocupado=false hueco=[134,30][820,710] boton=900,669
+12-18 13:21:28.894 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:21:30.097 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:21:30.636 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:30.647 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:21:33.965 I/StradaVentana( 7126): abrir com.android.settings en [134,30][1158,710]
+12-18 13:21:35.466 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:35.474 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:21:36.070 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=12-12,5-5 lista=true ocupado=false hueco=[134,30][1158,710] boton=1231,223
+12-18 13:21:39.021 I/StradaVentana( 7126): abrir com.android.settings en [134,30][1158,710]
+12-18 13:21:40.277 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:21:40.656 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:40.739 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:21:43.074 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:21:44.371 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:44.683 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:44.703 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:48.189 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:21:49.693 I/StradaVentana( 7126): tarea 12-12,5-5
+12-18 13:21:49.731 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:21:50.287 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:21:56.835 I/StradaVentana( 7126): la cerró el usuario
+12-18 13:22:02.467 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas=12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:22:05.801 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas=12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:22:07.139 I/StradaVentana( 7126): toque en el botón
+12-18 13:22:07.172 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:22:08.734 I/StradaVentana( 7126): marcas 14 y 16 (4 ms)
+12-18 13:22:08.734 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:08.891 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:22:15.608 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:22:17.118 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:17.151 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:22:17.723 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=15-15,12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:22:18.900 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:22:20.203 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:22:20.462 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:20.486 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:22:24.043 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:22:25.544 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:25.571 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:22:26.137 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=15-15,12-12,5-5 lista=true ocupado=false hueco=[134,30][820,710] boton=900,669
+12-18 13:22:29.153 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:22:30.354 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:22:30.732 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:30.770 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:22:34.216 I/StradaVentana( 7126): abrir com.android.settings en [134,30][1158,710]
+12-18 13:22:35.719 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:35.732 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:22:36.275 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=15-15,12-12,5-5 lista=true ocupado=false hueco=[134,30][1158,710] boton=1231,223
+12-18 13:22:39.206 I/StradaVentana( 7126): abrir com.android.settings en [134,30][1158,710]
+12-18 13:22:40.390 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:22:40.826 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:40.843 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:22:43.245 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:22:44.485 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:22:44.807 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:44.819 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:22:48.289 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:22:49.828 I/StradaVentana( 7126): tarea 15-15,12-12,5-5
+12-18 13:22:49.835 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:22:50.378 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=15-15,12-12,5-5 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:22:53.355 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:22:54.856 I/StradaVentana( 7126): tarea 
+12-18 13:22:55.463 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:22:56.373 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:22:57.590 I/StradaVentana( 7126): marcas 17 y 18 (13 ms)
+12-18 13:22:57.590 I/StradaVentana( 7126): escondida
+12-18 13:22:57.874 I/StradaVentana( 7126): tarea 
+12-18 13:22:58.478 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:23:02.647 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:23:03.509 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:23:04.162 I/StradaVentana( 7126): marcas 19 y 20 (9 ms)
+12-18 13:23:04.162 I/StradaVentana( 7126): tarea 
+12-18 13:23:04.162 I/StradaVentana( 7126): aviso: hay que cerrarla en Recientes (tareas )
+12-18 13:23:09.871 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:23:11.391 I/StradaVentana( 7126): marcas 21 y 22 (19 ms)
+12-18 13:23:11.391 I/StradaVentana( 7126): tarea 
+12-18 13:23:11.391 I/StradaVentana( 7126): aviso: hay que cerrarla en Recientes (tareas )
+12-18 13:23:11.932 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:23:17.386 I/StradaVentana( 7126): la cerró el usuario
+12-18 13:23:22.969 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:23:26.016 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas= lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:23:27.572 I/StradaVentana( 7126): toque en el botón
+12-18 13:23:27.587 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:23:29.168 I/StradaVentana( 7126): marcas 23 y 25 (4 ms)
+12-18 13:23:29.169 I/StradaVentana( 7126): tarea 24-24
+12-18 13:23:29.193 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:23:36.123 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:23:37.624 I/StradaVentana( 7126): tarea 24-24
+12-18 13:23:37.628 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:23:38.202 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:23:39.355 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:23:40.556 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:23:40.935 I/StradaVentana( 7126): tarea 24-24
+12-18 13:23:40.938 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:23:44.488 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:23:45.990 I/StradaVentana( 7126): tarea 24-24
+12-18 13:23:45.993 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:23:46.571 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[134,30][820,710] boton=900,669
+12-18 13:23:49.637 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:23:50.905 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:23:51.229 I/StradaVentana( 7126): tarea 24-24
+12-18 13:23:51.241 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:23:54.817 I/StradaVentana( 7126): abrir com.android.settings en [134,30][1158,710]
+12-18 13:23:56.318 I/StradaVentana( 7126): tarea 24-24
+12-18 13:23:56.326 I/StradaVentana( 7126): acomodar en [134,30][1158,710]
+12-18 13:23:56.876 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[134,30][1158,710] boton=1231,223
+12-18 13:24:00.251 I/StradaVentana( 7126): abrir com.android.settings en [134,30][1158,710]
+12-18 13:24:01.471 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:24:01.822 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:01.824 I/StradaVentana( 7126): acomodar en [134,30][820,710]
+12-18 13:24:04.368 I/StradaVentana( 7126): abrir com.android.settings en [134,30][820,710]
+12-18 13:24:05.552 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:05.921 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:05.933 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:09.422 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:10.946 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:10.952 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:11.519 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:24:14.587 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:16.088 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:16.091 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:16.675 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:24:17.640 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:19.143 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:19.145 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:19.774 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:24:21.105 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:22.436 I/StradaVentana( 7126): escondida (por la esquina)
+12-18 13:24:22.606 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:32.919 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:34.426 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:34.448 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:38.191 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:39.710 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:39.748 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:40.332 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:24:41.612 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:43.142 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:43.150 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:43.721 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:24:46.591 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:48.093 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:48.097 I/StradaVentana( 7126): acomodar en [547,30][1270,710]
+12-18 13:24:48.719 I/StradaVentana( 7126): estado quiere=true abierta=true despejado=? tareas=24-24 lista=true ocupado=false hueco=[547,30][1270,710] boton=477,559
+12-18 13:24:49.684 I/StradaVentana( 7126): abrir com.android.settings en [547,30][1270,710]
+12-18 13:24:50.870 I/StradaVentana( 7126): escondida (por la esquina)
+12-18 13:24:50.871 I/StradaCristal( 7126): armar 1280x720
+12-18 13:24:51.185 I/StradaVentana( 7126): tarea 24-24
+12-18 13:24:51.927 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas= lista=false ocupado=false hueco=[547,30][1270,710] boton=no
+12-18 13:24:56.850 I/StradaVentana( 7126): estado quiere=false abierta=false despejado=? arriba tareas= lista=false ocupado=false hueco=[547,30][1270,710] boton=no

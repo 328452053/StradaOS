@@ -1,0 +1,61 @@
+--------- beginning of main
+12-18 13:29:46.414  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-18 13:29:48.002  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:29:48.529  6727  6727 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=40-40,37-37 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-18 13:29:50.094  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-18 13:29:51.445  6727  6727 I StradaVentana: acomodar en [126,40][844,680]
+12-18 13:29:52.017  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:29:52.097  6727  6727 I StradaVentana: acomodar en [126,40][844,680]
+12-18 13:29:55.164  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [126,40][844,680]
+12-18 13:29:56.982  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:29:57.254  6727  6727 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=40-40,37-37 lista=true ocupado=false hueco=[126,40][844,680] boton=922,644
+12-18 13:30:00.782  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [126,40][844,680]
+12-18 13:30:02.213  6727  6727 I StradaVentana: acomodar en [126,40][1165,680]
+12-18 13:30:02.669  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:30:02.724  6727  6727 I StradaVentana: acomodar en [126,40][1165,680]
+12-18 13:30:06.006  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [126,40][1165,680]
+12-18 13:30:07.507  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:30:08.085  6727  6727 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=40-40,37-37 lista=true ocupado=false hueco=[126,40][1165,680] boton=1234,239
+12-18 13:30:11.246  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [126,40][1165,680]
+12-18 13:30:12.490  6727  6727 I StradaVentana: acomodar en [126,40][844,680]
+12-18 13:30:12.969  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:30:12.982  6727  6727 I StradaVentana: acomodar en [126,40][844,680]
+12-18 13:30:15.956  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [126,40][844,680]
+12-18 13:30:17.303  6727  6727 I StradaVentana: acomodar en [515,40][1270,680]
+12-18 13:30:17.597  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:30:17.906  6727  6727 I StradaVentana: acomodar en [515,40][1270,680]
+12-18 13:30:20.845  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-18 13:30:22.407  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:30:23.075  6727  6727 I StradaVentana: estado quiere=true abierta=true despejado=0 tareas=40-40,37-37 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-18 13:30:26.285  6727  6727 I StradaVentana: abrir com.google.android.apps.maps en [515,40][1270,680]
+12-18 13:30:27.355  6727  6727 I StradaVentana: escondida (por la esquina)
+12-18 13:30:27.788  6727  6727 I StradaVentana: tarea 40-40,37-37
+12-18 13:30:28.468  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=0 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[515,40][1270,680] boton=446,538
+12-18 13:30:28.469  6727  6727 I StradaVentana: sigue a la vista, intento 2
+12-18 13:30:28.672  6727  6727 I StradaVentana: escondida (a pantalla completa, detrás) otra forma
+12-18 13:30:29.502  6727  6727 I StradaVentana: escondida al intento 2
+12-18 13:30:35.092  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[531,30][1270,680] boton=448,531
+12-18 13:30:46.678  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[531,30][1270,680] boton=448,531
+12-18 13:30:58.096  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[531,30][1270,680] boton=448,531
+12-18 13:31:09.583  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=false hueco=[531,30][1270,680] boton=448,531
+12-18 13:31:14.896  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:31:25.908  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:31:37.297  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:31:48.494  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:02.166  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:08.579  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:22.817  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:28.283  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:36.776  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:41.990  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:51.212  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:32:57.080  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:33:07.984  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:33:24.047  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:33:29.418  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:33:39.880  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:33:52.129  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:33:57.943  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:34:20.157  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas=40-40,37-37 lista=true ocupado=true hueco=[531,30][1270,680] boton=448,531
+12-18 13:34:25.109  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas= lista=false ocupado=true hueco=[531,30][1270,680] boton=no
+12-18 13:34:30.273  6727  6727 I StradaVentana: estado quiere=false abierta=false despejado=1 arriba tareas= lista=false ocupado=true hueco=[531,30][1270,680] boton=no
