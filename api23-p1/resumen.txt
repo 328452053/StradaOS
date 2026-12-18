@@ -1,0 +1,11 @@
+apps de relleno instaladas: 60
+antes · caja creada en 9 ms, en pantalla en 118 ms
+antes · caja creada en 10 ms, en pantalla en 35 ms
+antes · caja creada en 7 ms, en pantalla en 125 ms
+antes · caja creada en 10 ms, en pantalla en 35 ms
+antes · cuadros perdidos: 38
+ahora · caja creada en 8 ms, en pantalla en 42 ms
+ahora · caja creada en 2 ms, en pantalla en 24 ms
+ahora · caja creada en 2 ms, en pantalla en 9 ms
+ahora · caja creada en 2 ms, en pantalla en 23 ms
+ahora · cuadros perdidos: 34

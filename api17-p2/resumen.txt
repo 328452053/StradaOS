@@ -1,0 +1,16 @@
+BIEN ventana tarde (2605)
+OBD conectado al principio: 0 s
+BIEN la radio cerró el servicio y la pantalla despertó: 0 s
+BIEN conexión colgada: volvió en 40 s
+  reinicios por colgada: 1
+  líneas de error tras volver: 0
+  sin escáner 60 s: 8 errores
+BIEN vuelve el escáner y se enciende la pantalla: 0 s
+  consultas en 5 s: 77
+BIEN sigue leyendo
+  consultas al escáner con el arranque apagado: 0
+BIEN con el arranque apagado no se enciende
+BIEN apagado a mano no se enciende
+----rwxr-x system   sdcard_rw  2161515 2026-12-18 01:45 apps-bluetooth-20261218-0145.zip
+12 archivos; último final.txt
+BIEN exportador (memoria)

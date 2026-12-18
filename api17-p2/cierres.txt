@@ -1,0 +1,40 @@
+12-18 01:45:03.445 D/AndroidRuntime( 3181): 
+12-18 01:45:03.445 D/AndroidRuntime( 3181): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:03.445 D/AndroidRuntime( 3181): CheckJNI is ON
+12-18 01:45:03.465 D/AndroidRuntime( 3181): Calling main entry com.android.commands.am.Am
+12-18 01:45:03.475 D/AndroidRuntime( 3181): Shutting down VM
+12-18 01:45:08.925 D/AndroidRuntime( 3196): 
+12-18 01:45:08.925 D/AndroidRuntime( 3196): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:08.925 D/AndroidRuntime( 3196): CheckJNI is ON
+12-18 01:45:08.945 D/AndroidRuntime( 3196): Calling main entry com.android.commands.am.Am
+12-18 01:45:08.945 D/AndroidRuntime( 3196): Shutting down VM
+12-18 01:45:15.365 D/AndroidRuntime( 3210): 
+12-18 01:45:15.365 D/AndroidRuntime( 3210): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:15.365 D/AndroidRuntime( 3210): CheckJNI is ON
+12-18 01:45:15.395 D/AndroidRuntime( 3210): Calling main entry com.android.commands.input.Input
+12-18 01:45:15.395 D/AndroidRuntime( 3210): Shutting down VM
+12-18 01:45:18.825 D/AndroidRuntime( 3225): 
+12-18 01:45:18.825 D/AndroidRuntime( 3225): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:18.825 D/AndroidRuntime( 3225): CheckJNI is ON
+12-18 01:45:18.855 D/AndroidRuntime( 3225): Calling main entry com.android.commands.input.Input
+12-18 01:45:18.855 D/AndroidRuntime( 3225): Shutting down VM
+12-18 01:45:22.235 D/AndroidRuntime( 3239): 
+12-18 01:45:22.235 D/AndroidRuntime( 3239): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:22.235 D/AndroidRuntime( 3239): CheckJNI is ON
+12-18 01:45:22.265 D/AndroidRuntime( 3239): Calling main entry com.android.commands.input.Input
+12-18 01:45:22.275 D/AndroidRuntime( 3239): Shutting down VM
+12-18 01:45:24.505 D/AndroidRuntime( 3250): 
+12-18 01:45:24.505 D/AndroidRuntime( 3250): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:24.505 D/AndroidRuntime( 3250): CheckJNI is ON
+12-18 01:45:24.525 D/AndroidRuntime( 3250): Calling main entry com.android.commands.am.Am
+12-18 01:45:24.535 D/AndroidRuntime( 3250): Shutting down VM
+12-18 01:45:29.885 D/AndroidRuntime( 3265): 
+12-18 01:45:29.885 D/AndroidRuntime( 3265): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:29.885 D/AndroidRuntime( 3265): CheckJNI is ON
+12-18 01:45:29.905 D/AndroidRuntime( 3265): Calling main entry com.android.commands.am.Am
+12-18 01:45:29.905 D/AndroidRuntime( 3265): Shutting down VM
+12-18 01:45:39.495 D/AndroidRuntime( 3293): 
+12-18 01:45:39.495 D/AndroidRuntime( 3293): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-18 01:45:39.495 D/AndroidRuntime( 3293): CheckJNI is ON
+12-18 01:45:39.515 D/AndroidRuntime( 3293): Calling main entry com.android.commands.input.Input
+12-18 01:45:39.525 D/AndroidRuntime( 3293): Shutting down VM

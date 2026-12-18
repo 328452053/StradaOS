@@ -1,0 +1,40 @@
+12-18 01:45:38.831 D/AndroidRuntime( 3343): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:38.832 D/AndroidRuntime( 3343): CheckJNI is OFF
+12-18 01:45:38.857 D/AndroidRuntime( 3343): Calling main entry com.android.commands.input.Input
+12-18 01:45:39.261 D/AndroidRuntime( 3343): Shutting down VM
+12-18 01:45:40.725 D/AndroidRuntime( 3358): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:40.726 D/AndroidRuntime( 3358): CheckJNI is OFF
+12-18 01:45:40.759 D/AndroidRuntime( 3358): Calling main entry com.android.commands.am.Am
+12-18 01:45:40.766 D/AndroidRuntime( 3358): Shutting down VM
+12-18 01:45:41.132 D/AndroidRuntime( 3367): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:41.133 D/AndroidRuntime( 3367): CheckJNI is OFF
+12-18 01:45:41.162 D/AndroidRuntime( 3367): Calling main entry com.android.commands.input.Input
+12-18 01:45:41.570 D/AndroidRuntime( 3367): Shutting down VM
+12-18 01:45:42.973 D/AndroidRuntime( 3381): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:42.974 D/AndroidRuntime( 3381): CheckJNI is OFF
+12-18 01:45:43.003 D/AndroidRuntime( 3381): Calling main entry com.android.commands.am.Am
+12-18 01:45:43.012 D/AndroidRuntime( 3381): Shutting down VM
+12-18 01:45:43.349 D/AndroidRuntime( 3390): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:43.350 D/AndroidRuntime( 3390): CheckJNI is OFF
+12-18 01:45:43.376 D/AndroidRuntime( 3390): Calling main entry com.android.commands.input.Input
+12-18 01:45:43.381 D/AndroidRuntime( 3390): Shutting down VM
+12-18 01:45:45.687 D/AndroidRuntime( 3399): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:45.688 D/AndroidRuntime( 3399): CheckJNI is OFF
+12-18 01:45:45.710 D/AndroidRuntime( 3399): Calling main entry com.android.commands.am.Am
+12-18 01:45:45.725 D/AndroidRuntime( 3399): Shutting down VM
+12-18 01:45:49.122 D/AndroidRuntime( 3413): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:49.123 D/AndroidRuntime( 3413): CheckJNI is OFF
+12-18 01:45:49.146 D/AndroidRuntime( 3413): Calling main entry com.android.commands.am.Am
+12-18 01:45:49.155 D/AndroidRuntime( 3413): Shutting down VM
+12-18 01:45:49.481 D/AndroidRuntime( 3422): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:49.482 D/AndroidRuntime( 3422): CheckJNI is OFF
+12-18 01:45:49.513 D/AndroidRuntime( 3422): Calling main entry com.android.commands.am.Am
+12-18 01:45:49.518 D/AndroidRuntime( 3422): Shutting down VM
+12-18 01:45:56.975 D/AndroidRuntime( 3442): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:56.976 D/AndroidRuntime( 3442): CheckJNI is OFF
+12-18 01:45:57.017 D/AndroidRuntime( 3442): Calling main entry com.android.commands.am.Am
+12-18 01:45:57.027 D/AndroidRuntime( 3442): Shutting down VM
+12-18 01:45:57.684 D/AndroidRuntime( 3456): >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 01:45:57.686 D/AndroidRuntime( 3456): CheckJNI is OFF
+12-18 01:45:57.712 D/AndroidRuntime( 3456): Calling main entry com.android.commands.input.Input
+12-18 01:45:57.717 D/AndroidRuntime( 3456): Shutting down VM

@@ -1,0 +1,13 @@
+12-18 01:40:37.515 I/StradaOBD( 2678): no se pudo pedir que la Wi-Fi siga conectada: com.stradaos.launcher.debug was not granted  either of these permissions: android.permission.CHANGE_NETWORK_STATE, android.permission.WRITE_SETTINGS.
+12-18 01:40:37.761 I/StradaOBD( 2678): conectado: ELM327V1.5 · AUTO,ISO15765-4(CAN11/500)
+12-18 01:40:37.761 I/StradaOBD( 2678): aviso: Escáner conectado. Vigilando el motor.
+12-18 01:40:43.417 I/StradaOBD( 2678): se enciende solo (se encendió la pantalla)
+12-18 01:40:43.420 I/StradaOBD( 2678): no se pudo pedir que la Wi-Fi siga conectada: com.stradaos.launcher.debug was not granted  either of these permissions: android.permission.CHANGE_NETWORK_STATE, android.permission.WRITE_SETTINGS.
+12-18 01:40:43.661 I/StradaOBD( 2678): conectado: ELM327V1.5 · AUTO,ISO15765-4(CAN11/500)
+12-18 01:40:43.661 I/StradaOBD( 2678): aviso: Escáner conectado. Vigilando el motor.
+12-18 01:40:52.796 I/StradaOBD( 2678): no se pudo pedir que la Wi-Fi siga conectada: com.stradaos.launcher.debug was not granted  either of these permissions: android.permission.CHANGE_NETWORK_STATE, android.permission.WRITE_SETTINGS.
+12-18 01:40:52.797 I/StradaOBD( 2678): prueba: conexión colgada
+12-18 01:41:37.813 I/StradaOBD( 2678): sin señales del escáner hace 45 s: se reinicia (vigilancia)
+12-18 01:41:37.816 I/StradaOBD( 2678): no se pudo pedir que la Wi-Fi siga conectada: com.stradaos.launcher.debug was not granted  either of these permissions: android.permission.CHANGE_NETWORK_STATE, android.permission.WRITE_SETTINGS.
+12-18 01:41:38.070 I/StradaOBD( 2678): conectado: ELM327V1.5 · AUTO,ISO15765-4(CAN11/500)
+12-18 01:41:38.071 I/StradaOBD( 2678): aviso: Escáner conectado. Vigilando el motor.

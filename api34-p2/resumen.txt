@@ -1,0 +1,19 @@
+BIEN ventana tarde (2401)
+OBD conectado al principio: 0 s
+BIEN la radio cerró el servicio y la pantalla despertó: 0 s
+BIEN conexión colgada: volvió en 42 s
+  reinicios por colgada: 1
+  líneas de error tras volver: 0
+  sin escáner 60 s: 8 errores
+BIEN vuelve el escáner y se enciende la pantalla: 0 s
+  consultas en 5 s: 91
+BIEN sigue leyendo
+  consultas al escáner con el arranque apagado: 0
+BIEN con el arranque apagado no se enciende
+BIEN apagado a mano no se enciende
+-rw-rw---- 1 u0_a141 ext_data_rw 20978427 2026-12-18 01:45 apps-bluetooth-20261218-0145.zip
+35 archivos; último final.txt
+BIEN exportador (memoria)
+-rw-rw---- 1 u0_a136 media_rw 20978427 2026-12-18 01:45 apps-bluetooth-20261218-0145.zip
+35 archivos; último final.txt
+BIEN exportador (selector)

@@ -1,0 +1,9 @@
+12-18 01:40:07.813 I/StradaOBD( 2401): conectado: ELM327V1.5 · AUTO,ISO15765-4(CAN11/500)
+12-18 01:40:07.814 I/StradaOBD( 2401): aviso: Escáner conectado. Vigilando el motor.
+12-18 01:40:14.664 I/StradaOBD( 2401): se enciende solo (de vuelta en StradaOS)
+12-18 01:40:15.500 I/StradaOBD( 2401): conectado: ELM327V1.5 · AUTO,ISO15765-4(CAN11/500)
+12-18 01:40:15.501 I/StradaOBD( 2401): aviso: Escáner conectado. Vigilando el motor.
+12-18 01:40:20.336 I/StradaOBD( 2401): prueba: conexión colgada
+12-18 01:41:05.344 I/StradaOBD( 2401): sin señales del escáner hace 45 s: se reinicia (vigilancia)
+12-18 01:41:06.088 I/StradaOBD( 2401): conectado: ELM327V1.5 · AUTO,ISO15765-4(CAN11/500)
+12-18 01:41:06.089 I/StradaOBD( 2401): aviso: Escáner conectado. Vigilando el motor.
