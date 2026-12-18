@@ -29,15 +29,15 @@ public class MediaWatcher {
 
     // ── 2.54 r2: Z-Link (CarPlay / Android Auto por Wi-Fi de Zjinnova) tiene la canción pero no la comparte: su sesión
     // multimedia está vacía y la pasa por un canal propio (ver docs/ESTADO_PROYECTO.md). Mientras esa sesión vacía sea la
-    // que se muestra y suene algo, el reproductor dice «CarPlay · Z-Link» en vez de «Nada sonando». Los botones siguen
+    // que se muestra y suene algo, el reproductor dice «Z-Link» / «Música del celular» en vez de «Nada sonando». Los botones siguen
     // yendo por la tecla multimedia, como antes (command devuelve false), porque así ya funcionaban.
-    static final String ZLINK_SRC = "CarPlay · Z-Link";
+    static final String ZLINK_SRC = "Z-Link";   // r3: sirve igual con CarPlay y con Android Auto (Z-Link no dice cuál es)
     static final String ZLINK_TITLE = "Música del celular";
     /** Desde cuándo (elapsedRealtime) la sesión vacía de Z-Link es la actual y suena algo; 0 = no. */
     private long zlSince;
     /** Última vez que sonó algo con esa sesión vacía como la actual. */
     private long zlLast;
-    /** Lo último que se le mostró al reproductor fue «CarPlay · Z-Link». */
+    /** Lo último que se le mostró al reproductor fue «Z-Link». */
     private boolean zlShown;
     /** Sin sonido tanto tiempo, se deja de mostrar (el celular se desconectó o la app quedó abierta sin nada). */
     private static final long ZL_QUIET = 10 * 60 * 1000L;
@@ -187,7 +187,7 @@ public class MediaWatcher {
         return sb.toString();
     }
 
-    /** 2.54 r2: paquete de Z-Link si el reproductor muestra «CarPlay · Z-Link» (para abrirla al tocar el reproductor). */
+    /** 2.54 r2: paquete de Z-Link si el reproductor muestra «Z-Link» (para abrirla al tocar el reproductor). */
     static String zlPkg() {
         MediaWatcher w = instance;
         try { return w != null && w.zlShown && w.current != null ? w.current.getPackageName() : null; } catch (Throwable e) { return null; }
@@ -228,7 +228,7 @@ public class MediaWatcher {
     };
     private boolean lastOn;
 
-    /** Actualiza zlSince/zlLast; decide si se muestra «CarPlay · Z-Link». */
+    /** Actualiza zlSince/zlLast; decide si se muestra «Z-Link». */
     private boolean zlStep(boolean on) {
         long now = SystemClock.elapsedRealtime();
         if (on) { if (zlSince == 0) zlSince = now; zlLast = now; }

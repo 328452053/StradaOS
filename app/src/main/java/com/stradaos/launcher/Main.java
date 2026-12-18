@@ -6967,6 +6967,10 @@ public class Main extends Activity {
         // Android 15+ lo mide de verdad (MapSeen): ahí no cambia nada.
         boolean g = !f && !winOldHide && SDK >= 29 && SDK < 35 && winLast != null;
         if (g) { winLearn(); g = MapWin.known(this, winLast); }
+        // r3 (18 dic., la TS10 con Android 10): pasarla a pantalla completa la dejó a pantalla completa ENCIMA de StradaOS
+        // (ese cambio de modo no se puede deshacer ahí). En estas marcas se saca por la esquina: el mismo pedido de «mover
+        // con su número» que ya la acomoda bien en esa pantalla, sin cambiarle el modo (queda una puntica de 48 x 32 dp).
+        if (g) how = 2;
         if ((f || g) && winLast != null) {
             if (f) winLearn();
             if (how == 0 && winCorner && MapWin.known(this, winLast)) how = 2;

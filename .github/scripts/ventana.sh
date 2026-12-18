@@ -28,6 +28,8 @@ adb logcat -v time -s StradaVentana:I StradaCristal:I ActivityManager:E > "$OUT/
 RC=$!
 estado() { adb logcat -d -s StradaVentana:I | tr -d '\r' | grep 'estado ' | tail -1 | sed 's/.*estado //'; }
 marco() { adb shell dumpsys window windows | tr -d '\r' | grep -A40 "Window{.*$MAPS/" | grep -oE "(mFrame|frame)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -1; }
+# r3: ¿quedó sacada por la esquina de abajo a la derecha (pantalla de 1280 x 720)?
+esq() { marco | grep -qE "=(Rect\()?\[?1[12][0-9][0-9], ?[67][0-9][0-9]"; }
 arriba() { adb shell dumpsys activity activities | tr -d '\r' | grep -E "ResumedActivity" | head -1 | grep -oE "[a-z.]+/[A-Za-z.]+" | head -1; }
 paso() { hook ventana:info 3; foto "$1" 1; echo "$1 | $(estado) | app: $(marco) | arriba: $(arriba)" | tee -a "$OUT/resumen.txt"; }
 vivo() { adb shell pidof $P >/dev/null || echo "CIERRE en $1" | tee -a "$OUT/resumen.txt"; }
@@ -102,9 +104,9 @@ if [ "$API" -ge 31 ] && [ "$API" -lt 35 ] && [ -f encima.jar ]; then
   go ventana:boton=0.5,0.9 3; go ventana:flota=0 3
   # primero como la 2.53 (debe reproducir el fallo: «ANTES»; no cuenta en cuadra.txt) y después con el arreglo
   go ventana:arreglo=0 3; deja true; paso t-antes-app
-  go ajustes:8 6; foto t-antes-ajustes 0; echo "ANTES (2.53) | TS10 ajustes sin tocar: arriba $(corto)" | tee -a "$OUT/resumen.txt"
+  go ajustes:8 6; foto t-antes-ajustes 0; echo "ANTES (2.53) | TS10 ajustes sin tocar: arriba $(corto) | app: $(marco)" | tee -a "$OUT/resumen.txt"
   go inicio 5; go ventana:arreglo=1 3; go ventana:flota=0 3; deja true; paso t0-ts10-app
-  ts10() { r=$(corto); echo "$([ "$r" = nuestro ] && echo BIEN || echo FALLA) | TS10 $1 sin tocar: arriba $r | $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -E 'escondida|sigue' | tail -1 | sed 's/.*StradaVentana: //')" | tee -a "$OUT/cuadra.txt"; }
+  ts10() { r=$(corto); m=$(marco); v=FALLA; esq && v="BIEN (esquina)"; [ "$v" = FALLA ] && [ "$r" = nuestro ] && v=BIEN; echo "$v | TS10 $1 sin tocar: arriba $r | app: $m | $(adb logcat -d -s StradaVentana:I | tr -d '\r' | grep -E 'escondida|sigue' | tail -1 | sed 's/.*StradaVentana: //')" | tee -a "$OUT/cuadra.txt"; }
   for k in 1 2 3; do
     go ajustes:8 6; foto t$k-ts10-ajustes 0; ts10 "ajustes $k"
     go inicio 5; deja true
@@ -119,7 +121,9 @@ fi
 # 2.54 r2: una marca fuera de la lista y SIN ventana siempre encima (como un emulador normal): sigue escondiéndose igual
 if [ "$API" -ge 29 ] && [ "$API" -lt 35 ]; then
   go ventana:flota=0 3; deja true
-  go ajustes:8 6; foto n1-normal-ajustes 0; r=$(corto); echo "$([ "$r" = nuestro ] && echo BIEN || echo FALLA) | normal ajustes sin tocar: arriba $r" | tee -a "$OUT/cuadra.txt"
+  go ajustes:8 6; foto n1-normal-ajustes 0; r=$(corto); v=FALLA; esq && v="BIEN (esquina)"; [ "$v" = FALLA ] && [ "$r" = nuestro ] && v=BIEN
+  echo "$v | normal ajustes sin tocar: arriba $r | app: $(marco)" | tee -a "$OUT/cuadra.txt"
+  go cajon 5; foto n1b-normal-cajon 0; v=FALLA; esq && v="BIEN (esquina)"; [ "$v" = FALLA ] && [ "$(corto)" = nuestro ] && v=BIEN; echo "$v | normal cajón sin tocar | app: $(marco)" | tee -a "$OUT/cuadra.txt"
   go inicio 5; deja true; cuadra n2-normal-vuelve
   go ventana:flota=-1 3
 fi
