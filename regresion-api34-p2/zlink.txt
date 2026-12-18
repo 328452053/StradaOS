@@ -1,0 +1,22 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa de Z-Link: /tmp/zlink-falso.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 104 ms
+sonido real del emulador: VISTO «Música del celular»
+sonido forzado: VISTO «Música del celular»
+en pausa: VISTO «Música del celular»
+Z-Link cerrada (debe decir NO): NO se ve «Música del celular»
+--------- beginning of main
+12-18 13:23:59.831  4733  4733 I ZLINKFALSO: sesión vacía activa
+12-18 13:23:59.875  4733  4751 I ZLINKFALSO: sonido: 3
+12-18 13:24:38.102  4733  4733 I ZLINKFALSO: tecla 87
+12-18 13:24:41.500  4733  4733 I ZLINKFALSO: tecla 88
+12-18 13:24:44.855  4733  4733 I ZLINKFALSO: tecla 85
+12-18 13:24:56.549  4733  4733 I ZLINKFALSO: fin
