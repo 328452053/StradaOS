@@ -529,6 +529,9 @@ if part 2; then
     ZOLD=$(adb shell settings get secure enabled_notification_listeners | tr -d '\r')
     if [ "$API" -ge 27 ]; then adb shell cmd notification allow_listener $LC; else adb shell settings put secure enabled_notification_listeners $LC; fi
     sleep 4
+    # la app Music del emulador (Android 6) se queda con una sesión con datos de pasos anteriores, y una sesión con datos
+    # le gana a la vacía de Z-Link (así debe ser): se cierra para que la de Z-Link sea la que se muestra, como en la NWD
+    adb shell am force-stop com.android.music >/dev/null 2>&1; sleep 2
     adb shell am start -n com.falso.zlink/.Z --es sonido 1 >/dev/null 2>&1; sleep 5
     zl_visto() {   # ¿se ve «Música del celular» en el inicio?
       adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
