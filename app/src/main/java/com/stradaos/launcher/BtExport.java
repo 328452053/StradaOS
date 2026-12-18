@@ -31,8 +31,15 @@ final class BtExport {
     static final class App {
         String pkg, label, src;
         long size;
-        boolean guessed;
+        boolean guessed, proj;
     }
+
+    /**
+     * 2.54: apps de fábrica que nada tienen que ver con la música (pruebas, fábrica, tienda, archivos, video…). En una NWD
+     * «nwd» traía 45 apps y 180 MB, y el archivo de Javier se cortó antes de llegar a Z-Link, que iba de última.
+     */
+    private static final String[] SKIP = {"test", "factory", "appmall", "appstore", "fixer", "install", "guidebook", "filemanager",
+            "traversal", "video", "backcar", "mycar", "can.help", "can.setting", "check.appver", "toolallinone", "production", "whole.machine"};
 
     private static final String[] KEYS = {"bt", "blue", "a2dp", "avrcp", "music", "musica", "audio", "media", "nwd", "nowada",
             "phone", "dialer", "goc", "mcu", "canbus", "carservice", "sound", "radio", "tuner"};
@@ -58,6 +65,7 @@ final class BtExport {
                 boolean want = guessed || proj || "com.android.bluetooth".equals(ai.packageName);
                 if (guessed && !sys && !proj && ai.sourceDir != null && new File(ai.sourceDir).length() > MAX_USER_APP) continue;
                 if (!want && sys) for (String k : KEYS) if (key.contains(k)) { want = true; break; }
+                if (want && !guessed && !proj) for (String k : SKIP) if (ai.packageName.toLowerCase(Locale.US).contains(k)) { want = false; break; }
                 if (!want || ai.sourceDir == null) continue;
                 App a = new App();
                 a.pkg = ai.packageName;
@@ -65,6 +73,7 @@ final class BtExport {
                 a.src = ai.sourceDir;
                 a.size = new File(ai.sourceDir).length();
                 a.guessed = guessed;
+                a.proj = proj;
                 out.add(a);
             } catch (Throwable ignored) { }
         }
@@ -78,6 +87,7 @@ final class BtExport {
     }
 
     private static int rank(App a) {
+        if (a.proj) return -1;      // primero las de CarPlay / Android Auto: lo que más se busca y lo que se cortaba
         if (a.guessed) return 0;
         String k = (a.pkg + " " + a.label).toLowerCase(Locale.US);
         if (k.contains("bt") || k.contains("blue") || k.contains("a2dp") || k.contains("avrcp")) return 1;
