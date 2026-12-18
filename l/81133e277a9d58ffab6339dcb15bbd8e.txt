@@ -1,0 +1,5 @@
+STRADAOS-LIC-1
+id=ZYBE17H2
+temas=cristal,carbono
+fecha=2026-12-18
+firma=PiYwYxdilmby8l5aieclQYf2wc4GfQgxlxD3wtp+ptFECPPFYRXOEhQ34zgDfWqZ7+3RAd4eeQeGSbhbj0ChBnq+z95Dd6Buhh3/Ne8dOWggpEj55/I8AOC/LVGPY4YhmcGNVaF9SlkFmIJ15/36I7FIraGTHUBufNoWCVp/fMnkXiAo1xgw0Mt675faB3y8pkg2iep1WH1+MWrugNRhIuxdIgMnkSkXa6pB76OEacAHeBDrmMJP125r/t/M6wvuTlodiAdrJZyCu5gsvnsHH6BtN+jo+yre/1m6/31f0dveEcHEf95TbiXgVg8upXv1WAoTjM8r1ly/XB4t6xWJCQ==
