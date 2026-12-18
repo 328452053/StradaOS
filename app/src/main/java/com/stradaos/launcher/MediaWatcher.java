@@ -97,6 +97,19 @@ public class MediaWatcher {
         } catch (Throwable e) { return false; }
     }
 
+    /**
+     * 2.54.1 (Phil Gable, comprador de todos los temas: «desde la actualización los botones no pasan ni pausan»): en la
+     * 2.54.0 CUALQUIER sesión vacía cedía el puesto a otra con canción. Hay reproductores que suenan con la sesión vacía
+     * (solo la usan para las teclas): StradaOS se pasaba a la canción vieja de otra app y los botones le llegaban a ella.
+     * Desde la 2.54.1 solo cede la vacía de Z-Link, que es para lo que se hizo; las demás, como en la 2.53.
+     */
+    private static boolean skipEmpty(MediaController m) {
+        return testOld254 ? m == null || !useful(m) : zlEmpty(m);
+    }
+
+    /** Solo para la regresión (gancho «musica-254:1»): elegir la sesión como la 2.54.0, para ver el fallo. */
+    static boolean testOld254;
+
     private static boolean same(MediaController a, MediaController b) {
         return a != null && b != null && a.getSessionToken().equals(b.getSessionToken());
     }
@@ -114,10 +127,10 @@ public class MediaWatcher {
                     if (st != null && st.getState() == PlaybackState.STATE_PLAYING
                             && (current == null || (!current.getSessionToken().equals(m.getSessionToken()) && !playing(current)))) {
                         switchTo(m);
-                    } else if (!useful(current) && !same(current, m) && useful(m)) switchTo(m);
+                    } else if (skipEmpty(current) && !same(current, m) && useful(m)) switchTo(m);
                 }
                 public void onMetadataChanged(MediaMetadata md) {
-                    if (!useful(current) && !same(current, m) && useful(m)) switchTo(m);
+                    if (skipEmpty(current) && !same(current, m) && useful(m)) switchTo(m);
                 }
             };
             try { m.registerCallback(c, ui); all.add(m); allCb.add(c); } catch (Throwable ignored) { }
@@ -129,6 +142,8 @@ public class MediaWatcher {
         if (current != null) try { current.unregisterCallback(cb); } catch (Throwable ignored) { }
         current = best;
         if (current != null) current.registerCallback(cb, ui);
+        // 2.54.1: qué app se muestra (para el diagnóstico en el registro y para la regresión)
+        try { android.util.Log.i("StradaMusica", "se muestra " + (current != null ? current.getPackageName() : "ninguna")); } catch (Throwable ignored) { }
         emit();
     }
 
@@ -144,8 +159,8 @@ public class MediaWatcher {
             // nada suena: se mantiene la que se mostraba si sigue activa; si no, la primera de la lista
             if (best == null && current != null)
                 for (MediaController m : list) if (same(m, current)) { best = m; break; }
-            // la que se mostraba está vacía (o no había ninguna): la primera que sí tenga algo
-            if (!useful(best)) for (MediaController m : list) if (useful(m)) { best = m; break; }
+            // la que se mostraba es la vacía de Z-Link: la primera que sí tenga algo
+            if (skipEmpty(best)) for (MediaController m : list) if (useful(m)) { best = m; break; }
             if (best == null && !list.isEmpty()) best = list.get(0);
         }
         switchTo(best);

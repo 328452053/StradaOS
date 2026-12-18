@@ -984,6 +984,11 @@ public class Main extends Activity {
                     MediaWatcher.testSound = "real".equals(a) ? null : Boolean.valueOf("1".equals(a));
                     MediaWatcher.kick(Main.this);
                 }
+                else if (v.startsWith("musica-254:") && SDK >= 21) {
+                    // 2.54.1: «musica-254:1» = elegir la sesión como la 2.54.0 (para ver el fallo de Phil); 0 = el arreglo
+                    MediaWatcher.testOld254 = "1".equals(v.substring(11));
+                    MediaWatcher.kick(Main.this);
+                }
                 else if (v.startsWith("boton-musica:")) {
                     // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
                     int w = Integer.parseInt(v.substring(13));
@@ -1474,6 +1479,11 @@ public class Main extends Activity {
                     // 2.54 r2: «zlink-sonido:1|0|real»: fuerza si hay sonido para la sesión vacía de Z-Link (el emulador va sin audio)
                     String a = v.substring(13);
                     MediaWatcher.testSound = "real".equals(a) ? null : Boolean.valueOf("1".equals(a));
+                    MediaWatcher.kick(Main.this);
+                }
+                else if (v.startsWith("musica-254:") && SDK >= 21) {
+                    // 2.54.1: «musica-254:1» = elegir la sesión como la 2.54.0 (para ver el fallo de Phil); 0 = el arreglo
+                    MediaWatcher.testOld254 = "1".equals(v.substring(11));
                     MediaWatcher.kick(Main.this);
                 }
                 else if (v.startsWith("boton-musica:")) {

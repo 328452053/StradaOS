@@ -54,16 +54,27 @@ public class Z extends Activity {
                 session.setCallback(new MediaSession.Callback() {
                     @Override public boolean onMediaButtonEvent(Intent e) {
                         KeyEvent k = e.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
-                        if (k != null && k.getAction() == KeyEvent.ACTION_DOWN) Log.i("ZLINKFALSO", "tecla " + k.getKeyCode());
+                        if (k != null && k.getAction() == KeyEvent.ACTION_DOWN) Log.i("ZLINKFALSO", getPackageName() + ": tecla " + k.getKeyCode());
                         return true;
                     }
-                    @Override public void onSkipToNext() { Log.i("ZLINKFALSO", "control siguiente"); }
-                    @Override public void onSkipToPrevious() { Log.i("ZLINKFALSO", "control anterior"); }
-                    @Override public void onPlay() { Log.i("ZLINKFALSO", "control play"); }
-                    @Override public void onPause() { Log.i("ZLINKFALSO", "control pausa"); }
+                    @Override public void onSkipToNext() { Log.i("ZLINKFALSO", getPackageName() + ": control siguiente"); }
+                    @Override public void onSkipToPrevious() { Log.i("ZLINKFALSO", getPackageName() + ": control anterior"); }
+                    @Override public void onPlay() { Log.i("ZLINKFALSO", getPackageName() + ": control play"); }
+                    @Override public void onPause() { Log.i("ZLINKFALSO", getPackageName() + ": control pausa"); }
                 });
+                // 2.54.1: «estado=pausa» = una app con una canción vieja en pausa (sesión CON datos), como la que se
+                // quedaba con los botones en la pantalla de Phil
+                if (i != null && "pausa".equals(i.getStringExtra("estado"))) {
+                    session.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                        .setState(android.media.session.PlaybackState.STATE_PAUSED, 0, 1f)
+                        .setActions(android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT
+                            | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS).build());
+                    session.setMetadata(new android.media.MediaMetadata.Builder()
+                        .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Cancion vieja")
+                        .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "App vieja").build());
+                }
                 session.setActive(true);   // sin setPlaybackState ni setMetadata: vacía, como la de Z-Link
-                Log.i("ZLINKFALSO", "sesión vacía activa");
+                Log.i("ZLINKFALSO", getPackageName() + ": sesión activa");
             }
             String s = i != null ? i.getStringExtra("sonido") : null;
             if ("1".equals(s)) startSound(); else if ("0".equals(s)) stopSound();

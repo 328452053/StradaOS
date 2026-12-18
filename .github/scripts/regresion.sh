@@ -554,6 +554,35 @@ if part 2; then
     step zlink-fin zlink-sonido:real 4
     step zlink-fin-inicio inicio 3; zl_visto "Z-Link cerrada (debe decir NO)"
     step zlink-fin-diag diag-reproductor 5 1
+    # ── 2.54.1 (Phil Gable): la app que SUENA tiene la sesión vacía (com.falso.musica) y otra app tiene una canción vieja
+    # en pausa (com.falso.vieja). En la 2.54.0 el reproductor se pasaba a la vieja y «siguiente» le llegaba a ella.
+    # Primero con el arreglo (debe llegarle a la que suena) y luego como la 2.54.0 («ANTES», le llega a la vieja).
+    MT=$OUT/musica254.txt
+    { bash .github/scripts/zlink-falso/build.sh /tmp/vieja.apk com.falso.vieja && adb install -r /tmp/vieja.apk \
+      && bash .github/scripts/zlink-falso/build.sh /tmp/musica.apk com.falso.musica && adb install -r /tmp/musica.apk; } > $MT 2>&1
+    # primero suena la de la sesión vacía (queda como la que se muestra) y después aparece la vieja en pausa
+    adb shell am start -n com.falso.musica/com.falso.zlink.Z --es sonido 1 >/dev/null 2>&1; sleep 5
+    adb shell am start -n com.falso.vieja/com.falso.zlink.Z --es estado pausa >/dev/null 2>&1; sleep 5
+    for MODO in 0 1; do
+      adb shell log -p i -t ZLINKFALSO "== modo $MODO =="   # marca: solo cuenta lo que llega después (no se borra el registro)
+      adb shell log -p i -t StradaMusica "== modo $MODO =="
+      step musica254-modo$MODO musica-254:$MODO 4
+      step musica254-inicio$MODO inicio 3
+      step musica254-siguiente$MODO boton-musica:1 3
+      step musica254-diag$MODO diag-reproductor 5 1
+      L=$(adb logcat -d -s ZLINKFALSO:I | tr -d '\r' | awk -v m="== modo $MODO ==" 'index($0,m){f=1;next} f' | grep -E "(tecla|control)" | sed 's/.*ZLINKFALSO[^:]*: //' | tr '\n' ';')
+      quien=$(echo "$L" | grep -oE "com\.falso\.[a-z]+" | sort -u | tr '\n' ' ')
+      # qué sesión muestra StradaOS: la última «se muestra» desde la marca (si no cambió, la de antes de la marca)
+      SM=$(adb logcat -d -s StradaMusica:I | tr -d '\r' | grep -E "se muestra|== modo $MODO ==" | awk -v m="== modo $MODO ==" 'index($0,m){f=1;next} {last=$0} END{print last}' | sed 's/.*se muestra //')
+      SM2=$(adb logcat -d -s StradaMusica:I | tr -d '\r' | awk -v m="== modo $MODO ==" 'index($0,m){f=1;next} f && /se muestra/' | tail -1 | sed 's/.*se muestra //')
+      SM=${SM2:-$SM}
+      if [ "$MODO" = 1 ]; then echo "ANTES (2.54.0): se muestra $SM | siguiente le llegó a: ${quien:-nadie} | $L" >> $MT
+      else v=FALLA; [ "$SM" = com.falso.musica ] && v=BIEN
+        echo "$v | ARREGLO (2.54.1): se muestra $SM | siguiente le llegó a: ${quien:-nadie} | $L" >> $MT; fi
+    done
+    step musica254-fin musica-254:0 3
+    for P in vieja musica; do adb shell am start -n com.falso.$P/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; done; sleep 3
+    adb uninstall com.falso.vieja >/dev/null 2>&1; adb uninstall com.falso.musica >/dev/null 2>&1
     adb logcat -d -s ZLINKFALSO:I >> $ZT 2>&1
     if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LC
     elif [ -z "$ZOLD" ] || [ "$ZOLD" = "null" ]; then adb shell settings delete secure enabled_notification_listeners
