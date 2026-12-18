@@ -2437,3 +2437,5 @@ Tamaño del cajón de apps	Saiz laci aplikasi
 Textos de sus notificaciones: {}	Teks dalam pemberitahuannya: {}
 Avisos de Z-Link / NowaLink: {}	Makluman Z-Link / NowaLink: {}
 Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Muzik dari telefon
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	Nota: Waze, Google Maps atau aplikasi lain dibuka dalam tetingkap di ruang kosong di sebelah panel, bukan skrin penuh di bawah kaca seperti peta StradaOS. Memerlukan Android 9 atau lebih baharu dengan tetingkap bebas.

@@ -520,6 +520,43 @@ if part 2; then
   step musica-nwd diag-reproductor 5 1
   adb shell am broadcast -a com.bt.ACTION_AVRCP_RELEASE >/dev/null 2>&1; sleep 1
   step musica-nwd-fin inicio 3
+  # ── 2.54 r2: Z-Link con la sesión multimedia VACÍA (app falsa com.falso.zlink, como la de Javier): el reproductor dice
+  # «CarPlay · Z-Link» / «Música del celular» mientras suene; los botones siguen yendo por la tecla multimedia ──
+  if [ "$API" -ge 21 ]; then
+    ZT=$OUT/zlink.txt
+    { bash .github/scripts/zlink-falso/build.sh /tmp/zlink-falso.apk && adb install -r /tmp/zlink-falso.apk; } > $ZT 2>&1
+    LC=$PKG/com.stradaos.launcher.MediaListener
+    ZOLD=$(adb shell settings get secure enabled_notification_listeners | tr -d '\r')
+    if [ "$API" -ge 27 ]; then adb shell cmd notification allow_listener $LC; else adb shell settings put secure enabled_notification_listeners $LC; fi
+    sleep 4
+    adb shell am start -n com.falso.zlink/.Z --es sonido 1 >/dev/null 2>&1; sleep 5
+    zl_visto() {   # ¿se ve «Música del celular» en el inicio?
+      adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
+      if grep -q "Música del celular" /tmp/ui.xml 2>/dev/null; then echo "$1: VISTO «Música del celular»" >> $ZT; else echo "$1: NO se ve «Música del celular»" >> $ZT; fi
+    }
+    step zlink-real inicio 4; zl_visto "sonido real del emulador"
+    step zlink-real-diag diag-reproductor 5 1
+    # el emulador va con -noaudio: si el silencio no cuenta como música, se fuerza para probar lo demás
+    step zlink-forzado zlink-sonido:1 4
+    step zlink-inicio inicio 3; zl_visto "sonido forzado"
+    step zlink-diag diag-reproductor 5 1
+    step zlink-siguiente boton-musica:1 3
+    step zlink-anterior boton-musica:-1 3
+    step zlink-play boton-musica:0 3
+    # en pausa sigue diciendo «CarPlay · Z-Link» (hasta 10 min sin sonido)
+    step zlink-pausa zlink-sonido:0 4
+    step zlink-pausa-inicio inicio 3; zl_visto "en pausa"
+    # Z-Link se cierra: vuelve «Nada sonando»
+    adb shell am start -n com.falso.zlink/.Z --es fin 1 >/dev/null 2>&1; sleep 4
+    step zlink-fin zlink-sonido:real 4
+    step zlink-fin-inicio inicio 3; zl_visto "Z-Link cerrada (debe decir NO)"
+    step zlink-fin-diag diag-reproductor 5 1
+    adb logcat -d -s ZLINKFALSO:I >> $ZT 2>&1
+    if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LC
+    elif [ -z "$ZOLD" ] || [ "$ZOLD" = "null" ]; then adb shell settings delete secure enabled_notification_listeners
+    else adb shell settings put secure enabled_notification_listeners "$ZOLD"; fi
+    adb uninstall com.falso.zlink >/dev/null 2>&1; sleep 2
+  fi
   # ── 2.36 (#76): carátula por internet: ajuste, prueba paso a paso (con red real del emulador) y búsqueda con una pista ──
   step caratulas-on pref:cover_online=true 3
   step ajustes-musica-caratulas ajustes:8 4

@@ -978,6 +978,17 @@ public class Main extends Activity {
                             a.length > 2 ? Integer.parseInt(a[2]) : 3, a.length > 3 ? Long.parseLong(a[3]) * 1000 : 0,
                             a.length > 4 ? Long.parseLong(a[4]) * 1000 : 0));
                 }
+                else if (v.startsWith("zlink-sonido:") && SDK >= 21) {
+                    // 2.54 r2: «zlink-sonido:1|0|real»: fuerza si hay sonido para la sesión vacía de Z-Link (el emulador va sin audio)
+                    String a = v.substring(13);
+                    MediaWatcher.testSound = "real".equals(a) ? null : Boolean.valueOf("1".equals(a));
+                    MediaWatcher.kick(Main.this);
+                }
+                else if (v.startsWith("boton-musica:")) {
+                    // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
+                    int w = Integer.parseInt(v.substring(13));
+                    mediaClick(w > 0 ? KeyEvent.KEYCODE_MEDIA_NEXT : w < 0 ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(null);
+                }
                 else if ("diag-reproductor".equals(v)) showPlayerDiag();
                 else if ("caratula-prueba".equals(v)) testCovers();   // 2.36: prueba de la carátula por internet
                 else if (v.startsWith("pista-sin-caratula:")) {
@@ -1053,6 +1064,7 @@ public class Main extends Activity {
                     else if ("esquina".equals(a)) { winWant = false; winCorner = true; winSoon(0); }
                     else if ("olvida".equals(a)) { MapWin.forget(Main.this); winSure = winTold = false; }   // como si la app viniera abierta de antes
                     else if (a.startsWith("flota=")) prefs.edit().putInt("map_win_floats", Integer.parseInt(a.substring(6))).apply();
+                    else if (a.startsWith("arreglo=")) winOldHide = "0".equals(a.substring(8));   // 2.54 r2: 0 = como la 2.53 (para ver el fallo de la TS10)
                     else if (a.startsWith("boton=")) {
                         String[] q = a.substring(6).split(",");
                         float[] p = winSpot(Float.parseFloat(q[0]), Float.parseFloat(q[1]));
@@ -1458,6 +1470,17 @@ public class Main extends Activity {
                 }
                 else if ("aviso-inicio".equals(v)) askDefaultHome(null);
                 // 2.21: ventanas propias, copia de seguridad
+                else if (v.startsWith("zlink-sonido:") && SDK >= 21) {
+                    // 2.54 r2: «zlink-sonido:1|0|real»: fuerza si hay sonido para la sesión vacía de Z-Link (el emulador va sin audio)
+                    String a = v.substring(13);
+                    MediaWatcher.testSound = "real".equals(a) ? null : Boolean.valueOf("1".equals(a));
+                    MediaWatcher.kick(Main.this);
+                }
+                else if (v.startsWith("boton-musica:")) {
+                    // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
+                    int w = Integer.parseInt(v.substring(13));
+                    mediaClick(w > 0 ? KeyEvent.KEYCODE_MEDIA_NEXT : w < 0 ? KeyEvent.KEYCODE_MEDIA_PREVIOUS : KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(null);
+                }
                 else if ("diag-reproductor".equals(v)) showPlayerDiag();
                 else if ("compat".equals(v)) showCompat();
                 else if ("ayuda-bt".equals(v)) btHelp();
@@ -6937,8 +6960,15 @@ public class Main extends Activity {
         boolean f = winFloats();
         String e = null;
         MapWin.cover(this);
-        if (f && winLast != null) {
-            winLearn();
+        // 2.54 r2 (comprador de Cristal con una TS10 / UIS7862, 17 dic.): en Android 10 a 14, una marca que no está en la
+        // lista también puede dejar la ventana siempre encima, y ahí Android no avisa nada (StradaOS queda «arriba» y no
+        // llega ningún toque tapado): con Ajustes abierto, Waze seguía a la vista. Si se sabe el número de la ventana se
+        // usa la forma de Samsung (pantalla completa detrás, sin destello). Android 9 la manda detrás con cada toque y
+        // Android 15+ lo mide de verdad (MapSeen): ahí no cambia nada.
+        boolean g = !f && !winOldHide && SDK >= 29 && SDK < 35 && winLast != null;
+        if (g) { winLearn(); g = MapWin.known(this, winLast); }
+        if ((f || g) && winLast != null) {
+            if (f) winLearn();
             if (how == 0 && winCorner && MapWin.known(this, winLast)) how = 2;
             e = how == 2 ? MapWin.corner(this, winLast, winForm()) : MapWin.full(this, winLast, how == 1);
             MapWin.cover(this);
@@ -6946,9 +6976,10 @@ public class Main extends Activity {
         winHow = e == null ? how : 0;
         h.removeCallbacks(winCheckHidden);
         h.postDelayed(winCheckHidden, how == 2 ? 1000 : winTries == 0 ? 450 : 700);
-        android.util.Log.i("StradaVentana", "escondida" + (!f ? "" : how == 2 ? " (por la esquina)" : " (a pantalla completa, detrás)") + (how == 1 ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
+        android.util.Log.i("StradaVentana", "escondida" + (!f && !g ? "" : how == 2 ? " (por la esquina)" : " (a pantalla completa, detrás)") + (how == 1 ? " otra forma" : "") + (e == null ? "" : " ERROR " + e));
     }
 
+    private boolean winOldHide;      // solo StradaOS Prueba (gancho ventana:arreglo=0): esconder como la 2.53
     private boolean winTop = true;   // StradaOS es la de arriba (Android 10+)
     private int winTries, winHow;
     private MapSeen winSeen;         // Android 15+
@@ -11429,7 +11460,7 @@ public class Main extends Activity {
         more.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
             new TB(Main.this, dlg()).raw()
                 .setTitle(I18n.t(Prem.name(id)))
-                .setMessage(I18n.t(Prem.desc(id)) + "\n\n" + I18n.t("Sigue el modo claro u oscuro de Apariencia."))
+                .setMessage(I18n.t(Prem.desc(id)) + premNote(id) + "\n\n" + I18n.t("Sigue el modo claro u oscuro de Apariencia."))
                 .setPositiveButton(I18n.t("Cerrar"), null)
                 .show();
         }});
@@ -11449,6 +11480,11 @@ public class Main extends Activity {
 
     // ── Desbloqueo con donación (Fase 3, 2.27): ID de la pantalla → donación en Ko-fi → código STRD-XXXX-XXXX ──
 
+    /** 2.54 r2 (comprador de Cristal con una TS10): lo que conviene saber antes de comprar un tema; vacío si no hay nada. */
+    private static String premNote(String id) {
+        return Cristal.ID.equals(id) ? "\n\n" + I18n.t("Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.") : "";
+    }
+
     private void unlockDialog(final String id) {
         if (Canal.PLAY) { playUnlock(id); return; }
         String du = Updates.donateUrl(this);
@@ -11466,6 +11502,12 @@ public class Main extends Activity {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         col.setPadding(narrow ? 0 : (int) (20 * s), narrow ? (int) (14 * s) : 0, 0, 0);
+        if (premNote(id).length() > 0) {
+            TextView m0 = tv(premNote(id).trim(), 12, MUTED, false);
+            multiLine(m0);
+            m0.setPadding(0, 0, 0, (int) (10 * s));
+            col.addView(m0);
+        }
         final boolean pack = Prem.bundle();   // con dos o más temas de pago: 8 USD por dos
         TextView m1 = tv(I18n.t(pack ? "1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}."
             : "1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.").replace("{}", url.replace("https://", "")), 13, SOFT, false);
@@ -11562,7 +11604,7 @@ public class Main extends Activity {
             .replace("{}", Prem.name(id));
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("Desbloquear {}").replace("{}", Prem.name(id)))
-            .setMessage(msg + "\n\n" + I18n.t("Todas las funciones de StradaOS siguen siendo gratis."))
+            .setMessage(msg + premNote(id) + "\n\n" + I18n.t("Todas las funciones de StradaOS siguen siendo gratis."))
             .setPositiveButton(known ? I18n.t("Comprar · {}").replace("{}", price) : I18n.t("Comprar"), new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) { playBuy(id); } })
             .setNeutralButton(I18n.t("Restaurar compras"), new DialogInterface.OnClickListener() {
@@ -12226,6 +12268,7 @@ public class Main extends Activity {
         if (notifHint && wantsNotifAccess()) { askNotifAccess(); return; }
         if (launchSaved("music_app")) return;
         if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
+        if (SDK >= 21 && MediaWatcher.ZLINK_SRC.equals(curSource)) { String z = MediaWatcher.zlPkg(); if (z != null && launchPkg(z)) return; }
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
         String p = firstInstalled(MUSIC_PKGS);
         if (p != null && launchPkg(p)) return;
@@ -14064,6 +14107,7 @@ public class Main extends Activity {
     private Bitmap onlineCover() {
         if (curTitle == null || curArtist == null || !prefs.getBoolean("cover_online", false)) return null;
         if (curSource != null && curSource.toLowerCase(ES).contains("radio")) return null;   // nombre de la emisora, no una canción
+        if (MediaWatcher.ZLINK_SRC.equals(curSource)) return null;   // 2.54 r2: Z-Link no comparte la canción: no hay qué buscar
         final String k = CoverFetch.key(curArtist, curTitle);
         if (k.equals(coverKey)) return coverArt;
         if (k.equals(coverAsked)) return null;

@@ -2440,3 +2440,5 @@ Tamaño del cajón de apps	Tamanho da gaveta de apps
 Textos de sus notificaciones: {}	Textos das notificações delas: {}
 Avisos de Z-Link / NowaLink: {}	Avisos do Z-Link / NowaLink: {}
 Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Música do celular
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	Atenção: Waze, Google Maps ou outro app abrem numa janela no espaço livre ao lado do painel, não em tela cheia por baixo do vidro como o mapa do StradaOS. Precisa de Android 9 ou mais novo com janelas livres.

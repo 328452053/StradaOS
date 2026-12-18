@@ -27,6 +27,25 @@ public class MediaWatcher {
     private final List<MediaController> all = new ArrayList<MediaController>();
     private final List<MediaController.Callback> allCb = new ArrayList<MediaController.Callback>();
 
+    // ── 2.54 r2: Z-Link (CarPlay / Android Auto por Wi-Fi de Zjinnova) tiene la canción pero no la comparte: su sesión
+    // multimedia está vacía y la pasa por un canal propio (ver docs/ESTADO_PROYECTO.md). Mientras esa sesión vacía sea la
+    // que se muestra y suene algo, el reproductor dice «CarPlay · Z-Link» en vez de «Nada sonando». Los botones siguen
+    // yendo por la tecla multimedia, como antes (command devuelve false), porque así ya funcionaban.
+    static final String ZLINK_SRC = "CarPlay · Z-Link";
+    static final String ZLINK_TITLE = "Música del celular";
+    /** Desde cuándo (elapsedRealtime) la sesión vacía de Z-Link es la actual y suena algo; 0 = no. */
+    private long zlSince;
+    /** Última vez que sonó algo con esa sesión vacía como la actual. */
+    private long zlLast;
+    /** Lo último que se le mostró al reproductor fue «CarPlay · Z-Link». */
+    private boolean zlShown;
+    /** Sin sonido tanto tiempo, se deja de mostrar (el celular se desconectó o la app quedó abierta sin nada). */
+    private static final long ZL_QUIET = 10 * 60 * 1000L;
+
+    static boolean isZlink(String pkg) {
+        return pkg != null && pkg.toLowerCase(java.util.Locale.US).contains("zlink");
+    }
+
     public MediaWatcher(Context c, NowPlaying.Listener l) {
         ctx = c.getApplicationContext();
         listener = l;
@@ -49,6 +68,7 @@ public class MediaWatcher {
     }
 
     public void stop() {
+        ui.removeCallbacks(zlTick);
         try { if (msm != null) msm.removeOnActiveSessionsChangedListener(sessions); } catch (Throwable ignored) { }
         if (current != null) try { current.unregisterCallback(cb); } catch (Throwable ignored) { }
         current = null;
@@ -162,7 +182,15 @@ public class MediaWatcher {
             } catch (Throwable ignored) { }
             sb.append("\n  ").append(cur ? "* " : "· ").append(m.getPackageName()).append(": ").append(st).append(", ").append(song);
         }
+        if (zlEmpty(w.current)) sb.append("\n  Z-Link sin canción: ").append(w.zlShown ? "se muestra «" + ZLINK_SRC + "»"
+            : "esperando sonido (música activa: " + (w.musicOn() ? "sí" : "no") + ")");
         return sb.toString();
+    }
+
+    /** 2.54 r2: paquete de Z-Link si el reproductor muestra «CarPlay · Z-Link» (para abrirla al tocar el reproductor). */
+    static String zlPkg() {
+        MediaWatcher w = instance;
+        try { return w != null && w.zlShown && w.current != null ? w.current.getPackageName() : null; } catch (Throwable e) { return null; }
     }
 
     /** true si hay una sesión activa de cualquier app (aunque esté en pausa). */
@@ -174,9 +202,68 @@ public class MediaWatcher {
         public void onSessionDestroyed() { start(); }
     };
 
+    /** La sesión es de Z-Link y no dice nada (ni estado ni canción). */
+    private static boolean zlEmpty(MediaController m) {
+        try { return m != null && isZlink(m.getPackageName()) && !useful(m); } catch (Throwable e) { return false; }
+    }
+
+    /** Solo para la regresión (gancho «zlink-sonido»): null = el sonido real; true/false = forzado (el emulador va sin audio). */
+    static Boolean testSound;
+
+    /** ¿Suena algo ahora? (el sonido de Z-Link sale por la pantalla, no por Bluetooth) */
+    private boolean musicOn() {
+        if (testSound != null) return testSound;
+        try { return ((android.media.AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE)).isMusicActive(); }
+        catch (Throwable e) { return false; }
+    }
+
+    /** Una sesión vacía no avisa nada: mientras Z-Link sea la actual se revisa el sonido cada 2 s. */
+    private final Runnable zlTick = new Runnable() {
+        public void run() {
+            if (!zlEmpty(current)) { zlSince = 0; if (zlShown) emit(); return; }
+            boolean on = musicOn(), hold = zlStep(on);
+            if (hold != zlShown || (hold && on != lastOn)) emit();   // emit vuelve a programar la revisión
+            else ui.postDelayed(this, 2000);
+        }
+    };
+    private boolean lastOn;
+
+    /** Actualiza zlSince/zlLast; decide si se muestra «CarPlay · Z-Link». */
+    private boolean zlStep(boolean on) {
+        long now = SystemClock.elapsedRealtime();
+        if (on) { if (zlSince == 0) zlSince = now; zlLast = now; }
+        else if (zlSince != 0 && now - zlLast > ZL_QUIET) zlSince = 0;
+        return zlSince != 0;
+    }
+
     private void emit() {
         final NowPlaying.Track t = new NowPlaying.Track();
         t.origin = "ms";
+        // 2.54 r2: Z-Link con la sesión vacía
+        boolean zl = zlEmpty(current);
+        boolean on = zl && musicOn();
+        boolean hold = zl && zlStep(on);
+        if (!zl) zlSince = 0;
+        ui.removeCallbacks(zlTick);
+        if (zl) ui.postDelayed(zlTick, 2000);
+        if (zlShown && !hold) {
+            // se deja de mostrar: se borra la pista para que «Música del celular» no se quede pegada
+            NowPlaying.Track c = new NowPlaying.Track();
+            c.origin = "ms";
+            c.clear = true;
+            c.artSet = true;
+            listener.onTrack(c);
+        }
+        zlShown = hold;
+        lastOn = on;
+        if (hold) {
+            t.source = ZLINK_SRC;
+            t.title = I18n.t(ZLINK_TITLE);
+            t.playing = on;
+            t.artSet = true;   // sin carátula
+            listener.onTrack(t);
+            return;
+        }
         if (current == null) {
             t.clear = true;
             t.artSet = true;
@@ -218,6 +305,7 @@ public class MediaWatcher {
     public boolean command(int which) {
         MediaController c = current;
         if (c == null) return false;
+        if (zlShown || zlEmpty(c)) return false;   // 2.54 r2: Z-Link vacía: la tecla multimedia, como antes
         MediaController.TransportControls tc = c.getTransportControls();
         if (which == 1) tc.skipToNext();
         else if (which == -1) tc.skipToPrevious();

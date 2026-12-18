@@ -2422,3 +2422,5 @@ Tamaño del cajón de apps	Alkalmazásfiók mérete
 Textos de sus notificaciones: {}	Az értesítéseik szövege: {}
 Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink jelzések: {}
 Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Zene a telefonról
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	Figyelem: a Waze, a Google Térkép vagy más alkalmazás a panel melletti szabad területen, ablakban nyílik meg, nem teljes képernyőn az üveg alatt, mint a StradaOS térképe. Android 9 vagy újabb szükséges szabad ablakokkal.

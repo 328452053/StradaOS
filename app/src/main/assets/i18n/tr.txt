@@ -2439,3 +2439,5 @@ Tamaño del cajón de apps	Uygulama çekmecesi boyutu
 Textos de sus notificaciones: {}	Bildirimlerindeki metinler: {}
 Avisos de Z-Link / NowaLink: {}	Z-Link / NowaLink bildirimleri: {}
 Bluetooth NWD (com.bt): {}	NWD Bluetooth (com.bt): {}
+Música del celular	Telefondan müzik
+Ojo: Waze, Google Maps u otra app se abren en una ventana en el espacio libre junto al panel, no a pantalla completa debajo del vidrio como el mapa de StradaOS. Necesita Android 9 o más nuevo con ventanas libres.	Not: Waze, Google Haritalar veya başka bir uygulama, StradaOS haritası gibi camın altında tam ekran değil, panelin yanındaki boş alanda bir pencerede açılır. Serbest pencereli Android 9 veya daha yenisi gerekir.
