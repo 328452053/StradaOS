@@ -485,7 +485,9 @@ public class Elm {
             case 0x04: case 0x11: case 0x2E: case 0x2F: case 0x45: case 0x47: case 0x49: case 0x4A: case 0x4C:
                 return a * 100f / 255f;
             case 0x43: return (a * 256 + c) * 100f / 255f;
-            case 0x05: case 0x0F: case 0x46: case 0x5C: return a - 40f;
+            // #133: 0xFF y 0xFE quieren decir «no disponible» (algunos autos o escáneres contestan así un PID que no
+            // tienen): darían 215 y 214 °C, que no existen; mejor sin dato que una alerta falsa
+            case 0x05: case 0x0F: case 0x46: case 0x5C: return a >= 0xFE ? null : a - 40f;
             case 0x06: case 0x07: case 0x55: case 0x56: return (a - 128) * 100f / 128f;
             case 0x0B: case 0x30: case 0x33: return (float) a;
             case 0x0C: return (a * 256 + c) / 4f;
@@ -494,7 +496,7 @@ public class Elm {
             case 0x10: return (a * 256 + c) / 100f;
             case 0x14: case 0x15: return a / 200f;
             case 0x1F: case 0x21: case 0x31: case 0x4D: case 0x4E: return (float) (a * 256 + c);
-            case 0x3C: case 0x3E: return (a * 256 + c) / 10f - 40f;
+            case 0x3C: case 0x3E: return a == 0xFF && c >= 0xFE ? null : (a * 256 + c) / 10f - 40f;   // #133: igual que arriba
             case 0x44: return (a * 256 + c) / 32768f;
             case 0x42: return b.length >= 2 ? (a * 256 + c) / 1000f : null;
             case 0x5E: return (a * 256 + c) / 20f;

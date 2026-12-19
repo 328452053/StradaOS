@@ -719,7 +719,7 @@ if part 3; then
   step obd-vel-off obd-vel-demo:0 3
   # ── 2.52 (#105, #115): datos del motor en la barra de arriba de cada tema, su página, el botón y las unidades ──
   step obd-barra obd-barra:1 4
-  for t in aurora cobalto faro carbono cards cockpit mirage cristal; do step "obd-barra-$t" "tema-premium:$t" 7; done
+  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal; do step "obd-barra-$t" "tema-premium:$t" 7; done
   step obd-barra-sin-premium tema-premium: 6
   step obd-barra-clasico tema-gratis:1 6
   step obd-barra-ajustes obd-ajustes:obd_bar 5; scroll; scroll
