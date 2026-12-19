@@ -889,6 +889,16 @@ public class Main extends Activity {
                 }
                 else if (v.startsWith("pagina:")) { if (centerPager != null) centerPager.flip(Integer.parseInt(v.substring(7))); }
                 else if (v.startsWith("cabina:")) { String k = v.substring(7); ckSetWide(k.startsWith("1"), k.endsWith("a")); }   // 1/0, «a» = con animación
+                // 2.55: Arco. «arco:1a» abre el mapa con animación, «arco:0» vuelve al velocímetro; «arco-chico:fx,fy,tamaño»
+                else if (v.startsWith("arco:")) { String k = v.substring(5); arSetWide(k.startsWith("1"), k.endsWith("a")); }
+                else if (v.startsWith("arco-chico:")) {
+                    String[] q = v.substring(11).split(",");
+                    arMfx = Float.parseFloat(q[0]); arMfy = Float.parseFloat(q[1]);
+                    if (q.length > 2) arMs = Math.max(0.30f, Math.min(0.56f, Float.parseFloat(q[2])));
+                    prefs.edit().putFloat("ar_ms", arMs).putFloat("ar_mx", arMfx).putFloat("ar_my", arMfy).apply();
+                    if (arGauge != null) arApply(arMorph);
+                }
+                else if (v.startsWith("arco-vel:")) { float f = Float.parseFloat(v.substring(9)); speedSim = f > 0 ? f : Float.NaN; showSpeed(); }
                 // velocidad para el video: «video-vel:0», «video-vel:40», «video-vel:nan» (sin datos), «video-vel:x» (la real)
                 else if (v.startsWith("video-vel:")) {
                     String k = v.substring(10);
@@ -1876,6 +1886,7 @@ public class Main extends Activity {
         ckClock = false; ckGauge = null; ckLogo = null; ckRing = null; ckHoleMask = null; ckTap = null; ckDot = null;
         ckMapUi = null; ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
         if (ckAnim != null) { ckAnim.cancel(); ckAnim = null; }
+        arClear();
         if (liveMap != null) { liveMap.clearHoleFocus(); liveMap.clearBottomBlock(); }
         if (premium) buildPremium();
         else {
@@ -3393,7 +3404,10 @@ public class Main extends Activity {
                 root.addView(videoBig, new FrameLayout.LayoutParams(-1, -1));
             } else {
                 videoBig.setBackgroundColor(premium ? Prem.base(LIGHT) : BG);
-                if (premium && Prem.cockpit()) {
+                if (premium && Prem.arco()) {
+                    // Arco: la columna del centro (velocímetro, mantenimientos y reproductor)
+                    place(board, videoBig, arCX, arGY, arCW, (showPlayer ? arPlY + arPlH : arMtY + arMtH) - arGY);
+                } else if (premium && Prem.cockpit()) {
                     place(board, videoBig, ckBodyX, ckBodyY, ckBodyW, ckBodyH);
                 } else if (premium && Prem.cards()) {
                     place(board, videoBig, cdBodyX, cdBodyY, cdBodyW, cdBodyH);
@@ -3448,7 +3462,7 @@ public class Main extends Activity {
         final boolean crT = premium && Prem.cristal();
         final boolean carousel = !(premium && Prem.mirage()) && !crT && "both".equals(prefs.getString("center_card", "map"));
         // Sport Cockpit: siempre con el carrusel (aunque sea de una página) para deslizar entre Cabina y Mapa
-        final boolean ckPager = premium && Prem.cockpit();
+        final boolean ckPager = premium && (Prem.cockpit() || Prem.arco());   // 2.55: Arco también (velocímetro ⇄ mapa)
         if (carousel || ckPager) {
             final FrameLayout outer = card;
             centerPager = new CenterPager(this, s);
@@ -3515,6 +3529,7 @@ public class Main extends Activity {
             if (p == 1 && liveMap != null) liveMap.follow();
             applyCenterOverlays();
             ckOnPage(p);
+            arOnPage(p);
         }});
         centerPager.setPage(prefs.getInt("center_page", 0));
     }
@@ -3546,11 +3561,12 @@ public class Main extends Activity {
     private void buildAaCardRest(FrameLayout card) {
         final boolean faroT = premium && Prem.faroFam();
         if (faroT && Prem.cockpit()) buildCockpitMapTop(card);
+        else if (faroT && Prem.arco()) buildArcoMapTop(card);
         else if (faroT && Prem.cards()) buildCardsMapTop(card);
         else if (faroT) buildFaroMapTop(card);
         // 2.50 r3: el buscador y los botones de Faro, Carbono y Cards flotan sobre el mapa: los globitos no van encima
         // (Sport Cockpit lo hace en ckApply: en Cabina esa capa queda tapada por la máscara del círculo)
-        if (faroT && !Prem.cockpit() && liveMap != null && mapTagBox instanceof ViewGroup) liveMap.setFloatingGroup((ViewGroup) mapTagBox);
+        if (faroT && !Prem.cockpit() && !Prem.arco() && liveMap != null && mapTagBox instanceof ViewGroup) liveMap.setFloatingGroup((ViewGroup) mapTagBox);
         if (!faroT) {
         LinearLayout topRow = new LinearLayout(this);
         topRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -3898,6 +3914,7 @@ public class Main extends Activity {
         renderFaroWx();
         renderCardsWx();
         renderCockpitWx();
+        renderArcoWx();
         renderMirageWx();
         crRenderWx();
         if (panelWx == null) return;
@@ -4987,6 +5004,7 @@ public class Main extends Activity {
         premHeadY = 60;
         if (Prem.cristal()) { cristalMetrics(); return; }
         if (Prem.mirage()) { mirageMetrics(); return; }
+        if (Prem.arco()) { arcoMetrics(); return; }
         if (Prem.cockpit()) { cockpitMetrics(); return; }
         if (Prem.cards()) { cardsMetrics(); return; }
         if (Prem.carb()) { carbMetrics(); return; }
@@ -5015,6 +5033,7 @@ public class Main extends Activity {
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
         if (Prem.cristal()) { buildCristal(); setGps(false, 0); return; }
         if (Prem.mirage()) { buildMirage(); setGps(false, 0); return; }
+        if (Prem.arco()) { buildArco(); setGps(false, 0); return; }
         if (Prem.cockpit()) { buildCockpit(); setGps(false, 0); return; }
         if (Prem.cards()) { buildCards(); setGps(false, 0); return; }
         if (Prem.carb()) { buildCarbono(); setGps(false, 0); return; }
@@ -5669,6 +5688,7 @@ public class Main extends Activity {
         if (crMaintBox != null) { crRenderMaint(); return; }
         if (mgMaintTv != null) { renderMirageMaint(); return; }
         if (ckMaintBox != null) { renderCockpitMaint(); return; }
+        if (arMaintBox != null) { renderArcoMaint(); return; }
         if (cdMaintBox != null) { renderCardsMaint(); return; }
         if (carbMaintBox != null) { renderCarbMaint(); return; }
         if (faroMaintBox == null) return;
@@ -6513,12 +6533,14 @@ public class Main extends Activity {
     }
 
     private void updateCardsVol() {
-        if (cdVolTv == null) return;
+        if (cdVolTv == null && arVolTv == null) return;
         try {
             AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
             int mx = Math.max(1, am.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
-            cdVolTv.setText(I18n.integer(Math.round(100f * am.getStreamVolume(AudioManager.STREAM_MUSIC) / mx)) + "%");
-        } catch (Throwable e) { cdVolTv.setText(""); }
+            int pc = Math.round(100f * am.getStreamVolume(AudioManager.STREAM_MUSIC) / mx);
+            if (cdVolTv != null) cdVolTv.setText(I18n.integer(pc) + "%");
+            if (arVolTv != null) { arVolTv.setText(I18n.integer(pc)); arVolBar.set(pc / 100f); }   // 2.55: Arco
+        } catch (Throwable e) { if (cdVolTv != null) cdVolTv.setText(""); if (arVolTv != null) arVolTv.setText(""); }
     }
 
     /** La hora en grande (casi toda la tarjeta) y la fecha debajo. */
@@ -10257,6 +10279,938 @@ public class Main extends Activity {
         }
     }
 
+    // ───────────────────────── tema gratis «Arco» (2.55, #88) ─────────────────────────
+    // A partir del boceto de marcellomazzini (#88), reestructurado con Andrés (19 dic. 2026). Horizontal: barra de
+    // arriba (la hora del acento, la fecha, el clima, el saludo, Wi-Fi, Bluetooth y Ajustes); una sola barra de apps a
+    // un costado (izquierda de fábrica o derecha); en el centro el velocímetro en arco, los mantenimientos con flechas
+    // (los más próximos primero) y el reproductor con la carátula y la ola; a la derecha Android Auto y CarPlay, el
+    // volumen y la foto del vehículo. Vertical: todo apilado y la barra de apps abajo.
+    // La tarjeta del velocímetro es la del mapa (CenterPager, como Sport Cockpit): al deslizarla, el mapa se abre en un
+    // círculo que nace donde queda el velocímetro chico, con una onda del acento, siguiendo el dedo. El chico se arrastra
+    // a cualquier parte del mapa y se agranda o achica con su agarradera (30 % a 56 % del grande); tocarlo vuelve al
+    // velocímetro grande.
+
+    private String arDock = "left";
+    private float arTopH, arRailX, arRailY, arRailW, arRailH, arDockX, arDockY, arDockW, arDockH,
+        arCX, arCW, arGY, arGH, arMtY, arMtH, arPlY, arPlH,
+        arCnX, arCnY, arCnW, arCnH, arVoX, arVoY, arVoW, arVoH, arCarX, arCarY, arCarW, arCarH;
+    private Arco.Gauge arGauge;
+    private Arco.Ring arRing;
+    private Arco.Mini arMini;
+    private View arHandle;
+    private Cockpit.Mask arReveal, arEdge;
+    private FrameLayout arMapUi, arMaintBox;
+    private View[] arHints;
+    private Arco.Bar arVolBar;
+    private TextView arVolTv, arCityTv, arWxTv, arWxSub;
+    private Faro.Icon arWxIc;
+    private boolean arWide, arClock;
+    /** 0 = velocímetro, 1 = mapa (cambia mientras se anima o se arrastra). */
+    private float arMorph;
+    /** El chico: su tamaño (fracción del grande) y su lugar (fracciones del espacio libre de la tarjeta). */
+    private float arMs = 0.40f, arMfx = 0f, arMfy = 1f;
+    private int arMtIdx, arMtCountN;
+    /** Hacia dónde se deslizó la última vez (-1 = a la izquierda): el mapa entra de ese lado. */
+    private int arSwipe = -1;
+    private android.animation.ValueAnimator arAnim;
+
+    private float arConnH() {
+        String cm = prefs.getString("conn_buttons", "both");
+        int n = "both".equals(cm) ? 2 : "aa".equals(cm) || "cp".equals(cm) ? 1 : 0;
+        return n == 0 ? 0 : 12 + 16 + 8 + n * 56 + (n - 1) * 8 + 12;
+    }
+
+    private void arcoMetrics() {
+        float W0 = premW(), H = boardH, m = 12, gap = 14;
+        premHeadH = 0;
+        premWide = false;
+        String d = noDock ? "none" : prefs.getString("ar_dock", "left");
+        if (!"left".equals(d) && !"right".equals(d) && !"none".equals(d)) d = "left";
+        if (vertical && !noDock) d = "bottom";
+        arDock = d;
+        arTopH = 48;
+        cbTopH = 44;
+        float top = 8 + arTopH + 8;
+        boolean side = "left".equals(d) || "right".equals(d);
+        arRailW = side ? 76 : 0;
+        arRailX = "right".equals(d) ? W0 - m - arRailW : m;
+        float x0 = "left".equals(d) ? m + arRailW + gap : m, x1 = "right".equals(d) ? W0 - m - arRailW - gap : W0 - m;
+        boolean bottomDock = "bottom".equals(d);
+        premPillH = bottomDock ? 76 : 0;
+        arDockH = premPillH; arDockX = x0; arDockW = x1 - x0; arDockY = H - 8 - arDockH;
+        dockTop = bottomDock ? arDockY : H;
+        float bottom = bottomDock ? arDockY - 12 : H - m;
+        arRailY = top; arRailH = H - m - top;
+        float bw = x1 - x0, bh = bottom - top, lab = 26, cn = arConnH();
+        arMtH = 80;
+        if (!vertical) {
+            float rw = Math.max(280, Math.min(360 + Math.max(0, ex) * 0.2f, bw * 0.355f));
+            arCX = x0; arCW = bw - rw - gap;
+            float rx = x0 + arCW + gap;
+            arPlH = showPlayer ? Math.max(126, Math.min(160, bh * 0.27f)) : 0;
+            arGY = top;
+            arGH = bh - lab - arMtH - (showPlayer ? 12 + arPlH : 0);
+            arMtY = arGY + arGH + lab;
+            arPlY = arMtY + arMtH + 12;
+            arCnX = arVoX = arCarX = rx; arCnW = arVoW = arCarW = rw;
+            arCnY = top; arCnH = cn;
+            arVoY = cn > 0 ? arCnY + cn + 12 : top; arVoH = 58;
+            arCarY = arVoY + arVoH + 12; arCarH = bottom - arCarY;
+        } else {
+            arCX = x0; arCW = bw;
+            arPlH = showPlayer ? 150 : 0;
+            arMtH = 84;
+            float rowH = Math.max(Math.max(230, cn + 12 + 58), Math.min(340, bh * 0.3f));
+            arGY = top;
+            arGH = Math.min(420, bh - lab - arMtH - (showPlayer ? 12 + arPlH : 0) - 12 - rowH);
+            rowH = bh - arGH - lab - arMtH - (showPlayer ? 12 + arPlH : 0) - 12;
+            arMtY = arGY + arGH + lab;
+            arPlY = arMtY + arMtH + 12;
+            float ry = (showPlayer ? arPlY + arPlH : arMtY + arMtH) + 12, half = (bw - gap) / 2;
+            arCnX = arVoX = x0; arCnW = arVoW = half;
+            arCnY = ry; arCnH = cn;
+            arVoH = 58;
+            arVoY = cn > 0 ? arCnY + cn + 12 : ry;
+            arCarX = x0 + half + gap; arCarW = half; arCarY = ry; arCarH = rowH;
+        }
+        mapX = arCX; mapY = arGY; mapW = arCW; mapH = arGH;
+        cardH = mapH; rowY = mapY; insL = insR = 0;
+        carX = audX = 16; audW = 248;
+    }
+
+    private void buildArco() {
+        premHeadViews.clear();
+        faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; faroPillIc = null;
+        carbMaintBox = null; carbSetOpen = null;
+        cdMaintBox = null; cdPlayerOuter = null; cdPlayerTab = null; cdMapShadow = null;
+        cdPosTv = null; cdDurTv = null; cdVolTv = null; cdCityTv = null; cdTopWxTv = null; cdTopWxIc = null; cdTopWx = null;
+        cdWxIc = null; cdWxDays = null;
+        arClear();
+        // la velocidad va en el velocímetro; estos no se ven, pero showSpeed los actualiza
+        speedTv = tv("0", 12, TEXT, true);
+        gpsDot = new View(this);
+        gpsTv = tv("GPS", 11, MUTED, false);
+        carTv = tv(prefs.getString("car_name", "Mi vehículo"), 19, TEXT, true);
+        chipTv = null;
+        oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
+        arWide = prefs.getBoolean("ar_wide", false);
+        arMs = Math.max(0.30f, Math.min(0.56f, prefs.getFloat("ar_ms", 0.40f)));
+        arMfx = Math.max(0f, Math.min(1f, prefs.getFloat("ar_mx", 0f)));
+        arMfy = Math.max(0f, Math.min(1f, prefs.getFloat("ar_my", 1f)));
+        buildArcoTop();
+        if (arRailW > 0) buildArcoRail();
+        buildAaCard();
+        FrameLayout stage = centerPager != null && centerPager.getChildCount() > 0 ? (FrameLayout) centerPager.getChildAt(0)
+            : mapCardView instanceof FrameLayout ? (FrameLayout) mapCardView : null;
+        if (showMap && stage != null) buildArcoStage(stage);
+        else buildArcoGaugeOnly();   // sin el mapa en el inicio: solo el velocímetro
+        buildArcoMaint();
+        if (showPlayer && arPlH > 0) buildArcoPlayer();
+        else { trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null; }
+        if (arCnH > 0) buildArcoConn();
+        buildArcoVol();
+        buildArcoCar();
+        if ("bottom".equals(arDock)) buildArcoDockRow();
+        updateOilBadge();
+        renderArcoWx();
+        updateCardsVol();
+    }
+
+    private void arClear() {
+        arClock = false; arGauge = null; arRing = null; arMini = null; arHandle = null; arReveal = null; arEdge = null;
+        arMapUi = null; arMaintBox = null; arHints = null; arVolBar = null; arVolTv = null; arCityTv = null;
+        arWxTv = null; arWxSub = null; arWxIc = null;
+        if (arAnim != null) { arAnim.cancel(); arAnim = null; }
+    }
+
+    /** Barra de arriba: la hora del acento, la fecha y el clima a la izquierda; el saludo, Wi-Fi, Bluetooth y Ajustes a la derecha. */
+    private void buildArcoTop() {
+        float W0 = premW(), x = 18, xr = W0 - 12, w = xr - x, y = 8;
+        topSpeedTv = null; topOilTv = null; topIconName = null; weatherBox = null;
+        topNavPill = null; topNavIc = null; topNavDistTv = null;
+        aaBtnTv = null; aaSubTv = null; cpSubTv = null;
+        LinearLayout left = new LinearLayout(this);
+        left.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
+        timeTv = tv("", 34, RED, true);
+        timeTv.setEllipsize(null);
+        left.addView(timeTv);
+        left.addView(arSep(), arSepLp());
+        dateTv = tv("", 17, MUTED, false);
+        dateTv.setEllipsize(null);
+        left.addView(dateTv);
+        if (prefs.getBoolean("weather_on", true)) {
+            left.addView(arSep(), arSepLp());
+            LinearLayout wx = new LinearLayout(this);
+            wx.setGravity(Gravity.CENTER_VERTICAL);
+            arWxIc = new Faro.Icon(this, Faro.I_CLOUD, TEXT);
+            wx.addView(arWxIc, new LinearLayout.LayoutParams((int) (24 * s), (int) (24 * s)));
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setPadding((int) (9 * s), 0, 0, 0);
+            arWxTv = tv("--°", 15, TEXT, true);
+            arWxTv.setEllipsize(null);
+            col.addView(arWxTv);
+            arWxSub = tv("", 12, MUTED, false);
+            arWxSub.setEllipsize(null);
+            arWxSub.setPadding(0, (int) (2 * s), 0, 0);
+            col.addView(arWxSub);
+            wx.addView(col);
+            wx.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
+            left.addView(wx);
+        }
+        float lw = w * (vertical ? 0.66f : 0.62f);
+        place(board, left, x, y, lw, arTopH);
+
+        LinearLayout right = new LinearLayout(this);
+        right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        greetTv = tv("", 15, MUTED, false);
+        if (vertical) greetTv.setVisibility(View.GONE);
+        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-2, -2);
+        gl.rightMargin = (int) (6 * s);
+        right.addView(greetTv, gl);
+        addCarData(right);
+        wifiIc = null;
+        btIc = null;
+        if (prefs.getBoolean("status_icons", true)) {
+            addObdBtn(right);
+            wifiIc = statusIcon(right, "wifi", new Runnable() { public void run() { toggleWifi(); } },
+                new Runnable() { public void run() { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); } });
+            btIc = statusIcon(right, "bluetooth", new Runnable() { public void run() { toggleBt(); } },
+                new Runnable() { public void run() {
+                    if (clwBt) openSlot(1);
+                    else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
+                } });
+        }
+        if (noDock) {
+            FrameLayout apps = faroIconBtn(Faro.I_APPS, 40, 18, Faro.tile(LIGHT));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (40 * s), (int) (40 * s));
+            alp.leftMargin = (int) (10 * s);
+            right.addView(apps, alp);
+            apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
+        }
+        FrameLayout gear = circleIcon("settings", 42, 20, Faro.tile(LIGHT));
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (42 * s), (int) (42 * s));
+        glp.leftMargin = (int) (10 * s);
+        right.addView(gear, glp);
+        gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
+        premTopRow = right;
+        place(board, right, x + lw, y, w - lw, arTopH);
+        obdHide.add(greetTv);   // con los datos del OBD arriba, el saludo les deja el espacio
+        obdBarAttach(board, new View[]{left}, right, Float.NaN, y, arTopH, false);
+        arClock = true;
+    }
+
+    private View arSep() {
+        View v = new View(this);
+        v.setBackgroundColor(Arco.glassEdge(LIGHT));
+        return v;
+    }
+
+    private LinearLayout.LayoutParams arSepLp() {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Math.max(1, (int) s), (int) (28 * s));
+        lp.leftMargin = (int) (14 * s);
+        lp.rightMargin = (int) (14 * s);
+        return lp;
+    }
+
+    /** El clima de arriba (temperatura y cómo está; debajo la máxima y la mínima) y la ciudad del buscador del mapa. */
+    private void renderArcoWx() {
+        if (!(premium && Prem.arco())) return;
+        Weather.Now n = weatherNow;
+        if (arWxTv != null) {
+            arWxTv.setText(n != null ? deg(n.temp) + " " + I18n.t(Weather.describe(n.code)) : "--°");
+            arWxIc.set(n != null ? Faro.weatherIcon(n.code, n.day) : Faro.I_CLOUD);
+            Weather.Day dd = n != null ? n.today() : null;
+            arWxSub.setText(dd != null ? I18n.t("Máx") + " " + deg(dd.hi) + " · " + I18n.t("Mín") + " " + deg(dd.lo) : "");
+            arWxSub.setVisibility(dd != null ? View.VISIBLE : View.GONE);
+        }
+        if (arCityTv != null) arCityTv.setText(n != null && n.city != null && n.city.length() > 0 ? n.city : I18n.t("Mapa"));
+    }
+
+    /** La barra de apps a un costado: una píldora alta con los botones de arriba abajo (si no caben, se desliza). */
+    private void buildArcoRail() {
+        final int n = dockCount;
+        FrameLayout card = new FrameLayout(this);
+        GradientDrawable bg = round(Arco.glass(LIGHT), arRailW / 2);
+        bg.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
+        card.setBackground(bg);
+        place(board, card, arRailX, arRailY, arRailW, arRailH);
+        float avail = arRailH - 20, item = Math.max(54, Math.min(84, avail / Math.max(1, n)));
+        boolean label = dockLabels && item >= 62;
+        float isz = Math.min((label ? 28 : 30) * cardsIconK(), item - (label ? 30 : 18));
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setGravity(Gravity.CENTER);
+        for (int i = 0; i < n; i++) list.addView(cardsDockItem(i, isz, label), new LinearLayout.LayoutParams(-1, (int) (item * s)));
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        sv.setFillViewport(true);
+        sv.addView(list, new FrameLayout.LayoutParams(-1, -2));
+        if (n * item <= avail) list.setMinimumHeight((int) (avail * s));
+        place(card, sv, 0, 10, arRailW, avail);
+    }
+
+    /** Vertical: la barra de apps abajo, a lo ancho. */
+    private void buildArcoDockRow() {
+        final int n = dockCount;
+        FrameLayout card = new FrameLayout(this);
+        GradientDrawable bg = round(Arco.glass(LIGHT), arDockH / 2);
+        bg.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
+        card.setBackground(bg);
+        place(board, card, arDockX, arDockY, arDockW, arDockH);
+        boolean label = dockLabels && arDockH >= 60;
+        float isz = Math.min((label ? 28 : 34) * cardsIconK(), arDockH - (label ? 28 : 16));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        for (int i = 0; i < n; i++) row.addView(cardsDockItem(i, isz, label), new LinearLayout.LayoutParams(0, -1, 1f));
+        place(card, row, 8, 0, arDockW - 16, arDockH);
+    }
+
+    /** Sin mapa (Mapa desactivado): solo el velocímetro, sin deslizar. */
+    private void buildArcoGaugeOnly() {
+        FrameLayout box = new FrameLayout(this);
+        place(board, box, mapX, mapY, mapW, mapH);
+        arGauge = new Arco.Gauge(this);
+        arGauge.setTheme(LIGHT, RED, TEXT, MUTED, Arco.track(LIGHT));
+        arGauge.setUnit(useMph());
+        place(box, arGauge, 0, 0, mapW, mapH);
+        if (!carSpeed) arGauge.setAlpha(0.35f);
+        arWide = false;
+        arMorph = 0;
+    }
+
+    /**
+     * La página del mapa del carrusel: el mapa (ya puesto) queda debajo de la máscara del círculo; lo que va sobre el
+     * mapa (buscador, botones, guía, el fondo del chico) pasa a una capa que solo se ve con el mapa abierto.
+     */
+    private void buildArcoStage(FrameLayout stage) {
+        arMapUi = new FrameLayout(this);
+        List<View> kids = new ArrayList<View>();
+        for (int i = 0; i < stage.getChildCount(); i++) { View v = stage.getChildAt(i); if (v != liveMap) kids.add(v); }
+        for (View v : kids) {
+            ViewGroup.LayoutParams lp = v.getLayoutParams();
+            stage.removeView(v);
+            arMapUi.addView(v, lp);
+        }
+        stage.addView(arMapUi, new FrameLayout.LayoutParams(-1, -1));
+        // el fondo del chico va en la capa de los botones del mapa: los globitos de las calles no se le ponen encima
+        arMini = new Arco.Mini(this, s, LIGHT, RED, MUTED);
+        ViewGroup miniHost = mapTagBox instanceof ViewGroup ? (ViewGroup) mapTagBox : arMapUi;
+        place(miniHost, arMini, 0, 0, 100, 80);
+        arReveal = new Cockpit.Mask(this, null, null, premBg, premBgHolder);
+        place(stage, arReveal, 0, 0, mapW, mapH);
+        arRing = new Arco.Ring(this, s, RED);
+        place(stage, arRing, 0, 0, mapW, mapH);
+        arEdge = new Cockpit.Mask(this, null, null, premBg, premBgHolder);
+        place(stage, arEdge, 0, 0, mapW, mapH);
+        arEdge.setHole(0, 0, mapW * s, mapH * s, 18 * s);
+        // pistas: flechitas tenues a los lados (también se tocan)
+        arHints = new View[2];
+        for (int k = 0; k < 2; k++) {
+            FrameLayout b = new FrameLayout(this);
+            ImageView ic = icon("chevron_right", 24);
+            ic.setColorFilter(MUTED);
+            if (k == 0) ic.setRotation(180);
+            FrameLayout.LayoutParams ilp = new FrameLayout.LayoutParams((int) (24 * s), (int) (24 * s));
+            ilp.gravity = Gravity.CENTER;
+            b.addView(ic, ilp);
+            place(stage, b, k == 0 ? 0 : mapW - 44, mapH / 2 - 30, 44, 60);
+            final int dir = k == 0 ? 1 : -1;
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { arSwipe = dir; arSetWide(true, true); } });
+            arHints[k] = b;
+        }
+        arGauge = new Arco.Gauge(this);
+        arGauge.setTheme(LIGHT, RED, TEXT, MUTED, Arco.track(LIGHT));
+        arGauge.setUnit(useMph());
+        place(stage, arGauge, 0, 0, mapW, mapH);
+        if (!carSpeed) arGauge.setAlpha(0.35f);
+        arGauge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (!arWide && arMorph < 0.01f) arSetWide(true, true); } });
+        arGauge.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { showSettings(C_VEHICLE); return true; } });
+        // el chico se agarra aquí: moverlo, cambiarle el tamaño o tocarlo para volver al grande
+        arHandle = new View(this);
+        place(stage, arHandle, 0, 0, 100, 80);
+        arHandle.setOnTouchListener(new View.OnTouchListener() {
+            float rx, ry, bx0, by0, ms0;
+            boolean grip, moved;
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        if (v.getParent() != null) v.getParent().requestDisallowInterceptTouchEvent(true);
+                        rx = e.getRawX(); ry = e.getRawY();
+                        grip = arMini != null && arMini.onGrip(e.getX(), e.getY());
+                        float[] b = arMiniBox(arMs, arMfx, arMfy);
+                        bx0 = b[0]; by0 = b[1]; ms0 = arMs;
+                        moved = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE: {
+                        float dx = (e.getRawX() - rx) / s, dy = (e.getRawY() - ry) / s;
+                        if (!moved && Math.abs(dx) < 8 && Math.abs(dy) < 8) return true;
+                        moved = true;
+                        float k = arK();
+                        if (grip) arMs = Math.max(0.30f, Math.min(0.56f, ms0 + (dx + dy) / 2f / (Arco.BOX_W * k)));
+                        float[] fr = arMiniFrac(arMs, grip ? bx0 : bx0 + dx, grip ? by0 : by0 + dy);
+                        arMfx = fr[0]; arMfy = fr[1];
+                        arApply(1f);
+                        return true;
+                    }
+                    case MotionEvent.ACTION_UP:
+                        if (!moved) arSetWide(false, true);
+                        else prefs.edit().putFloat("ar_ms", arMs).putFloat("ar_mx", arMfx).putFloat("ar_my", arMfy).apply();
+                        return true;
+                    case MotionEvent.ACTION_CANCEL:
+                        return true;
+                    default:
+                        return true;
+                }
+            }
+        });
+        arApply(arWide ? 1f : 0f);
+        arFinish();
+        if (centerPager != null) {
+            centerPager.setGate(new CenterPager.Drag() {
+                public boolean handles(int dir) {
+                    if (centerPager == null || centerPager.getChildCount() < 2) return true;
+                    if (dir > 0) return !arWide;        // velocímetro → mapa
+                    if (arWide) return true;             // mapa → velocímetro
+                    arSetWide(true, false);              // velocímetro → (hacia atrás) video: entra con el mapa detrás
+                    return false;
+                }
+                public void go(int dir) {
+                    if (centerPager == null || centerPager.getChildCount() < 2) arSetWide(!arWide, true);
+                    else arSetWide(dir > 0, true);
+                }
+                public void drag(int dir, float dxPx) {
+                    if (arAnim != null) { arAnim.cancel(); arAnim = null; }
+                    arSwipe = dxPx < 0 ? -1 : 1;
+                    float q = Math.min(1f, Math.abs(dxPx) / Math.max(1f, mapW * s * 0.6f));
+                    arApply(arWide ? 1 - q : q);
+                }
+                public void release(int dir, float dxPx, float vx, boolean cancel) {
+                    float q = Math.min(1f, Math.abs(dxPx) / Math.max(1f, mapW * s * 0.6f));
+                    boolean flip = !cancel && (q > 0.3f || (Math.abs(vx) > 900 * s && Math.signum(vx) == Math.signum(dxPx)));
+                    boolean want = flip != arWide;
+                    if (centerPager != null && centerPager.getChildCount() >= 2) want = flip ? dir > 0 : arWide;
+                    arSetWide(want, true);
+                }
+            });
+            centerPager.setVirtualDots(arDots(), arDotIndex());
+        }
+    }
+
+    private int arDots() { return centerPager != null && centerPager.getChildCount() > 1 ? 3 : 2; }
+    private int arDotIndex() { return centerPager != null && centerPager.page() == 1 ? 2 : arWide ? 1 : 0; }
+
+    /** Unidades del lienzo por unidad del dibujo del velocímetro (el dibujo es de 572 × 250 y se centra en la tarjeta). */
+    private float arK() { return Math.min(mapW / Arco.GW, mapH / Arco.GH); }
+
+    /** El recuadro del chico con su fondo (x, y, ancho, alto, en unidades del lienzo) para un tamaño y un lugar. */
+    private float[] arMiniBox(float ms, float fx, float fy) {
+        float k = arK(), bw = Arco.BOX_W * k * ms + 16, bh = Arco.BOX_H * k * ms + 16;
+        float rx = Math.max(0, mapW - bw - 16), ry = Math.max(0, mapH - bh - 16);
+        return new float[]{8 + fx * rx, 8 + fy * ry, bw, bh};
+    }
+
+    /** Al revés: dónde queda (fracciones) un recuadro con la esquina en (x, y). */
+    private float[] arMiniFrac(float ms, float x, float y) {
+        float k = arK(), bw = Arco.BOX_W * k * ms + 16, bh = Arco.BOX_H * k * ms + 16;
+        float rx = Math.max(1, mapW - bw - 16), ry = Math.max(1, mapH - bh - 16);
+        return new float[]{Math.max(0f, Math.min(1f, (x - 8) / rx)), Math.max(0f, Math.min(1f, (y - 8) / ry))};
+    }
+
+    /** Velocímetro (0) → mapa (1), cuadro a cuadro: el círculo del mapa, la onda, el velocímetro que vuela y se achica. */
+    private void arApply(float t) {
+        arMorph = t;
+        float tc = Math.max(0f, Math.min(1f, t));
+        float k = arK();
+        float[] b = arMiniBox(arMs, arMfx, arMfy);
+        float mcx = b[0] + b[2] / 2, mcy = b[1] + b[3] / 2;
+        float W = mapW, H = mapH;
+        float rMax = (float) Math.hypot(Math.max(mcx, W - mcx), Math.max(mcy, H - mcy)) + 4;
+        float rad = tc * rMax;
+        if (arReveal != null) {
+            if (tc >= 0.999f) arReveal.setVisibility(View.INVISIBLE);
+            else {
+                arReveal.setVisibility(View.VISIBLE);
+                if (tc <= 0.001f) arReveal.setHole(0, 0, 0, 0, 0);
+                else arReveal.setHole((mcx - rad) * s, (mcy - rad) * s, (mcx + rad) * s, (mcy + rad) * s, rad * s);
+                arReveal.setLive(tc > 0.001f && tc < 0.999f);
+            }
+            arReveal.setClickable(tc < 0.5f);
+        }
+        if (arRing != null) arRing.set(mcx * s, mcy * s, rad * s, (float) Math.sin(Math.PI * tc) * 0.9f);
+        if (arGauge != null) {
+            // centro del dibujo del velocímetro en la tarjeta (unidades del lienzo)
+            float ox = (W - Arco.GW * k) / 2, oy = (H - Arco.GH * k) / 2;
+            float gcx = ox + 286 * k, gcy = oy + Arco.BOX_CY * k;
+            float g = 1 + (arMs - 1) * t;
+            arGauge.setPivotX(gcx * s);
+            arGauge.setPivotY(gcy * s);
+            arGauge.setScaleX(g);
+            arGauge.setScaleY(g);
+            arGauge.setTranslationX((mcx - gcx) * t * s);
+            arGauge.setTranslationY((mcy - gcy) * t * s);
+            arGauge.setDisplayScale(g);
+            arGauge.setClickable(tc < 0.5f);
+            arGauge.setLongClickable(tc < 0.5f);
+        }
+        if (arMini != null) {
+            ViewGroup.LayoutParams lp = arMini.getLayoutParams();
+            int bw = (int) (b[2] * s), bh = (int) (b[3] * s);
+            if (lp.width != bw || lp.height != bh) { lp.width = bw; lp.height = bh; arMini.setLayoutParams(lp); }
+            arMini.setTranslationX(b[0] * s);
+            arMini.setTranslationY(b[1] * s);
+            arMini.setAlpha(Math.max(0f, (t - 0.45f) / 0.55f));
+            arMini.setScaleX(0.85f + 0.15f * tc);
+            arMini.setScaleY(0.85f + 0.15f * tc);
+        }
+        if (arHandle != null) {
+            ViewGroup.LayoutParams lp = arHandle.getLayoutParams();
+            int bw = (int) (b[2] * s), bh = (int) (b[3] * s);
+            if (lp.width != bw || lp.height != bh) { lp.width = bw; lp.height = bh; arHandle.setLayoutParams(lp); }
+            arHandle.setTranslationX(b[0] * s);
+            arHandle.setTranslationY(b[1] * s);
+            arHandle.setVisibility(tc >= 0.999f ? View.VISIBLE : View.GONE);
+        }
+        if (arMapUi != null) {
+            float a = Math.max(0f, (tc - 0.6f) / 0.4f);
+            arMapUi.setAlpha(a);
+            arMapUi.setVisibility(a <= 0.01f ? View.GONE : View.VISIBLE);
+        }
+        if (arHints != null) for (View h : arHints) {
+            float a = (1 - tc) * 0.7f;
+            h.setAlpha(a);
+            h.setVisibility(a <= 0.02f ? View.GONE : View.VISIBLE);
+        }
+        if (liveMap != null) {
+            // el mapa entra de lado y se asienta (Android 5+: en las pantallas lentas solo el círculo)
+            if (SDK >= 21) {
+                float z = 1.12f - 0.12f * tc;
+                liveMap.setScaleX(z);
+                liveMap.setScaleY(z);
+                liveMap.setTranslationX(-arSwipe * (1 - tc) * 40 * s);
+            }
+            if (t > 0.5f && b[1] + b[3] > H * 0.6f) liveMap.setBottomBlock(b[0] * s, b[1] * s, (b[0] + b[2]) * s, H * s);
+            else liveMap.clearBottomBlock();
+            liveMap.setFloatingGroup(t > 0.5f && mapTagBox instanceof ViewGroup ? (ViewGroup) mapTagBox : null);
+        }
+    }
+
+    /** Al terminar: el mapa en su lugar y la atribución arriba, al centro. */
+    private void arFinish() {
+        if (liveMap == null) return;
+        liveMap.setScaleX(1f);
+        liveMap.setScaleY(1f);
+        liveMap.setTranslationX(0);
+        liveMap.setAttributionCentered(mapW * 0.56f * s, 20 * s, mapW * 0.5f * s, true);
+        liveMap.setZoomBias(0);
+    }
+
+    private void arSetWide(boolean wide, boolean animate) {
+        if (arGauge == null) return;
+        boolean changed = wide != arWide;
+        arWide = wide;
+        prefs.edit().putBoolean("ar_wide", wide).apply();
+        if (arAnim != null) { arAnim.cancel(); arAnim = null; }
+        if (centerPager != null) centerPager.setVirtualDots(arDots(), arDotIndex());
+        final float from = arMorph, to = wide ? 1f : 0f;
+        if (!animate || Math.abs(from - to) < 0.001f || arReveal == null) { arApply(to); arFinish(); return; }
+        final android.animation.ValueAnimator a = android.animation.ValueAnimator.ofFloat(0f, 1f);
+        a.setDuration(dur(changed || Math.abs(from - to) > 0.5f ? 560 : 380));
+        // un pequeño rebote al llegar (el velocímetro se pasa un poquito y vuelve)
+        a.setInterpolator(new android.view.animation.OvershootInterpolator(wide ? 1.1f : 0.9f));
+        a.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
+            public void onAnimationUpdate(android.animation.ValueAnimator va) {
+                arApply(from + (to - from) * (Float) va.getAnimatedValue());
+            }
+        });
+        a.addListener(new android.animation.AnimatorListenerAdapter() {
+            boolean cancelled;
+            @Override public void onAnimationCancel(android.animation.Animator an) { cancelled = true; }
+            @Override public void onAnimationEnd(android.animation.Animator an) {
+                if (cancelled) return;
+                arApply(to);
+                arFinish();
+                if (arAnim == a) arAnim = null;
+            }
+        });
+        arAnim = a;
+        a.start();
+    }
+
+    /** El carrusel cambió de página: al volver del video hacia adelante se llega al velocímetro. */
+    private void arOnPage(int p) {
+        if (arReveal == null || centerPager == null) return;
+        if (p == 0 && centerPager.lastDir() > 0 && arWide) arSetWide(false, true);
+        centerPager.setVirtualDots(arDots(), arDotIndex());
+    }
+
+    /** Navegación con guía: la tarjeta pasa sola al mapa (también desde el video). */
+    private void arcoShowMap() {
+        if (arReveal == null) return;
+        if (centerPager != null && centerPager.page() != 0) centerPager.setPage(0);
+        if (!arWide) arSetWide(true, true);
+    }
+
+    /** Sobre el mapa: «Ir a…» (con la ciudad) arriba a la izquierda; centrar y el zoom a la derecha. */
+    private void buildArcoMapTop(FrameLayout card) {
+        FrameLayout box = new FrameLayout(this);
+        place(card, box, 0, 0, mapW, mapH);
+        int pill = LIGHT ? 0xF2FFFFFF : 0xEB0E1115;
+        LinearLayout blk = new LinearLayout(this);
+        blk.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable pd = round(pill, 22);
+        pd.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
+        blk.setBackground(pd);
+        blk.setPadding((int) (14 * s), 0, (int) (14 * s), 0);
+        faroPillIc = new Faro.Icon(this, Faro.I_SEARCH, TEXT);
+        blk.addView(faroPillIc, new LinearLayout.LayoutParams((int) (18 * s), (int) (18 * s)));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding((int) (10 * s), 0, 0, 0);
+        arCityTv = tv("Mapa", 14, TEXT, true);
+        col.addView(arCityTv);
+        faroPillTv = tv("", 11, MUTED, false);
+        faroPillTv.setPadding(0, (int) (2 * s), 0, 0);
+        col.addView(faroPillTv);
+        blk.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+        float bw = Math.max(150, Math.min(230, mapW * 0.36f));
+        place(box, blk, 12, 12, bw, 44);
+        blk.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if (liveMap == null || !liveMap.hasFix()) { fixGps(); return; }
+            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+        }});
+        blk.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("nav_app", "Navegación"); return true; } });
+        float bx = mapW - 12 - 40, by = mapH / 2 - 66;
+        boolean zoom = mapH >= 220;
+        if (!zoom) by = mapH / 2 - 20;
+        FrameLayout loc = faroIconBtn(Faro.I_LOCATE, 40, 19, pill);
+        place(box, loc, bx, by, 40, 40);
+        loc.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.autoZoom(); } });
+        LinearLayout zc = new LinearLayout(this);
+        zc.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable zd = round(pill, 12);
+        zd.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
+        zc.setBackground(zd);
+        FrameLayout zin = faroIconBtn(Faro.I_PLUS, 40, 18, 0), zout = faroIconBtn(Faro.I_MINUS, 40, 18, 0);
+        zc.addView(zin, new LinearLayout.LayoutParams((int) (40 * s), (int) (42 * s)));
+        zc.addView(zout, new LinearLayout.LayoutParams((int) (40 * s), (int) (42 * s)));
+        place(box, zc, bx, by + 48, 40, 84);
+        zin.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.zoomBy(1); } });
+        zout.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.zoomBy(-1); } });
+        if (!zoom) zc.setVisibility(View.GONE);
+        mapTagTv = tv("", 13, TEXT, true);   // no se muestra: el estado del GPS va debajo de la ciudad
+        navSearchBtn = null;
+        mapTagBox = box;
+    }
+
+    // ── mantenimientos: dos a la vista, los más próximos primero, con flechas ──
+
+    private void buildArcoMaint() {
+        TextView h = tv("", 12.5f, MUTED, true);
+        h.setText(I18n.t("Mantenimientos · próximos primero").toUpperCase(I18n.loc));
+        h.setLetterSpacing(SDK >= 21 ? 0.08f : 0);
+        place(board, h, arCX + 2, arMtY - 22, arCW * 0.7f, 18);
+        arMaintBox = new FrameLayout(this);
+        place(board, arMaintBox, arCX, arMtY - 22, arCW, arMtH + 22);
+        renderArcoMaint();
+    }
+
+    private void renderArcoMaint() {
+        final FrameLayout box = arMaintBox;
+        if (box == null) return;
+        box.removeAllViews();
+        final List<org.json.JSONObject> l = maint();
+        final List<double[]> items = new ArrayList<double[]>();   // {lo que falta, índice} (índice -1 = aceite)
+        if (oilOn()) items.add(new double[]{(oilNextKm() - odoKm()) / Math.max(1, prefs.getFloat("oil_interval_km", 5000)), -1});
+        for (int i = 0; i < l.size(); i++) items.add(new double[]{taskFrac(l.get(i)), i});
+        java.util.Collections.sort(items, new java.util.Comparator<double[]>() {
+            public int compare(double[] a, double[] b) { return Double.compare(a[0], b[0]); }
+        });
+        float w = arCW, top = 22, hh = arMtH;
+        arMtCountN = items.size();
+        if (items.isEmpty()) {
+            FrameLayout c = new FrameLayout(this);
+            GradientDrawable d = round(Arco.glass(LIGHT), 16);
+            d.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
+            c.setBackground(d);
+            place(box, c, 0, top, w, hh);
+            TextView t1 = tv("Sin mantenimientos programados", 15, TEXT, true);
+            place(c, t1, 16, hh / 2 - 20 * FONT, w - 32, 20 * FONT);
+            TextView t2 = tv("Toca para agregar uno", 13, RED, true);
+            place(c, t2, 16, hh / 2 + 3, w - 32, 17 * FONT);
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_MAINT); } });
+            return;
+        }
+        int per = Math.min(2, items.size());
+        arMtIdx = Math.max(0, Math.min(items.size() - per, arMtIdx));
+        if (items.size() > 2) {
+            TextView cnt = tv("", 12.5f, MUTED, false);
+            cnt.setText(I18n.integer(arMtIdx + 1) + "–" + I18n.integer(arMtIdx + per) + " / " + I18n.integer(items.size()));
+            cnt.setGravity(Gravity.RIGHT);
+            place(box, cnt, w - 140, 0, 138, 18);
+        }
+        boolean arrows = items.size() > 2;
+        float ab = 44, ag = 10, x0 = arrows ? ab + ag : 0, x1 = arrows ? w - ab - ag : w;
+        if (arrows) {
+            for (int k = 0; k < 2; k++) {
+                final int dir = k == 0 ? -1 : 1;
+                boolean on = dir < 0 ? arMtIdx > 0 : arMtIdx < items.size() - per;
+                FrameLayout b = new FrameLayout(this);
+                GradientDrawable bd = new GradientDrawable();
+                bd.setShape(GradientDrawable.OVAL);
+                bd.setColor(Arco.glass(LIGHT));
+                bd.setStroke(Math.max(1, (int) s), Arco.glassEdge(LIGHT));
+                b.setBackground(bd);
+                ImageView ic = icon("chevron_right", 22);
+                ic.setColorFilter(TEXT);
+                if (dir < 0) ic.setRotation(180);
+                FrameLayout.LayoutParams ilp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
+                ilp.gravity = Gravity.CENTER;
+                b.addView(ic, ilp);
+                b.setAlpha(on ? 1f : 0.35f);
+                place(box, b, k == 0 ? 0 : w - ab, top + (hh - ab) / 2, ab, ab);
+                if (on) b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { arMtIdx += dir; renderArcoMaint(); } });
+            }
+        }
+        float cg = 10, cw = (x1 - x0 - (per - 1) * cg) / per;
+        for (int j = 0; j < per; j++) {
+            double f = items.get(arMtIdx + j)[0];
+            final int idx = (int) items.get(arMtIdx + j)[1];
+            String name, left, ic;
+            double used;
+            if (idx < 0) {
+                float lk = oilNextKm() - odoKm();
+                name = I18n.t("Cambio de aceite");
+                left = Math.round(toUnit(lk)) <= 0 ? I18n.t("¡Ya toca!") : fmtDist(lk);
+                ic = "oil_barrel";
+            } else {
+                org.json.JSONObject o = l.get(idx);
+                name = taskName(o);
+                left = f <= 0 ? I18n.t("¡Ya toca!") : taskLeftText(o);
+                ic = taskIcon(o);
+            }
+            used = 1 - Math.max(0, Math.min(1, f));
+            boolean due = f <= 0;
+            FrameLayout c = new FrameLayout(this);
+            GradientDrawable d = round(Arco.glass(LIGHT), 16);
+            d.setStroke(Math.max(1, (int) (due ? 1.5f * s : s)), due ? RED : Arco.glassEdge(LIGHT));
+            c.setBackground(d);
+            place(box, c, x0 + j * (cw + cg), top, cw, hh);
+            float p = 14;
+            ImageView ii = icon(ic, 20);
+            ii.setColorFilter(MUTED);
+            place(c, ii, cw - p - 20, 11, 20, 20);
+            float nameW = cw - 2 * p - 26;
+            if (due) {
+                TextView chip = tv("Vencido", 10.5f, Arco.onAccent(RED), true);
+                chip.setText(I18n.t("Vencido").toUpperCase(I18n.loc));
+                chip.setPadding((int) (7 * s), (int) (2 * s), (int) (7 * s), (int) (2 * s));
+                chip.setBackground(round(RED, 8));
+                chip.measure(0, 0);
+                float chw = chip.getMeasuredWidth() / s;
+                placeWrap(c, chip, cw - p - 26 - chw, 11);
+                nameW -= chw + 6;
+            }
+            TextView nt = tv("", 15, TEXT, true);
+            nt.setText(name);
+            place(c, nt, p, 11, nameW, 20 * FONT);
+            TextView lt = tv("", 21, RED, true);
+            lt.setText(left);
+            place(c, lt, p, 34, cw - 2 * p, 25 * FONT);
+            Arco.Bar bar = new Arco.Bar(this, Arco.track(LIGHT), RED);
+            bar.set((float) used);
+            place(c, bar, p, hh - 14, cw - 2 * p, 4);
+            c.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (idx < 0) oilMenu(); else taskMenu(idx); } });
+        }
+    }
+
+    // ── reproductor: la carátula, la canción, los botones y la línea de tiempo en ola ──
+
+    private void buildArcoPlayer() {
+        FrameLayout card = faroCard(arCX, arPlY, arCW, arPlH);
+        float p = 14, waveH = 24, cov = Math.max(56, Math.min(84, arPlH - 2 * p - waveH - 8));
+        playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
+        playerArt.setTile(Arco.tile(LIGHT));
+        place(card, playerArt, p, p, cov, cov);
+        float ctl = 58, sb = 48, ctlW = sb + 8 + ctl + 8 + sb;
+        float tx = p + cov + 14, tw = arCW - tx - p - ctlW - 8;
+        sourceTv = tv("", 11.5f, RED, true);
+        place(card, sourceTv, tx, p + cov / 2 - 34 * FONT, tw, 15 * FONT);
+        trackTv = tv("Nada sonando", 20, TEXT, true);
+        place(card, trackTv, tx, p + cov / 2 - 17 * FONT, tw, 25 * FONT);
+        artistTv = tv("Radio, Bluetooth o USB", 14, MUTED, false);
+        place(card, artistTv, tx, p + cov / 2 + 10 * FONT, tw, 19 * FONT);
+        timePosTv = tv("", 11, MUTED, false);   // no se muestra: los minutos van a los lados de la ola
+        float cx = arCW - p - ctlW, cy = p + cov / 2;
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, sb, 24, 0);
+        place(card, prev, cx, cy - sb / 2, sb, sb);
+        prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+        FrameLayout play = new FrameLayout(this);
+        GradientDrawable pg = new GradientDrawable();
+        pg.setShape(GradientDrawable.OVAL);
+        pg.setColor(RED);
+        play.setBackground(pg);
+        playIc = new ImageView(this);
+        playIc.setImageBitmap(asset("ic/play_arrow.png"));
+        playIc.setColorFilter(Arco.onAccent(RED));
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (26 * s), (int) (26 * s));
+        plp.gravity = Gravity.CENTER;
+        play.addView(playIc, plp);
+        place(card, play, cx + sb + 8, cy - ctl / 2, ctl, ctl);
+        play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+        FrameLayout next = faroIconBtn(Faro.I_NEXT, sb, 24, 0);
+        place(card, next, cx + sb + 8 + ctl + 8, cy - sb / 2, sb, sb);
+        next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
+        // la ola de Android Auto con el color de acento (se aplana en pausa)
+        float wy = arPlH - p - waveH + 2;
+        cdPosTv = tv("", 12, MUTED, false);
+        place(card, cdPosTv, p, wy + 5, 44, 15);
+        cdDurTv = tv("", 12, MUTED, false);
+        cdDurTv.setGravity(Gravity.RIGHT);
+        place(card, cdDurTv, arCW - p - 44, wy + 5, 44, 15);
+        crWave = new Cristal.Wave(this, s, RED, Arco.track(LIGHT), LIGHT);
+        crWave.setFlatten(true);
+        place(card, crWave, p + 48, wy, arCW - 2 * p - 96, waveH);
+        View.OnClickListener open = new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } };
+        View.OnLongClickListener diag = new View.OnLongClickListener() { public boolean onLongClick(View v) { showPlayerDiag(); return true; } };
+        card.setOnClickListener(open);
+        card.setOnLongClickListener(diag);
+        playerArt.setOnClickListener(open);
+        playerArt.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("music_app", "Música"); return true; } });
+        renderTrack();
+    }
+
+    // ── derecha: conexión, volumen y el vehículo ──
+
+    private void buildArcoConn() {
+        FrameLayout card = faroCard(arCnX, arCnY, arCnW, arCnH);
+        TextView h = tv("", 12.5f, MUTED, true);
+        h.setText(I18n.t("Conexión").toUpperCase(I18n.loc));
+        h.setLetterSpacing(SDK >= 21 ? 0.08f : 0);
+        place(card, h, 16, 12, arCnW - 32, 16);
+        String cm = prefs.getString("conn_buttons", "both");
+        float y = 12 + 16 + 8;
+        if ("both".equals(cm) || "aa".equals(cm)) {
+            LinearLayout aa = arConnBtn("navigation", "Android Auto", true);
+            aaBtnTv = (TextView) aa.getTag();
+            aaSubTv = aaBtnTv;
+            place(card, aa, 12, y, arCnW - 24, 56);
+            aa.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openAndroidAuto(); } });
+            aa.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { chooseConnection(null); return true; } });
+            y += 56 + 8;
+        }
+        if ("both".equals(cm) || "cp".equals(cm)) {
+            LinearLayout cp = arConnBtn("phone_iphone", "CarPlay", false);
+            cpSubTv = (TextView) cp.getTag();
+            place(card, cp, 12, y, arCnW - 24, 56);
+            cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
+            cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
+        }
+        refreshStates();
+    }
+
+    /** Botón de conexión: el de Android Auto lleno del color de acento; el de CarPlay sobrio. El subtítulo va en el tag. */
+    private LinearLayout arConnBtn(String ic, String title, boolean accent) {
+        int fg = accent ? Arco.onAccent(RED) : TEXT;
+        LinearLayout b = new LinearLayout(this);
+        b.setGravity(Gravity.CENTER_VERTICAL);
+        b.setBackground(round(accent ? RED : Arco.tile(LIGHT), 16));
+        b.setPadding((int) (14 * s), 0, (int) (12 * s), 0);
+        ImageView pic = icon(ic, 24);
+        pic.setColorFilter(fg);
+        b.addView(pic, new LinearLayout.LayoutParams((int) (24 * s), (int) (24 * s)));
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding((int) (12 * s), 0, 0, 0);
+        col.addView(tv(title, 17, fg, true));
+        TextView sub = tv("", 12, accent ? Aurora.a(fg, 0.85f) : MUTED, false);
+        sub.setPadding(0, (int) (2 * s), 0, 0);
+        col.addView(sub);
+        b.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+        b.setTag(sub);
+        return b;
+    }
+
+    private void buildArcoVol() {
+        FrameLayout card = faroCard(arVoX, arVoY, arVoW, arVoH);
+        float bsz = 44, p = (arVoH - bsz) / 2;
+        for (int k = 0; k < 2; k++) {
+            final int dir = k == 0 ? -1 : 1;
+            FrameLayout b = new FrameLayout(this);
+            GradientDrawable bd = new GradientDrawable();
+            bd.setShape(GradientDrawable.OVAL);
+            bd.setColor(0);
+            bd.setStroke(Math.max(1, (int) (1.5f * s)), RED);
+            b.setBackground(bd);
+            Cockpit.Vol vi = new Cockpit.Vol(this, RED, dir > 0);
+            FrameLayout.LayoutParams vlp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
+            vlp.gravity = Gravity.CENTER;
+            b.addView(vi, vlp);
+            place(card, b, k == 0 ? p : arVoW - p - bsz, p, bsz, bsz);
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cardsVolume(dir); } });
+        }
+        float numW = 48, bx = p + bsz + 10, bw = arVoW - 2 * (p + bsz) - 20 - numW - 6;
+        arVolBar = new Arco.Bar(this, Arco.track(LIGHT), RED);
+        place(card, arVolBar, bx, arVoH / 2 - 3, bw, 6);
+        arVolTv = tv("", 17, TEXT, true);
+        arVolTv.setGravity(Gravity.CENTER);
+        arVolTv.setEllipsize(null);
+        place(card, arVolTv, bx + bw + 6, arVoH / 2 - 11 * FONT, numW, 22 * FONT);
+    }
+
+    private void buildArcoCar() {
+        FrameLayout card = faroCard(arCarX, arCarY, arCarW, arCarH);
+        float p = 16;
+        LinearLayout nameRow = new LinearLayout(this);
+        nameRow.setGravity(Gravity.CENTER_VERTICAL);
+        carTv.setEllipsize(TextUtils.TruncateAt.END);
+        nameRow.addView(carTv, new LinearLayout.LayoutParams(-2, -2, 0f));
+        String tag = prefs.getString("car_tag", "").trim();
+        TextView chip = tv(tag, 11, Arco.onAccent(RED), true);
+        chip.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
+        chip.setBackground(round(RED, 8));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-2, -2);
+        clp.leftMargin = (int) (8 * s);
+        nameRow.addView(chip, clp);
+        if (tag.length() == 0) chip.setVisibility(View.GONE);
+        chipTv = chip;
+        float btnW = 96;
+        place(card, nameRow, p, 14, arCarW - 2 * p - btnW - 6, 26);
+        float odo = odoKm();
+        float textB = 44;
+        if (odo > 1) {
+            TextView ot = tv("", 13, MUTED, false);
+            ot.setText(I18n.t("Odómetro") + " " + I18n.integer(Math.round(toUnit(odo))) + " " + unit());
+            place(card, ot, p, 42, arCarW - 2 * p, 17 * FONT);
+            textB = 42 + 17 * FONT + 4;
+        }
+        // «Tu foto»: la foto de Tu vehículo (también con una presión larga sobre el carro)
+        LinearLayout pb = new LinearLayout(this);
+        pb.setGravity(Gravity.CENTER);
+        pb.setBackground(round(Arco.tile(LIGHT), 18));
+        ImageView pi = icon("photo_camera", 16);
+        pi.setColorFilter(TEXT);
+        pb.addView(pi, new LinearLayout.LayoutParams((int) (16 * s), (int) (16 * s)));
+        TextView pt = tv("Tu foto", 12.5f, TEXT, true);
+        pt.setPadding((int) (6 * s), 0, 0, 0);
+        pb.addView(pt);
+        place(card, pb, arCarW - p - btnW + 6, 12, btnW - 6, 36);
+        pb.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
+        Bitmap photo = CarPhoto.load(this);
+        boolean cut = false;
+        float ph = arCarH - textB - 10, pw = arCarW - 2 * p + 8;
+        if (photo != null) {
+            try { cut = CarPhoto.hasTransparency(photo); } catch (Throwable ignored) { }
+            if (!cut) photo = CarPhoto.cardCrop(photo, (int) (pw * s), (int) (ph * s), 14 * s);
+        }
+        View car = new Arco.Car(this, photo, cut, Carbono.car(prefs.getString("carb_car", "silver")), LIGHT, RED);
+        place(card, car, p - 4, textB, pw, ph);
+        car.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_VEHICLE); } });
+        car.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { photoMenu(); return true; } });
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showSettings(C_VEHICLE); } });
+    }
+
     // ───────────────────────── tema premium «Carbono» (2.33) ─────────────────────────
     // Horizontal: barra de arriba (Wi-Fi/Bluetooth, Android Auto y CarPlay, hora y fecha, Ajustes); barra de apps vertical
     // tipo píldora a la izquierda; tarjeta del vehículo (velocímetro grande, el carro y los dos mantenimientos más
@@ -11369,6 +12323,7 @@ public class Main extends Activity {
         if (Carbono.ID.equals(id)) { Carbono.Thumb t = new Carbono.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Cards.ID.equals(id)) { Cards.Thumb t = new Cards.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Cockpit.ID.equals(id)) { Cockpit.Thumb t = new Cockpit.Thumb(this, s, portrait, light); t.selected = sel; return t; }
+        if (Arco.ID.equals(id)) { Arco.Thumb t = new Arco.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Mirage.ID.equals(id)) { Mirage.Thumb t = new Mirage.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Cristal.ID.equals(id)) { Cristal.Thumb t = new Cristal.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         Aurora.Thumb t = new Aurora.Thumb(this, s, portrait, light); t.selected = sel; return t;
@@ -12730,6 +13685,7 @@ public class Main extends Activity {
                 }
                 pendingStops.clear();
                 cockpitShowMap();   // Sport Cockpit: la píldora pasa sola a la vista Mapa
+                arcoShowMap();      // Arco: la tarjeta pasa sola al mapa
                 if (routes.size() == 1) activateChosenRoute(routes.get(0));
                 else showRouteChooser(routes);
             }
@@ -13077,13 +14033,13 @@ public class Main extends Activity {
         String fmt = prefs.getString("clock", "auto");
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
         timeTv.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm a").format(now));
-        if ((cardsClock || ckClock || mgClock) && !h24) {
+        if ((cardsClock || ckClock || mgClock || arClock) && !h24) {
             // Premium Cards: la hora llena la tarjeta; «a. m.»/«PM» en pequeño para que quepa (Sport Cockpit: un poco)
             String tt = timeTv.getText().toString();
             int sp = tt.indexOf(' ');
             if (sp > 0) {
                 android.text.SpannableString ss = new android.text.SpannableString(tt);
-                ss.setSpan(new android.text.style.RelativeSizeSpan(cardsClock ? 0.34f : mgClock ? 0.37f : 0.75f), sp, tt.length(), 0);
+                ss.setSpan(new android.text.style.RelativeSizeSpan(cardsClock ? 0.34f : mgClock ? 0.37f : arClock ? 0.5f : 0.75f), sp, tt.length(), 0);
                 timeTv.setText(ss);
             }
         }
@@ -13094,7 +14050,7 @@ public class Main extends Activity {
             if (!h24 && sp > 0) { timeTv.setText(tt.substring(0, sp)); crAmTv.setText(tt.substring(sp + 1)); }
             else crAmTv.setText(I18n.sdf("EEE d").format(now));
         }
-        String d = I18n.sdf(ckClock || mgClock || (vertical && !(premium && !mapOnly)) || (obdShortDate && obdBarOn()) ? "EEE d MMM" : I18n.datePattern()).format(now);
+        String d = I18n.sdf(ckClock || mgClock || arClock || (vertical && !(premium && !mapOnly)) || (obdShortDate && obdBarOn()) ? "EEE d MMM" : I18n.datePattern()).format(now);
         dateTv.setText(d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1));
         greetTv.setText(greetingText());
     }
@@ -13349,7 +14305,7 @@ public class Main extends Activity {
         crLimit();   // Cristal: va al lado de las rayas
         if (speedSignTv == null) return;
         int val = limitShown();
-        if (val <= 0 || ckGauge != null || faroGauge != null) { speedSignTv.setVisibility(View.GONE); return; }   // Faro y Sport Cockpit: va en su velocímetro
+        if (val <= 0 || ckGauge != null || arGauge != null || faroGauge != null) { speedSignTv.setVisibility(View.GONE); return; }   // Faro y Sport Cockpit: va en su velocímetro
         GradientDrawable sg = new GradientDrawable();
         sg.setShape(GradientDrawable.OVAL);
         if (limitOver) {
@@ -13430,6 +14386,10 @@ public class Main extends Activity {
         if (ckGauge != null) {
             ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
             ckGauge.setLimit(limitShown());
+        }
+        if (arGauge != null) {
+            arGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+            arGauge.setLimit(limitShown());
         }
         if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
@@ -15987,6 +16947,15 @@ public class Main extends Activity {
         boolean au = Aurora.ID.equals(id), cob = Cobalto.ID.equals(id), fa = Faro.ID.equals(id), cb = Carbono.ID.equals(id),
             cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), mg = Mirage.ID.equals(id), cr = Cristal.ID.equals(id);
         String r = null;
+        if (Arco.ID.equals(id)) {
+            // Arco (2.55): el reproductor va debajo del velocímetro y el vehículo siempre a la derecha
+            if ("player_side".equals(opt)) r = "Con {} el reproductor va debajo del velocímetro";
+            else if ("show_car".equals(opt)) r = "{} siempre muestra tu vehículo";
+            else if ("speedo".equals(opt) || "map_gauge".equals(opt)) r = "{} tiene su propio velocímetro";
+            else if ("nav_btn".equals(opt)) r = "Con {} se navega con «Ir a…» del mapa";
+            else if ("oil_home".equals(opt)) r = "{} tiene su propia tarjeta de mantenimientos";
+            return r == null ? null : r.replace("{}", Prem.name(id));
+        }
         if (cr) {
             // Cristal: el reproductor va en el panel (que pasa de lado) y el velocímetro es el de rayas
             if ("show_car".equals(opt)) r = "{} no tiene tarjeta del vehículo";
@@ -16592,8 +17561,20 @@ public class Main extends Activity {
                 }});
             return;
         }
-        if (!(Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid))) return;
+        if (!(Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid) || Arco.ID.equals(pid))) return;
         LinearLayout pn = section(body, "Ajustes de " + Prem.name(pid));
+        if (Arco.ID.equals(pid)) {
+            // 2.55: el carro de Carbono (acostado) se ve mientras no haya foto de Tu vehículo
+            final String[] acols = Carbono.CAR_COLORS;
+            int aci = Math.max(0, java.util.Arrays.asList(acols).indexOf(Carbono.car(prefs.getString("carb_car", "silver"))));
+            choice(pn, "Color del carro", "El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).", Carbono.CAR_NAMES, aci, new IntCb() { public void on(int i) {
+                prefs.edit().putString("carb_car", acols[i]).apply(); rebuild(); showSettings(settingsCat);
+            }});
+            row(pn, "Velocímetro sobre el mapa", "Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera", I18n.t("Restablecer"),
+                new Runnable() { public void run() {
+                    prefs.edit().remove("ar_ms").remove("ar_mx").remove("ar_my").apply(); rebuild(); showSettings(settingsCat);
+                } });
+        }
         if (Carbono.ID.equals(pid)) {
             final String[] ccols = Carbono.CAR_COLORS;
             int cci = Math.max(0, java.util.Arrays.asList(ccols).indexOf(Carbono.car(prefs.getString("carb_car", "silver"))));
@@ -16601,7 +17582,7 @@ public class Main extends Activity {
                 prefs.edit().putString("carb_car", ccols[i]).apply(); rebuild(); showSettings(settingsCat);
             }});
         }
-        if (Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid)) {
+        if (Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid) || Arco.ID.equals(pid)) {
             if (Faro.ID.equals(pid)) {
             final String[] cols = Faro.CAR_COLORS;
             int ci = Math.max(0, java.util.Arrays.asList(cols).indexOf(Faro.car(prefs.getString("faro_car", "silver"))));
@@ -16688,6 +17669,12 @@ public class Main extends Activity {
                 segmented(lay, "Lado de la barra", "Del lado del conductor (volante a la derecha: Derecha)", new String[]{"Izquierda", "Derecha"},
                     "right".equals(prefs.getString("carb_dock", "left")) ? 1 : 0, new IntCb() { public void on(int i) {
                         prefs.edit().putString("carb_dock", i == 1 ? "right" : "left").apply(); rebuild();
+                    }});
+            } else if (Arco.ID.equals(tid) && !vertical) {
+                // Arco: a la izquierda o a la derecha (en vertical va abajo)
+                segmented(lay, "Lado de la barra", "Del lado del conductor (volante a la derecha: Derecha)", new String[]{"Izquierda", "Derecha"},
+                    "right".equals(prefs.getString("ar_dock", "left")) ? 1 : 0, new IntCb() { public void on(int i) {
+                        prefs.edit().putString("ar_dock", i == 1 ? "right" : "left").apply(); rebuild();
                     }});
             } else if (Cards.ID.equals(tid) || Cockpit.ID.equals(tid)) {
                 final boolean cd = Cards.ID.equals(tid);

@@ -165,8 +165,47 @@ if part 1; then
   step premium-cards-rep-horizontal sim:0 6
   step premium-cards-rep-barra-abajo pref:cards_dock= 4
   step premium-cards-rep-izquierda pref:cards_player= 4
+  # ── 2.55: Arco (#88): velocímetro ⇄ mapa (deslizando de verdad), el chico movido y de otro tamaño, la barra a la
+  # derecha, claro, el video, sin reproductor y vertical ──
+  step premium-arco tema-premium:arco 6
+  step premium-arco-pista pista-demo:Night_Drive 3
+  step premium-arco-vel arco-vel:72 4
+  step premium-arco-limite limite-demo:60:72 4
+  step premium-arco-limite-fin limite-demo:0:0 3
+  # deslizar de verdad sobre el velocímetro (abre el mapa) y arrastrar el chico desde su esquina hasta arriba a la derecha
+  adb shell input swipe 600 200 250 200 350; sleep 3
+  shot "$(printf %03d $N)-arco-deslizar-mapa"
+  adb shell input swipe 188 264 600 110 600; sleep 3
+  shot "$(printf %03d $N)-arco-chico-arrastrado"
+  step premium-arco-mapa arco:1a 4
+  step premium-arco-chico-mini arco-chico:1,0,0.30 3
+  step premium-arco-chico-grande arco-chico:0.5,1,0.56 3
+  step premium-arco-chico-esquina arco-chico:0,1,0.40 3
+  step premium-arco-vuelve arco:0a 4
+  step premium-arco-derecha pref:ar_dock=right 4
+  step premium-arco-claro tema:claro 5
+  step premium-arco-mapa-claro arco:1 4
+  step premium-arco-vel-claro arco-vel:35 3
+  step premium-arco-video pref:center_card=both 4
+  step premium-arco-pag-video pagina:1 4
+  step premium-arco-pag-mapa pagina:1 4
+  step premium-arco-solo-mapa pref:center_card= 4
+  step premium-arco-sin-reproductor pref:show_player=false 4
+  step premium-arco-con-reproductor pref:show_player=true 4
+  step premium-arco-sin-barra pref:dock_mode=none 4
+  step premium-arco-con-barra pref:dock_mode= 4
+  step premium-arco-vertical sim:6 6
+  step premium-arco-vertical-mapa arco:1a 4
+  step premium-arco-vertical-vuelve arco:0a 4
+  step premium-arco-horizontal sim:0 6
+  step premium-arco-izquierda pref:ar_dock= 4
+  step premium-arco-oscuro tema:oscuro 5
+  step premium-arco-ajustes ajustes:3 4
+  scroll; scroll; scroll; shot "$(printf %03d $N)-premium-arco-ajustes-propios"
+  step premium-arco-vel0 arco-vel:0 3
+  step premium-arco-cabina arco:0 3
   # ── 2.42: Ajustes según el tema (opciones atenuadas) y Personalización con pestañas ──
-  for t in aurora cobalto faro carbono cards cockpit mirage cristal; do
+  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal; do
     step "tema-$t" "tema-premium:$t" 6
     step "ajustes-inicio-$t" ajustes:3 4
     scroll; scroll; shot "$(printf %03d $N)-ajustes-inicio-$t-medio"
@@ -247,7 +286,8 @@ if part 1; then
   # ── 2.47.2 (#124, #104): «Abajo» también sin ruta (3D, flecha acostada) ──
   step mapa-3d-abajo-sin-ruta calle-demo:Avenida_Carrera_68 4
   step mapa-3d-centro carro:centro 2
-  for t in faro carbono cards cockpit mirage cristal aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  for t in faro carbono cards cockpit arco mirage cristal aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  step mapa-3d-arco-mapa tema-premium:arco 6; step mapa-3d-arco-abierto arco:1 4; step mapa-3d-arco-cierra arco:0 3
   step mapa-3d-cockpit-mapa cabina:1 4
   step mapa-3d-cockpit-cabina cabina:0 3
   step mapa-3d-claro tema:claro 5
@@ -278,7 +318,7 @@ if part 1; then
   step cruces-centro carro:centro 2
   step cruces-2d mapa-3d:0 3
   step cruces-norte rumbo:0 3
-  for t in faro carbono cards cockpit mirage cristal; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
+  for t in faro carbono cards cockpit arco mirage cristal; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
   step cruces-sin-premium tema-premium: 6
   step cruces-demo-fin cruces-demo:0 2
   step cruces-calle-fin calle-demo: 2
@@ -368,7 +408,7 @@ if part 1; then
   adb shell input swipe 330 200 700 200 250; sleep 3
   shot "$(printf %03d $N)-deslizar-mapa"
   # el carrusel en cada tema (página del video y del mapa)
-  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:mirage tema-premium:cristal tema-premium: ; do
+  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:arco tema-premium:mirage tema-premium:cristal tema-premium: ; do
     n=${t#tema-premium:}; [ -z "$n" ] && n=clasico
     step "centro-$n" "$t" 6
     step "centro-$n-video" centro:video 6
