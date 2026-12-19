@@ -101,10 +101,13 @@ public class MediaWatcher {
      * 2.54.1 (Phil Gable, comprador de todos los temas: «desde la actualización los botones no pasan ni pausan»): en la
      * 2.54.0 CUALQUIER sesión vacía cedía el puesto a otra con canción. Hay reproductores que suenan con la sesión vacía
      * (solo la usan para las teclas): StradaOS se pasaba a la canción vieja de otra app y los botones le llegaban a ella.
-     * Desde la 2.54.1 solo cede la vacía de Z-Link, que es para lo que se hizo; las demás, como en la 2.53.
+     * Desde la 2.54.1 NINGUNA cede: la elección es exactamente la de la 2.53 para todos (r2, 18 dic.: tampoco Z-Link; su
+     * sesión vacía ya era la que se mostraba en la pantalla de Javier, y si cediera, con una canción vieja en pausa de
+     * otra app le pasaría lo mismo que a Phil). Lo de Z-Link es solo el aviso «Z-Link · Música del celular» de emit().
+     * Regla: un arreglo para una pantalla actúa solo en esa pantalla; lo que ya funcionaba queda como estaba.
      */
     private static boolean skipEmpty(MediaController m) {
-        return testOld254 ? m == null || !useful(m) : zlEmpty(m);
+        return testOld254 && (m == null || !useful(m));
     }
 
     /** Solo para la regresión (gancho «musica-254:1»): elegir la sesión como la 2.54.0, para ver el fallo. */
@@ -159,7 +162,7 @@ public class MediaWatcher {
             // nada suena: se mantiene la que se mostraba si sigue activa; si no, la primera de la lista
             if (best == null && current != null)
                 for (MediaController m : list) if (same(m, current)) { best = m; break; }
-            // la que se mostraba es la vacía de Z-Link: la primera que sí tenga algo
+            // solo en la regresión (como la 2.54.0): la que se mostraba está vacía → la primera que tenga algo
             if (skipEmpty(best)) for (MediaController m : list) if (useful(m)) { best = m; break; }
             if (best == null && !list.isEmpty()) best = list.get(0);
         }
