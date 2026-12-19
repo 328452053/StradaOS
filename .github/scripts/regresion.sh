@@ -172,6 +172,13 @@ if part 1; then
   step premium-arco-vel arco-vel:72 4
   step premium-arco-limite limite-demo:60:72 4
   step premium-arco-limite-fin limite-demo:0:0 3
+  # mantenimientos: cinco (con el aceite), los próximos primero; la flecha de la derecha pasa al siguiente
+  step premium-arco-mant demo-mant 5
+  step premium-arco-aceite pref:oil_on=true 4
+  adb shell input tap 653 395; sleep 2; shot "$(printf %03d $N)-arco-mant-siguiente"
+  adb shell input tap 653 395; sleep 2; shot "$(printf %03d $N)-arco-mant-siguiente-2"
+  step premium-arco-mant-fin pref:maint= 3
+  step premium-arco-aceite-fin pref:oil_on= 3
   # deslizar de verdad sobre el velocímetro (abre el mapa) y arrastrar el chico desde su esquina hasta arriba a la derecha
   adb shell input swipe 600 200 250 200 350; sleep 3
   shot "$(printf %03d $N)-arco-deslizar-mapa"
