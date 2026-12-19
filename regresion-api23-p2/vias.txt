@@ -1,0 +1,6 @@
+--------- beginning of main
+--------- beginning of system
+12-19 17:39:21.943  2686  2706 W StradaVias: Overpass java.lang.Exception: HTTP 502
+12-19 17:40:23.084  2686  2864 W StradaVias: Overpass org.json.JSONException: Value <?xml of type java.lang.String cannot be converted to JSONObject
+12-19 17:43:25.525  2686  3679 W StradaVias: tesela 7061,6310 ok maps.mail.ru · 308 KB · 12054 ms · vías 401 (con límite 152) · radares 0 · pasos a nivel 3 · reductores 6 · peajes 0 · bocas de túnel 0 · más cercana: vía 1158816069 límite 0 km/h
+12-19 17:43:25.526  2686  3679 W StradaVias: guardada y leída: vías 401 · puntos 9 · 33 KB
