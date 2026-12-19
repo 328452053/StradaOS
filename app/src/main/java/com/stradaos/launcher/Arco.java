@@ -380,6 +380,7 @@ final class Arco {
                     Bitmap car = Carbono.carBitmap(getContext(), color, Math.round(S), Math.round(L));
                     box.set((w - L) / 2, (h - S) / 2, (w + L) / 2, (h + S) / 2);
                     glow(cv, p, box);
+                    p.setColor(0xFFFFFFFF);   // glow deja el pincel casi transparente: el carro va entero
                     if (car != null) {
                         Matrix m = new Matrix();
                         m.postRotate(90, car.getWidth() / 2f, car.getHeight() / 2f);
@@ -391,6 +392,7 @@ final class Arco {
                     float pw = photo.getWidth() * sc, ph = photo.getHeight() * sc;
                     box.set((w - pw) / 2, (h - ph) / 2, (w + pw) / 2, (h + ph) / 2);
                     if (cut) glow(cv, p, box);
+                    p.setColor(0xFFFFFFFF);
                     cv.drawBitmap(photo, null, box, p);
                 }
             } catch (Throwable e) {
@@ -406,7 +408,7 @@ final class Arco {
                 float t = i / 6f, gx = box.width() * (0.56f - 0.16f * t), gy = box.height() * (0.26f - 0.1f * t);
                 float cy = box.bottom - box.height() * 0.08f;
                 o.set(box.centerX() - gx, cy - gy, box.centerX() + gx, cy + gy);
-                p.setColor(a(col, (light ? 0.035f : 0.05f) + t * (light ? 0.02f : 0.03f)));
+                p.setColor(a(col, (light ? 0.03f : 0.035f) + t * (light ? 0.02f : 0.025f)));
                 cv.drawOval(o, p);
             }
         }

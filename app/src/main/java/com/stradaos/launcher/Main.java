@@ -3659,7 +3659,7 @@ public class Main extends Activity {
         // 2.18: qué botones de conexión se ven (Reinaldo, MIGSGx #12). Con uno o ninguno, el clima usa el espacio libre.
         String cm = prefs.getString("conn_buttons", "both");
         // Carbono: Android Auto y CarPlay van en la barra de arriba (el reproductor y el clima flotan abajo del mapa)
-        boolean carbT = premium && (Prem.carb() || Prem.cards() || Prem.cockpit() || Prem.mirage());
+        boolean carbT = premium && (Prem.carb() || Prem.cards() || Prem.cockpit() || Prem.mirage() || Prem.arco());   // Arco: van en su columna
         boolean showAa = !carbT && ("both".equals(cm) || "aa".equals(cm)), showCp = !carbT && ("both".equals(cm) || "cp".equals(cm));
         int nBtn = (showAa ? 1 : 0) + (showCp ? 1 : 0);
         // Aurora con su cabecera: el clima ya tiene su tarjeta arriba (con «Solo mapa» vuelve al panel)
@@ -10909,7 +10909,7 @@ public class Main extends Activity {
     private void buildArcoMaint() {
         TextView h = tv("", 12.5f, MUTED, true);
         h.setText(I18n.t("Mantenimientos · próximos primero").toUpperCase(I18n.loc));
-        h.setLetterSpacing(SDK >= 21 ? 0.08f : 0);
+        if (SDK >= 21) h.setLetterSpacing(0.08f);   // API 21: en Android 4 la llamada cierra la app aunque sea con 0
         place(board, h, arCX + 2, arMtY - 22, arCW * 0.7f, 18);
         arMaintBox = new FrameLayout(this);
         place(board, arMaintBox, arCX, arMtY - 22, arCW, arMtH + 22);
@@ -11087,7 +11087,7 @@ public class Main extends Activity {
         FrameLayout card = faroCard(arCnX, arCnY, arCnW, arCnH);
         TextView h = tv("", 12.5f, MUTED, true);
         h.setText(I18n.t("Conexión").toUpperCase(I18n.loc));
-        h.setLetterSpacing(SDK >= 21 ? 0.08f : 0);
+        if (SDK >= 21) h.setLetterSpacing(0.08f);   // API 21: en Android 4 la llamada cierra la app aunque sea con 0
         place(card, h, 16, 12, arCnW - 32, 16);
         String cm = prefs.getString("conn_buttons", "both");
         float y = 12 + 16 + 8;
