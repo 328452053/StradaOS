@@ -1,0 +1,31 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+app falsa de Z-Link: /tmp/zlink-falso.apk
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 106 ms
+sonido real del emulador: VISTO «Música del celular»
+sonido forzado: VISTO «Música del celular»
+en pausa: VISTO «Música del celular»
+Z-Link cerrada (debe decir NO): NO se ve «Música del celular»
+--------- beginning of main
+12-20 18:37:59.621  5046  5046 I ZLINKFALSO: com.falso.zlink: sesión activa
+12-20 18:37:59.673  5046  5064 I ZLINKFALSO: sonido: 3
+12-20 18:38:38.301  5046  5046 I ZLINKFALSO: com.falso.zlink: tecla 87
+12-20 18:38:41.707  5046  5046 I ZLINKFALSO: com.falso.zlink: tecla 88
+12-20 18:38:45.187  5046  5046 I ZLINKFALSO: com.falso.zlink: tecla 85
+12-20 18:38:57.329  5046  5046 I ZLINKFALSO: fin
+12-20 18:39:26.850  5404  5404 I ZLINKFALSO: com.falso.musica: sesión activa
+12-20 18:39:26.893  5404  5422 I ZLINKFALSO: sonido: 3
+12-20 18:39:31.818  5432  5432 I ZLINKFALSO: com.falso.vieja: sesión activa
+12-20 18:39:36.726  5454  5454 I ZLINKFALSO: == modo 0 ==
+12-20 18:39:46.577  5404  5404 I ZLINKFALSO: com.falso.musica: tecla 87
+12-20 18:39:56.243  5543  5543 I ZLINKFALSO: == modo 1 ==
+12-20 18:40:05.825  5432  5432 I ZLINKFALSO: com.falso.vieja: control siguiente
+12-20 18:40:19.437  5432  5432 I ZLINKFALSO: fin
+12-20 18:40:19.447  5404  5404 I ZLINKFALSO: fin
