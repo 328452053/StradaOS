@@ -1,9 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stradaos.org/</loc></url>
-  <url><loc>https://stradaos.org/privacidad.html</loc></url>
-  <url><loc>https://stradaos.org/guia.html</loc></url>
-  <url><loc>https://stradaos.org/preguntas.html</loc></url>
-  <url><loc>https://stradaos.org/novedades.html</loc></url>
-  <url><loc>https://stradaos.org/acerca.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://stradaos.org/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/acerca.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/acerca.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/acerca.html"/></url>
+  <url><loc>https://stradaos.org/en/acerca.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/acerca.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/acerca.html"/></url>
+  <url><loc>https://stradaos.org/contacto.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/descargar.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/donar.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guia.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guia.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guia.html"/></url>
+  <url><loc>https://stradaos.org/en/guia.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guia.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guia.html"/></url>
+  <url><loc>https://stradaos.org/guias/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guias/"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/"/><xhtml:link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/"/><xhtml:link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/"/><xhtml:link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/"/></url>
+  <url><loc>https://stradaos.org/en/guias/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guias/"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/"/><xhtml:link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/"/><xhtml:link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/"/><xhtml:link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/"/></url>
+  <url><loc>https://stradaos.org/fr/guias/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guias/"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/"/><xhtml:link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/"/><xhtml:link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/"/><xhtml:link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/"/></url>
+  <url><loc>https://stradaos.org/it/guias/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guias/"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/"/><xhtml:link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/"/><xhtml:link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/"/><xhtml:link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/"/></url>
+  <url><loc>https://stradaos.org/pt/guias/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guias/"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/"/><xhtml:link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/"/><xhtml:link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/"/><xhtml:link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/"/></url>
+  <url><loc>https://stradaos.org/ar/guias/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/guias/"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/"/><xhtml:link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/"/><xhtml:link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/"/><xhtml:link rel="alternate" hreflang="ar" href="https://stradaos.org/ar/guias/"/></url>
+  <url><loc>https://stradaos.org/guias/android-4.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/android-auto-carplay.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/escaner-obd2.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/mantenimientos.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/mapa-sin-conexion.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/musica-bluetooth.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/pantalla-android-real.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/stradaos-link.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/temas.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/guias/tipos-de-pantalla.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://stradaos.org/novedades.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/novedades.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/novedades.html"/></url>
+  <url><loc>https://stradaos.org/en/novedades.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/novedades.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/novedades.html"/></url>
+  <url><loc>https://stradaos.org/preguntas.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/preguntas.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/preguntas.html"/></url>
+  <url><loc>https://stradaos.org/en/preguntas.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/preguntas.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/preguntas.html"/></url>
+  <url><loc>https://stradaos.org/privacidad.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/privacidad.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/privacidad.html"/></url>
+  <url><loc>https://stradaos.org/en/privacidad.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="es" href="https://stradaos.org/privacidad.html"/><xhtml:link rel="alternate" hreflang="en" href="https://stradaos.org/en/privacidad.html"/></url>
+  <url><loc>https://stradaos.org/terminos.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
