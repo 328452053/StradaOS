@@ -61,6 +61,8 @@ public class Z extends Activity {
                                 int c = k.getKeyCode();
                                 if (c == KeyEvent.KEYCODE_MEDIA_NEXT || c == KeyEvent.KEYCODE_MEDIA_PREVIOUS) cancion();
                                 else if (c == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) estado(!suena);
+                                else if (c == KeyEvent.KEYCODE_MEDIA_PAUSE) estado(false);
+                                else if (c == KeyEvent.KEYCODE_MEDIA_PLAY) estado(true);
                             }
                         }
                         return true;

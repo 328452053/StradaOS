@@ -713,7 +713,18 @@ if part 2; then
     step tw-ignora-diag diag-reproductor 5 1
     L=$(tw_llego "== tw ignora =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87" ] && v=BIEN
     echo "$v | r2, APP QUE IGNORA LOS CONTROLES: ${L:-nada} (debe ser ignora:siguiente tecla:87)" >> $TT
+    # r3: ya aprendió que a esta app le sirve la tecla: el siguiente va directo (sin «ignora»); y la pausa manda la tecla
+    # exacta PAUSE (127), no la que alterna, y deja la app en pausa
+    adb shell log -p i -t TWFALSO "== tw recuerda =="
+    step tw-recuerda-siguiente boton-musica:1 3
+    step tw-recuerda-pausa boton-musica:0 6
+    L=$(tw_llego "== tw recuerda =="); v=FALLA; [ "$L" = "tecla:87 ignora:pausa tecla:127" ] && v=BIEN
+    echo "$v | r3, RECUERDA EL CAMINO Y PAUSA EXACTA: ${L:-nada} (debe ser tecla:87 ignora:pausa tecla:127)" >> $TT
+    S=$(adb shell dumpsys media_session 2>/dev/null | tr -d '\r' | grep -A12 "com.falso.pantalla" | grep -o "state=[0-9][0-9]*" | head -1)
+    v=FALLA; [ "$S" = "state=2" ] && v=BIEN
+    echo "$v | r3, LA APP QUEDÓ EN PAUSA: ${S:-?} (debe ser state=2)" >> $TT
     adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es ignora 0 >/dev/null 2>&1; sleep 2
+    step tw-recuerda-play boton-musica:0 3
     # (3) como la 2.55.1: el fallo de Phil
     step tw-antes tw-app:0 3
     tw_id3 5000; sleep 2

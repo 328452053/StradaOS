@@ -415,7 +415,27 @@ public class MediaWatcher {
         return which == -1 && a[2] >= 0 && b[2] >= 0 && b[2] + 2000 < a[2];
     }
 
+    /**
+     * r3 (21 dic., Phil con la r2: siguiente y anterior sí, pero ~3 s después; pausa no): (a) se recuerda por app y por tipo
+     * de botón (saltos / play-pausa) el camino que funcionó, y la próxima vez se empieza por ese (sin la espera de 2 s);
+     * (b) en los caminos 2 y 3, play/pausa manda la tecla exacta (PAUSE o PLAY, decidida al tocar) en vez de la que alterna
+     * (PLAY_PAUSE): si un camino le llegó tarde y se prueba otro, la app no vuelve a sonar sola.
+     */
+    private String twKey(MediaController c, int which) {
+        return "tw_camino_" + c.getPackageName() + (which == 0 ? "_play" : "_salto");
+    }
+
     private void twStep(final MediaController c, final int which, final String name, final int step) {
+        boolean pause = which == 0 && playing(c);
+        int first = 1;
+        try { first = ctx.getSharedPreferences("launcher", Context.MODE_PRIVATE).getInt(twKey(c, which), 1); } catch (Throwable ignored) { }
+        if (first < 1 || first > 3) first = 1;
+        int[] order = first == 1 ? new int[]{1, 2, 3} : first == 2 ? new int[]{2, 1, 3} : new int[]{3, 1, 2};
+        twTry(c, which, pause, name, order, 0);
+    }
+
+    private void twTry(final MediaController c, final int which, final boolean pause, final String name, final int[] order, final int idx) {
+        final int step = order[idx];
         final long[] before = twSnap(c);
         final String btn = which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa";
         String how;
@@ -424,11 +444,11 @@ public class MediaWatcher {
                 MediaController.TransportControls tc = c.getTransportControls();
                 if (which == 1) tc.skipToNext();
                 else if (which == -1) tc.skipToPrevious();
-                else if (playing(c)) tc.pause(); else tc.play();
+                else if (pause) tc.pause(); else tc.play();
                 how = "sus controles";
             } else {
                 int code = which > 0 ? android.view.KeyEvent.KEYCODE_MEDIA_NEXT : which < 0 ? android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS
-                    : android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
+                    : pause ? android.view.KeyEvent.KEYCODE_MEDIA_PAUSE : android.view.KeyEvent.KEYCODE_MEDIA_PLAY;
                 long t = SystemClock.uptimeMillis();
                 android.view.KeyEvent down = new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_DOWN, code, 0);
                 android.view.KeyEvent up = new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_UP, code, 0);
@@ -446,14 +466,18 @@ public class MediaWatcher {
             BtBridge.log("TW: botón " + btn + " a " + name + " por " + how);
         } catch (Throwable e) {
             BtBridge.log("TW: " + name + ", error con el camino " + step + ": " + e.getClass().getSimpleName());
-            if (step < 3) twStep(c, which, name, step + 1);
+            if (idx + 1 < order.length) twTry(c, which, pause, name, order, idx + 1);
             return;
         }
         twCheck = new Runnable() { public void run() {
-            if (twChanged(before, twSnap(c), which)) { BtBridge.log("TW: " + name + " respondió (camino " + step + ")"); return; }
-            if (step < 3) {
+            if (twChanged(before, twSnap(c), which)) {
+                BtBridge.log("TW: " + name + " respondió (camino " + step + ")");
+                try { ctx.getSharedPreferences("launcher", Context.MODE_PRIVATE).edit().putInt(twKey(c, which), step).apply(); } catch (Throwable ignored) { }
+                return;
+            }
+            if (idx + 1 < order.length) {
                 BtBridge.log("TW: " + name + " no respondió en 2 s (camino " + step + ")");
-                twStep(c, which, name, step + 1);
+                twTry(c, which, pause, name, order, idx + 1);
             } else BtBridge.log("TW: " + name + " no respondió por ningún camino");
         }};
         ui.postDelayed(twCheck, 2000);
