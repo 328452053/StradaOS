@@ -261,8 +261,8 @@ def guides_index(lang, pages, avail):
         if not l:
             continue
         pg = pages[p][l]
-        cards.append('<a class="card" href="%s"%s><b>%s</b><span>%s</span><em>%s →</em></a>' % (
-            url(l, p), '' if l == lang else ' lang="%s"' % HTML_LANG[l], html.escape(pg['title']), html.escape(pg['desc']), html.escape(UI[l]['read'])))
+        cards.append('<a class="card" href="%s"%s><b>%s</b><span>%s</span><em>%s %s</em></a>' % (
+            url(l, p), '' if l == lang else ' lang="%s"' % HTML_LANG[l], html.escape(pg['title']), html.escape(pg['desc']), html.escape(UI[l]['read']), '←' if l in RTL else '→'))
     body = '<h1>%s</h1>\n<p class="muted">%s</p>\n<div class="cards">\n%s\n</div>' % (html.escape(u['g_title']), html.escape(u['g_lead']), '\n'.join(cards))
     return dict(title=u['g_title'], desc=u['g_desc'], body=body)
 
