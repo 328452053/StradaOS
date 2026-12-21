@@ -720,8 +720,9 @@ if part 2; then
     step tw-recuerda-pausa boton-musica:0 6
     L=$(tw_llego "== tw recuerda =="); v=FALLA; [ "$L" = "tecla:87 ignora:pausa tecla:127" ] && v=BIEN
     echo "$v | r3, RECUERDA EL CAMINO Y PAUSA EXACTA: ${L:-nada} (debe ser tecla:87 ignora:pausa tecla:127)" >> $TT
-    S=$(adb shell dumpsys media_session 2>/dev/null | tr -d '\r' | grep -A12 "com.falso.pantalla" | grep -o "state=[0-9][0-9]*" | head -1)
-    v=FALLA; [ "$S" = "state=2" ] && v=BIEN
+    # Android 6: «state=2»; Android 14: «{state=PAUSED(2)»
+    S=$(adb shell dumpsys media_session 2>/dev/null | tr -d '\r' | grep -A40 "com.falso.pantalla" | grep -oE "state=([A-Z_]+\()?[0-9]+" | head -1)
+    v=FALLA; case "$S" in state=2|state=PAUSED\(2) v=BIEN;; esac
     echo "$v | r3, LA APP QUEDÓ EN PAUSA: ${S:-?} (debe ser state=2)" >> $TT
     adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es ignora 0 >/dev/null 2>&1; sleep 2
     step tw-recuerda-play boton-musica:0 3
