@@ -25,7 +25,7 @@ import android.os.SystemClock;
 final class Tw {
     static final String PKG = "com.tw.bt";
     /** Revisión del soporte TW (se ve en el diagnóstico): para saber qué Prueba tiene instalada el usuario. */
-    static final String REV = "TW 2.55.2 r3";
+    static final String REV = "TW 2.55.2 r4";
     static final String GET_ID3 = "com.unisound.intent.action.GET_ID3_INFO";
     static final String SEND_ID3 = "com.unisound.intent.action.SEND_ID3_INFO";
     static final String BT_CONNECTED = "com.android.bt.connected";

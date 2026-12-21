@@ -428,7 +428,13 @@ public class MediaWatcher {
     private void twStep(final MediaController c, final int which, final String name, final int step) {
         boolean pause = which == 0 && playing(c);
         int first = 1;
-        try { first = ctx.getSharedPreferences("launcher", Context.MODE_PRIVATE).getInt(twKey(c, which), 1); } catch (Throwable ignored) { }
+        try {
+            // r4 (21 dic., capturas de Phil con la r2): si este tipo de botón no ha aprendido su camino, se usa el que aprendió
+            // el otro (saltos ↔ play/pausa). Phil tocó pausa 4 veces en 3 s: cada toque volvía a empezar por el camino 1 y la
+            // pausa nunca llegó al 2, que es el que le sirve a Apple Music (lo aprendió «anterior»).
+            android.content.SharedPreferences sp = ctx.getSharedPreferences("launcher", Context.MODE_PRIVATE);
+            first = sp.getInt(twKey(c, which), sp.getInt(twKey(c, which == 0 ? 1 : 0), 1));
+        } catch (Throwable ignored) { }
         if (first < 1 || first > 3) first = 1;
         int[] order = first == 1 ? new int[]{1, 2, 3} : first == 2 ? new int[]{2, 1, 3} : new int[]{3, 1, 2};
         twTry(c, which, pause, name, order, 0);

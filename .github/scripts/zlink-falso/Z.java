@@ -101,6 +101,8 @@ public class Z extends Activity {
                 Log.i("ZLINKFALSO", getPackageName() + ": sesión activa");
             }
             if (i != null && i.hasExtra("ignora")) ignora = "1".equals(i.getStringExtra("ignora"));
+            // r4: «estado=sonando» con la sesión ya creada = volver a sonar (sin pasar por StradaOS)
+            if (conEstado && i != null && "sonando".equals(i.getStringExtra("estado"))) estado(true);
             String s = i != null ? i.getStringExtra("sonido") : null;
             if ("1".equals(s)) startSound(); else if ("0".equals(s)) stopSound();
             return START_NOT_STICKY;

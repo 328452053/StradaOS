@@ -724,6 +724,14 @@ if part 2; then
     S=$(adb shell dumpsys media_session 2>/dev/null | tr -d '\r' | grep -A40 "com.falso.pantalla" | grep -oE "state=([A-Z_]+\()?[0-9]+" | head -1)
     v=FALLA; case "$S" in state=2|state=PAUSED\(2) v=BIEN;; esac
     echo "$v | r3, LA APP QUEDÓ EN PAUSA: ${S:-?} (debe ser state=2)" >> $TT
+    # r4: sin nada aprendido, «siguiente» aprende el camino 2 y la pausa (que no ha aprendido nada) lo usa directo
+    step tw-olvidar tw-olvidar 2
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado sonando >/dev/null 2>&1; sleep 3
+    adb shell log -p i -t TWFALSO "== tw comparte =="
+    step tw-comparte-siguiente boton-musica:1 6
+    step tw-comparte-pausa boton-musica:0 3
+    L=$(tw_llego "== tw comparte =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87 tecla:127" ] && v=BIEN
+    echo "$v | r4, PAUSA USA EL CAMINO QUE APRENDIÓ SIGUIENTE: ${L:-nada} (debe ser ignora:siguiente tecla:87 tecla:127)" >> $TT
     adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es ignora 0 >/dev/null 2>&1; sleep 2
     step tw-recuerda-play boton-musica:0 3
     # (3) como la 2.55.1: el fallo de Phil
