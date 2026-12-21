@@ -14437,11 +14437,14 @@ public class Main extends Activity {
                 if (Tw.present && !twAppTestOff && SDK >= 21 && mediaWatcher != null && nowPlaying != null && !nowPlaying.twPlaying()) {
                     try {
                         String app = mediaWatcher.twCommand(which, nowPlaying.twMovedAt());
-                        if (app != null) {
-                            done = true;
-                            BtBridge.log("TW: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa") + " a " + app + " (app de la pantalla)");
-                        }
-                    } catch (Throwable ignored) { }
+                        if (app != null) done = true;   // r2: cada camino y su resultado quedan en el registro (MediaWatcher.twStep)
+                        else BtBridge.log("TW: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa")
+                            + ": ninguna app de la pantalla sonando (fuente " + curOrigin + " / " + curSource + ")");
+                    } catch (Throwable e) { BtBridge.log("TW: error " + e.getClass().getSimpleName()); }
+                } else if (Tw.present) {
+                    BtBridge.log("TW: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa")
+                        + (nowPlaying != null && nowPlaying.twPlaying() ? ": suena el Bluetooth de la TW" : ": camino de antes")
+                        + " (fuente " + curOrigin + " / " + curSource + ")");
                 }
                 if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
@@ -14894,7 +14897,7 @@ public class Main extends Activity {
                     + "\nSonido de música en el sistema: " + (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive() ? "sí" : "no")
                     + "\nSesiones multimedia: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
-                + "\n" + Tw.report()
+                + "\n" + Tw.report() + (Tw.present ? "\n  StradaOS " + appVersion() : "")
                 + "\n" + FytBt.report()
                 + (Fyt.detect(this) ? "\nMúsica USB FYT (com.syu.music): " + NowPlaying.fytMusicGot + " avisos" + (NowPlaying.fytMusicAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt) / 1000) + " s: " + NowPlaying.fytMusicLast : "") : "")
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
@@ -15344,6 +15347,13 @@ public class Main extends Activity {
     }
 
     /** Usuario que actualiza desde una versión anterior: conserva su carro. Usuario nuevo: asistente. */
+    /** 2.55.2: versión instalada y revisión del soporte TW, para el diagnóstico de las pantallas TW. */
+    private String appVersion() {
+        String v = "?";
+        try { v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Throwable ignored) { }
+        return v + " · " + Tw.REV;
+    }
+
     private void migrateOrSetup() {
         if (prefs.getBoolean("setup_done", false)) return;
         boolean upgrade = false;

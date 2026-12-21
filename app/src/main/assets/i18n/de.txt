@@ -2244,8 +2244,19 @@ no disponible	nicht verfügbar
 sin permiso	keine Berechtigung
 TW: botón {} por el servicio del equipo	TW: Taste {} über den Dienst des Geräts
 NWD: botón {} por el servicio del equipo	NWD: Taste {} über den Dienst des Geräts
-TW: botón {} a {} (app de la pantalla)	TW: Taste {} an {} (App auf dem Bildschirm)
 TW: la tarjeta mostraba {} / {}	TW: beim Tippen zeigte die Karte {} / {}
+TW: botón {} a {} por {}	TW: Taste {} an {} über {}
+sus controles	seine Steuerung
+la tecla a su sesión	die Taste an seine Sitzung
+la tecla del sistema	die Systemtaste
+TW: {}, error con el camino {}: {}	TW: {}, Fehler auf Weg {}: {}
+TW: {} respondió (camino {})	TW: {} hat reagiert (Weg {})
+TW: {} no respondió en 2 s (camino {})	TW: {} hat in 2 s nicht reagiert (Weg {})
+TW: {} no respondió por ningún camino	TW: {} hat auf keinem Weg reagiert
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: Taste {}: keine App auf dem Bildschirm spielt (Quelle {} / {})
+TW: error {}	TW: Fehler {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: Taste {}: das TW-Bluetooth spielt (Quelle {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: Taste {}: bisheriger Weg (Quelle {} / {})
 botones a una app de la pantalla: {} · {}	Tasten an eine App auf dem Bildschirm: {} · {}
 siguiente	weiter
 anterior	zurück

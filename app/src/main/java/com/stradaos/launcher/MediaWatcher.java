@@ -366,28 +366,97 @@ public class MediaWatcher {
         return null;
     }
 
-    /** 2.55.2, solo pantallas TW: manda el botón a la app de la pantalla (como command). Devuelve su nombre, o null
-     *  si no hay ninguna o no se pudo (entonces los botones siguen como antes). */
-    String twCommand(int which, long btMovedAt) {
-        MediaController c = twTarget(btMovedAt);
+    /**
+     * 2.55.2, solo pantallas TW: manda el botón a la app de la pantalla. Devuelve su nombre, o null si no hay ninguna
+     * (entonces los botones siguen como antes).
+     *
+     * r2 (21 dic., 2.ª foto de Phil: Apple Music sonando y los botones sin efecto, sin ningún evento en el registro): no se
+     * sabe si Apple Music atiende los controles de otra app. Se prueban tres caminos, uno tras otro, y solo se pasa al
+     * siguiente si en 2 s la app no cambió (estado, canción o tiempo): (1) sus controles (TransportControls), (2) la tecla
+     * multimedia a su sesión (dispatchMediaButtonEvent), (3) la tecla multimedia del sistema. Cada paso queda en el registro.
+     */
+    String twCommand(final int which, long btMovedAt) {
+        final MediaController c = twTarget(btMovedAt);
         if (c == null) return null;
+        String n;
         try {
-            MediaController.TransportControls tc = c.getTransportControls();
-            if (which == 1) tc.skipToNext();
-            else if (which == -1) tc.skipToPrevious();
-            else if (playing(c)) tc.pause(); else tc.play();
-            twAppToken = c.getSessionToken();
-            twAppAt = SystemClock.elapsedRealtime();
-            String name;
-            try {
-                name = String.valueOf(ctx.getPackageManager().getApplicationLabel(ctx.getPackageManager().getApplicationInfo(c.getPackageName(), 0)));
-            } catch (Throwable e) { name = c.getPackageName(); }
-            Tw.appSent++;
-            Tw.appLast = name + " (" + c.getPackageName() + ")";
-            return name;
+            n = String.valueOf(ctx.getPackageManager().getApplicationLabel(ctx.getPackageManager().getApplicationInfo(c.getPackageName(), 0)));
+        } catch (Throwable e) { n = c.getPackageName(); }
+        final String name = n;
+        twAppToken = c.getSessionToken();
+        twAppAt = SystemClock.elapsedRealtime();
+        Tw.appSent++;
+        Tw.appLast = name + " (" + c.getPackageName() + ")";
+        ui.removeCallbacks(twCheck);
+        twStep(c, which, name, 1);
+        return name;
+    }
+
+    private Runnable twCheck = new Runnable() { public void run() { } };
+
+    /** Foto del estado de la app para saber si el botón le llegó: estado, canción y tiempo. */
+    private static long[] twSnap(MediaController c) {
+        long st = -1, pos = -1, title = 0;
+        try {
+            PlaybackState p = c.getPlaybackState();
+            if (p != null) { st = p.getState(); pos = p.getPosition(); }
+        } catch (Throwable ignored) { }
+        try {
+            MediaMetadata m = c.getMetadata();
+            String t = m != null ? m.getString(MediaMetadata.METADATA_KEY_TITLE) : null;
+            title = t != null ? t.hashCode() : 0;
+        } catch (Throwable ignored) { }
+        return new long[]{st, title, pos};
+    }
+
+    private static boolean twChanged(long[] a, long[] b, int which) {
+        if (a[0] != b[0] || a[1] != b[1]) return true;
+        // «anterior» a veces solo vuelve al principio de la misma canción
+        return which == -1 && a[2] >= 0 && b[2] >= 0 && b[2] + 2000 < a[2];
+    }
+
+    private void twStep(final MediaController c, final int which, final String name, final int step) {
+        final long[] before = twSnap(c);
+        final String btn = which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa";
+        String how;
+        try {
+            if (step == 1) {
+                MediaController.TransportControls tc = c.getTransportControls();
+                if (which == 1) tc.skipToNext();
+                else if (which == -1) tc.skipToPrevious();
+                else if (playing(c)) tc.pause(); else tc.play();
+                how = "sus controles";
+            } else {
+                int code = which > 0 ? android.view.KeyEvent.KEYCODE_MEDIA_NEXT : which < 0 ? android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS
+                    : android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
+                long t = SystemClock.uptimeMillis();
+                android.view.KeyEvent down = new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_DOWN, code, 0);
+                android.view.KeyEvent up = new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_UP, code, 0);
+                if (step == 2) {
+                    c.dispatchMediaButtonEvent(down);
+                    c.dispatchMediaButtonEvent(up);
+                    how = "la tecla a su sesión";
+                } else {
+                    android.media.AudioManager am = (android.media.AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+                    am.dispatchMediaKeyEvent(down);
+                    am.dispatchMediaKeyEvent(up);
+                    how = "la tecla del sistema";
+                }
+            }
+            BtBridge.log("TW: botón " + btn + " a " + name + " por " + how);
         } catch (Throwable e) {
-            return null;
+            BtBridge.log("TW: " + name + ", error con el camino " + step + ": " + e.getClass().getSimpleName());
+            if (step < 3) twStep(c, which, name, step + 1);
+            return;
         }
+        twCheck = new Runnable() { public void run() {
+            if (twChanged(before, twSnap(c), which)) { BtBridge.log("TW: " + name + " respondió (camino " + step + ")"); return; }
+            if (step < 3) {
+                BtBridge.log("TW: " + name + " no respondió en 2 s (camino " + step + ")");
+                twStep(c, which, name, step + 1);
+            } else BtBridge.log("TW: " + name + " no respondió por ningún camino");
+        }};
+        ui.postDelayed(twCheck, 2000);
     }
 
     /** Controles: 1 siguiente, -1 anterior, 0 play/pausa. Devuelve false si no hay sesión. */

@@ -2244,8 +2244,19 @@ no disponible	tidak tersedia
 sin permiso	tiada kebenaran
 TW: botón {} por el servicio del equipo	TW: butang {} melalui perkhidmatan unit
 NWD: botón {} por el servicio del equipo	NWD: butang {} melalui perkhidmatan unit
-TW: botón {} a {} (app de la pantalla)	TW: butang {} ke {} (apl pada skrin)
 TW: la tarjeta mostraba {} / {}	TW: semasa disentuh, kad menunjukkan {} / {}
+TW: botón {} a {} por {}	TW: butang {} ke {} melalui {}
+sus controles	kawalannya
+la tecla a su sesión	kekunci ke sesinya
+la tecla del sistema	kekunci sistem
+TW: {}, error con el camino {}: {}	TW: {}, ralat pada laluan {}: {}
+TW: {} respondió (camino {})	TW: {} membalas (laluan {})
+TW: {} no respondió en 2 s (camino {})	TW: {} tidak membalas dalam 2 s (laluan {})
+TW: {} no respondió por ningún camino	TW: {} tidak membalas melalui mana-mana laluan
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: butang {}: tiada apl skrin yang dimainkan (sumber {} / {})
+TW: error {}	TW: ralat {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: butang {}: Bluetooth TW sedang dimainkan (sumber {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: butang {}: laluan sebelum ini (sumber {} / {})
 botones a una app de la pantalla: {} · {}	butang ke apl pada skrin: {} · {}
 siguiente	seterusnya
 anterior	sebelumnya

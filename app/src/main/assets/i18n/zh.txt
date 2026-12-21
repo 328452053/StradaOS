@@ -2244,8 +2244,19 @@ no disponible	不可用
 sin permiso	无权限
 TW: botón {} por el servicio del equipo	TW：通过主机服务按下 {}
 NWD: botón {} por el servicio del equipo	NWD：通过主机服务按下 {}
-TW: botón {} a {} (app de la pantalla)	TW：{} 按键发送到 {}（屏幕上的应用）
 TW: la tarjeta mostraba {} / {}	TW：按下时卡片显示 {} / {}
+TW: botón {} a {} por {}	TW：{} 按键发送到 {}，通过 {}
+sus controles	它的控制
+la tecla a su sesión	发送到其会话的按键
+la tecla del sistema	系统按键
+TW: {}, error con el camino {}: {}	TW：{}，路径 {} 出错：{}
+TW: {} respondió (camino {})	TW：{} 已响应（路径 {}）
+TW: {} no respondió en 2 s (camino {})	TW：{} 2 秒内未响应（路径 {}）
+TW: {} no respondió por ningún camino	TW：{} 所有路径均未响应
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW：{} 按键：屏幕上没有正在播放的应用（来源 {} / {}）
+TW: error {}	TW：错误 {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW：{} 按键：TW 蓝牙正在播放（来源 {} / {}）
+TW: botón {}: camino de antes (fuente {} / {})	TW：{} 按键：之前的路径（来源 {} / {}）
 botones a una app de la pantalla: {} · {}	按键发送到屏幕上的应用：{} · {}
 siguiente	下一首
 anterior	上一首

@@ -2244,8 +2244,19 @@ no disponible	non disponible
 sin permiso	sans autorisation
 TW: botón {} por el servicio del equipo	TW : bouton {} via le service de l'appareil
 NWD: botón {} por el servicio del equipo	NWD : bouton {} via le service de l'appareil
-TW: botón {} a {} (app de la pantalla)	TW : bouton {} vers {} (app de l'écran)
 TW: la tarjeta mostraba {} / {}	TW : au toucher, la carte affichait {} / {}
+TW: botón {} a {} por {}	TW : bouton {} vers {} via {}
+sus controles	ses commandes
+la tecla a su sesión	la touche vers sa session
+la tecla del sistema	la touche du système
+TW: {}, error con el camino {}: {}	TW : {}, erreur sur la voie {} : {}
+TW: {} respondió (camino {})	TW : {} a répondu (voie {})
+TW: {} no respondió en 2 s (camino {})	TW : {} n'a pas répondu en 2 s (voie {})
+TW: {} no respondió por ningún camino	TW : {} n'a répondu par aucune voie
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW : bouton {} : aucune app de l'écran en lecture (source {} / {})
+TW: error {}	TW : erreur {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW : bouton {} : le Bluetooth TW joue (source {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW : bouton {} : voie d'avant (source {} / {})
 botones a una app de la pantalla: {} · {}	boutons vers une app de l'écran : {} · {}
 siguiente	suivant
 anterior	précédent

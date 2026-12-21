@@ -54,13 +54,26 @@ public class Z extends Activity {
                 session.setCallback(new MediaSession.Callback() {
                     @Override public boolean onMediaButtonEvent(Intent e) {
                         KeyEvent k = e.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
-                        if (k != null && k.getAction() == KeyEvent.ACTION_DOWN) Log.i("ZLINKFALSO", getPackageName() + ": tecla " + k.getKeyCode());
+                        if (k != null && k.getAction() == KeyEvent.ACTION_DOWN) {
+                            Log.i("ZLINKFALSO", getPackageName() + ": tecla " + k.getKeyCode());
+                            // 2.55.2 r2: la app de la pantalla que sí atiende la tecla (aunque ignore los controles)
+                            if (conEstado) {
+                                int c = k.getKeyCode();
+                                if (c == KeyEvent.KEYCODE_MEDIA_NEXT || c == KeyEvent.KEYCODE_MEDIA_PREVIOUS) cancion();
+                                else if (c == KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE) estado(!suena);
+                            }
+                        }
                         return true;
                     }
-                    @Override public void onSkipToNext() { Log.i("ZLINKFALSO", getPackageName() + ": control siguiente"); }
-                    @Override public void onSkipToPrevious() { Log.i("ZLINKFALSO", getPackageName() + ": control anterior"); }
-                    @Override public void onPlay() { Log.i("ZLINKFALSO", getPackageName() + ": control play"); if (conEstado) estado(true); }
-                    @Override public void onPause() { Log.i("ZLINKFALSO", getPackageName() + ": control pausa"); if (conEstado) estado(false); }
+                    // 2.55.2 r2: «ignora=1» = la app no atiende los controles de otras apps (como podría hacer Apple Music)
+                    @Override public void onSkipToNext() { if (ignora) { Log.i("ZLINKFALSO", getPackageName() + ": ignora siguiente"); return; }
+                        Log.i("ZLINKFALSO", getPackageName() + ": control siguiente"); if (conEstado) cancion(); }
+                    @Override public void onSkipToPrevious() { if (ignora) { Log.i("ZLINKFALSO", getPackageName() + ": ignora anterior"); return; }
+                        Log.i("ZLINKFALSO", getPackageName() + ": control anterior"); if (conEstado) cancion(); }
+                    @Override public void onPlay() { if (ignora) { Log.i("ZLINKFALSO", getPackageName() + ": ignora play"); return; }
+                        Log.i("ZLINKFALSO", getPackageName() + ": control play"); if (conEstado) estado(true); }
+                    @Override public void onPause() { if (ignora) { Log.i("ZLINKFALSO", getPackageName() + ": ignora pausa"); return; }
+                        Log.i("ZLINKFALSO", getPackageName() + ": control pausa"); if (conEstado) estado(false); }
                 });
                 // 2.54.1: «estado=pausa» = una app con una canción vieja en pausa (sesión CON datos), como la que se
                 // quedaba con los botones en la pantalla de Phil
@@ -85,6 +98,7 @@ public class Z extends Activity {
                 session.setActive(true);   // sin setPlaybackState ni setMetadata: vacía, como la de Z-Link
                 Log.i("ZLINKFALSO", getPackageName() + ": sesión activa");
             }
+            if (i != null && i.hasExtra("ignora")) ignora = "1".equals(i.getStringExtra("ignora"));
             String s = i != null ? i.getStringExtra("sonido") : null;
             if ("1".equals(s)) startSound(); else if ("0".equals(s)) stopSound();
             return START_NOT_STICKY;
@@ -109,10 +123,22 @@ public class Z extends Activity {
 
         private void stopSound() { on = false; }
 
-        static boolean conEstado;
+        static boolean conEstado, ignora, suena;
+        static int numero = 1;
 
-        static void estado(boolean suena) {
+        /** Otra canción (siguiente o anterior). */
+        static void cancion() {
             if (session == null) return;
+            numero++;
+            session.setMetadata(new android.media.MediaMetadata.Builder()
+                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Cancion de la pantalla " + numero)
+                .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "App de la pantalla").build());
+        }
+
+        static void estado(boolean on) {
+            if (session == null) return;
+            suena = on;
+            boolean suena = on;
             session.setPlaybackState(new android.media.session.PlaybackState.Builder()
                 .setState(suena ? android.media.session.PlaybackState.STATE_PLAYING : android.media.session.PlaybackState.STATE_PAUSED, 0, 1f)
                 .setActions(android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_PLAY
@@ -123,7 +149,7 @@ public class Z extends Activity {
         private void stopAll() {
             stopSound();
             if (session != null) { session.setActive(false); session.release(); session = null; }
-            conEstado = false;
+            conEstado = false; ignora = false;
             Log.i("ZLINKFALSO", "fin");
         }
     }

@@ -2244,8 +2244,19 @@ no disponible	غير متاح
 sin permiso	بدون إذن
 TW: botón {} por el servicio del equipo	TW: زر {} عبر خدمة الجهاز
 NWD: botón {} por el servicio del equipo	NWD: زر {} عبر خدمة الجهاز
-TW: botón {} a {} (app de la pantalla)	TW: زر {} إلى {} (تطبيق على الشاشة)
 TW: la tarjeta mostraba {} / {}	TW: عند اللمس كانت البطاقة تعرض {} / {}
+TW: botón {} a {} por {}	TW: زر {} إلى {} عبر {}
+sus controles	عناصر التحكم الخاصة به
+la tecla a su sesión	المفتاح إلى جلسته
+la tecla del sistema	مفتاح النظام
+TW: {}, error con el camino {}: {}	TW: {}، خطأ في المسار {}: {}
+TW: {} respondió (camino {})	TW: استجاب {} (المسار {})
+TW: {} no respondió en 2 s (camino {})	TW: لم يستجب {} خلال ثانيتين (المسار {})
+TW: {} no respondió por ningún camino	TW: لم يستجب {} عبر أي مسار
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: زر {}: لا يوجد تطبيق يعمل على الشاشة (المصدر {} / {})
+TW: error {}	TW: خطأ {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: زر {}: بلوتوث TW يعمل (المصدر {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: زر {}: المسار السابق (المصدر {} / {})
 botones a una app de la pantalla: {} · {}	الأزرار إلى تطبيق على الشاشة: {} · {}
 siguiente	التالي
 anterior	السابق

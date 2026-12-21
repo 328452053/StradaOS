@@ -2223,8 +2223,19 @@ no disponible	niedostępne
 sin permiso	brak uprawnień
 TW: botón {} por el servicio del equipo	TW: przycisk {} przez usługę urządzenia
 NWD: botón {} por el servicio del equipo	NWD: przycisk {} przez usługę urządzenia
-TW: botón {} a {} (app de la pantalla)	TW: przycisk {} do {} (aplikacja na ekranie)
 TW: la tarjeta mostraba {} / {}	TW: przy dotknięciu karta pokazywała {} / {}
+TW: botón {} a {} por {}	TW: przycisk {} do {} przez {}
+sus controles	jej sterowanie
+la tecla a su sesión	klawisz do jej sesji
+la tecla del sistema	klawisz systemowy
+TW: {}, error con el camino {}: {}	TW: {}, błąd na ścieżce {}: {}
+TW: {} respondió (camino {})	TW: {} odpowiedziała (ścieżka {})
+TW: {} no respondió en 2 s (camino {})	TW: {} nie odpowiedziała w 2 s (ścieżka {})
+TW: {} no respondió por ningún camino	TW: {} nie odpowiedziała na żadnej ścieżce
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: przycisk {}: żadna aplikacja na ekranie nie gra (źródło {} / {})
+TW: error {}	TW: błąd {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: przycisk {}: gra Bluetooth TW (źródło {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: przycisk {}: poprzednia ścieżka (źródło {} / {})
 botones a una app de la pantalla: {} · {}	przyciski do aplikacji na ekranie: {} · {}
 siguiente	następny
 anterior	poprzedni

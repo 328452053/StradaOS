@@ -2248,8 +2248,19 @@ no disponible	not available
 sin permiso	no permission
 TW: botón {} por el servicio del equipo	TW: {} button through the unit's service
 NWD: botón {} por el servicio del equipo	NWD: {} button through the unit's service
-TW: botón {} a {} (app de la pantalla)	TW: {} button to {} (app on the screen)
 TW: la tarjeta mostraba {} / {}	TW: when tapped, the card showed {} / {}
+TW: botón {} a {} por {}	TW: {} button to {} via {}
+sus controles	its controls
+la tecla a su sesión	the key to its session
+la tecla del sistema	the system key
+TW: {}, error con el camino {}: {}	TW: {}, error on path {}: {}
+TW: {} respondió (camino {})	TW: {} responded (path {})
+TW: {} no respondió en 2 s (camino {})	TW: {} didn't respond within 2 s (path {})
+TW: {} no respondió por ningún camino	TW: {} didn't respond on any path
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: {} button: no app playing on the screen (source {} / {})
+TW: error {}	TW: error {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: {} button: the TW Bluetooth is playing (source {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: {} button: previous path (source {} / {})
 botones a una app de la pantalla: {} · {}	buttons to an app on the screen: {} · {}
 siguiente	next
 anterior	previous

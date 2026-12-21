@@ -2229,8 +2229,19 @@ no disponible	nem elérhető
 sin permiso	nincs engedély
 TW: botón {} por el servicio del equipo	TW: {} gomb a készülék szolgáltatásán át
 NWD: botón {} por el servicio del equipo	NWD: {} gomb a készülék szolgáltatásán át
-TW: botón {} a {} (app de la pantalla)	TW: {} gomb ide: {} (alkalmazás a kijelzőn)
 TW: la tarjeta mostraba {} / {}	TW: érintéskor a kártya ezt mutatta: {} / {}
+TW: botón {} a {} por {}	TW: {} gomb ide: {}, ezen át: {}
+sus controles	a vezérlői
+la tecla a su sesión	a gomb a munkamenetének
+la tecla del sistema	a rendszergomb
+TW: {}, error con el camino {}: {}	TW: {}, hiba a(z) {}. úton: {}
+TW: {} respondió (camino {})	TW: {} válaszolt ({}. út)
+TW: {} no respondió en 2 s (camino {})	TW: {} nem válaszolt 2 mp alatt ({}. út)
+TW: {} no respondió por ningún camino	TW: {} egyik úton sem válaszolt
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: {} gomb: nem szól alkalmazás a kijelzőn (forrás {} / {})
+TW: error {}	TW: hiba {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: {} gomb: a TW Bluetooth szól (forrás {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: {} gomb: a korábbi út (forrás {} / {})
 botones a una app de la pantalla: {} · {}	gombok egy kijelzőn lévő alkalmazásnak: {} · {}
 siguiente	következő
 anterior	előző

@@ -2248,8 +2248,19 @@ no disponible	недоступно
 sin permiso	нет разрешения
 TW: botón {} por el servicio del equipo	TW: кнопка «{}» через службу устройства
 NWD: botón {} por el servicio del equipo	NWD: кнопка «{}» через службу устройства
-TW: botón {} a {} (app de la pantalla)	TW: кнопка «{}» в {} (приложение на экране)
 TW: la tarjeta mostraba {} / {}	TW: при нажатии карточка показывала {} / {}
+TW: botón {} a {} por {}	TW: кнопка «{}» в {} через {}
+sus controles	его элементы управления
+la tecla a su sesión	клавишу в его сеанс
+la tecla del sistema	системную клавишу
+TW: {}, error con el camino {}: {}	TW: {}, ошибка на пути {}: {}
+TW: {} respondió (camino {})	TW: {} ответило (путь {})
+TW: {} no respondió en 2 s (camino {})	TW: {} не ответило за 2 с (путь {})
+TW: {} no respondió por ningún camino	TW: {} не ответило ни по одному пути
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: кнопка «{}»: на экране ничего не играет (источник {} / {})
+TW: error {}	TW: ошибка {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: кнопка «{}»: играет Bluetooth TW (источник {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: кнопка «{}»: прежний путь (источник {} / {})
 botones a una app de la pantalla: {} · {}	кнопки в приложение на экране: {} · {}
 siguiente	следующий
 anterior	предыдущий

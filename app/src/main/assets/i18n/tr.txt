@@ -2246,8 +2246,19 @@ no disponible	kullanılamıyor
 sin permiso	izin yok
 TW: botón {} por el servicio del equipo	TW: {} düğmesi cihaz hizmeti üzerinden
 NWD: botón {} por el servicio del equipo	NWD: {} düğmesi cihaz hizmeti üzerinden
-TW: botón {} a {} (app de la pantalla)	TW: {} düğmesi {} uygulamasına (ekrandaki uygulama)
 TW: la tarjeta mostraba {} / {}	TW: dokunulduğunda kart {} / {} gösteriyordu
+TW: botón {} a {} por {}	TW: {} düğmesi {} uygulamasına, {} ile
+sus controles	kendi kontrolleri
+la tecla a su sesión	oturumuna tuş
+la tecla del sistema	sistem tuşu
+TW: {}, error con el camino {}: {}	TW: {}, {}. yolda hata: {}
+TW: {} respondió (camino {})	TW: {} yanıt verdi ({}. yol)
+TW: {} no respondió en 2 s (camino {})	TW: {} 2 sn içinde yanıt vermedi ({}. yol)
+TW: {} no respondió por ningún camino	TW: {} hiçbir yoldan yanıt vermedi
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: {} düğmesi: ekranda çalan uygulama yok (kaynak {} / {})
+TW: error {}	TW: hata {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: {} düğmesi: TW Bluetooth çalıyor (kaynak {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: {} düğmesi: önceki yol (kaynak {} / {})
 botones a una app de la pantalla: {} · {}	ekrandaki bir uygulamaya düğmeler: {} · {}
 siguiente	sonraki
 anterior	önceki

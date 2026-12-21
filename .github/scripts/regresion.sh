@@ -684,7 +684,7 @@ if part 2; then
     tw_id3() { adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --es musicTitle Cancion_TW --es musicArtist Celular_TW --ei musicProgress $1 --ei musicDuration 200000 >/dev/null 2>&1; }
     tw_llego() {   # botones que les llegaron desde la marca $1: «tw:25» (servicio TW) o «app:siguiente» (app de la pantalla)
       adb logcat -d -s TWFALSO:I ZLINKFALSO:I | tr -d '\r' | awk -v m="$1" 'index($0,m){f=1;next} f' \
-        | sed -nE 's/.*com\.tw\.service\.xt: boton ([0-9]+).*/tw:\1/p; s/.*com\.falso\.pantalla: control ([a-z]+).*/app:\1/p' | tr '\n' ' ' | sed 's/ $//'
+        | sed -nE 's/.*com\.tw\.service\.xt: boton ([0-9]+).*/tw:\1/p; s/.*com\.falso\.pantalla: control ([a-z]+).*/app:\1/p; s/.*com\.falso\.pantalla: ignora ([a-z]+).*/ignora:\1/p; s/.*com\.falso\.pantalla: tecla ([0-9]+).*/tecla:\1/p' | tr '\n' ' ' | sed 's/ $//'
     }
     # (1) arreglo: el Bluetooth TW manda su canción sin avanzar (como los avisos de la TW de Phil) → tarjeta «Bluetooth»
     tw_id3 5000; sleep 4
@@ -705,6 +705,15 @@ if part 2; then
     wait $TWL 2>/dev/null; sleep 4
     L=$(tw_llego "== tw bluetooth =="); v=FALLA; [ "$L" = "tw:25" ] && v=BIEN
     echo "$v | BLUETOOTH TW SONANDO: ${L:-nada} (debe ser tw:25, como antes)" >> $TT
+    # (2b) r2: la app de la pantalla IGNORA los controles de otras apps (lo que podría hacer Apple Music en la TW de Phil):
+    # tras 2 s sin cambios se prueba la tecla multimedia a su sesión, que sí atiende → «ignora:siguiente tecla:87»
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado sonando --es ignora 1 >/dev/null 2>&1; sleep 3
+    adb shell log -p i -t TWFALSO "== tw ignora =="
+    step tw-ignora-siguiente boton-musica:1 6
+    step tw-ignora-diag diag-reproductor 5 1
+    L=$(tw_llego "== tw ignora =="); v=FALLA; [ "$L" = "ignora:siguiente tecla:87" ] && v=BIEN
+    echo "$v | r2, APP QUE IGNORA LOS CONTROLES: ${L:-nada} (debe ser ignora:siguiente tecla:87)" >> $TT
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es ignora 0 >/dev/null 2>&1; sleep 2
     # (3) como la 2.55.1: el fallo de Phil
     step tw-antes tw-app:0 3
     tw_id3 5000; sleep 2
