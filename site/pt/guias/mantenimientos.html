@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada · StradaOS</title>
+<meta content="Como usar os lembretes de manutenção do StradaOS: quilometragem estimada pelo GPS ou lida pelo scanner OBD-II, avisos por quilômetros ou por tempo, intervalos de referência e dicas." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada · StradaOS" property="og:title"/>
+<meta content="Como usar os lembretes de manutenção do StradaOS: quilometragem estimada pelo GPS ou lida pelo scanner OBD-II, avisos por quilômetros ou por tempo, intervalos de referência e dicas." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="https://stradaos.org/pt/guias/mantenimientos.html" property="og:url"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="article" property="og:type"/>
+<link href="/img/favicon.png" rel="icon"/>
+<link href="https://stradaos.org/pt/guias/mantenimientos.html" rel="canonical"/>
+<link rel="alternate" hreflang="es" href="https://stradaos.org/guias/mantenimientos.html"/>
+<link rel="alternate" hreflang="en" href="https://stradaos.org/en/guias/mantenimientos.html"/>
+<link rel="alternate" hreflang="fr" href="https://stradaos.org/fr/guias/mantenimientos.html"/>
+<link rel="alternate" hreflang="it" href="https://stradaos.org/it/guias/mantenimientos.html"/>
+<link rel="alternate" hreflang="pt" href="https://stradaos.org/pt/guias/mantenimientos.html"/>
+<link rel="alternate" hreflang="x-default" href="https://stradaos.org/guias/mantenimientos.html"/>
+<link href="/doc.css" rel="stylesheet"/>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+<script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6147538339346917"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada", "description": "Como usar os lembretes de manutenção do StradaOS: quilometragem estimada pelo GPS ou lida pelo scanner OBD-II, avisos por quilômetros ou por tempo, intervalos de referência e dicas.", "inLanguage": "pt-BR", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/"}, "publisher": {"@type": "Organization", "name": "StradaOS", "logo": {"@type": "ImageObject", "url": "https://stradaos.org/img/logo-192.png"}}, "mainEntityOfPage": "https://stradaos.org/pt/guias/mantenimientos.html", "image": "https://stradaos.org/img/og.png"}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a class="home" href="/?lang=pt"><img alt="" src="/img/logo-192.png" width="44" height="44"/><b>StradaOS</b></a>
+<nav class="lang" aria-label="Idiomas"><a href="/guias/mantenimientos.html" hreflang="es" lang="es">Español</a><a href="/en/guias/mantenimientos.html" hreflang="en" lang="en">English</a><a href="/fr/guias/mantenimientos.html" hreflang="fr" lang="fr">Français</a><a href="/it/guias/mantenimientos.html" hreflang="it" lang="it">Italiano</a><a href="/pt/guias/mantenimientos.html" hreflang="pt" lang="pt-BR" class="on">Português</a></nav>
+</div>
+<nav class="nav"><a href="/?lang=pt">Início</a><a href="/pt/descargar.html">Baixar</a><a href="/pt/guias/" class="on">Guias</a><a href="/en/preguntas.html">Perguntas</a><a href="/en/novedades.html">Novidades</a><a href="/pt/acerca.html">Sobre</a><a href="/pt/donar.html">Doar</a></nav>
+<div class="also" id="also" hidden></div>
+<main>
+<h1>Manutenção do carro na tela: óleo, freios, seguro e mais sem esquecer nada</h1>
+<p class="muted">Guia · 6 minutos de leitura</p>
+
+<p>A troca de óleo quase nunca é esquecida por descuido: a etiqueta do para-brisa apaga ou ninguém olha a quilometragem. O StradaOS coloca as manutenções na tela que você olha todo dia: a tela inicial mostra a próxima e avisa quando chega a hora. Funciona sem internet e sem contas, e tudo fica salvo na central.</p>
+
+<h2>O problema da quilometragem (e como o StradaOS resolve)</h2>
+<p>Um app da central não consegue ler o hodômetro do painel: essa informação não chega ao Android. Por isso o StradaOS a <b>estima</b>:</p>
+<ol class="steps">
+<li>Na primeira vez você digita a quilometragem que o painel mostra.</li>
+<li>O StradaOS soma o que você roda, medido pelo GPS da central. Ele guarda a distância, não os lugares por onde você passa.</li>
+<li>De vez em quando, por exemplo ao abastecer, você corrige o valor com o do painel para não desalinhar.</li>
+</ol>
+<p>Se você tem um <a href="/pt/guias/escaner-obd2.html">scanner OBD-II</a> e seu carro informa o hodômetro por esse conector (muitos modelos recentes informam), o StradaOS usa o valor real e não precisa estimar. Também dá para escolher a unidade do painel, quilômetros ou milhas, útil em carros importados.</p>
+
+<h2>Como adicionar uma manutenção</h2>
+<ol class="steps">
+<li>Vá em <b>Configurações → Manutenções</b>. A troca de óleo tem sua própria seção: quilometragem atual, de quanto em quanto é feita (de fábrica, a cada 5.000 km) e quando foi a última.</li>
+<li>Toque em <b>Adicionar manutenção</b> e escolha uma da lista ou crie uma com seu próprio nome e ícone.</li>
+<li>Decida como ela avisa: <b>por quilômetros, por tempo ou o que vier primeiro</b>. O tempo pode ser em meses, semanas ou dias.</li>
+<li>Informe quando foi feita pela última vez. O StradaOS começa a contar dali.</li>
+</ol>
+<p>Quando fizer, toque em <b>Já fiz</b>: a contagem recomeça e, se for por quilômetros, você pode corrigir a quilometragem com a do painel ao mesmo tempo.</p>
+
+<div class="ad-slot" aria-hidden="true"></div>
+
+<h2>Intervalos de referência</h2>
+<p>O StradaOS traz estes modelos com valores típicos para você não começar do zero. <b>São só uma referência:</b> o manual do seu carro e o seu mecânico têm a última palavra, e o uso muda muito as coisas (trânsito na cidade, poeira, estrada, carga).</p>
+<table class="tbl">
+<thead><tr><th>Manutenção</th><th>Por quilômetros</th><th>Por tempo</th></tr></thead>
+<tbody>
+<tr><td>Troca de óleo</td><td>5.000 km (ajustável)</td><td>—</td></tr>
+<tr><td>Filtro de ar</td><td>15.000 km</td><td>12 meses</td></tr>
+<tr><td>Rodízio de pneus</td><td>10.000 km</td><td>—</td></tr>
+<tr><td>Alinhamento e balanceamento</td><td>10.000 km</td><td>6 meses</td></tr>
+<tr><td>Pastilhas de freio</td><td>25.000 km</td><td>—</td></tr>
+<tr><td>Fluido de freio</td><td>—</td><td>24 meses</td></tr>
+<tr><td>Velas</td><td>30.000 km</td><td>—</td></tr>
+<tr><td>Filtro de combustível</td><td>40.000 km</td><td>—</td></tr>
+<tr><td>Líquido de arrefecimento</td><td>40.000 km</td><td>24 meses</td></tr>
+<tr><td>Correia dentada</td><td>60.000 km</td><td>60 meses</td></tr>
+<tr><td>Revisão da bateria · Ar-condicionado</td><td>—</td><td>12 meses</td></tr>
+<tr><td>Seguro obrigatório · Vistoria</td><td>—</td><td>12 meses</td></tr>
+<tr><td>Lavagem</td><td>—</td><td>2 semanas</td></tr>
+</tbody>
+</table>
+<p>A correia dentada merece atenção especial: em muitos motores, se ela arrebenta, danifica as válvulas e o conserto sai muito caro. Confira no manual se o seu motor usa correia ou corrente e de quanto em quanto ela é trocada.</p>
+
+<h2>Onde você vê</h2>
+<ul>
+<li><b>Na tela inicial:</b> quase todos os temas mostram a próxima manutenção ou as mais próximas, sempre da mais urgente para a mais distante.</li>
+<li><b>Quando chega a hora:</b> o StradaOS avisa, e você pode adiar o aviso ou marcar como feita.</li>
+<li><b>Em Configurações → Manutenções:</b> a lista completa com o que falta para cada uma.</li>
+</ul>
+
+<h2>Não perca seus dados</h2>
+<p>As manutenções, a quilometragem e a foto do veículo entram no backup: <b>Configurações → Sistema → Backup</b> salva tudo num arquivo na tela ou num pendrive. Nada vai para a internet. Se trocar de central, restaure o arquivo e continue de onde parou. Você também pode ativar o backup automático, que se atualiza toda vez que você muda algo.</p>
+<nav class="more"><h2>Mais guias</h2><ul><li><a href="/pt/guias/pantalla-android-real.html">Sua central multimídia é Android de verdade? Como saber qual versão ela tem</a></li><li><a href="/pt/guias/android-4.html">StradaOS em centrais com Android 4.1, 4.2 e 4.4</a></li><li><a href="/pt/guias/tipos-de-pantalla.html">Centrais multimídia Android: as famílias mais comuns e o que esperar de cada uma</a></li><li><a href="/pt/guias/musica-bluetooth.html">Música por Bluetooth na central do carro: título, capa e botões</a></li><li><a href="/pt/guias/escaner-obd2.html">Qual scanner OBD-II comprar e como conectá-lo à central do carro</a></li><li><a href="/pt/guias/android-auto-carplay.html">Android Auto e CarPlay em centrais Android chinesas: o que dá e o que não dá</a></li><li><a href="/pt/guias/mapa-sin-conexion.html">Mapa offline e navegação por voz na central do carro</a></li><li><a href="/pt/guias/stradaos-link.html">StradaOS Link: a tela do celular na central do carro, sem cabos</a></li><li><a href="/pt/guias/temas.html">Temas do StradaOS: grátis, pagos e como testar antes de comprar</a></li></ul></nav>
+</main>
+<footer class="foot">
+<div class="cols"><div><b>Produto</b><a href="/pt/descargar.html">Baixar</a><a href="/pt/guias/">Guias</a><a href="/en/guia.html">Guia de instalação</a><a href="/en/novedades.html">Novidades</a></div><div><b>Projeto</b><a href="/pt/acerca.html">Sobre</a><a href="/pt/donar.html">Doar</a><a href="/pt/contacto.html">Contato</a><a href="/en/preguntas.html">Perguntas</a></div><div><b>Comunidade</b><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener">GitHub</a><a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener">Relatar um problema</a><a href="https://ko-fi.com/stradaos" rel="noopener">Ko-fi</a></div><div><b>Legal</b><a href="/en/privacidad.html">Privacidade</a><a href="/pt/terminos.html">Termos de uso</a></div></div>
+<p>O StradaOS é gratuito, de código aberto (GPL-3.0) e não é vendido. Baixe-o só em stradaos.org ou no GitHub. Feito na Colômbia 🇨🇴.</p>
+<p>Projeto independente, sem vínculo com Google, Apple ou qualquer fabricante de veículos ou de telas. Android Auto é marca da Google LLC e CarPlay, da Apple Inc. Não mexa na tela enquanto dirige.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var O={"es": "/guias/mantenimientos.html", "en": "/en/guias/mantenimientos.html", "fr": "/fr/guias/mantenimientos.html", "it": "/it/guias/mantenimientos.html"},N={"es": "Espa\u00f1ol", "en": "English", "fr": "Fran\u00e7ais", "it": "Italiano", "pt": "Portugu\u00eas", "ar": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"},A={"es": "Esta página también está en", "en": "This page is also available in", "fr": "Cette page existe aussi en", "it": "Questa pagina è disponibile anche in", "pt": "Esta página também está em", "ar": "هذه الصفحة متاحة أيضاً بـ"},cur='pt';
+  var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+  if(q&&O[q]){location.replace(O[q]+location.hash);return;}
+  var n=(navigator.language||'').slice(0,2).toLowerCase();
+  if(n&&n!==cur&&O[n]){var b=document.getElementById('also');b.innerHTML=A[n]+' <a href="'+O[n]+'">'+N[n]+'</a>';b.setAttribute('lang',n);b.hidden=false;}
+})();
+</script>
+<script defer src="/ads.js"></script>
+</body>
+</html>
