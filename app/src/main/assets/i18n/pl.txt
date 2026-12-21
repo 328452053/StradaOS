@@ -2223,6 +2223,9 @@ no disponible	niedostępne
 sin permiso	brak uprawnień
 TW: botón {} por el servicio del equipo	TW: przycisk {} przez usługę urządzenia
 NWD: botón {} por el servicio del equipo	NWD: przycisk {} przez usługę urządzenia
+TW: botón {} a {} (app de la pantalla)	TW: przycisk {} do {} (aplikacja na ekranie)
+TW: la tarjeta mostraba {} / {}	TW: przy dotknięciu karta pokazywała {} / {}
+botones a una app de la pantalla: {} · {}	przyciski do aplikacji na ekranie: {} · {}
 siguiente	następny
 anterior	poprzedni
 play/pausa	odtwórz/pauza

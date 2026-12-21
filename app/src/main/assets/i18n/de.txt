@@ -2244,6 +2244,9 @@ no disponible	nicht verfügbar
 sin permiso	keine Berechtigung
 TW: botón {} por el servicio del equipo	TW: Taste {} über den Dienst des Geräts
 NWD: botón {} por el servicio del equipo	NWD: Taste {} über den Dienst des Geräts
+TW: botón {} a {} (app de la pantalla)	TW: Taste {} an {} (App auf dem Bildschirm)
+TW: la tarjeta mostraba {} / {}	TW: beim Tippen zeigte die Karte {} / {}
+botones a una app de la pantalla: {} · {}	Tasten an eine App auf dem Bildschirm: {} · {}
 siguiente	weiter
 anterior	zurück
 play/pausa	Wiedergabe/Pause

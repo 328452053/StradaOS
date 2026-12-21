@@ -2248,6 +2248,9 @@ no disponible	not available
 sin permiso	no permission
 TW: botón {} por el servicio del equipo	TW: {} button through the unit's service
 NWD: botón {} por el servicio del equipo	NWD: {} button through the unit's service
+TW: botón {} a {} (app de la pantalla)	TW: {} button to {} (app on the screen)
+TW: la tarjeta mostraba {} / {}	TW: when tapped, the card showed {} / {}
+botones a una app de la pantalla: {} · {}	buttons to an app on the screen: {} · {}
 siguiente	next
 anterior	previous
 play/pausa	play/pause

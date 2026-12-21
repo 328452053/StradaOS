@@ -2246,6 +2246,9 @@ no disponible	kullanılamıyor
 sin permiso	izin yok
 TW: botón {} por el servicio del equipo	TW: {} düğmesi cihaz hizmeti üzerinden
 NWD: botón {} por el servicio del equipo	NWD: {} düğmesi cihaz hizmeti üzerinden
+TW: botón {} a {} (app de la pantalla)	TW: {} düğmesi {} uygulamasına (ekrandaki uygulama)
+TW: la tarjeta mostraba {} / {}	TW: dokunulduğunda kart {} / {} gösteriyordu
+botones a una app de la pantalla: {} · {}	ekrandaki bir uygulamaya düğmeler: {} · {}
 siguiente	sonraki
 anterior	önceki
 play/pausa	oynat/duraklat

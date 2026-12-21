@@ -284,6 +284,11 @@ public class NowPlaying {
     private long twLastPos = -1, twMovedAt;
     private boolean twPlaying;
 
+    /** 2.55.2 (Phil Gable, pantalla TW): ¿el Bluetooth de com.tw.bt está sonando ahora (su tiempo avanza)? */
+    boolean twPlaying() { return twPlaying; }
+    /** 2.55.2: última vez (elapsedRealtime) que avanzó el tiempo del Bluetooth de com.tw.bt; 0 = nunca. */
+    long twMovedAt() { return twMovedAt; }
+
     /** El aviso de com.tw.bt no dice si suena: si el tiempo avanza, suena; si deja de avanzar 3 s, está en pausa. */
     private final Runnable twPause = new Runnable() { public void run() {
         if (!twPlaying || android.os.SystemClock.elapsedRealtime() - twMovedAt < 2900) return;

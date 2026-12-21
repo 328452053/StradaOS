@@ -2244,6 +2244,9 @@ no disponible	غير متاح
 sin permiso	بدون إذن
 TW: botón {} por el servicio del equipo	TW: زر {} عبر خدمة الجهاز
 NWD: botón {} por el servicio del equipo	NWD: زر {} عبر خدمة الجهاز
+TW: botón {} a {} (app de la pantalla)	TW: زر {} إلى {} (تطبيق على الشاشة)
+TW: la tarjeta mostraba {} / {}	TW: عند اللمس كانت البطاقة تعرض {} / {}
+botones a una app de la pantalla: {} · {}	الأزرار إلى تطبيق على الشاشة: {} · {}
 siguiente	التالي
 anterior	السابق
 play/pausa	تشغيل/إيقاف مؤقت

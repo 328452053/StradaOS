@@ -668,6 +668,55 @@ if part 2; then
     step musica254-fin musica-254:0 3
     for P in vieja musica; do adb shell am start -n com.falso.$P/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; done; sleep 3
     adb uninstall com.falso.vieja >/dev/null 2>&1; adb uninstall com.falso.musica >/dev/null 2>&1
+    # ── 2.55.2 (Phil Gable): pantalla TW (com.tw.bt + servicio de comandos com.tw.service.xt, apps falsas) con una app de
+    # música instalada EN LA PANTALLA que suena (com.falso.pantalla, como su Apple Music). SOPORTE A UNA PANTALLA:
+    # (1) ARREGLO: con la canción del Bluetooth TW quieta (no suena) y la tarjeta en «Bluetooth» (como en sus fotos),
+    #     siguiente/anterior/pausa/play deben llegarle a la app de la pantalla y NADA al servicio TW;
+    # (2) con el Bluetooth TW sonando (su tiempo avanza), siguiente sigue yendo al servicio TW (25), como antes;
+    # (3) «ANTES» (tw-app:0, como la 2.55.1): siguiente se va al servicio TW (25), que es el fallo de Phil.
+    # Las pantallas sin com.tw.bt no pasan por aquí: las pruebas de arriba (musica254, zlink, nwd) siguen igual.
+    TT=$OUT/tw-app.txt
+    { bash .github/scripts/tw-falso/build.sh /tmp/tw-xt.apk && adb install -r /tmp/tw-xt.apk \
+      && bash .github/scripts/tw-falso/build.sh /tmp/tw-bt.apk com.tw.bt && adb install -r /tmp/tw-bt.apk \
+      && bash .github/scripts/zlink-falso/build.sh /tmp/pantalla.apk com.falso.pantalla && adb install -r /tmp/pantalla.apk; } > $TT 2>&1
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es estado sonando >/dev/null 2>&1; sleep 5
+    step tw-app-reiniciar musica-reiniciar 6
+    tw_id3() { adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --es musicTitle Cancion_TW --es musicArtist Celular_TW --ei musicProgress $1 --ei musicDuration 200000 >/dev/null 2>&1; }
+    tw_llego() {   # botones que les llegaron desde la marca $1: «tw:25» (servicio TW) o «app:siguiente» (app de la pantalla)
+      adb logcat -d -s TWFALSO:I ZLINKFALSO:I | tr -d '\r' | awk -v m="$1" 'index($0,m){f=1;next} f' \
+        | sed -nE 's/.*com\.tw\.service\.xt: boton ([0-9]+).*/tw:\1/p; s/.*com\.falso\.pantalla: control ([a-z]+).*/app:\1/p' | tr '\n' ' ' | sed 's/ $//'
+    }
+    # (1) arreglo: el Bluetooth TW manda su canción sin avanzar (como los avisos de la TW de Phil) → tarjeta «Bluetooth»
+    tw_id3 5000; sleep 4
+    step tw-app-inicio inicio 3
+    adb shell log -p i -t TWFALSO "== tw arreglo =="
+    step tw-app-siguiente boton-musica:1 3
+    step tw-app-anterior boton-musica:-1 3
+    step tw-app-pausa boton-musica:0 3
+    step tw-app-play boton-musica:0 3
+    step tw-app-diag diag-reproductor 5 1
+    L=$(tw_llego "== tw arreglo =="); v=FALLA; [ "$L" = "app:siguiente app:anterior app:pausa app:play" ] && v=BIEN
+    echo "$v | ARREGLO (2.55.2, pantalla TW con app de la pantalla): ${L:-nada} (debe ser app:siguiente app:anterior app:pausa app:play)" >> $TT
+    # (2) el Bluetooth TW suena (su tiempo avanza cada segundo): siguiente va al servicio TW, como antes
+    ( for s in 20000 21000 22000 23000 24000 25000 26000 27000 28000 29000; do tw_id3 $s; sleep 1; done ) &
+    TWL=$!; sleep 4
+    adb shell log -p i -t TWFALSO "== tw bluetooth =="
+    step tw-bt-siguiente boton-musica:1 2
+    wait $TWL 2>/dev/null; sleep 4
+    L=$(tw_llego "== tw bluetooth =="); v=FALLA; [ "$L" = "tw:25" ] && v=BIEN
+    echo "$v | BLUETOOTH TW SONANDO: ${L:-nada} (debe ser tw:25, como antes)" >> $TT
+    # (3) como la 2.55.1: el fallo de Phil
+    step tw-antes tw-app:0 3
+    tw_id3 5000; sleep 2
+    adb shell log -p i -t TWFALSO "== tw antes =="
+    step tw-antes-siguiente boton-musica:1 3
+    L=$(tw_llego "== tw antes =="); echo "ANTES (2.55.1): ${L:-nada} (sin el arreglo se va al servicio TW: tw:25)" >> $TT
+    step tw-antes-fin tw-app:1 3
+    adb shell am broadcast -a com.unisound.intent.action.SEND_ID3_INFO --ei musicProgress 0 >/dev/null 2>&1
+    adb shell am start -n com.falso.pantalla/com.falso.zlink.Z --es fin 1 >/dev/null 2>&1; sleep 3
+    for P in com.falso.pantalla com.tw.bt com.tw.service.xt; do adb uninstall $P >/dev/null 2>&1; done; sleep 2
+    step tw-app-fin musica-reiniciar 5
+    adb logcat -d -s TWFALSO:I >> $TT 2>&1
     adb logcat -d -s ZLINKFALSO:I >> $ZT 2>&1
     if [ "$API" -ge 27 ]; then adb shell cmd notification disallow_listener $LC
     elif [ -z "$ZOLD" ] || [ "$ZOLD" = "null" ]; then adb shell settings delete secure enabled_notification_listeners

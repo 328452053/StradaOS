@@ -2248,6 +2248,9 @@ no disponible	недоступно
 sin permiso	нет разрешения
 TW: botón {} por el servicio del equipo	TW: кнопка «{}» через службу устройства
 NWD: botón {} por el servicio del equipo	NWD: кнопка «{}» через службу устройства
+TW: botón {} a {} (app de la pantalla)	TW: кнопка «{}» в {} (приложение на экране)
+TW: la tarjeta mostraba {} / {}	TW: при нажатии карточка показывала {} / {}
+botones a una app de la pantalla: {} · {}	кнопки в приложение на экране: {} · {}
 siguiente	следующий
 anterior	предыдущий
 play/pausa	воспроизведение/пауза

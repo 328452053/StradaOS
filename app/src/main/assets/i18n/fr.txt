@@ -2244,6 +2244,9 @@ no disponible	non disponible
 sin permiso	sans autorisation
 TW: botón {} por el servicio del equipo	TW : bouton {} via le service de l'appareil
 NWD: botón {} por el servicio del equipo	NWD : bouton {} via le service de l'appareil
+TW: botón {} a {} (app de la pantalla)	TW : bouton {} vers {} (app de l'écran)
+TW: la tarjeta mostraba {} / {}	TW : au toucher, la carte affichait {} / {}
+botones a una app de la pantalla: {} · {}	boutons vers une app de l'écran : {} · {}
 siguiente	suivant
 anterior	précédent
 play/pausa	lecture/pause

@@ -59,8 +59,8 @@ public class Z extends Activity {
                     }
                     @Override public void onSkipToNext() { Log.i("ZLINKFALSO", getPackageName() + ": control siguiente"); }
                     @Override public void onSkipToPrevious() { Log.i("ZLINKFALSO", getPackageName() + ": control anterior"); }
-                    @Override public void onPlay() { Log.i("ZLINKFALSO", getPackageName() + ": control play"); }
-                    @Override public void onPause() { Log.i("ZLINKFALSO", getPackageName() + ": control pausa"); }
+                    @Override public void onPlay() { Log.i("ZLINKFALSO", getPackageName() + ": control play"); if (conEstado) estado(true); }
+                    @Override public void onPause() { Log.i("ZLINKFALSO", getPackageName() + ": control pausa"); if (conEstado) estado(false); }
                 });
                 // 2.54.1: «estado=pausa» = una app con una canción vieja en pausa (sesión CON datos), como la que se
                 // quedaba con los botones en la pantalla de Phil
@@ -72,6 +72,15 @@ public class Z extends Activity {
                     session.setMetadata(new android.media.MediaMetadata.Builder()
                         .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Cancion vieja")
                         .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "App vieja").build());
+                }
+                // 2.55.2 (Phil): «estado=sonando» = una app de música instalada en la pantalla (como Apple Music) que suena,
+                // con canción; play/pausa le cambian el estado de verdad
+                if (i != null && "sonando".equals(i.getStringExtra("estado"))) {
+                    conEstado = true;
+                    estado(true);
+                    session.setMetadata(new android.media.MediaMetadata.Builder()
+                        .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, "Cancion de la pantalla")
+                        .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "App de la pantalla").build());
                 }
                 session.setActive(true);   // sin setPlaybackState ni setMetadata: vacía, como la de Z-Link
                 Log.i("ZLINKFALSO", getPackageName() + ": sesión activa");
@@ -100,9 +109,21 @@ public class Z extends Activity {
 
         private void stopSound() { on = false; }
 
+        static boolean conEstado;
+
+        static void estado(boolean suena) {
+            if (session == null) return;
+            session.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                .setState(suena ? android.media.session.PlaybackState.STATE_PLAYING : android.media.session.PlaybackState.STATE_PAUSED, 0, 1f)
+                .setActions(android.media.session.PlaybackState.ACTION_PLAY_PAUSE | android.media.session.PlaybackState.ACTION_PLAY
+                    | android.media.session.PlaybackState.ACTION_PAUSE | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT
+                    | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS).build());
+        }
+
         private void stopAll() {
             stopSound();
             if (session != null) { session.setActive(false); session.release(); session = null; }
+            conEstado = false;
             Log.i("ZLINKFALSO", "fin");
         }
     }

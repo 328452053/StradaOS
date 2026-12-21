@@ -2244,6 +2244,9 @@ no disponible	不可用
 sin permiso	无权限
 TW: botón {} por el servicio del equipo	TW：通过主机服务按下 {}
 NWD: botón {} por el servicio del equipo	NWD：通过主机服务按下 {}
+TW: botón {} a {} (app de la pantalla)	TW：{} 按键发送到 {}（屏幕上的应用）
+TW: la tarjeta mostraba {} / {}	TW：按下时卡片显示 {} / {}
+botones a una app de la pantalla: {} · {}	按键发送到屏幕上的应用：{} · {}
 siguiente	下一首
 anterior	上一首
 play/pausa	播放/暂停

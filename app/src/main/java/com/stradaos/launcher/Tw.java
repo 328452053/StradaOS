@@ -35,6 +35,9 @@ final class Tw {
     static int asked, got;
     static long lastAt;
     static String last = "ninguno", xt = "sin conectar";
+    /** 2.55.2 (Phil): botones que fueron a una app de la pantalla (Apple Music…) en vez del Bluetooth de la TW. */
+    static int appSent;
+    static String appLast = "ninguna";
 
     private static IBinder xtBinder;
     private static boolean binding;
@@ -110,6 +113,7 @@ final class Tw {
         if (!present) return "Pantalla TW (com.tw.bt): no aplica";
         return "Pantalla TW (com.tw.bt): pedidos " + asked + " · avisos " + got
             + (lastAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - lastAt) / 1000) + " s: " + last : "")
-            + "\n  botones por el servicio del equipo: " + xt;
+            + "\n  botones por el servicio del equipo: " + xt
+            + (appSent > 0 ? "\n  botones a una app de la pantalla: " + appSent + " · " + appLast : "");
     }
 }

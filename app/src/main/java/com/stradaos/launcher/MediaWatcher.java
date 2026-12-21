@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
+import android.media.session.MediaSession;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
 import android.os.Handler;
@@ -124,8 +125,10 @@ public class MediaWatcher {
         allCb.clear();
         if (list == null) return;
         for (final MediaController m : list) {
+            if (Tw.present) noteScreenApp(m);   // 2.55.2: solo pantallas TW (solo anota)
             MediaController.Callback c = new MediaController.Callback() {
                 public void onPlaybackStateChanged(PlaybackState st) {
+                    if (Tw.present) noteScreenApp(m);   // 2.55.2: solo pantallas TW (solo anota)
                     // otra app empezó a sonar y la que se muestra no: pasar a la que suena
                     if (st != null && st.getState() == PlaybackState.STATE_PLAYING
                             && (current == null || (!current.getSessionToken().equals(m.getSessionToken()) && !playing(current)))) {
@@ -317,6 +320,74 @@ public class MediaWatcher {
             }
         }
         listener.onTrack(t);
+    }
+
+    // ── 2.55.2 (Phil Gable): pantallas TW / Topway (com.tw.bt) con una app de música instalada EN LA PANTALLA (Apple
+    // Music…). SOPORTE A UNA PANTALLA: solo se usa si Tw.present (lo decide Main.mediaClick). Su diagnóstico (21 dic.):
+    // con Apple Music sonando, los botones del reproductor se iban al servicio de comandos del equipo (el Bluetooth de la
+    // TW, que no sonaba) y Apple Music no se enteraba. Aquí se busca la app de la pantalla a la que le tocan los botones.
+
+    /** Sesión de una app de la pantalla: ni la del Bluetooth TW (com.tw.bt) ni Z-Link; con estado o canción. */
+    private static boolean screenApp(MediaController m) {
+        try {
+            String p = m.getPackageName();
+            return p != null && !Tw.PKG.equals(p) && !isZlink(p) && useful(m);
+        } catch (Throwable e) { return false; }
+    }
+
+    /** Última app de la pantalla que sonó (o se pausó) y cuándo (elapsedRealtime): para volver a darle ▶ tras la pausa. */
+    private MediaSession.Token twAppToken;
+    private long twAppAt;
+
+    /** Anota la app de la pantalla si suena o acaba de pausarse. */
+    private void noteScreenApp(MediaController m) {
+        if (m == null || !screenApp(m)) return;
+        try {
+            PlaybackState st = m.getPlaybackState();
+            int s = st != null ? st.getState() : PlaybackState.STATE_NONE;
+            if (s == PlaybackState.STATE_PLAYING || s == PlaybackState.STATE_BUFFERING || s == PlaybackState.STATE_PAUSED) {
+                twAppToken = m.getSessionToken();
+                twAppAt = SystemClock.elapsedRealtime();
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /**
+     * 2.55.2, solo pantallas TW: la app de la pantalla que debe recibir los botones, o null (siguen como antes).
+     * 1) la que suena ahora; 2) si nada suena: la última que sonó (hasta 10 min), siempre que haya sonado DESPUÉS que el
+     * Bluetooth de la TW (btMovedAt): así, quien sonó de último es quien recibe ▶.
+     */
+    private MediaController twTarget(long btMovedAt) {
+        for (MediaController m : all) if (playing(m) && screenApp(m)) return m;
+        if (twAppToken == null || twAppAt <= btMovedAt || SystemClock.elapsedRealtime() - twAppAt > 10 * 60 * 1000L) return null;
+        for (MediaController m : all) {
+            try { if (twAppToken.equals(m.getSessionToken()) && screenApp(m)) return m; } catch (Throwable ignored) { }
+        }
+        return null;
+    }
+
+    /** 2.55.2, solo pantallas TW: manda el botón a la app de la pantalla (como command). Devuelve su nombre, o null
+     *  si no hay ninguna o no se pudo (entonces los botones siguen como antes). */
+    String twCommand(int which, long btMovedAt) {
+        MediaController c = twTarget(btMovedAt);
+        if (c == null) return null;
+        try {
+            MediaController.TransportControls tc = c.getTransportControls();
+            if (which == 1) tc.skipToNext();
+            else if (which == -1) tc.skipToPrevious();
+            else if (playing(c)) tc.pause(); else tc.play();
+            twAppToken = c.getSessionToken();
+            twAppAt = SystemClock.elapsedRealtime();
+            String name;
+            try {
+                name = String.valueOf(ctx.getPackageManager().getApplicationLabel(ctx.getPackageManager().getApplicationInfo(c.getPackageName(), 0)));
+            } catch (Throwable e) { name = c.getPackageName(); }
+            Tw.appSent++;
+            Tw.appLast = name + " (" + c.getPackageName() + ")";
+            return name;
+        } catch (Throwable e) {
+            return null;
+        }
     }
 
     /** Controles: 1 siguiente, -1 anterior, 0 play/pausa. Devuelve false si no hay sesión. */

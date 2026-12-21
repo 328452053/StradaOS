@@ -2244,6 +2244,9 @@ no disponible	tidak tersedia
 sin permiso	tiada kebenaran
 TW: botón {} por el servicio del equipo	TW: butang {} melalui perkhidmatan unit
 NWD: botón {} por el servicio del equipo	NWD: butang {} melalui perkhidmatan unit
+TW: botón {} a {} (app de la pantalla)	TW: butang {} ke {} (apl pada skrin)
+TW: la tarjeta mostraba {} / {}	TW: semasa disentuh, kad menunjukkan {} / {}
+botones a una app de la pantalla: {} · {}	butang ke apl pada skrin: {} · {}
 siguiente	seterusnya
 anterior	sebelumnya
 play/pausa	main/jeda
