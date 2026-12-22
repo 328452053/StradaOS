@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<script>(function(d){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='oscuro')t=window.matchMedia&&matchMedia('(prefers-color-scheme:light)').matches?'claro':'oscuro';d.setAttribute('data-tema',t)})(document.documentElement)</script>
+<title>StradaOS · Una nueva vida para la pantalla Android de tu carro</title>
+<meta content="Launcher gratis y de código abierto para pantallas Android de carro. Funciona desde Android 4.1, pesa alrededor de 3,5 MB y no toca el sistema. Android Auto, mapa en vivo y sin conexión, navegación guiada, escáner OBD-II, temas y más." name="description"/>
+<meta content="#0A0B0E" name="theme-color"/>
+<link href="img/favicon.png" rel="icon"/>
+<link href="img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<meta content="website" property="og:type"/>
+<meta content="StradaOS" property="og:site_name"/>
+<meta content="StradaOS · Tu pantalla del carro, como nueva" property="og:title"/>
+<meta content="Gratis, sin anuncios y de código abierto. Revive esa radio china que dice «Android 6» pero no instala nada. Alrededor de 3,5 MB, desde Android 4.1." property="og:description"/>
+<meta content="https://stradaos.org/img/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="https://stradaos.org/" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link rel="preload" href="fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin/>
+<link href="web.css" rel="stylesheet"/>
+<link href="vivo.css" rel="stylesheet"/>
+<link href="portada.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "StradaOS", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android 4.1+", "url": "https://stradaos.org/", "downloadUrl": "https://github.com/lordnordic-debug/StradaOS/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://stradaos.org/img/og.png", "description": "Launcher gratis y de código abierto para pantallas Android de carro, desde Android 4.1: mapa sin conexión, navegación, música, Android Auto, escáner OBD-II y temas."}, {"@type": "Organization", "name": "StradaOS", "url": "https://stradaos.org/", "logo": "https://stradaos.org/img/logo-192.png", "email": "stradaoslauncher@gmail.com", "sameAs": ["https://github.com/lordnordic-debug/StradaOS", "https://ko-fi.com/stradaos"]}, {"@type": "WebSite", "name": "StradaOS", "url": "https://stradaos.org/", "inLanguage": ["es", "en", "fr", "it", "pt", "ar"]}]}</script>
+<meta content="ca-pub-6147538339346917" name="google-adsense-account"/>
+</head>
+<body>
+<header class="cab" id="top"><div class="wrap nav">
+<a class="brand" href="#top"><img alt="" src="img/logo-192.png" width="36" height="36"/><span data-i18n="t1">StradaOS</span></a>
+<ul>
+<li><a href="#temas" data-i18n="t177">Temas</a></li>
+<li data-i18n="t2"><a href="#funciones">Funciones</a></li>
+<li><a href="#comunidad" data-i18n="t304">Comunidad</a></li>
+<li data-i18n="t4"><a href="#instalar">Instalar</a></li>
+<li data-i18n="t5"><a href="#preguntas">Preguntas</a></li>
+<li data-i18n="t264"><a href="guias/index.html">Guías</a></li>
+<li><a href="#apoyar" data-i18n="t305">Apoyar</a></li>
+</ul>
+<div class="lang" translate="no"><button type="button" class="lang-btn bic" aria-haspopup="true" aria-expanded="false" aria-label="Idioma · Language · Langue" title="Idioma · Language · Langue"><svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lang-cur">ES</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="lang-menu" role="menu"><button type="button" role="menuitemradio" data-lang="es" lang="es"><b>ES</b>Español</button><button type="button" role="menuitemradio" data-lang="en" lang="en"><b>EN</b>English</button><button type="button" role="menuitemradio" data-lang="pt" lang="pt"><b>PT</b>Português</button><button type="button" role="menuitemradio" data-lang="fr" lang="fr"><b>FR</b>Français</button><button type="button" role="menuitemradio" data-lang="ms" lang="ms"><b>MS</b>Bahasa Melayu</button><button type="button" role="menuitemradio" data-lang="tr" lang="tr"><b>TR</b>Türkçe</button></div></div>
+<button type="button" class="bic sol" data-sol aria-label="Cambiar entre modo claro y oscuro"><i data-ico="dark_mode" style="display:contents"></i><i data-ico="light_mode" style="display:contents"></i></button>
+<a class="bic gh" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="20"></i><span data-gh="estrellas"></span></a>
+<a class="btn btn-a btn-s nav-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><i data-ico="download" data-s="20"></i><span data-i18n="t6">Descargar</span></a>
+<button type="button" class="bic menu-b" aria-expanded="false" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v2H4zM4 15h16v2H4z"/></svg></button>
+</div></header>
+<nav class="menu-m" aria-label="Menú"></nav>
+<main>
+<section class="hero">
+<div class="cielo" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap hero-t">
+<span class="pill rv" data-i18n="t7"><i></i>Gratis · Código abierto · Hecho en Colombia</span>
+<h1 class="rv" data-i18n="t8" style="--d:.06s">Tu pantalla del carro,<br/><em class="hl">como nueva.</em></h1>
+<p class="lead rv" data-i18n="t9" style="--d:.12s">¿Tu radio dice <b>«Android 6»</b> pero no instala nada y el menú parece de 2012? <b>StradaOS</b> la convierte en una pantalla moderna en minutos: mapa en vivo con navegación, Android Auto, tu música, velocímetro y hasta los datos del motor. <b>Sin flashear, sin root, sin pagar.</b></p>
+<div class="cta rv" style="--d:.18s"><a class="btn btn-a btn-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><i data-ico="download" data-s="26"></i><span class="tx"><span data-i18n="t10">Descargar gratis</span><span class="dl-meta" data-dlmeta="">APK · alrededor de 3,5 MB</span></span></a><a class="btn btn-g" href="#temas"><i data-ico="touch_app" data-s="22"></i><span data-i18n="t11">Pruébala aquí mismo</span></a></div>
+</div>
+<div class="esc3d"><div class="suelo" aria-hidden="true"></div>
+<div class="wrap hero-d"><div data-incl="38"><div class="unidad"><div class="unidad-p"><div data-vivo="arco" data-gira data-dur="3900"></div></div><i class="brillo"></i></div></div>
+<div class="flo flo1" data-px="-.16" data-pieza aria-hidden="true"><div class="vv suelto"><div class="cov" data-cov></div></div><div><b data-b="ti"></b><span data-b="ar"></span><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="flo flo2" data-px="-.28" data-pieza aria-hidden="true"><span class="gir" data-gi></span><div><b data-b="gd"></b><span data-b="gc"></span></div></div>
+<div class="flo flo3" data-px="-.22" aria-hidden="true"><i data-ico="star" data-s="26"></i><div><b data-gh="estrellas"></b><span data-i18n="t297">Estrellas</span></div></div>
+</div></div>
+<div class="wrap"><div class="trust rv" data-i18n="t12">
+<span><b>✓</b> Desde Android 4.1</span><span><b>✓</b> Sin anuncios</span><span><b>✓</b> Sin cuentas</span><span><b>✓</b> No toca el sistema</span><span><b>✓</b> Se desinstala como cualquier app</span>
+</div><p class="scam" data-i18n="t247" role="note"><b>⚠️ Aviso:</b> StradaOS es gratis y no se vende. <b>stradaos.com no es nuestro</b> ni tiene ninguna relación con el proyecto, aunque diga ser el sitio oficial y cobre por un «StradaOS Pro». Descarga StradaOS solo desde esta página o desde <a href="https://github.com/lordnordic-debug/StradaOS/releases" rel="noopener" target="_blank">GitHub</a>.</p></div>
+</section>
+
+<section class="nums"><div class="wrap nums-g">
+<div class="rv"><b>≈<span data-count="3.5" data-dec="1">3,5</span> <small data-i18n="t48">MB</small></b><span data-i18n="t49">Lo que pesa. Menos que una canción en MP3.</span></div>
+<div class="rv" style="--d:.07s"><b><span data-count="4.1" data-dec="1">4,1</span>+</b><span data-i18n="t50">Versión mínima de Android. Revive pantallas que nadie más soporta.</span></div>
+<div class="rv" style="--d:.14s"><b><span data-gh="descargas">39.386</span></b><span data-i18n="t270">Descargas desde GitHub, y siguen subiendo.</span></div>
+<div class="rv" style="--d:.21s"><b><span data-count="0">0</span></b><span data-i18n="t51">Anuncios, cuentas o rastreadores. Ninguno.</span></div>
+</div></section>
+
+<section id="temas" class="amplia"><div class="wrap">
+<div class="center rv"><h2 data-i18n="t178">Cambia el estilo,<br/><em class="hl">no la pantalla.</em></h2><p class="sub" data-i18n="t271">Diez temas, y aquí están todos funcionando. Toca uno, mira cómo se mueve el mapa, cómo cambia la música y qué hace cada pantalla.</p></div>
+<div class="tienda" data-tienda="arco"><noscript><p data-i18n="t179">Además del diseño clásico, StradaOS trae temas con otra cara: tarjetas translúcidas, velocímetros grandes y hasta tu carro con los faros encendidos. Se eligen en Ajustes → Personalización y cada uno tiene versión oscura y clara.</p></noscript></div>
+<div class="tono rv"><div class="tono-t"><b data-i18n="t272">Y el color lo pones tú.</b><span data-i18n="t101">Los 10 colores de acento del tema Clásico.</span></div><div class="palette" id="palette"></div></div>
+<div class="center"><p class="hint" data-i18n="t198">Oscuro, claro o automático: por horario, con el amanecer y el atardecer de donde estés, o siguiendo al sistema de tu pantalla.</p><p class="hint oro" data-i18n="t243">Uno por 5 USD o dos por 8 USD, en la misma donación.</p></div>
+</div></section>
+<div class="ad-slot wrap" aria-hidden="true"></div>
+
+<section id="problema"><div class="wrap prob">
+<div class="prob-t rv"><h2 data-i18n="t39">La caja dice <em class="hl">Android 6</em>.<br/>Por dentro corre Android 4.</h2><p class="sub" data-i18n="t40">Miles de radios chinas muestran un número de versión falso. Por eso la Play Store da error, las apps no se instalan y la pantalla se queda en el pasado.</p></div>
+<div class="avisos">
+<div class="av av1" data-px=".10"><div class="av-h"><i data-ico="new_releases" data-s="22"></i><b data-i18n="t41">Error del servidor</b></div><p data-i18n="t42">La Play Store ya no abre. Google dejó de dar soporte a esas versiones hace años.</p><u>OK</u></div>
+<div class="av av2" data-px="-.05"><div class="av-h"><i data-ico="new_releases" data-s="22"></i><b data-i18n="t43">Error de análisis</b></div><p data-i18n="t44">Bajas una app y no instala: casi todas piden un Android más nuevo que el que tienes de verdad.</p><u>OK</u></div>
+<div class="av av3" data-px="-.16"><div class="av-h"><i data-ico="new_releases" data-s="22"></i><b data-i18n="t45">Menú de 2012</b></div><p data-i18n="t46">Íconos brillantes, letras pequeñas y nada útil mientras manejas.</p><u>OK</u></div>
+</div>
+</div><div class="wrap"><div class="fix rv"><img src="img/logo-192.png" alt="" width="64" height="64"/><p data-i18n="t47"><b>StradaOS está hecho justo para estas pantallas.</b> Funciona desde Android 4.1, se instala como una app normal y, si un día no te gusta, la quitas y tu pantalla queda exactamente como estaba.</p></div></div></section>
+
+<section id="antes-despues"><div class="wrap">
+<div class="center rv"><h2 data-i18n="t54">Desliza y <em class="hl">mira la diferencia.</em></h2><p class="sub" data-i18n="t55">La misma pantalla, el mismo carro. Solo cambia la app de inicio.</p></div>
+<div data-incl="22"><div class="ba" id="ba">
+<img alt="Menú genérico de fábrica de una radio Android" height="900" loading="lazy" src="img/menu-fabrica.webp" width="1536"/>
+<img alt="Pantalla de inicio de StradaOS" class="after" height="900" loading="lazy" src="img/inicio-oscuro.webp" width="1536"/>
+<span class="tag t1" data-i18n="t56">Menú de fábrica</span><span class="tag t2" data-i18n="t57">StradaOS</span>
+<div class="bar"><div class="knob">⇆</div></div>
+<input aria-label="Comparar antes y después" max="100" min="0" step="0.1" type="range" value="50"/>
+</div></div>
+<p class="hint" data-i18n="t58">Ilustración del menú de fábrica típico. El de tu pantalla puede variar.</p>
+</div></section>
+<div class="ad-slot wrap" aria-hidden="true"></div>
+
+<section id="funciones"><div class="wrap">
+<div class="center rv"><h2 data-i18n="t60">Lo que necesitas al volante,<br/><em class="hl">sin buscarlo.</em></h2></div>
+<div class="bento">
+<div class="be foco b-carro rv"><div class="dib"><div class="marco"><img src="img/vivo/carro-red.webp" alt="" loading="lazy"/><img src="img/vivo/carro-silver.webp" alt="" loading="lazy"/><img src="img/vivo/carro-blue.webp" alt="" loading="lazy"/><i></i><i></i><i></i><i></i><u></u></div></div><div class="tx"><h3 data-i18n="t61">Tu carro, con tu foto</h3><p data-i18n="t62">Sube una foto de tu vehículo y StradaOS la <b>ajusta sola al recuadro</b>, con esquinas redondas y bien derecha aunque la tomes con el celular. Si quieres, le quitas el fondo. Ponle nombre, año o lo que quieras.</p></div></div>
+<div class="be foco b-mapa rv" style="--d:.06s" data-pieza="oscuro,claro"><div class="dib"><canvas data-mapa='{"z":1.3,"cy":0.52}' width="760" height="430"></canvas><span class="et"><i data-ico="map" data-s="18"></i><span data-i18n="t229">Mapa sin conexión</span></span></div><div class="tx"><h3 data-i18n="t63">Mapa en vivo y sin conexión</h3><p data-i18n="t64">Tu ciudad con tu posición y rumbo (OpenStreetMap). Descarga el mapa de tu país desde la app y úsalo sin internet.</p></div></div>
+<div class="be foco b-mus rv" data-pieza><div class="dib"><div class="abanico"><img src="img/vivo/disco-2.webp" alt="" loading="lazy"/><img src="img/vivo/disco-3.webp" alt="" loading="lazy"/><img src="img/vivo/disco-4.webp" alt="" loading="lazy"/><div class="vv suelto"><div class="cov" data-cov></div></div></div><div class="mlin"><b data-b="ti"></b><span data-b="ar"></span><div class="mbar"><i data-w></i></div></div></div><div class="tx"><h3 data-i18n="t67">Tu música en el inicio</h3><p data-i18n="t68">Título, artista y tiempo de lo que suena por <b>Bluetooth</b>, con controles grandes. Con <b>Android Auto</b> o las apps de música de la pantalla, también la carátula. Y el Bluetooth suena apenas le das play, sin abrir la app de fábrica.</p></div></div>
+<div class="be foco b-vel rv" style="--d:.06s" data-pieza><div class="dib"><div class="vv suelto"><div class="gd"><div data-dial="260" data-o='{"arc":1,"g":18,"nt":1,"nk":40,"fs":15,"pad":14,"ga":3,"i0":60,"al":24,"tn":28}'></div><div class="gv"><b data-b="v"></b><small>km/h</small></div></div></div></div><div class="tx"><h3 data-i18n="t69">Velocímetro GPS</h3><p data-i18n="t70">Tu velocidad real en grande, más reloj, fecha y un saludo con tu nombre.</p></div></div>
+<div class="be foco b-cli rv" style="--d:.12s"><div class="dib"><div class="solc"></div><div class="nubes"><i data-ico="cloud"></i><i data-ico="cloud"></i></div><b>24°</b></div><div class="tx"><h3 data-i18n="t71">Clima de tu ciudad</h3><p data-i18n="t72">Temperatura y estado del tiempo donde estás, en °C o °F.</p></div></div>
+<div class="be foco b-cam rv"><div class="dib"><svg viewBox="0 0 400 210" aria-hidden="true"><rect width="400" height="210" fill="#23262c"/><path d="M0 92h400v118H0z" fill="#33373f"/><rect x="26" y="34" width="96" height="58" rx="6" fill="#4a505b"/><rect x="286" y="26" width="92" height="66" rx="6" fill="#4a505b"/><path d="M150 92 118 210M250 92l32 118M200 92v14" stroke="#5b626e" stroke-width="3"/><g class="guia" fill="none" stroke-width="6" stroke-linecap="round"><path d="M150 118 84 210M250 118l66 92" stroke="#F5B800"/><path d="M146 124h108" stroke="#3DDC84"/><path d="M124 154h152" stroke="#F5B800"/><path d="M98 190h204" stroke="#FE3211"/></g></svg></div><div class="tx"><h3 data-i18n="t73">Tu cámara de reversa intacta</h3><p data-i18n="t74">Radio, Bluetooth, cámara y archivos de fábrica siguen a un toque. Nada deja de funcionar.</p></div></div>
+<div class="be foco b-dia rv" style="--d:.06s"><div class="dib"><div class="dn"><img src="img/tema-cockpit-oscuro-es.webp" data-i18n-src="img/tema-cockpit-oscuro" alt="" loading="lazy"/><img src="img/tema-cockpit-claro-es.webp" data-i18n-src="img/tema-cockpit-claro" alt="" loading="lazy"/><i></i></div></div><div class="tx"><h3 data-i18n="t75">Oscuro, claro o automático</h3><p data-i18n="t76">Cambia solo por horario, con el amanecer y el atardecer o con el sistema, y elige entre 10 colores de acento.</p></div></div>
+<div class="be foco b-act rv" style="--d:.12s"><div class="dib"><div class="nv"><i data-ico="download" data-s="30"></i><div><b>StradaOS <span data-gh="version">2.55.1</span></b><div class="pb"><i></i></div></div></div></div><div class="tx"><h3 data-i18n="t77">Se actualiza sola</h3><p data-i18n="t78">Te avisa cuando hay versión nueva, con sus cambios. Si tu pantalla no puede bajarla, te muestra un QR para el celular.</p></div></div>
+<div class="be foco b-liv rv"><div class="tx"><h3 data-i18n="t82">Pensado para pantallas modestas</h3><p data-i18n="t83">Pesa alrededor de 3,5 MB y está hecho en Java puro, sin librerías pesadas, para que corra bien en procesadores sencillos como los de las radios chinas. Todo el código es público en GitHub: cualquiera puede revisarlo, mejorarlo o adaptarlo.</p></div><div class="dib"><div class="peso"><div style="--w:36%"><b>StradaOS</b><i></i><span>≈ 3,5 MB</span></div><div style="--w:100%"><b data-i18n="t273">Una canción de 4 minutos en MP3 (320 kbps)</b><i></i><span>≈ 9,6 MB</span></div></div></div></div>
+<div class="be foco b-aj rv" style="--d:.06s"><div class="dib"><div class="ints"><div><i data-ico="map" data-s="20"></i><u class="on"></u></div><div><i data-ico="palette" data-s="20"></i><u></u></div><div><i data-ico="music_note" data-s="20"></i><u class="on"></u></div></div></div><div class="tx"><h3 data-i18n="t79">Ajustes que se entienden</h3><p data-i18n="t80">Ordenados por categorías y con un asistente inicial: tu nombre, tu carro, tu color y listo.</p></div></div>
+</div></div></section>
+
+<section class="gale" id="comunidad"><div class="gale-p"><div class="gale-c">
+<div class="gale-t"><h2 data-i18n="t280">Ya rueda en carros <em class="hl">de verdad.</em></h2><p class="sub" data-i18n="t281">Son fotos que publicaron en Reddit personas que ya la instalaron, cada una en una pantalla distinta. Difuminamos nombres, placas y ubicaciones.</p><span class="flecha"><span data-i18n="t282">Sigue bajando</span><i data-ico="arrow_forward" data-s="22"></i></span></div>
+<figure class="fo" style="--ar:1.3"><img src="img/comunidad/carro-tata-nexon.webp" alt="StradaOS con el tema Cobalto en un Tata Nexon" loading="lazy" width="1280" height="960"/><figcaption><b>Tata Nexon</b><span data-i18n="t283">Tema Cobalto, con el carro del dueño en su foto</span></figcaption></figure>
+<figure class="fo" style="--ar:0.74"><img src="img/comunidad/carro-lada-granta.webp" alt="StradaOS con el tema Clásico en un Lada Granta" loading="lazy" width="960" height="1280"/><figcaption><b>Lada Granta</b><span data-i18n="t284">Tema Clásico, en pleno tráfico</span></figcaption></figure>
+<figure class="fo" style="--ar:1.5"><img src="img/comunidad/carro-polonia.webp" alt="StradaOS en polaco con el tema Aurora" loading="lazy" width="1280" height="720"/><figcaption><b><span data-i18n="t289">Polonia</span></b><span data-i18n="t285">Tema Aurora, con todo en polaco</span></figcaption></figure>
+<figure class="fo" style="--ar:1.36"><img src="img/comunidad/carro-buick.webp" alt="StradaOS en la pantalla ancha de un Buick" loading="lazy" width="1280" height="960"/><figcaption><b>Buick</b><span data-i18n="t286">En millas y sobre una pantalla de fábrica muy ancha</span></figcaption></figure>
+<figure class="fo" style="--ar:0.74"><img src="img/comunidad/carro-winca.webp" alt="StradaOS con el tema Cobalto en una radio WINCA" loading="lazy" width="960" height="1280"/><figcaption><b>WINCA</b><span data-i18n="t287">Tema Cobalto, con el voltaje de la batería por OBD-II</span></figcaption></figure>
+<figure class="fo" style="--ar:1.26"><img src="img/comunidad/carro-toyota-camry.webp" alt="StradaOS en una pantalla grande montada en un Toyota Camry" loading="lazy" width="1280" height="960"/><figcaption><b>Toyota Camry</b><span data-i18n="t288">Tema Clásico en una pantalla añadida al tablero</span></figcaption></figure>
+<div class="gale-f"><div class="unidad"><div class="unidad-p"><div data-vivo="cristal" data-dur="4200"></div></div><i class="brillo"></i></div><h2 data-i18n="t290">La próxima puede ser <em class="hl">la tuya.</em></h2><a class="btn btn-a btn-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><i data-ico="download" data-s="26"></i><span class="tx"><span data-i18n="t111">Descargar APK</span><span class="dl-meta" data-dlmeta="">APK · alrededor de 3,5 MB</span></span></a></div>
+</div><div class="gale-b" aria-hidden="true"><i></i></div></div></section>
+
+<section id="android-auto"><div class="wrap">
+<div class="center rv"><h2 data-i18n="t85">Waze, Maps y Spotify<br/><em class="hl">en la pantalla grande.</em></h2><p class="sub" data-i18n="t86">Tú eliges cómo conectar tu celular y StradaOS lo respeta. No te impone ninguna app.</p></div>
+<div class="conn">
+<div class="cc aa1 foco rv"><div class="enlace e1" aria-hidden="true"><i class="fon" data-ico="smartphone"></i><div class="hilo"><i></i><i></i><i></i></div><div class="pan1"><div data-pieza="oscuro,claro"><canvas data-mapa='{"z":1.1,"cy":0.55}' width="420" height="240"></canvas><div class="gir2"><span data-gi></span><b data-b="gd"></b></div></div></div></div><h3 data-i18n="t87">Android Auto</h3><ul><li data-i18n="t88">Si tu pantalla ya trae Android Auto (ZLink, CarLink, TLink, AutoKit…), el botón lo abre directo.</li><li data-i18n="t89">Si no trae, funciona con <b>Open Headunit</b> por cable USB, sin comprar adaptador.</li><li data-i18n="t90">La canción y la carátula que suenan en Android Auto se ven en el inicio.</li></ul><p class="note" data-i18n="t91">¿Va lento? Es el procesador de la pantalla: en Open Headunit baja a 480p, 30 FPS y H.264.</p></div>
+<div class="cc cp1 foco rv" style="--d:.1s"><div class="enlace e2" aria-hidden="true"><i class="fon" data-ico="smartphone"></i><div class="hilo"><i></i><i></i><i></i></div><div class="pan1"><div class="ap"><i style="--c:#34c759" data-ico="call"></i><i style="--c:#ff3b5c" data-ico="music_note"></i><i style="--c:#2f7cf6" data-ico="map"></i><i style="--c:#5b5f6a" data-ico="schedule"></i><i style="--c:#f5a516" data-ico="radio"></i><i style="--c:#8b9099" data-ico="settings"></i><i style="--c:#14b8b0" data-ico="navigation"></i><i style="--c:#8e5cf7" data-ico="folder"></i></div></div></div><h3 data-i18n="t92">CarPlay</h3><ul><li data-i18n="t93">Si tu pantalla trae CarPlay, el botón lo abre directo.</li><li data-i18n="t94">Si usas un adaptador CarPlay USB para pantallas Android, abre su app.</li><li data-i18n="t95">Siempre a un toque desde el inicio, junto a Android Auto.</li></ul><p class="note" data-i18n="t96">Sin el chip de Apple dentro de la pantalla, o sin adaptador, CarPlay no se puede activar por software. Te lo decimos claro.</p></div>
+</div></div></section>
+<div class="ad-slot wrap" aria-hidden="true"></div>
+
+<section id="link" class="amplia"><div class="wrap lk">
+<div class="lk-t rv"><h2 data-i18n="t249">La pantalla de tu celular,<br/><em class="hl">en la del carro.</em></h2><p class="sub" data-i18n="t250">Con la app gratis StradaOS Link, lo que ves en tu celular sale en un panel de StradaOS, encima de cualquier tema: Google Maps, Waze, tu música y más. Sin cables y sin gastar datos.</p>
+<ol class="pasos3"><li><b data-i18n="t251">1 · Instala StradaOS Link</b><span data-i18n="t252">En tu celular (Android 5 o más nuevo). Es gratis y sin publicidad.</span></li><li><b data-i18n="t253">2 · Conecta la pantalla a tu celular</b><span data-i18n="t254">Enciende el punto de acceso Wi-Fi del celular y conecta la pantalla del carro. No necesita internet: la imagen viaja directo entre los dos.</span></li><li><b data-i18n="t255">3 · Desliza «Comenzar» en la app</b><span data-i18n="t256">Antes, en StradaOS enciende Ajustes → Conexión → Pantalla del celular. Al conectarse, el panel se abre solo.</span></li></ol>
+<a class="btn btn-a btn-dl" href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk"><i data-ico="smartphone" data-s="26"></i><span class="tx"><span data-i18n="t257">Descargar StradaOS Link</span><span class="dl-meta" data-i18n="t258">APK para el celular · Android 5 o más nuevo</span></span></a>
+</div>
+<div class="lk-d" aria-hidden="true"><div class="lk-c" data-px="-.05"><div class="unidad"><div class="unidad-p"><div data-vivo="mirage" data-escena="celular" data-modo="oscuro"></div></div><i class="brillo"></i></div></div>
+<div class="tel" data-px="-.2" data-pieza="oscuro,claro" data-noche><div class="tel-p"><canvas data-mapa='{"z":1.5,"cy":0.6}' width="300" height="620"></canvas><div class="tel-g"><span data-gi></span><div><b data-b="gd"></b><small data-b="gc"></small></div></div><div class="tel-b"><b data-b="eta"></b></div></div></div>
+<div class="ondas"><i></i><i></i><i></i></div></div>
+</div><div class="wrap"><p class="hint" data-i18n="t259">Con un celular Android 7 o más nuevo también puedes manejarlo tocando la pantalla del carro. El sonido sale por el Bluetooth del carro. Mientras manejas, úsala solo para mapas, música y llamadas.</p></div></section>
+<div class="ad-slot wrap" aria-hidden="true"></div>
+
+<section id="navegacion">
+<div class="wrap">
+<div class="center rv">
+<span class="kicker" data-i18n="t226">Navegación guiada</span>
+<h2 data-i18n="t227">Te lleva paso a paso,<br/><em class="hl">aunque no haya señal.</em></h2>
+<p class="sub" data-i18n="t228">Toca «Ir a…», elige el destino y StradaOS te guía con voz sobre el mapa. Descarga el mapa de tu país desde la app y las calles se siguen viendo sin internet.</p>
+</div>
+<div class="demo-wrap" data-incl="24"><div class="unidad"><div class="unidad-p"><div data-vivo="aurora" data-escena="solomapa" data-modo="oscuro"></div></div><i class="brillo"></i></div></div>
+<p class="hint" data-i18n="t306">Ciudad, calles y ruta de ejemplo.</p>
+<div class="feats obd-feats">
+<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.8 8.6 8.4 7.2 12 3.6l3.6 3.6-1.4 1.4L13 7.4V12l-5 5v4H6v-4.8l5-5V7.4zM15.6 15l1.4-1.4 2.4 2.4V21h-2v-4.2z'/%3E%3C/svg%3E&quot;);--s:26px"></span></div><h3 data-i18n="t231">Rutas alternas y paradas</h3><p data-i18n="t232">Elige entre varias rutas, agrega paradas, evita peajes o autopistas y guarda tu casa, tu trabajo y tus favoritos.</p></div>
+<div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/autorenew.png);--s:26px"></span></div><h3 data-i18n="t233">Recalcula si te desvías</h3><p data-i18n="t234">Instrucciones por voz que bajan el volumen de la música, con la hora de llegada siempre a la vista.</p></div>
+<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/wifi_off.png);--s:26px"></span></div><h3 data-i18n="t235">Sin internet</h3><p data-i18n="t236">Con el mapa descargado, ves las calles en cualquier parte y la ruta se calcula de forma aproximada, sin señal.</p></div>
+</div>
+<p class="hint" data-i18n="t239">Viene apagada: actívala en Ajustes → Mapa y clima. ¿Prefieres Waze o Google Maps? El botón del mapa los sigue abriendo.</p>
+</div>
+</section>
+
+<section id="obd" class="fajo">
+<div class="wrap">
+<div class="center rv">
+<span class="kicker" data-i18n="t199">Nuevo · Escáner OBD-II</span>
+<h2 data-i18n="t200">Tu motor,<br/><em class="hl">a la vista.</em></h2>
+<p class="sub" data-i18n="t201">Conecta un escáner ELM327 y StradaOS te muestra la temperatura, la batería y las revoluciones en un panel que sale encima de cualquier tema. Si algo anda mal, te avisa por voz, aunque estés en Waze o con música.</p>
+</div>
+<div class="demo-wrap" data-incl="24">
+<div class="unidad"><div class="unidad-p lien" id="odScreen">
+<div class="od" id="od">
+<img alt="" class="od-bg" decoding="async" height="900" id="odBg" src="img/tema-aurora-oscuro-es.webp" width="1536"/>
+<img alt="" class="od-blur" decoding="async" height="900" id="odBlur" src="img/tema-aurora-oscuro-es.webp" width="1536"/>
+<div class="od-tab"></div>
+<div class="od-panel" id="odPanel">
+<div class="od-head"><div><b data-i18n="t202">Vehículo</b><small><i></i><span data-i18n="t203">En vivo · Auto simulado</span></small></div><span class="od-btn" data-i18n="t32">Ajustes</span><span class="od-x">✕</span></div>
+<div class="od-gauges">
+<div class="od-g" data-k="cool"><svg viewBox="0 0 120 120"><path class="tr" d="M24 96 A50 50 0 1 1 96 96"/><path class="ar" d="M24 96 A50 50 0 1 1 96 96"/></svg><b class="v">88</b><small>°C</small><span data-i18n="t204">Refrigerante</span></div>
+<div class="od-g" data-k="volt"><svg viewBox="0 0 120 120"><path class="tr" d="M24 96 A50 50 0 1 1 96 96"/><path class="ar" d="M24 96 A50 50 0 1 1 96 96"/></svg><b class="v">14,1</b><small>V</small><span data-i18n="t205">Batería</span></div>
+<div class="od-g" data-k="rpm"><svg viewBox="0 0 120 120"><path class="tr" d="M24 96 A50 50 0 1 1 96 96"/><path class="ar" d="M24 96 A50 50 0 1 1 96 96"/></svg><b class="v">1.850</b><small>rpm</small><span>RPM</span></div>
+</div>
+<div class="od-minis">
+<div><span data-i18n="t18">Velocidad</span><b id="odSpd">52 km/h</b></div>
+<div><span data-i18n="t206">Carga del motor</span><b id="odLoad">38 %</b></div>
+<div><span data-i18n="t207">Consumo</span><b id="odCons">5,4 L/100 km</b></div>
+</div>
+<div class="od-chart"><div class="od-ct"><span data-i18n="t208">Refrigerante · últimos minutos</span><b id="odCoolBig">88 °C</b></div>
+<svg preserveAspectRatio="none" viewBox="0 0 700 120"><line class="lim2" x1="0" x2="700" y1="22" y2="22"/><line class="lim1" x1="0" x2="700" y1="38" y2="38"/><path class="fill" id="odFill"/><path class="line" id="odLine"/></svg>
+<div class="od-alert" id="odAlert"><b id="odAlertT">Refrigerante alto: 101 °C</b><span data-i18n="t209">Baja la exigencia: usa una marcha más baja y apaga el aire acondicionado.</span></div>
+</div>
+</div>
+</div>
+</div></div>
+<p class="hint" data-i18n="t210">Animación del panel con el auto simulado. Así se ve encima del tema Aurora.</p>
+</div>
+<div class="feats obd-feats">
+<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 13c2.2 0 4-1.8 4-4s-1.8-4-4-4-4 1.8-4 4 1.8 4 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4zm7.8-9.6-1.7 1.7c.8 1.2.8 2.7 0 3.8l1.7 1.7c2-2 2-5 0-7.2zM20.1 2l-1.6 1.6c2.8 3 2.8 7.5 0 10.7l1.6 1.6c3.9-3.8 3.9-9.8 0-13.9z'/%3E%3C/svg%3E&quot;);--s:26px"></span></div><h3 data-i18n="t211">Alertas por voz</h3><p data-i18n="t212">Motor caliente, batería que no carga o revoluciones muy altas. Con una alerta grave, el panel se abre solo.</p></div>
+<div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/fact_check.png);--s:26px"></span></div><h3 data-i18n="t213">Códigos de falla explicados</h3><p data-i18n="t214">Qué significa cada código, qué tan grave es y qué hacer, sin internet y en 13 idiomas. Y los borras con el motor apagado.</p></div>
+<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 18.5l6-6 4 4L22 6.9 20.6 5.5l-7.1 8-4-4L2 17z'/%3E%3C/svg%3E&quot;);--s:26px"></span></div><h3 data-i18n="t215">Datos en vivo y gráficos</h3><p data-i18n="t216">Todo lo que entrega tu carro, con gráficos de hasta 3 datos a la vez, de 1 a 30 minutos.</p></div>
+<div class="feat rv"><div class="ico"><span class="mi" style="--i:url(ic/lightbulb.png);--s:26px"></span></div><h3 data-i18n="t217">IA opcional</h3><p data-i18n="t218">Con tu propia clave (Groq es gratis, o Claude u OpenAI), te explica los códigos para tu carro en particular.</p></div>
+<div class="feat rv" style="--d:.05s"><div class="ico"><span class="mi" style="--i:url(ic/description.png);--s:26px"></span></div><h3 data-i18n="t219">Guía incluida</h3><p data-i18n="t220">Qué escáner comprar, dónde se conecta y qué significa cada color, dentro de la app y sin internet.</p></div>
+<div class="feat rv" style="--d:.1s"><div class="ico"><span class="mi" style="--i:url(ic/tune.png);--s:26px"></span></div><h3 data-i18n="t221">Viene apagado</h3><p data-i18n="t222">Si no tienes escáner, nada cambia. Pruébalo antes con el auto simulado en Ajustes → Tu vehículo.</p></div>
+</div>
+<div class="themes">
+<figure class="rv"><img alt="Panel del vehículo de StradaOS con medidores, alertas y códigos" data-i18n-src="img/obd-panel" height="900" loading="lazy" src="img/obd-panel-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/thermostat.png);--s:18px"></span><span data-i18n="t223">El panel con alertas y un código de falla, encima del tema</span></figcaption></figure>
+<figure class="rv" style="--d:.1s"><img alt="Guía del escáner OBD-II dentro de StradaOS" data-i18n-src="img/obd-guia" height="900" loading="lazy" src="img/obd-guia-es.webp" width="1536"/><figcaption><span class="mi" style="--i:url(ic/description.png);--s:18px"></span><span data-i18n="t224">La guía del escáner, dentro de la app y sin internet</span></figcaption></figure>
+</div>
+<p class="hint" data-i18n="t225">Necesitas un escáner ELM327 con Bluetooth clásico, Wi-Fi o cable USB. Los que son solo BLE (Bluetooth Low Energy) no funcionan.</p>
+</div>
+</section>
+<div class="ad-slot wrap" aria-hidden="true"></div>
+
+<section id="instalar">
+<div class="wrap">
+<div class="rv">
+<span class="kicker" data-i18n="t102">En 5 minutos</span>
+<h2 data-i18n="t103">Instálala con una<br/><em class="hl">memoria USB.</em></h2>
+</div>
+<div class="insta">
+<ol>
+<li class="rv" data-i18n="t104"><b>Descarga el APK</b><span>Desde esta página o desde GitHub. Pesa alrededor de 3,5 MB.</span></li>
+<li class="rv" data-i18n="t105"><b>Pásalo a la pantalla</b><span>Cópialo a una memoria USB y, en la pantalla, muévelo a la <b>memoria interna</b> con el explorador de archivos. Muchas radios no instalan directo desde la USB.</span></li>
+<li class="rv" data-i18n="t106"><b>Permite la instalación</b><span>En la pantalla: Ajustes → Seguridad → <b>Orígenes desconocidos</b>.</span></li>
+<li class="rv" data-i18n="t107"><b>Instálala y hazla tu inicio</b><span>Toca el APK, instala, presiona el botón de Inicio y elige <b>StradaOS → Siempre</b>.</span></li>
+<li class="rv" data-i18n="t108"><b>Sigue el asistente</b><span>Tu nombre, tu carro, tu color y tu foto. Listo para rodar.</span></li>
+</ol>
+<div class="qr-card rv">
+<span class="kicker" data-i18n="t109" style="margin:0">Desde el celular</span>
+<h3 data-i18n="t110" style="font-size:22px;margin-top:6px">Escanea y descarga</h3>
+<div class="qr"><img alt="Código QR de descarga" height="172" src="img/qr-descarga.svg" width="172"/></div>
+<a class="btn btn-a" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest" style="width:100%"><span class="mi" style="--i:url(ic/download.png);--s:20px"></span><span data-i18n="t111">Descargar APK</span></a>
+<div class="tip" data-i18n="t112"><b>¿Qué Android tiene de verdad tu pantalla?</b> Después de instalar, mira en StradaOS → Ajustes → Acerca de el número de API. API 17 = Android 4.2, aunque la caja diga otra cosa.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section><div class="wrap">
+<div class="center rv"><h2 data-i18n="t114">¿Funciona en <em class="hl">mi pantalla?</em></h2><p class="sub" data-i18n="t115">Si es Android, en horizontal o en vertical, muy probablemente sí. Y si la pruebas en otra, cuéntanos para sumarla a la lista.</p></div>
+<div class="compat">
+<div class="foco rv" data-i18n="t116"><small>Android</small><b>4.1 o superior</b></div><div class="foco rv" data-i18n="t117" style="--d:.05s"><small>Pantalla</small><b>Cualquier resolución, horizontal o vertical</b></div><div class="foco rv" data-i18n="t118" style="--d:.1s"><small>Probada en</small><b>Android 4.2 · Autochips AC8227 · 1024×600</b></div><div class="foco rv" data-i18n="t119" style="--d:.15s"><small>Requiere</small><b>Nada de root ni flasheo</b></div>
+</div>
+<div class="center rv" style="margin-top:26px"><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS/issues/new/choose" rel="noopener" target="_blank"><i data-ico="bug_report" data-s="22"></i><span data-i18n="t120">Reportar mi pantalla o un problema</span></a></div>
+</div></section>
+<div class="ad-slot wrap" aria-hidden="true"></div>
+<section id="preguntas">
+<div class="wrap">
+<div class="center rv"><span class="kicker" data-i18n="t121">Preguntas frecuentes</span><h2 data-i18n="t122">Lo que <em class="hl">todos preguntan.</em></h2></div>
+<div class="faq">
+<details class="rv"><summary data-i18n="t123">¿Es gratis de verdad?</summary><div class="ans" data-i18n="t124">Sí. Todas las funciones de la app son gratis: sin anuncios, sin cuentas y sin versión «pro». Es código abierto bajo licencia GPL-3.0. Algunos temas extra son de pago para quien quiera apoyar el proyecto, pero no hacen falta para nada.</div></details>
+<details class="rv"><summary data-i18n="t261">Compré un tema en Ko-fi y quiero pasarme a la versión de Google Play: ¿lo pierdo?</summary><div class="ans" data-i18n="t262"><p>No. Hay dos formas de pasarte sin perder tus temas ni tus ajustes:</p><p><b>1. Sin desinstalar (la más fácil):</b> cuando Google Play tenga una versión de StradaOS más nueva que la tuya, búscalo en Google Play en la pantalla y toca <b>Actualizar</b>. Se instala encima de la que tienes y todo sigue igual.</p><p><b>2. Si prefieres desinstalar:</b></p><ol><li>En la versión que tienes ahora, ve a <i>Ajustes → Sistema → Copia de seguridad</i> y toca <b>Guardar una copia</b> (en la pantalla o en una USB).</li><li>Desinstala StradaOS.</li><li>Instálalo desde Google Play en la misma pantalla.</li><li>Ve a <i>Ajustes → Sistema → Copia de seguridad</i>, toca <b>Restaurar una copia</b> y elige el archivo. Tus temas vuelven solos.</li></ol><p><b>¿Ya desinstalaste sin copia o cambiaste de pantalla?</b> Escríbenos con el nombre o el correo de tu donación en Ko-fi y te enviamos gratis un código de Google Play para tu tema. Canjéalo en Google Play (tu foto → <i>Pagos y suscripciones</i> → <i>Canjear código</i>) y luego, en StradaOS, toca <b>Restaurar compras de Google Play</b> en <i>Ajustes → Personalización</i>.</p></div></details>
+<details class="rv"><summary data-i18n="t240">¿Qué escáner OBD-II necesito?</summary><div class="ans" data-i18n="t241">Uno ELM327 con <b>Bluetooth clásico</b> (también dice SPP, 2.0 o 3.0) o con Wi-Fi, como el Vgate iCar Pro Bluetooth 3.0, el Veepeak Mini Bluetooth o los OBDLink LX y MX+. Si el Bluetooth de tu pantalla no ve el escáner (pasa en muchas FYT), sirve uno de <b>cable USB</b> con chip CH340, FTDI, PL2303 o CP2102. Los que son <b>solo BLE</b> o «solo para iPhone» no funcionan. Se conecta en el puerto OBD, casi siempre debajo del volante. La guía de Ajustes → Tu vehículo → Escáner OBD-II te explica todo paso a paso.</div></details>
+<details class="rv"><summary data-i18n="t189">¿Por qué se llama StradaOS si no es un sistema operativo?</summary><div class="ans" data-i18n="t190">Porque el «OS» es de <b>Open Source</b>: código abierto. StradaOS es un launcher: no reemplaza Android ni toca el sistema, solo cambia lo que ves en la pantalla del carro. Y «Strada» significa «camino» en italiano. Un launcher libre para el camino.</div></details>
+<details class="rv"><summary data-i18n="t183">Al encender sale el menú de fábrica, no StradaOS</summary><div class="ans" data-i18n="t184">StradaOS es un launcher, pero hay que fijarlo como pantalla de inicio una vez. Desde la versión 2.10.1 StradaOS te avisa: toca <b>«Fijar ahora»</b>, elige <b>StradaOS</b> y luego <b>«Siempre»</b>. También está en Ajustes → Sistema → Pantalla de inicio. Si tu pantalla siempre vuelve a su menú de fábrica al encender, activa ahí mismo <b>«Abrir StradaOS al encender»</b>.</div></details>
+<details class="rv"><summary data-i18n="t185">La música Bluetooth se corta cuando salgo de la app Bluetooth</summary><div class="ans" data-i18n="t186">Sal de la app Bluetooth con el botón <b>Inicio</b> (la casita), no con Atrás: Atrás cierra la app de fábrica y con ella la música. Para ver la canción en el inicio en Android 5 o más nuevo, activa en StradaOS → Ajustes → Música <b>«Música de cualquier app»</b> y dale acceso a notificaciones. No hace falta conectar el celular por USB: el cable solo se usa para Android Auto.</div></details>
+<details class="rv"><summary data-i18n="t187">StradaOS va lento en mi pantalla</summary><div class="ans" data-i18n="t188">Casi siempre es el procesador o la poca memoria de la pantalla. Apaga el mapa en vivo en Ajustes → Mapa y clima → <b>Rendimiento</b>: el inicio queda mucho más liviano y el velocímetro sigue funcionando. Si sigue lento, cuéntanos el modelo de tu pantalla y su versión de Android (Ajustes → Acerca de).</div></details>
+<details class="rv"><summary data-i18n="t125">¿Le hace algo al sistema de mi pantalla?</summary><div class="ans" data-i18n="t126">No. Se instala como cualquier app y solo reemplaza la pantalla de inicio. No necesita root ni flashear nada. Si la desinstalas, tu pantalla vuelve a estar como antes.</div></details>
+<details class="rv"><summary data-i18n="t127">Mi pantalla dice Android 6, ¿por qué no instalan las apps?</summary><div class="ans" data-i18n="t128">Muchas pantallas muestran una versión falsa. Instala StradaOS y mira en Ajustes → Acerca de el número de API: la API 17 equivale a Android 4.2.</div></details>
+<details class="rv"><summary data-i18n="t129">¿Hace que vuelva a funcionar la Play Store?</summary><div class="ans" data-i18n="t130">No, Google dejó de dar soporte a esas versiones. La solución es Android Auto: las apps (Maps, Waze, Spotify, WhatsApp) corren en tu celular y se ven en la pantalla.</div></details>
+<details class="rv"><summary data-i18n="t131">El celular dice «Ninguna aplic. funciona con este accesorio USB»</summary><div class="ans" data-i18n="t132">Lo causa la app de espejo de fábrica (EasyConnection/CarbitLink), que toma el USB primero. Ve a Ajustes → Aplicaciones → EasyConnection → Borrar datos, apaga y enciende el carro, y elige Open Headunit → Usar siempre. También está explicado dentro de StradaOS → Ajustes → Conexión.</div></details>
+<details class="rv"><summary data-i18n="t133">La música Bluetooth no suena hasta que abro la app de Bluetooth</summary><div class="ans" data-i18n="t134">Pasa en muchas pantallas chinas. StradaOS lo arregla: en pantallas Clinkway/Autochips cambia el audio a Bluetooth solo, apenas el celular empieza a sonar. En otras marcas, activa en Ajustes → Música → Audio Bluetooth la opción «Abrir la app de música Bluetooth al conectar el celular».</div></details>
+<details class="rv"><summary data-i18n="t135">¿Puedo tener CarPlay sin adaptador?</summary><div class="ans" data-i18n="t136">No. Apple exige un chip de autenticación dentro del equipo. Si tu pantalla trae CarPlay o usas un adaptador CarPlay USB, el botón CarPlay abre su app.</div></details>
+<details class="rv"><summary data-i18n="t137">El mapa no carga</summary><div class="ans" data-i18n="t138">Necesita internet, por ejemplo el punto de acceso de tu celular. En Android 4.x algunos servidores de mapas rechazan la conexión segura y StradaOS prueba varios automáticamente. Deja presionado el mapa para ver el diagnóstico.</div></details>
+<details class="rv"><summary data-i18n="t139">¿Qué datos recoge?</summary><div class="ans" data-i18n="t140">La app, ninguno: no hay cuentas, anuncios ni analíticas dentro de StradaOS. Tu ubicación se usa solo para el mapa, el velocímetro y el clima. Esta página web puede mostrar anuncios de Google, que usan cookies. <a class="acc" href="privacidad.html">Lee la política de privacidad</a>.</div></details>
+</div>
+</div>
+</section>
+
+
+<section id="apoyar"><div class="wrap">
+<div class="center rv"><h2 data-i18n="t142">Gratis para ti.<br/><em class="hl">Hecho con cariño.</em></h2><p class="sub" data-i18n="t143">StradaOS lo hace una sola persona en su tiempo libre. Cualquiera de estas cosas ayuda muchísimo:</p></div>
+<div class="apoyo">
+<div class="kofi rv"><div class="marca"><i data-ico="kofi" data-s="36"></i><div>Ko-fi<small>ko-fi.com/stradaos</small></div></div>
+<h3 data-i18n="t291">Cada café la mantiene gratis.</h3><p data-i18n="t292">StradaOS lo hace una sola persona en su tiempo libre. Con tu café puede probarlo en más pantallas y sacar versiones más seguido.</p>
+<svg class="taza" viewBox="0 0 240 230" aria-hidden="true"><path class="vap" d="M80 62q-14-18 0-34t0-30"/><path class="vap" d="M112 56q-14-18 0-34t0-30"/><path class="vap" d="M144 62q-14-18 0-34t0-30"/><path d="M176 104h16a28 28 0 0 1 0 58h-20" fill="none" stroke="#fff" stroke-width="13"/><path d="M34 84h152v66a50 50 0 0 1-50 50H84a50 50 0 0 1-50-50z" fill="#fff"/><path d="M34 84h152v12H34z" fill="#FFE3D6"/><path class="cora" d="M112 168c-34-22-34-54-13-54 7 0 11 5 13 9 2-4 6-9 13-9 21 0 21 32-13 54z" fill="#FE3211"/><ellipse cx="110" cy="214" rx="92" ry="9" fill="#5a0a04" opacity=".35"/></svg>
+<div class="montos"><div data-i18n="t293"><b>5 USD</b>un tema premium</div><div data-i18n="t294"><b>8 USD</b>dos temas premium</div></div>
+<a class="btn btn-k" href="https://ko-fi.com/stradaos" rel="noopener" target="_blank"><i data-ico="kofi" data-s="26"></i><span data-i18n="t295">Donar en Ko-fi</span></a>
+<p style="margin-top:12px;font-size:14px;text-align:center" data-i18n="t303">Con tarjeta o PayPal, sin crear cuenta.</p></div>
+<div class="repo foco rv" style="--d:.1s"><div class="marca"><i data-ico="github" data-s="36"></i><div class="n"><span>lordnordic-debug/</span>StradaOS<small data-i18n="t296">Código abierto · GPL-3.0</small></div></div>
+<div class="cif"><div class="es"><b data-gh="estrellas">832</b><span><i data-ico="star" data-s="16"></i><span data-i18n="t297">Estrellas</span></span></div><div><b data-gh="descargas">39.386</b><span><i data-ico="download" data-s="16"></i><span data-i18n="t298">Descargas</span></span></div><div><b data-gh="forks">119</b><span><i data-ico="call_split" data-s="16"></i><span data-i18n="t299">Forks</span></span></div><div><b data-gh="version">2.55.1</b><span><i data-ico="new_releases" data-s="16"></i><span data-i18n="t300">Versión</span></span></div></div>
+<div class="graf"><p data-i18n="t301">Descargas de cada versión</p><div class="barras"></div><div class="ejes"></div></div>
+<div class="fila"><a class="btn btn-a" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="star" data-s="22"></i><span data-i18n="t302">Dar una estrella</span></a><a class="btn btn-g" href="https://github.com/sponsors/lordnordic-debug" rel="noopener" target="_blank"><i data-ico="githubsponsors" data-s="20"></i>GitHub Sponsors</a></div></div>
+</div>
+
+<div class="compa rv"><i data-ico="favorite" data-s="26"></i><div><b data-i18n="t150">Compártelo</b><span data-i18n="t151">¿Conoces a alguien con una pantalla china que no sirve para nada? Mándasela.</span></div><div class="share"><a class="btn btn-g btn-s" data-i18n="t152" id="shWa" rel="noopener" target="_blank">WhatsApp</a><a class="btn btn-g btn-s" data-i18n="t153" id="shFb" rel="noopener" target="_blank">Facebook</a><button class="btn btn-g btn-s" data-i18n="t154" id="shCp">Copiar enlace</button></div></div>
+</div></section>
+
+<section class="final"><div class="wrap rv">
+<img alt="StradaOS" class="lg" src="img/logo-512.png" width="112" height="112" loading="lazy"/>
+<h2 data-i18n="t155">Dale una segunda vida<br/>a tu pantalla <em class="hl">hoy.</em></h2><p class="sub" data-i18n="t156">Descárgala, pruébala y, si no te convence, la quitas en un minuto. No tienes nada que perder.</p>
+<div class="cta"><a class="btn btn-a btn-dl" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><i data-ico="download" data-s="26"></i><span class="tx"><span data-i18n="t157">Descargar StradaOS</span><span class="dl-meta" data-dlmeta="">APK · alrededor de 3,5 MB</span></span></a><a class="btn btn-g" href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank"><i data-ico="github" data-s="22"></i><span data-i18n="t158">Ver el código</span></a></div>
+</div></section>
+</main>
+<footer class="pieg"><div class="wrap">
+<div class="cols uno"><div><a class="brand" href="#top"><img alt="" src="img/logo-192.png" width="36" height="36"/>StradaOS</a><p data-i18n="t161">Hecho en Colombia 🇨🇴 · Licencia GPL-3.0</p><div class="redes"><a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div>
+<nav class="enl" data-i18n="t160">
+<a href="descargar.html">Descargar</a>
+<a href="guias/index.html">Guías</a>
+<a href="guia.html">Guía de instalación</a>
+<a href="preguntas.html">Preguntas</a>
+<a href="novedades.html">Novedades</a>
+<a href="acerca.html">Acerca de</a>
+<a href="donar.html">Donar</a>
+<a href="contacto.html">Contacto</a>
+<a href="https://github.com/lordnordic-debug/StradaOS" rel="noopener" target="_blank">GitHub</a>
+<a href="https://github.com/lordnordic-debug/StradaOS/issues" rel="noopener" target="_blank">Reportar un problema</a>
+<a href="privacidad.html">Privacidad</a>
+<a href="terminos.html">Términos de uso</a>
+</nav></div>
+<p class="legal" data-i18n="t162">StradaOS es un proyecto independiente, gratuito y sin fines de lucro. No está afiliado a Google, Apple ni a ningún fabricante de vehículos o de pantallas. Android Auto es marca de Google LLC y CarPlay es marca de Apple Inc. Las pantallas de esta página son ilustraciones de la interfaz. No manipules la pantalla mientras conduces.</p>
+</div></footer>
+<div class="iab-bar" id="iabBar"><span data-i18n="t163">Estás en el navegador de</span> <span data-iabname="">Facebook</span><span data-i18n="t164">: para descargar, ábrela en tu navegador.</span><button data-i18n="t165" id="iabBarBtn">¿Cómo?</button></div>
+<div aria-labelledby="iabT" aria-modal="true" class="iab" id="iab" role="dialog">
+<div class="iab-card">
+<h3 data-i18n="t166" id="iabT">Ábrela en tu navegador para descargar</h3>
+<p><span data-i18n="t167">El navegador de</span> <b data-iabname="">Facebook</b> <span data-i18n="t168">bloquea la descarga de apps (APK). Es un segundo:</span></p>
+<ol>
+<li data-i18n="t169"><b class="n">1</b><span>Toca <span class="dots">⋯</span> o <span class="dots">⋮</span> arriba a la derecha.</span></li>
+<li data-i18n="t170"><b class="n">2</b><span>Elige <b>«Abrir en navegador»</b> o <b>«Abrir en Chrome»</b>.</span></li>
+<li data-i18n="t171"><b class="n">3</b><span>Toca <b>Descargar</b> otra vez. Si Chrome avisa, elige <b>«Descargar de todos modos»</b>.</span></li>
+</ol>
+<div class="row">
+<a class="btn btn-a" data-i18n="t172" href="#" id="iabChrome">Abrir en Chrome</a>
+<button class="btn btn-g" data-i18n="t173" id="iabCopy">Copiar enlace</button>
+</div>
+<p data-i18n="t174" style="margin-top:14px;font-size:13px">Recuerda: StradaOS es para la <b>pantalla del carro</b>, no para el celular. Descárgala y pásala a una memoria USB.</p>
+<button class="skip" data-i18n="t175" id="iabSkip">Intentar descargar aquí de todos modos</button>
+</div>
+</div>
+<div class="fab" id="fab"><a class="btn btn-a" data-dl="" href="https://github.com/lordnordic-debug/StradaOS/releases/latest"><i data-ico="download" data-s="22"></i><span data-i18n="t176">Descargar gratis</span></a></div>
+<script src="iconos.js"></script>
+<script src="vivo-textos.js"></script>
+<script src="i18n.js"></script>
+<script src="web.js"></script>
+<script defer src="vivo.js"></script>
+<script defer src="demos.js"></script>
+<script defer src="portada.js"></script>
+<script defer src="ads.js"></script>
+</body>
+</html>
