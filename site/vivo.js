@@ -234,7 +234,7 @@ Vivo.prototype={
  pon:function(tm,modo){var ant=this.r,d=T[tm];clearInterval(this.ci);this.tema=tm;this.modo=modo;if(!ant&&!this.vis&&'IntersectionObserver'in window)return;
   var r=document.createElement('div');r.className='vv t-'+tm+' '+modo;r.dir='ltr';r.setAttribute('data-g','1');r.setAttribute('aria-hidden','true');if(d.ac)r.style.setProperty('--ac',d.ac);r.innerHTML=d.html();this.h.appendChild(r);this.r=r;this.esc();this.liga(r);
   this.disco(1);this.play();this.escena(this.fija||d.esc[0]);this.pinta(true);
-  if(ant&&this.seco)ant.remove();else if(ant){r.classList.add('entra');setTimeout(function(){ant.remove();r.classList.remove('entra')},quieto?0:900)}},
+  if(ant){r.classList.add('entra');setTimeout(function(){ant.remove();r.classList.remove('entra')},quieto?0:900)}},
  liga:function(r){var q=function(x){return[].slice.call(r.querySelectorAll(x))};this.bs=q('[data-b]').map(function(e){return[e,e.getAttribute('data-b'),null]});
   this.mp=q('[data-mapa]').map(function(cv){return{cv:cv,g:cv.getContext('2d'),o:JSON.parse(cv.getAttribute('data-mapa'))}});
   this.wd=q('[data-w]');this.xs=q('[data-x]');this.an=q('[data-an]');this.ar=q('[data-arc]');this.ag=q('[data-ag]').map(function(e){return[e,JSON.parse(e.getAttribute('data-ag'))]});this.sc=q('[data-sec]').map(function(e){return[e,JSON.parse(e.getAttribute('data-sec'))]});this.pp=q('[data-pt]').map(function(e){return[e,JSON.parse(e.getAttribute('data-pt'))]});this.gi=q('[data-gi]');this.gk=null;this.vl=q('[data-vol]');this.ry=q('[data-ray]');this.vd=q('[data-video]')[0];
@@ -257,7 +257,7 @@ Vivo.prototype={
   if(this.gi.length&&this.gk!==gi){this.gk=gi;this.gi.forEach(function(e){e.innerHTML=I(gi==='der'?'turn_right':'turn_left',34)})}
   this.ry.forEach(function(e){var n=Math.round(S.v/200*42);if(e._n===n)return;e._n=n;for(i=0;i<42;i++)e.children[i].className=i<n?'s':i===n?'k':''});
   this.mp.forEach(function(m){if(m.cv.offsetParent!==null||todo)k.mapa(m)});if(this.vd&&(this.e==='pagvideo'||todo))video(this.vd)},
- mapa:function(m){var g=m.g,w=m.cv.width,h=m.cv.height,o=m.o,z=(o.z||1)*.7,cl=this.modo==='claro',pal=(this.pals||T[this.tema].pal)[cl?1:0],C=PAL[pal],q=pt(S.q),R=Math.sqrt(w*w+h*h)/z,cx=w*(o.cx||.5),cy=h*(o.cy||.5),ac=getComputedStyle(this.r).getPropertyValue('--ac').trim()||'#FE3211',i,p;
+ mapa:function(m,md0){var g=m.g,w=m.cv.width,h=m.cv.height,o=m.o,z=(o.z||1)*.7,cl=(md0||this.modo)==='claro',pal=(this.pals||T[this.tema].pal)[cl?1:0],C=PAL[pal],q=pt(S.q),R=Math.sqrt(w*w+h*h)/z,cx=w*(o.cx||.5),cy=h*(o.cy||.5),ac=getComputedStyle(this.r).getPropertyValue('--ac').trim()||'#FE3211',i,p;
   if(!m.pt||m.pk!==pal){m.pt=g.createPattern(losa(pal),'repeat');m.pk=pal}
   g.setTransform(1,0,0,1,0,0);g.translate(cx,cy);g.scale(z,z);g.rotate(-S.ang);g.translate(-q[0],-q[1]);g.fillStyle=m.pt;g.fillRect(q[0]-R,q[1]-R,2*R,2*R);
   g.lineJoin=g.lineCap='round';g.beginPath();p=pt(S.q);g.moveTo(p[0],p[1]);for(i=3;i<230;i+=3){p=pt0(Math.floor(S.q)+i);g.lineTo(p[0],p[1])}
@@ -285,19 +285,18 @@ Object.defineProperty(Pieza.prototype,'modo',{get:function(){return document.doc
 /* ───────── reloj de animación: unos 30 cuadros por segundo y solo lo visible ───────── */
 var ult=0,cor=false,ra=0,rn=0,rs=0; /* si el equipo va justo (menos de ~24 cuadros por segundo), .lento apaga desenfoques y halos */
 function arranca(){if(!cor){cor=true;ult=0;requestAnimationFrame(cuadro)}}
-function cuadro(n){if(document.hidden||!vivos.some(function(v){return v.vis})){cor=false;return}
+function cuadro(n){if(window.Vivo.quieto){ult=ra=0;requestAnimationFrame(cuadro);return}
+  if(document.hidden||!vivos.some(function(v){return v.vis})){cor=false;return}
   if(ra&&n-ra<400){rs+=n-ra;if(++rn>=60){if(rs/rn>42)document.documentElement.classList.add('lento');rs=rn=0}}ra=n;
   if(!ult)ult=n-33;if(n-ult>=30){var dt=Math.min(.1,(n-ult)/1000);ult=n;if(!quieto)paso(dt);vivos.forEach(function(v){if(v.vis){v.pinta();if(!quieto)v.sigue(dt)}})}
   requestAnimationFrame(cuadro)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)arranca()});
 
-/* cambio claro/oscuro de la página: sin animación propia en el PC (ya la hace la página), y lo que no se ve se rehace cuando vuelva a entrar en pantalla */
-function relumbra(v,tm){var m=sitio();if(v.r&&!v.vis){clearInterval(v.ci);v.r.remove();v.r=null;v.tema=tm;v.modo=m;return}
-  var toque=!matchMedia('(hover:hover) and (pointer:fine)').matches||innerWidth<=900;
-  if(!toque){v.seco=true;v.pon(tm,m);v.seco=false;return}
-  losa((v.pals||T[tm].pal)[m==='claro'?1:0]);requestAnimationFrame(function(){v.pon(tm,sitio())})}
+/* cambio claro/oscuro de la página: la pantalla sigue donde iba y solo cambia de colores */
+function relumbra(v,m){v.modo=m;if(!v.r)return;v.r.classList.remove('oscuro','claro');v.r.classList.add(m);v.pinta(true)}
 
 /* ───────── vitrina de temas ───────── */
+function luz(el,m){el.querySelectorAll('[data-md]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-md')===m)})}
 function tienda(el){
   var modo=sitio(),act=el.getAttribute('data-tienda')||'arco',v,tocado=0;
   el.classList.add('tv');
@@ -308,7 +307,7 @@ function tienda(el){
   function info(){tabs.querySelectorAll('button').forEach(function(b0){var k=b0.getAttribute('data-tm'),on=k===act;b0.classList.toggle('on',on);b0.setAttribute('aria-selected',on);b0.lastChild.textContent=NOM[k]||t('clasico')});
     var a=tabs.querySelector('.on');if(a&&tabs.scrollWidth>tabs.clientWidth)tabs.scrollTo({left:a.offsetLeft-tabs.clientWidth/2+a.offsetWidth/2,behavior:quieto?'auto':'smooth'});
     q('h3').textContent=NOM[act]||t('clasico');var e=q('.tv-nm em');e.textContent=t(GRATIS[act]?'gratis':'don');e.className=GRATIS[act]?'g':'d';q('.tv-inf p').textContent=t('d_'+act);
-    q('[data-md=oscuro] span').textContent=t('osc');q('[data-md=claro] span').textContent=t('cla');el.querySelectorAll('[data-md]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-md')===modo)});
+    q('[data-md=oscuro] span').textContent=t('osc');q('[data-md=claro] span').textContent=t('cla');luz(el,modo);
     scs.innerHTML=T[act].esc.map(function(s){return'<button type="button" data-sc="'+s+'"><i><u></u></i><b>'+t('e_'+s)+'</b><span>'+t('x_'+act+'_'+s)+'</span></button>'}).join('');marca(v&&v.e||T[act].esc[0]);
     el.style.setProperty('--g1',T[act].g[0]);el.style.setProperty('--g2',T[act].g[1])}
   function marca(s){scs.querySelectorAll('button').forEach(function(b0){var on=b0.getAttribute('data-sc')===s;b0.classList.remove('on');if(on){void b0.offsetWidth;b0.classList.add('on');if(scs.scrollWidth>scs.clientWidth+4)scs.scrollTo({left:b0.offsetLeft-20,behavior:quieto?'auto':'smooth'})}})}
@@ -318,11 +317,14 @@ function tienda(el){
     if(x.hasAttribute('data-tm')){act=x.getAttribute('data-tm');tocado=1;v.pon(act,modo);info()}
     else if(x.hasAttribute('data-md')){modo=x.getAttribute('data-md');tocado=1;v.pon(act,modo);info()}
     else{tocado=1;v.escena(x.getAttribute('data-sc'))}});
-  el.style.setProperty('--dur',v.dur+'ms');info();document.addEventListener('langchange',function(){v.pon(act,modo);info()});document.addEventListener('temachange',function(){modo=sitio();relumbra(v,act);info()});el._v=v;return v}
+  el.style.setProperty('--dur',v.dur+'ms');info();document.addEventListener('langchange',function(){v.pon(act,modo);info()});document.addEventListener('temachange',function(){modo=sitio();relumbra(v,modo);luz(el,modo)});el._v=v;return v}
 
 var LISTA=['arco','cockpit','mirage','carbono','aurora','cristal'];
-function inicia(){document.querySelectorAll('[data-tienda]').forEach(tienda);document.querySelectorAll('[data-vivo]').forEach(function(h){var v=new Vivo(h);h._v=v;document.addEventListener('langchange',function(){v.pon(v.tema,v.modo)});if(!h.hasAttribute('data-modo'))document.addEventListener('temachange',function(){relumbra(v,v.tema)});if(h.hasAttribute('data-gira'))v.fin=function(){v.pon(LISTA[(LISTA.indexOf(v.tema)+1)%LISTA.length],v.modo)}});
- document.querySelectorAll('[data-pieza]').forEach(function(h){var p=new Pieza(h);document.addEventListener('langchange',function(){p.pon();p.pinta(true)})})}
-window.Vivo={nuevo:function(h,o){return new Vivo(h,o)},tienda:tienda,estado:S,temas:T,orden:ORDEN,nombre:function(k){return NOM[k]||t('clasico')},t:t,gratis:GRATIS,pista:pista,paso:paso,todos:vivos};
+function inicia(){document.querySelectorAll('[data-tienda]').forEach(tienda);document.querySelectorAll('[data-vivo]').forEach(function(h){var v=new Vivo(h);h._v=v;document.addEventListener('langchange',function(){v.pon(v.tema,v.modo)});if(!h.hasAttribute('data-modo'))document.addEventListener('temachange',function(){relumbra(v,sitio())});if(h.hasAttribute('data-gira'))v.fin=function(){v.pon(LISTA[(LISTA.indexOf(v.tema)+1)%LISTA.length],v.modo)}});
+ document.querySelectorAll('[data-pieza]').forEach(function(h){var p=new Pieza(h);document.addEventListener('langchange',function(){p.pon();p.pinta(true)});document.addEventListener('temachange',function(){if(p.vis)p.pinta(true)})})}
+/* para la copia que usa web.js al cambiar de tema: dibuja el mismo mapa con los colores del otro modo y viste las pantallas */
+function copia(cv,k,modo){for(var i=0;i<vivos.length;i++){var v=vivos[i],l=v.mp||[];for(var j=0;j<l.length;j++)if(l[j].cv===cv){var fijo=v.h.hasAttribute('data-noche')||(v.h.hasAttribute('data-vivo')&&v.h.hasAttribute('data-modo'));v.mapa({cv:k,g:k.getContext('2d'),o:l[j].o},fijo?v.modo:modo);return true}}return false}
+function viste(o,m){[].forEach.call(o.querySelectorAll('[data-vivo]:not([data-modo])>.vv,[data-tienda] .vv'),function(r){r.classList.remove('oscuro','claro');r.classList.add(m)});luz(o,m)}
+window.Vivo={copia:copia,viste:viste,nuevo:function(h,o){return new Vivo(h,o)},tienda:tienda,estado:S,temas:T,orden:ORDEN,nombre:function(k){return NOM[k]||t('clasico')},t:t,gratis:GRATIS,pista:pista,paso:paso,todos:vivos};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',inicia);else inicia();
 })();
