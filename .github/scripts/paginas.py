@@ -96,22 +96,22 @@ UI = {
 }
 
 EX = {  # textos del diseño: índice, cierre y tarjetas de apoyo
-    'es': dict(toc='En esta página', tema='Cambiar entre modo claro y oscuro', menu='Menú', cta='Pruébala en tu pantalla', cta_p='Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.', sig='Sigue bajando',
+    'es': dict(up='Volver al principio', toc='En esta página', tema='Cambiar entre modo claro y oscuro', menu='Menú', cta='Pruébala en tu pantalla', cta_p='Gratis, sin cuentas y desde Android 4.1. Si no te convence, la quitas y todo queda como estaba.', sig='Sigue bajando',
                k_h='Cada café la mantiene gratis.', k_p='StradaOS lo hace una sola persona en su tiempo libre. Con tu café puede probarlo en más pantallas y sacar versiones más seguido.', k1='un tema premium', k2='dos temas premium', k_b='Donar en Ko-fi', k_n='Con tarjeta o PayPal, sin crear cuenta.',
                r_s='Código abierto', st='Estrellas', dl='Descargas', fk='Forks', ve='Versión', gr='Descargas de cada versión', star='Dar una estrella'),
-    'en': dict(toc='On this page', tema='Switch between light and dark mode', menu='Menu', cta='Try it on your screen', cta_p="Free, no accounts, from Android 4.1. If it's not for you, remove it and everything stays as it was.", sig='Keep scrolling',
+    'en': dict(up='Back to top', toc='On this page', tema='Switch between light and dark mode', menu='Menu', cta='Try it on your screen', cta_p="Free, no accounts, from Android 4.1. If it's not for you, remove it and everything stays as it was.", sig='Keep scrolling',
                k_h='Every coffee keeps it free.', k_p='StradaOS is made by one person in their spare time. Your coffee helps test it on more screens and ship updates more often.', k1='one premium theme', k2='two premium themes', k_b='Donate on Ko-fi', k_n='By card or PayPal, no account needed.',
                r_s='Open source', st='Stars', dl='Downloads', fk='Forks', ve='Version', gr='Downloads per version', star='Give it a star'),
-    'fr': dict(toc='Sur cette page', tema='Basculer entre mode clair et sombre', menu='Menu', cta='Essayez-le sur votre écran', cta_p="Gratuit, sans compte, dès Android 4.1. S'il ne vous convient pas, désinstallez-le et tout reste comme avant.", sig='Continuez à descendre',
+    'fr': dict(up='Retour en haut', toc='Sur cette page', tema='Basculer entre mode clair et sombre', menu='Menu', cta='Essayez-le sur votre écran', cta_p="Gratuit, sans compte, dès Android 4.1. S'il ne vous convient pas, désinstallez-le et tout reste comme avant.", sig='Continuez à descendre',
                k_h='Chaque café le garde gratuit.', k_p="StradaOS est fait par une seule personne sur son temps libre. Votre café permet de le tester sur plus d'écrans et de publier des versions plus souvent.", k1='un thème premium', k2='deux thèmes premium', k_b='Faire un don sur Ko-fi', k_n='Par carte ou PayPal, sans créer de compte.',
                r_s='Open source', st='Étoiles', dl='Téléchargements', fk='Forks', ve='Version', gr='Téléchargements par version', star='Donner une étoile'),
-    'it': dict(toc='In questa pagina', tema='Passa dalla modalità chiara a quella scura', menu='Menu', cta='Provalo sul tuo schermo', cta_p='Gratis, senza account e da Android 4.1. Se non ti convince, lo togli e tutto resta come prima.', sig='Continua a scorrere',
+    'it': dict(up='Torna su', toc='In questa pagina', tema='Passa dalla modalità chiara a quella scura', menu='Menu', cta='Provalo sul tuo schermo', cta_p='Gratis, senza account e da Android 4.1. Se non ti convince, lo togli e tutto resta come prima.', sig='Continua a scorrere',
                k_h='Ogni caffè lo mantiene gratuito.', k_p='StradaOS è fatto da una sola persona nel tempo libero. Il tuo caffè aiuta a provarlo su più schermi e a pubblicare versioni più spesso.', k1='un tema premium', k2='due temi premium', k_b='Dona su Ko-fi', k_n='Con carta o PayPal, senza creare un account.',
                r_s='Open source', st='Stelle', dl='Download', fk='Fork', ve='Versione', gr='Download per versione', star='Metti una stella'),
-    'pt': dict(toc='Nesta página', tema='Alternar entre modo claro e escuro', menu='Menu', cta='Experimente na sua tela', cta_p='Grátis, sem contas e a partir do Android 4.1. Se não gostar, é só remover e tudo fica como estava.', sig='Continue descendo',
+    'pt': dict(up='Voltar ao início', toc='Nesta página', tema='Alternar entre modo claro e escuro', menu='Menu', cta='Experimente na sua tela', cta_p='Grátis, sem contas e a partir do Android 4.1. Se não gostar, é só remover e tudo fica como estava.', sig='Continue descendo',
                k_h='Cada café o mantém grátis.', k_p='O StradaOS é feito por uma só pessoa no tempo livre. Com seu café dá para testá-lo em mais telas e lançar versões com mais frequência.', k1='um tema premium', k2='dois temas premium', k_b='Doar no Ko-fi', k_n='Com cartão ou PayPal, sem criar conta.',
                r_s='Código aberto', st='Estrelas', dl='Downloads', fk='Forks', ve='Versão', gr='Downloads de cada versão', star='Dar uma estrela'),
-    'ar': dict(toc='في هذه الصفحة', tema='التبديل بين الوضع الفاتح والداكن', menu='القائمة', cta='جرّبه على شاشتك', cta_p='مجاني وبلا حسابات ومن أندرويد 4.1. إن لم يعجبك احذفه ويبقى كل شيء كما كان.', sig='واصل النزول',
+    'ar': dict(up='العودة إلى الأعلى', toc='في هذه الصفحة', tema='التبديل بين الوضع الفاتح والداكن', menu='القائمة', cta='جرّبه على شاشتك', cta_p='مجاني وبلا حسابات ومن أندرويد 4.1. إن لم يعجبك احذفه ويبقى كل شيء كما كان.', sig='واصل النزول',
                k_h='كل فنجان قهوة يبقيه مجانياً.', k_p='StradaOS يصنعه شخص واحد في وقت فراغه. قهوتك تساعده على تجربته على شاشات أكثر وإصدار نسخ أسرع.', k1='سمة مميزة واحدة', k2='سمتان مميزتان', k_b='تبرّع عبر Ko-fi', k_n='بالبطاقة أو PayPal، بلا إنشاء حساب.',
                r_s='مفتوح المصدر', st='نجوم', dl='تنزيلات', fk='نسخ', ve='الإصدار', gr='تنزيلات كل إصدار', star='أعطه نجمة'),
 }
@@ -268,6 +268,7 @@ def chrome(lang, path, page, body, avail, extra_head=''):
 <div class="cols"><div><a class="brand" href="{HOME[lang]}"><img alt="" src="/img/logo-192.png" width="36" height="36"/>StradaOS</a><p>{html.escape(u['free'])}</p><div class="redes"><a href="{GH}" rel="noopener" target="_blank" aria-label="GitHub"><i data-ico="github" data-s="22"></i></a><a href="https://ko-fi.com/stradaos" rel="noopener" target="_blank" aria-label="Ko-fi"><i data-ico="kofi" data-s="24"></i></a></div></div>{foot_cols}</div>
 <p class="legal">{html.escape(u['legal'])}</p>
 </div></footer>
+<button type="button" class="arriba" aria-label="{html.escape(e['up'])}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2l7 7-1.6 1.6-4.3-4.3V19h-2.2V9.5l-4.3 4.3L5 12.2z"/></svg></button>
 <script src="/iconos.js"></script>
 {'<script src="/vivo-textos.js"></script>' if vivo else ''}
 <script src="/web.js"></script>

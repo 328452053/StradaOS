@@ -234,7 +234,7 @@ Vivo.prototype={
  pon:function(tm,modo){var ant=this.r,d=T[tm];clearInterval(this.ci);this.tema=tm;this.modo=modo;if(!ant&&!this.vis&&'IntersectionObserver'in window)return;
   var r=document.createElement('div');r.className='vv t-'+tm+' '+modo;r.dir='ltr';r.setAttribute('data-g','1');r.setAttribute('aria-hidden','true');if(d.ac)r.style.setProperty('--ac',d.ac);r.innerHTML=d.html();this.h.appendChild(r);this.r=r;this.esc();this.liga(r);
   this.disco(1);this.play();this.escena(this.fija||d.esc[0]);this.pinta(true);
-  if(ant){r.classList.add('entra');setTimeout(function(){ant.remove();r.classList.remove('entra')},quieto?0:900)}},
+  if(ant&&this.seco)ant.remove();else if(ant){r.classList.add('entra');setTimeout(function(){ant.remove();r.classList.remove('entra')},quieto?0:900)}},
  liga:function(r){var q=function(x){return[].slice.call(r.querySelectorAll(x))};this.bs=q('[data-b]').map(function(e){return[e,e.getAttribute('data-b'),null]});
   this.mp=q('[data-mapa]').map(function(cv){return{cv:cv,g:cv.getContext('2d'),o:JSON.parse(cv.getAttribute('data-mapa'))}});
   this.wd=q('[data-w]');this.xs=q('[data-x]');this.an=q('[data-an]');this.ar=q('[data-arc]');this.ag=q('[data-ag]').map(function(e){return[e,JSON.parse(e.getAttribute('data-ag'))]});this.sc=q('[data-sec]').map(function(e){return[e,JSON.parse(e.getAttribute('data-sec'))]});this.pp=q('[data-pt]').map(function(e){return[e,JSON.parse(e.getAttribute('data-pt'))]});this.gi=q('[data-gi]');this.gk=null;this.vl=q('[data-vol]');this.ry=q('[data-ray]');this.vd=q('[data-video]')[0];
@@ -291,6 +291,12 @@ function cuadro(n){if(document.hidden||!vivos.some(function(v){return v.vis})){c
   requestAnimationFrame(cuadro)}
 document.addEventListener('visibilitychange',function(){if(!document.hidden)arranca()});
 
+/* cambio claro/oscuro de la página: sin animación propia en el PC (ya la hace la página), y lo que no se ve se rehace cuando vuelva a entrar en pantalla */
+function relumbra(v,tm){var m=sitio();if(v.r&&!v.vis){clearInterval(v.ci);v.r.remove();v.r=null;v.tema=tm;v.modo=m;return}
+  var toque=!matchMedia('(hover:hover) and (pointer:fine)').matches||innerWidth<=900;
+  if(!toque){v.seco=true;v.pon(tm,m);v.seco=false;return}
+  losa((v.pals||T[tm].pal)[m==='claro'?1:0]);requestAnimationFrame(function(){v.pon(tm,sitio())})}
+
 /* ───────── vitrina de temas ───────── */
 function tienda(el){
   var modo=sitio(),act=el.getAttribute('data-tienda')||'arco',v,tocado=0;
@@ -312,10 +318,10 @@ function tienda(el){
     if(x.hasAttribute('data-tm')){act=x.getAttribute('data-tm');tocado=1;v.pon(act,modo);info()}
     else if(x.hasAttribute('data-md')){modo=x.getAttribute('data-md');tocado=1;v.pon(act,modo);info()}
     else{tocado=1;v.escena(x.getAttribute('data-sc'))}});
-  el.style.setProperty('--dur',v.dur+'ms');info();document.addEventListener('langchange',function(){v.pon(act,modo);info()});document.addEventListener('temachange',function(){modo=sitio();v.pon(act,modo);info()});el._v=v;return v}
+  el.style.setProperty('--dur',v.dur+'ms');info();document.addEventListener('langchange',function(){v.pon(act,modo);info()});document.addEventListener('temachange',function(){modo=sitio();relumbra(v,act);info()});el._v=v;return v}
 
 var LISTA=['arco','cockpit','mirage','carbono','aurora','cristal'];
-function inicia(){document.querySelectorAll('[data-tienda]').forEach(tienda);document.querySelectorAll('[data-vivo]').forEach(function(h){var v=new Vivo(h);h._v=v;document.addEventListener('langchange',function(){v.pon(v.tema,v.modo)});if(!h.hasAttribute('data-modo'))document.addEventListener('temachange',function(){v.pon(v.tema,sitio())});if(h.hasAttribute('data-gira'))v.fin=function(){v.pon(LISTA[(LISTA.indexOf(v.tema)+1)%LISTA.length],v.modo)}});
+function inicia(){document.querySelectorAll('[data-tienda]').forEach(tienda);document.querySelectorAll('[data-vivo]').forEach(function(h){var v=new Vivo(h);h._v=v;document.addEventListener('langchange',function(){v.pon(v.tema,v.modo)});if(!h.hasAttribute('data-modo'))document.addEventListener('temachange',function(){relumbra(v,v.tema)});if(h.hasAttribute('data-gira'))v.fin=function(){v.pon(LISTA[(LISTA.indexOf(v.tema)+1)%LISTA.length],v.modo)}});
  document.querySelectorAll('[data-pieza]').forEach(function(h){var p=new Pieza(h);document.addEventListener('langchange',function(){p.pon();p.pinta(true)})})}
 window.Vivo={nuevo:function(h,o){return new Vivo(h,o)},tienda:tienda,estado:S,temas:T,orden:ORDEN,nombre:function(k){return NOM[k]||t('clasico')},t:t,gratis:GRATIS,pista:pista,paso:paso,todos:vivos};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',inicia);else inicia();
