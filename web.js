@@ -9,21 +9,43 @@ R.classList.add('js');if(window.icos)icos();
 /* modo claro */
 var cor=0;
 function tema(t,e){
-  function avisa(){D.dispatchEvent(new CustomEvent('temachange',{detail:t}))}
-  function f(luego){R.classList.add('cambia');R.setAttribute('data-tema',t);try{localStorage.setItem('tema',t)}catch(_){}var m=$('meta[name=theme-color]');if(m)m.content=t==='claro'?'#F5F6F9':'#0A0B0E';if(luego!==1)avisa();requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('cambia')})})}
+  function f(){R.classList.add('cambia');R.setAttribute('data-tema',t);try{localStorage.setItem('tema',t)}catch(_){}var m=$('meta[name=theme-color]');if(m)m.content=t==='claro'?'#F5F6F9':'#0A0B0E';D.dispatchEvent(new CustomEvent('temachange',{detail:t}));requestAnimationFrame(function(){requestAnimationFrame(function(){R.classList.remove('cambia')})})}
   if(quieto||!e||!D.body.animate){f();return}
   if(cor)return;cor=1;
-  var b=e.currentTarget.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
+  var b=e.currentTarget.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;
+  var cir=[{clipPath:'circle(0px at '+x+'px '+y+'px)'},{clipPath:'circle('+r+'px at '+x+'px '+y+'px)'}],op={duration:650,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'};
   if(D.startViewTransition&&matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>900){
-    var vt=D.startViewTransition(function(){f()});vt.finished.then(function(){cor=0},function(){cor=0});
-    vt.ready.then(function(){R.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.65,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});return}
-  /* Celulares y tablets: un círculo del color nuevo tapa la pantalla (solo transform y opacity, lo mueve la GPU), el tema cambia
-     debajo sin que se vea y el círculo se desvanece. Sin «fotos» de la página: Samsung Internet las muestra aplastadas.
-     Las pantallas de los temas, que son lo que más cuesta redibujar, cambian al final. */
-  var o=D.createElement('div');o.className='telon';o.style.cssText='left:'+(x-r)+'px;top:'+(y-r)+'px;width:'+2*r+'px;height:'+2*r+'px;background:'+(t==='claro'?'#F5F6F9':'#0A0B0E');D.body.appendChild(o);
-  var fin=function(){o.remove();cor=0;avisa()};
-  o.animate([{transform:'scale(.02)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).onfinish=function(){
-    f(1);requestAnimationFrame(function(){setTimeout(function(){o.animate([{opacity:1},{opacity:0}],{duration:240,easing:'ease-out',fill:'forwards'}).onfinish=fin},30)})}}
+    var vt=D.startViewTransition(f);vt.finished.then(function(){cor=0},function(){cor=0});
+    vt.ready.then(function(){op.pseudoElement='::view-transition-new(root)';R.animate(cir,op)}).catch(function(){});return}
+  /* Celulares y tablets: el mismo círculo, pero con una copia propia de lo que se ve. Samsung Internet aplasta las «fotos» de startViewTransition. */
+  var c;if(window.Vivo)Vivo.quieto=true;
+  function fin(){f();if(window.Vivo)Vivo.quieto=false;requestAnimationFrame(function(){requestAnimationFrame(function(){if(c)c.remove();cor=0})})}
+  try{c=copiar(t)}catch(_){c=null;fin();return}
+  requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.visibility='';c.animate(cir,op).onfinish=fin})})}
+/* copia, en el tema t, solo de las partes de la página que están en pantalla, cada una en su mismo sitio */
+function copiar(t){
+  var o=D.createElement('div'),w=R.clientWidth,h=innerHeight,ma=D.createElement('main'),par=[];
+  o.className='copia';o.setAttribute('data-tema',t);o.setAttribute('aria-hidden','true');o.style.cssText='visibility:hidden;width:'+w+'px;height:'+h+'px';
+  function pon1(n,donde){var q=n.getBoundingClientRect(),cs=getComputedStyle(n);if(q.bottom<-60||q.top>h+60||!q.height||cs.visibility==='hidden')return;
+    var k=n.cloneNode(true),s=k.style;s.position='absolute';s.margin='0';s.left=q.left+'px';s.right='auto';s.top=q.top+'px';s.bottom='auto';s.width=q.width+'px';s.height=q.height+'px';if(cs.position==='fixed')s.transform='none';s.zIndex=cs.zIndex;donde.appendChild(k);par.push([n,k])}
+  var m0=$('body>main');if(m0){[].forEach.call(m0.children,function(n){pon1(n,ma)});o.appendChild(ma)}
+  [].forEach.call(D.body.children,function(n){if(n!==m0&&!/^(SCRIPT|STYLE|MAIN)$/.test(n.tagName))pon1(n,o)});
+  $$('img',o).forEach(function(i){i.loading='eager';i.decoding='sync'});
+  D.body.appendChild(o);
+  par.forEach(function(p){
+    /* un margen que se salía del bloque ya no se sale en la copia: se corrige con el primer hijo */
+    var h1=p[0].firstElementChild,h2=p[1].firstElementChild,dy=h1&&h2?h1.getBoundingClientRect().top-h2.getBoundingClientRect().top:0;if(Math.abs(dy)>.4&&Math.abs(dy)<140)p[1].style.top=(parseFloat(p[1].style.top)+dy)+'px';
+    var a=$$('*',p[0]),b=$$('*',p[1]);
+    a.forEach(function(n,i){var k=b[i];if(!k)return;
+      if(n.scrollLeft)k.scrollLeft=n.scrollLeft;
+      if(n.tagName==='CANVAS'){if(!(window.Vivo&&Vivo.copia(n,k,t)))try{k.getContext('2d').drawImage(n,0,0)}catch(_){}}
+      if(n.classList.contains('gale-p')){k.style.position='relative';var q=n.getBoundingClientRect(),z=k.getBoundingClientRect();k.style.top=(q.top-z.top)+'px'}});
+    /* las animaciones siguen en el mismo punto que en la página */
+    if(p[0].getAnimations){var id=function(x,l,r0){var e=x.effect;return(e.target===r0?-1:l.indexOf(e.target))+'|'+(e.pseudoElement||'')+'|'+x.animationName},M={};
+      p[0].getAnimations({subtree:true}).forEach(function(x){if(x.animationName)M[id(x,a,p[0])]=x.currentTime});
+      p[1].getAnimations({subtree:true}).forEach(function(x){if(!x.animationName)return;var c0=M[id(x,b,p[1])];if(c0!=null)x.currentTime=c0})}});
+  if(window.Vivo)Vivo.viste(o,t);
+  return o}
 $$('[data-sol]').forEach(function(b){b.addEventListener('click',function(e){tema(R.getAttribute('data-tema')==='claro'?'oscuro':'claro',e)})});
 /* menú del celular */
 var mb=$('.menu-b'),mm=$('.menu-m');if(mb&&mm){var ab=function(o){mm.classList.toggle('on',o);mb.setAttribute('aria-expanded',o)};mb.addEventListener('click',function(e){e.stopPropagation();ab(!mm.classList.contains('on'))});D.addEventListener('click',function(e){if(!mm.contains(e.target)||e.target.closest('a'))ab(false)});D.addEventListener('keydown',function(e){if(e.key==='Escape')ab(false)})}
@@ -62,7 +84,7 @@ if(gd.length||cj.length)fetch(BASE+'datos.json').then(function(r){return r.json(
   ['estrellas','forks','descargas','personas','version'].forEach(function(k){if(d[k]!=null)pon(k,d[k])});
   cj.forEach(function(b){var l=d.versiones,m=Math.max.apply(null,l.map(function(x){return x[1]})),im=l.findIndex(function(x){return x[1]===m});b.innerHTML=l.map(function(x,i){var fin=i===l.length-1;return'<div class="'+(i===im?'top':fin?'fin':'')+'" style="--h:'+Math.max(2,x[1]/m*88).toFixed(1)+';--dd:'+i*45+'ms"><i></i>'+(i===im||(fin&&im<l.length-2)?'<b>'+num(x[1],0)+'</b>':'')+'<em><strong>'+num(x[1],0)+'</strong> · '+x[0]+'</em></div>'}).join('');b.setAttribute('role','img');b.setAttribute('aria-label',l.map(function(x){return x[0]+': '+x[1]}).join(', '));var e=b.nextElementSibling;if(e)e.innerHTML='<span>'+l[0][0]+'</span><span>'+l[l.length-1][0]+'</span>'});
   return fetch('https://api.github.com/repos/lordnordic-debug/StradaOS').then(function(r){return r.ok?r.json():null}).then(function(r){if(r){pon('estrellas',r.stargazers_count);pon('forks',r.forks_count)}})}).catch(function(){});
-window.Web={num:num,tema:tema,mide:mide};
+window.Web={copiar:copiar,num:num,tema:tema,mide:mide};
 })();
 /* índice de las guías: marca la sección que se está leyendo */
 (function(){var l=[].slice.call(document.querySelectorAll('.toc:not([hidden]) a'));if(!l.length||!('IntersectionObserver'in window))return;var m={};l.forEach(function(a){m[a.getAttribute('href').slice(1)]=a});
