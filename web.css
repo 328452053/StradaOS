@@ -103,3 +103,4 @@ em.hl{font-style:normal;background:linear-gradient(95deg,var(--a),var(--a2) 60%,
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
 @media(max-width:560px){.enlace:not(.grande){height:140px}.enlace:not(.grande) .fon,.enlace:not(.grande) .fon .ico{width:54px!important;height:54px!important}.enlace:not(.grande) .pan1{width:176px;height:122px;border-width:6px}.ap{gap:8px;padding:12px 14px}}
+html.lento{--barra:rgba(18,20,26,.97)}html.lento[data-tema=claro]{--barra:rgba(255,255,255,.97)}
