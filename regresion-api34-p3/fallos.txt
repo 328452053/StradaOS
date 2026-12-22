@@ -1,0 +1,39 @@
+2026-12-21 23:29:10 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: conectado Celular de prueba (prueba) con control táctil
+
+2026-12-21 23:29:10 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: control táctil listo
+
+2026-12-21 23:29:10 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: giro normal
+
+2026-12-21 23:29:45 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: la pantalla no alcanza (prueba), se piden 24 cuadros por segundo
+
+2026-12-21 23:30:05 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: giro horizontal
+
+2026-12-21 23:30:11 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: giro normal
+
+2026-12-21 23:30:13 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: giro sin permiso en el celular
+
+2026-12-21 23:30:18 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: giro normal
+
+2026-12-21 23:30:20 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: la pantalla va al día, se suben a 30 cuadros por segundo
+
+2026-12-21 23:30:36 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: control táctil sin activar en el celular
+
+2026-12-21 23:30:44 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: control táctil no disponible en este celular
+
+2026-12-21 23:30:49 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: control táctil listo
+
+2026-12-21 23:35:30 · v2.55.1-prueba · Android 14 (API 34) · unknown Android SDK built for x86_64
+Link: fin de sesión java.io.EOFException
+

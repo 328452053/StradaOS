@@ -1,0 +1,996 @@
+a2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:42 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:43 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:44 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:45 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:46 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: giro normal
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:47 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:48 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:49 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:50 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: decodificador java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:31:51 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: salida java.lang.IllegalStateException
+
+2026-12-21 23:32:05 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: control táctil sin activar en el celular
+
+2026-12-21 23:32:14 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: control táctil no disponible en este celular
+
+2026-12-21 23:32:20 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: control táctil listo
+
+2026-12-21 23:32:21 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: la pantalla va al día, se suben a 30 cuadros por segundo
+
+2026-12-21 23:37:22 · v2.55.1-prueba · Android 6.0 (API 23) · unknown Android SDK built for x86
+Link: fin de sesión java.io.EOFException
+

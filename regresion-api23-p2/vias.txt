@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+12-21 23:20:41.740  2668  2687 W StradaVias: Overpass java.net.SocketTimeoutException: timeout
+12-21 23:21:44.032  2668  2984 W StradaVias: Overpass org.json.JSONException: Value <?xml of type java.lang.String cannot be converted to JSONObject
+12-21 23:23:12.177  2668  3355 W StradaVias: Overpass java.lang.Exception: HTTP 504
