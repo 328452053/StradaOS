@@ -270,5 +270,5 @@ Reemplaza el menú genérico de la pantalla del carro por un inicio claro, con m
 Publiqué mejoras desde la 2.47.1 hasta la 2.55.1. El escáner OBD-II ahora se reconecta solo, corregí los botones de música en varias radios, el mapa ya no parpadea si falla su archivo y agregué límites de velocidad, alertas de vía y estilos de mapa que pidieron los usuarios.
 
 **Cómo decidiste que está lista**
-Cada versión pasa una revisión automática de todas sus pantallas en varias versiones de Android. Después la pruebo en la pantalla de mi carro, un celular y una tablet. También probé la compra de un tema con Google Play. Los fallos graves reportados se corrigieron antes de solicitar producción.
+Cada versión pasa una revisión automática de todas sus pantallas en varias versiones de Android. Después la pruebo en la pantalla de mi carro, un celular y una tablet. También probé la compra de un tema con Google Play. Si alguien reporta una falla, le envío una versión de prueba antes de publicarla.
 
