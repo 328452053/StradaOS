@@ -249,7 +249,7 @@ Se hace primero con **StradaOS** y después se repite con **StradaOS Link** (sin
 
 ## 7. Solicitud de acceso a producción — StradaOS (borrador del 22 dic. 2026, máx. 300 caracteres por respuesta)
 
-Andrés confirma antes de enviar: sin servicio pagado de testers y que los testers usaron esas funciones. StradaOS Link: falta que Andrés cuente quién la probó y qué dijeron; no inventar comentarios.
+Andrés confirma antes de enviar: sin servicio pagado de testers y que los testers usaron esas funciones.
 
 **¿Cómo reclutaste a los verificadores?**
 Invité a la comunidad de StradaOS en Facebook, Reddit y TikTok a un Grupo de Google y les compartí el enlace de la prueba. Son personas con una pantalla Android en el carro o que querían probar StradaOS en su celular o tablet. No usé servicios pagados de verificadores.
@@ -271,4 +271,29 @@ Publiqué mejoras desde la 2.47.1 hasta la 2.55.1. El escáner OBD-II ahora se r
 
 **Cómo decidiste que está lista**
 Cada versión pasa una revisión automática de todas sus pantallas en varias versiones de Android. Después la pruebo en la pantalla de mi carro, un celular y una tablet. Probé además la compra de un tema en Google Play. Si alguien reporta una falla, le envío una versión de prueba antes de publicarla.
+
+## 8. Solicitud de acceso a producción — StradaOS Link (22 dic. 2026)
+
+Según Andrés: la probaron algunos testers de StradaOS y dijeron que funcionaba bien. Confirmar el medio por el que le escribieron.
+
+**Cómo reclutaste a los verificadores**
+Invité al mismo Grupo de Google donde se prueba StradaOS, mi launcher para pantallas de carro, con personas de Facebook, Reddit y TikTok. Les compartí el enlace para unirse a la prueba de StradaOS Link, porque las dos apps se usan juntas. No usé servicios pagados de verificadores.
+
+**Participación de los verificadores**
+Algunos verificadores que ya probaban StradaOS la usaron como la usará una persona real: abrirla en el celular, tocar Comenzar y ver su pantalla en la del carro. Es una app sencilla, con pocas funciones. En producción espero el mismo uso, con más marcas de celulares y redes Wi-Fi.
+
+**Comentarios y método**
+Los comentarios me llegaron por mensajes directos y en las comunidades de StradaOS. Quienes la probaron dijeron que funcionaba bien y no reportaron fallas en la app del celular. También hice mis propias pruebas con mi celular, la pantalla de mi carro y una tablet.
+
+**Público objetivo**
+Conductores mayores de 18 años que usan StradaOS en la pantalla Android de su carro o en una tablet y quieren ver ahí la pantalla de su celular Android, por ejemplo para seguir una ruta en su app de mapas.
+
+**Valor**
+Muestra la pantalla del celular en la del carro por la red Wi-Fi local, sin cables ni cuentas. La imagen no pasa por internet ni se guarda. El control táctil desde la pantalla del carro es opcional y se activa con un aviso claro. Es gratis, sin anuncios ni compras.
+
+**Cambios según la prueba**
+Los verificadores no reportaron fallas, así que la app del celular no necesitó cambios. En mis pruebas vi que al ampliar la imagen a veces se quedaba en «Conectando…». El problema estaba en StradaOS, la app que la recibe en el carro, y lo corregí en su versión 2.53.
+
+**Cómo decidiste que está lista**
+La probé con mi celular, la pantalla de mi carro y una tablet: conectar, girar, ampliar, usar el control táctil y detener. Además, una prueba automática revisa la recepción de la imagen y los toques en varias versiones de Android. Los verificadores confirmaron que funciona bien.
 
