@@ -244,3 +244,31 @@ Se hace primero con **StradaOS** y después se repite con **StradaOS Link** (sin
 6. **Declaraciones de permisos** (aparecen al revisar la versión): servicio en primer plano y Accesibilidad (sección 4, con los videos).
 7. **Prueba cerrada** (Pruebas → Prueba cerrada): lista de testers = el Grupo de Google; 12 o más testers durante 14 días seguidos.
 8. **Solicitar acceso a producción** (Panel), con el cuestionario de la prueba cerrada.
+
+---
+
+## 7. Solicitud de acceso a producción — StradaOS (borrador del 22 dic. 2026, máx. 300 caracteres por respuesta)
+
+Andrés confirma antes de enviar: sin servicio pagado de testers y que los testers usaron esas funciones. StradaOS Link: falta que Andrés cuente quién la probó y qué dijeron; no inventar comentarios.
+
+**¿Cómo reclutaste a los verificadores?**
+Invité a la comunidad de StradaOS en Facebook, Reddit y TikTok a un Grupo de Google y les compartí el enlace de la prueba. Son personas con una pantalla Android en el carro o que querían probar StradaOS en su celular o tablet. No usé servicios pagados de verificadores.
+
+**Participación de los verificadores**
+Usaron la app como la usará cualquier persona: como pantalla de inicio, con el mapa, la música, el velocímetro y el escáner OBD-II. Los reportes que recibí fueron sobre esas funciones. En producción espero el mismo uso, con más marcas de pantallas y versiones de Android.
+
+**Comentarios recibidos y cómo los recopilaste**
+Los reuní por GitHub, Facebook y Reddit, incluidos los de usuarios de la misma versión publicada en GitHub. Reportaron escáneres OBD-II Wi-Fi que se desconectaban y botones de música que no respondían en algunas radios. También pidieron límites de velocidad y estilos de mapa.
+
+**Público objetivo**
+Conductores mayores de 18 años que tienen en su carro una radio o pantalla con Android 6 o más nuevo, sobre todo equipos genéricos con un menú de fábrica confuso. También personas que usan una tablet o un celular como tablero del carro.
+
+**Cómo aporta valor**
+Reemplaza el menú genérico de la pantalla del carro por un inicio claro, con mapa, música, velocímetro, clima, mantenimientos y datos del motor en un solo lugar. Es gratis, sin cuentas ni anuncios en la app, y muchas funciones sirven sin internet. Solo algunos temas son de pago.
+
+**Cambios hechos según la prueba**
+Publiqué mejoras desde la 2.47.1 hasta la 2.55.1. El escáner OBD-II ahora se reconecta solo, corregí los botones de música en varias radios, el mapa ya no parpadea si falla su archivo y agregué límites de velocidad, alertas de vía y estilos de mapa que pidieron los usuarios.
+
+**Cómo decidiste que está lista**
+Cada versión pasa una revisión automática de todas sus pantallas en varias versiones de Android. Después la pruebo en la pantalla de mi carro, un celular y una tablet. También probé la compra de un tema con Google Play. Los fallos graves reportados se corrigieron antes de solicitar producción.
+
