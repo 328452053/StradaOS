@@ -60,7 +60,7 @@ u{{text-decoration:none;width:78px;height:78px;border-radius:50%;background:#EDE
 with sync_playwright() as p:
     b=p.chromium.launch()
     for L in T:
-        for k,(w,h) in dict(v=(704,1536),h=(1536,704)).items():
+        for k,(w,h) in (dict(v=(704,1446),h=(1536,704)) if TEL else dict(v=(704,1536),h=(1536,704))).items():
             pg=b.new_page(viewport=dict(width=w,height=h),device_scale_factor=2 if "--png" in sys.argv else 1)
             pg.set_content(page(L,w,h)); pg.wait_for_timeout(300); pg.screenshot(path=f"tel-{L}-{k}.png"); pg.close()
     b.close()
