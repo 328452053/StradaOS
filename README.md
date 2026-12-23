@@ -139,7 +139,7 @@ StradaOS es y seguirá siendo gratis. Si te sirvió, puedes:
 
 ### 👥 Quienes lo hacen posible
 
-StradaOS lo creó y lo mantiene [lordnordic-debug](https://github.com/lordnordic-debug) desde Colombia 🇨🇴, con el aporte de estas personas:
+StradaOS lo creó y lo mantiene [lordnordic-debug](https://github.com/lordnordic-debug), con el aporte de estas personas:
 
 <table>
 <tr><td align="center" width="25%"><a href="https://github.com/linorks-maker"><img src="https://avatars.githubusercontent.com/u/22517034?v=4&s=120" width="72" height="72" alt="linorks-maker"><br><b>linorks-maker</b></a><br><sub>Mapa, navegación 3D e íconos</sub></td><td align="center" width="25%"><a href="https://github.com/Jaacern"><img src="https://avatars.githubusercontent.com/u/135047165?v=4&s=120" width="72" height="72" alt="Jaacern"><br><b>Jaacern</b></a><br><sub>Escáner OBD-II y video</sub></td><td align="center" width="25%"><a href="https://github.com/nothanks91"><img src="https://avatars.githubusercontent.com/u/21056650?v=4&s=120" width="72" height="72" alt="nothanks91"><br><b>nothanks91</b></a><br><sub>Navegación guiada</sub></td><td align="center" width="25%"><a href="https://github.com/mryusufcan"><img src="https://avatars.githubusercontent.com/u/36123888?v=4&s=120" width="72" height="72" alt="mryusufcan"><br><b>mryusufcan</b></a><br><sub>Turco</sub></td></tr>
