@@ -36,7 +36,7 @@ Funciona en radios y pantallas Android de carro con Android 6 o más nuevo, y ta
 • 13 idiomas, modo oscuro, claro o automático y 10 colores de acento.
 
 ★ TEMAS
-Clásico, Aurora y Cobalto son gratis. Faro, Carbono, Premium Cards, Sport Cockpit y Mirage Glass son temas de pago: cada uno se compra una sola vez dentro de la app.
+Clásico, Aurora, Cobalto y Arco son gratis. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y Cristal son temas de pago: cada uno se compra una sola vez dentro de la app.
 
 ★ PRIVACIDAD
 Sin cuentas, sin anuncios, sin rastreadores. Tus datos se quedan en tu equipo.
@@ -73,7 +73,7 @@ It works on Android car radios and head units with Android 6 or newer, and on ta
 • 13 languages, dark, light or automatic mode and 10 accent colors.
 
 ★ THEMES
-Classic, Aurora and Cobalto are free. Faro, Carbono, Premium Cards, Sport Cockpit and Mirage Glass are paid themes: each one is a one-time in-app purchase.
+Classic, Aurora, Cobalto and Arco are free. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass and Cristal are paid themes: each one is a one-time in-app purchase.
 
 ★ PRIVACY
 No accounts, no ads, no trackers. Your data stays on your device.
