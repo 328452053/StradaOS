@@ -398,8 +398,9 @@ final class Accesos {
 
     /**
      * Una pantalla suelta. Sin RESET_TASK_IF_NEEDED (el que se usa para las apps): con la app de fábrica ya abierta en
-     * «Bluetooth», Android solo la traería al frente y el acceso «Radio» mostraría el Bluetooth. REORDER_TO_FRONT trae la
-     * pantalla si ya estaba abierta, sin cerrar las demás (cerrar la del Bluetooth podría cortar la música).
+     * «Bluetooth», Android solo la traería al frente y el acceso «Radio» mostraría el Bluetooth. Con CLEAR_TOP, si la pantalla
+     * ya estaba abierta se vuelve a ella y se cierran las que tenía encima. (REORDER_TO_FRONT parecía mejor, pero en Android 6 y
+     * anteriores no hace nada entre apps: cada toque abría una copia más, comprobado en Android 4.1, 4.2 y 6.)
      */
     private static Intent screen(Context c, ComponentName cn) {
         Intent i = new Intent();
@@ -407,7 +408,7 @@ final class Accesos {
         for (ResolveInfo r : c.getPackageManager().queryIntentActivities(new Intent(Intent.ACTION_MAIN).setPackage(cn.getPackageName()), 0))
             if (cn.getClassName().equals(r.activityInfo.name)) { i.setAction(Intent.ACTION_MAIN); break; }
         i.setComponent(cn);
-        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         return i;
     }
 

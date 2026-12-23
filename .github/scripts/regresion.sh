@@ -1177,8 +1177,9 @@ if part 3; then
   step acceso-cajon-claro cajon 5 1
   step acceso-editar-claro acceso-editar:Radio 4 1
   step acceso-oscuro tema:oscuro 5
-  for t in cards cristal faro mirage arco; do step "acceso-barra-$t" "tema-premium:$t" 7; done
-  step acceso-sin-premium tema-premium: 6
+  for t in cards cristal faro mirage arco; do step "acceso-tema-$t" "tema-premium:$t" 7; step "acceso-barra-$t" inicio 4; done
+  step acceso-cristal-apps tema-premium:cristal 7; step acceso-cristal-apps-ver cristal:apps+ 4
+  step acceso-sin-premium tema-premium: 6; step acceso-sin-premium-inicio inicio 3
   step acceso-ajustes-barra ajustes:4 4
   scroll; scroll; scroll; scroll; scroll; scroll; shot "$(printf %03d $N)-acceso-ajustes-barra-abajo"
   step acceso-vertical sim:6 7

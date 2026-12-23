@@ -20413,6 +20413,7 @@ public class Main extends Activity {
         }
         // 2.56 (#141, #155): crear un acceso propio
         TextView addAcc = tv("+ Acceso", 15, SOFT, false);
+        addAcc.setText(addAcc.getText() + " ");   // en Android 11+ la «o» del final salía cortada
         addAcc.setGravity(Gravity.CENTER);
         addAcc.setBackground(round(BTN, 18));
         addAcc.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
@@ -20853,11 +20854,11 @@ public class Main extends Activity {
             TextView n = tv("", 18, TEXT, true);
             n.setText(r.label.length() > 0 ? r.label : accLabel(r.pkg));
             n.setPadding(0, (int) (10 * s), 0, 0);
-            box.addView(n);
+            box.addView(n, new LinearLayout.LayoutParams(-2, -2));
             TextView from = tv("", 14, MUTED, false);
             from.setText(accLabel(r.pkg));
             from.setPadding(0, (int) (4 * s), 0, (int) (8 * s));
-            box.addView(from);
+            box.addView(from, new LinearLayout.LayoutParams(-2, -2));
             new TB(this, dlg()).setTitle("¿Agregar este acceso?").setView(box)
                 .setPositiveButton("Agregar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                     if (!accPinned(r, null)) toast("No se pudo agregar el acceso");
@@ -20933,10 +20934,18 @@ public class Main extends Activity {
     private void accScreens(final Accesos.App app, final TargetCb cb) {
         final List<Accesos.Pantalla> l = Accesos.pantallas(this, app.pkg);
         List<AccRow> rows = new ArrayList<AccRow>();
+        final HashMap<String, Bitmap> glyphs = new HashMap<String, Bitmap>();
         for (Accesos.Pantalla p : l) {
             ResolveInfo r = new ResolveInfo();
             r.activityInfo = p.ai;
-            rows.add(new AccRow(r, p.name, p.open ? p.cls : I18n.t("Bloqueada por el fabricante") + "  ·  " + p.cls, p.open));
+            AccRow row = new AccRow(r, p.name, p.open ? p.cls : I18n.t("Bloqueada por el fabricante") + "  ·  " + p.cls, p.open);
+            // el mismo ícono que tendrá el acceso, para reconocer de un vistazo la radio o el ecualizador
+            String g = p.ai.icon != 0 && p.ai.icon != p.ai.applicationInfo.icon ? null : Accesos.guess(p.name, p.ai.name);
+            if (g != null) {
+                if (!glyphs.containsKey(g)) glyphs.put(g, accGlyph(g));
+                row.ic = glyphs.get(g);
+            }
+            rows.add(row);
         }
         accList(app.label, rows, new IntCb() { public void on(int i) {
             Accesos.Pantalla p = l.get(i);
@@ -21026,7 +21035,8 @@ public class Main extends Activity {
                     }})
                     .setNegativeButton("Cancelar", null).show();
             }});
-            new TB(this, dlg()).setTitle(a.id == null ? "Nuevo acceso" : "Editar acceso").setView(box)
+            quiet(box);
+            quiet(new TB(this, dlg()).setTitle(a.id == null ? "Nuevo acceso" : "Editar acceso").setView(box)
                 .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                     String n = et.getText().toString().trim();
                     if (n.length() > 0) a.name = n;
@@ -21034,7 +21044,7 @@ public class Main extends Activity {
                     accSave(a, ic[0], cb);
                 }})
                 .setNegativeButton("Cancelar", null)
-                .show();
+                .show());
         } finally { s = keep; }
     }
 
@@ -21116,10 +21126,18 @@ public class Main extends Activity {
         }
     }
 
+    /** Que el teclado no se abra solo y tape la ventana (en Android 4 la cubría entera): sale al tocar el campo. */
+    private static void quiet(View box) { box.setFocusable(true); box.setFocusableInTouchMode(true); }
+
+    private static void quiet(AlertDialog d) {
+        try { d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN); } catch (Throwable ignored) { }
+    }
+
     private static final class AccRow {
         final ResolveInfo r;
         final String name, sub;
         final boolean on;
+        Bitmap ic;      // dibujo propio; null = el ícono de r
         AccRow(ResolveInfo r, String name, String sub, boolean on) { this.r = r; this.name = name; this.sub = sub; this.on = on; }
     }
 
@@ -21156,7 +21174,9 @@ public class Main extends Activity {
                             row.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
                         }
                         AccRow r = rows.get(view.get(p));
-                        showIcon((ImageView) row.getChildAt(0), r.r, (int) (36 * s));
+                        ImageView pic = (ImageView) row.getChildAt(0);
+                        if (r.ic != null) { pic.setTag(null); pic.setImageBitmap(r.ic); }
+                        else showIcon(pic, r.r, (int) (36 * s));
                         LinearLayout col = (LinearLayout) row.getChildAt(1);
                         ((TextView) col.getChildAt(0)).setText(r.name);
                         ((TextView) col.getChildAt(1)).setText(r.sub);
@@ -21193,7 +21213,9 @@ public class Main extends Activity {
             lv.setAdapter(ad);
             lv.setDivider(null);
             box.addView(lv, new LinearLayout.LayoutParams(-1, (int) (Math.min(rows.size() * 56 + 4, 290) * s)));
+            quiet(box);
             final AlertDialog d = new TB(this, dlg()).raw().wide().setTitle(title).setView(box).setNegativeButton(I18n.t("Cancelar"), null).show();
+            quiet(d);
             lv.setOnItemClickListener(new AdapterView.OnItemClickListener() { public void onItemClick(AdapterView<?> a, View v, int p, long id) {
                 int i = view.get(p);
                 if (!rows.get(i).on) { if (off != null) off.run(); return; }
