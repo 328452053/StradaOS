@@ -2248,6 +2248,20 @@ no disponible	недоступно
 sin permiso	нет разрешения
 TW: botón {} por el servicio del equipo	TW: кнопка «{}» через службу устройства
 NWD: botón {} por el servicio del equipo	NWD: кнопка «{}» через службу устройства
+TW: la tarjeta mostraba {} / {}	TW: при нажатии карточка показывала {} / {}
+TW: botón {} a {} por {}	TW: кнопка «{}» в {} через {}
+sus controles	его элементы управления
+la tecla a su sesión	клавишу в его сеанс
+la tecla del sistema	системную клавишу
+TW: {}, error con el camino {}: {}	TW: {}, ошибка на пути {}: {}
+TW: {} respondió (camino {})	TW: {} ответило (путь {})
+TW: {} no respondió en 2 s (camino {})	TW: {} не ответило за 2 с (путь {})
+TW: {} no respondió por ningún camino	TW: {} не ответило ни по одному пути
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: кнопка «{}»: на экране ничего не играет (источник {} / {})
+TW: error {}	TW: ошибка {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: кнопка «{}»: играет Bluetooth TW (источник {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: кнопка «{}»: прежний путь (источник {} / {})
+botones a una app de la pantalla: {} · {}	кнопки в приложение на экране: {} · {}
 siguiente	следующий
 anterior	предыдущий
 play/pausa	воспроизведение/пауза
@@ -2449,3 +2463,59 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	В теме {} плеер находится под спидометром
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Машина, которая показывается, пока вы не добавите фото своего автомобиля (кнопка «Ваше фото» на карточке).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Возвращает исходный размер и левый нижний угол. На карте его можно перетаскивать и менять размер за ручку
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Ярлык
++  Nuevo acceso	+  Новый ярлык
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Новый ярлык (Радио, Эквалайзер, MacroDroid…)
+Nuevo acceso	Новый ярлык
+Acceso	Ярлык
+Accesos propios	Свои ярлыки
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Отдельный экран приложения (радио или эквалайзер магнитолы) или ярлык другого приложения, например MacroDroid
+Ese acceso ya no existe	Этого ярлыка больше нет
+Una pantalla de una app	Экран приложения
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Радио, Эквалайзер, Bluetooth, Настройки авто… по отдельности, без заводского меню
+Un acceso de otra app	Ярлык другого приложения
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	Его создаёт само приложение: макрос MacroDroid, контакт, маршрут…
+¿Qué app crea el acceso?	Какое приложение создаёт ярлык?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Это приложение создаёт ярлыки, только если StradaOS — главный экран (Настройки → Система)
+La app no entregó ningún acceso	Приложение не передало ярлык
+¿Agregar este acceso?	Добавить этот ярлык?
+Agregar	Добавить
+No se pudo agregar el acceso	Не удалось добавить ярлык
+Listo: está en el cajón de apps	Готово: ярлык в списке приложений
+Guardado	Сохранено
+Acceso creado	Ярлык создан
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	«{}» уже в списке приложений. Поставить его и на панель?
+Elegir botón	Выбрать кнопку
+No, gracias	Нет, спасибо
+¿En qué botón?	На какую кнопку?
+Buscando pantallas…	Поиск экранов…
+No encontré apps con pantallas para abrir	Нет приложений с доступными экранами
+Todas bloqueadas por el fabricante	Все заблокированы производителем
+1 pantalla	1 экран
+{} pantallas	Экранов: {}
+¿De qué app?	Из какого приложения?
+Bloqueada por el fabricante	Заблокирован производителем
+Pantalla bloqueada	Экран заблокирован
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Производитель не разрешает другим приложениям открывать этот экран, поэтому StradaOS тоже не может. Попробуйте другой из списка: иногда та же функция есть на доступном экране.
+Nombre	Название
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Нажмите значок, чтобы сменить его. «Проверить» откроет ярлык: вернитесь кнопкой «Назад» или «Домой»
+Íconos de StradaOS	Значки StradaOS
+Una imagen	Изображение
+Dejar el de antes	Оставить прежний
+Editar acceso	Изменить ярлык
+Editar nombre e ícono	Изменить название и значок
+Poner en la barra	Поставить на панель
+Acceso quitado	Ярлык убран
+Este acceso necesita Android 8 o más nuevo	Этому ярлыку нужен Android 8 или новее
+Por seguridad, StradaOS no abre este acceso	В целях безопасности StradaOS не открывает этот ярлык
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Производитель не разрешает открывать этот экран из другого приложения. Попробуйте другой экран того же приложения
+Ese acceso ya no existe: la app cambió o se desinstaló	Этого ярлыка больше нет: приложение изменилось или удалено
+No se pudo abrir el acceso	Не удалось открыть ярлык
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android открывает этот ярлык, только если StradaOS — главный экран (Настройки → Система)
+Ese acceso ya no existe: créalo otra vez desde su app	Этого ярлыка больше нет: создайте его снова в его приложении
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	USB-кабель не отвечает. Если есть хаб, подключите сканер напрямую или возьмите хаб с собственным питанием
+Se cortó la conexión con el cable USB	Соединение с USB-кабелем прервалось
+El escáner no contesta: revisa que esté encendido y cerca	Сканер не отвечает: проверьте, что он включён и рядом
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Не удалось подключиться к сканеру: проверьте, что магнитола в его сети Wi-Fi
+Se cortó la conexión con el escáner	Соединение со сканером прервалось

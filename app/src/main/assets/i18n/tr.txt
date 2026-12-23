@@ -2246,6 +2246,20 @@ no disponible	kullanılamıyor
 sin permiso	izin yok
 TW: botón {} por el servicio del equipo	TW: {} düğmesi cihaz hizmeti üzerinden
 NWD: botón {} por el servicio del equipo	NWD: {} düğmesi cihaz hizmeti üzerinden
+TW: la tarjeta mostraba {} / {}	TW: dokunulduğunda kart {} / {} gösteriyordu
+TW: botón {} a {} por {}	TW: {} düğmesi {} uygulamasına, {} ile
+sus controles	kendi kontrolleri
+la tecla a su sesión	oturumuna tuş
+la tecla del sistema	sistem tuşu
+TW: {}, error con el camino {}: {}	TW: {}, {}. yolda hata: {}
+TW: {} respondió (camino {})	TW: {} yanıt verdi ({}. yol)
+TW: {} no respondió en 2 s (camino {})	TW: {} 2 sn içinde yanıt vermedi ({}. yol)
+TW: {} no respondió por ningún camino	TW: {} hiçbir yoldan yanıt vermedi
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: {} düğmesi: ekranda çalan uygulama yok (kaynak {} / {})
+TW: error {}	TW: hata {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: {} düğmesi: TW Bluetooth çalıyor (kaynak {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: {} düğmesi: önceki yol (kaynak {} / {})
+botones a una app de la pantalla: {} · {}	ekrandaki bir uygulamaya düğmeler: {} · {}
 siguiente	sonraki
 anterior	önceki
 play/pausa	oynat/duraklat
@@ -2450,3 +2464,59 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	{} temasında oynatıcı hız göstergesinin altındadır
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Aracının fotoğrafını eklemediğin sürece görünen araba (karttaki «Fotoğrafın» düğmesi).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Boyutunu ve sol alt köşedeki yerini geri getirir. Harita üzerinde sürüklenebilir ve tutamağıyla büyütülüp küçültülebilir
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Kısayol
++  Nuevo acceso	+  Yeni kısayol
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Yeni kısayol (Radyo, Ekolayzer, MacroDroid…)
+Nuevo acceso	Yeni kısayol
+Acceso	Kısayol
+Accesos propios	Kendi kısayollarınız
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Bir uygulamanın tek ekranı (cihazınızın radyosu veya ekolayzeri) ya da MacroDroid gibi başka bir uygulamanın kısayolu
+Ese acceso ya no existe	Bu kısayol artık yok
+Una pantalla de una app	Bir uygulamanın ekranı
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radyo, Ekolayzer, Bluetooth, Araç ayarları… fabrika menüsüne girmeden, ayrı ayrı
+Un acceso de otra app	Başka bir uygulamanın kısayolu
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	Uygulamanın kendisi oluşturur: bir MacroDroid makrosu, bir kişi, bir rota…
+¿Qué app crea el acceso?	Kısayolu hangi uygulama oluşturuyor?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Bu uygulama yalnızca StradaOS ana ekranınızsa kısayol oluşturur (Ayarlar → Sistem)
+La app no entregó ningún acceso	Uygulama herhangi bir kısayol vermedi
+¿Agregar este acceso?	Bu kısayol eklensin mi?
+Agregar	Ekle
+No se pudo agregar el acceso	Kısayol eklenemedi
+Listo: está en el cajón de apps	Tamam: uygulama çekmecesinde
+Guardado	Kaydedildi
+Acceso creado	Kısayol oluşturuldu
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	«{}» artık uygulama çekmecesinde. Çubuğa da eklemek ister misiniz?
+Elegir botón	Düğme seç
+No, gracias	Hayır, teşekkürler
+¿En qué botón?	Hangi düğmeye?
+Buscando pantallas…	Ekranlar aranıyor…
+No encontré apps con pantallas para abrir	Açılabilecek ekranı olan uygulama bulunamadı
+Todas bloqueadas por el fabricante	Tümü üretici tarafından engellenmiş
+1 pantalla	1 ekran
+{} pantallas	{} ekran
+¿De qué app?	Hangi uygulamadan?
+Bloqueada por el fabricante	Üretici tarafından engellenmiş
+Pantalla bloqueada	Engellenmiş ekran
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Üretici başka uygulamaların bu ekranı açmasına izin vermiyor, bu yüzden StradaOS da açamaz. Listeden başka birini deneyin: bazen aynı işlev açık bir ekranda bulunur.
+Nombre	Ad
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Değiştirmek için simgeye dokunun. «Dene» açar: Geri veya Ana ekran ile dönün
+Íconos de StradaOS	StradaOS simgeleri
+Una imagen	Bir resim
+Dejar el de antes	Öncekini koru
+Editar acceso	Kısayolu düzenle
+Editar nombre e ícono	Adı ve simgeyi düzenle
+Poner en la barra	Çubuğa koy
+Acceso quitado	Kısayol kaldırıldı
+Este acceso necesita Android 8 o más nuevo	Bu kısayol Android 8 veya üstünü gerektirir
+Por seguridad, StradaOS no abre este acceso	Güvenlik nedeniyle StradaOS bu kısayolu açmaz
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Üretici bu ekranın başka bir uygulamadan açılmasına izin vermiyor. Aynı uygulamanın başka bir ekranını deneyin
+Ese acceso ya no existe: la app cambió o se desinstaló	Bu kısayol artık yok: uygulama değişti veya kaldırıldı
+No se pudo abrir el acceso	Kısayol açılamadı
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android bu kısayolu yalnızca StradaOS ana ekranınızsa açar (Ayarlar → Sistem)
+Ese acceso ya no existe: créalo otra vez desde su app	Bu kısayol artık yok: uygulamasından yeniden oluşturun
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	USB kablo yanıt vermiyor. Hub kullanıyorsanız tarayıcıyı doğrudan bağlayın veya kendi beslemesi olan bir hub deneyin
+Se cortó la conexión con el cable USB	USB kabloyla bağlantı kesildi
+El escáner no contesta: revisa que esté encendido y cerca	Tarayıcı yanıt vermiyor: açık ve yakında olduğunu kontrol edin
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Tarayıcıya bağlanılamadı: cihazın onun Wi-Fi ağında olduğunu kontrol edin
+Se cortó la conexión con el escáner	Tarayıcıyla bağlantı kesildi

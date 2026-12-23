@@ -2244,6 +2244,20 @@ no disponible	non disponibile
 sin permiso	senza permesso
 TW: botón {} por el servicio del equipo	TW: pulsante {} tramite il servizio dell'unità
 NWD: botón {} por el servicio del equipo	NWD: pulsante {} tramite il servizio dell'unità
+TW: la tarjeta mostraba {} / {}	TW: al tocco, la scheda mostrava {} / {}
+TW: botón {} a {} por {}	TW: pulsante {} a {} tramite {}
+sus controles	i suoi controlli
+la tecla a su sesión	il tasto alla sua sessione
+la tecla del sistema	il tasto di sistema
+TW: {}, error con el camino {}: {}	TW: {}, errore sul percorso {}: {}
+TW: {} respondió (camino {})	TW: {} ha risposto (percorso {})
+TW: {} no respondió en 2 s (camino {})	TW: {} non ha risposto in 2 s (percorso {})
+TW: {} no respondió por ningún camino	TW: {} non ha risposto su nessun percorso
+TW: botón {}: ninguna app de la pantalla sonando (fuente {} / {})	TW: pulsante {}: nessuna app dello schermo in riproduzione (fonte {} / {})
+TW: error {}	TW: errore {}
+TW: botón {}: suena el Bluetooth de la TW (fuente {} / {})	TW: pulsante {}: suona il Bluetooth TW (fonte {} / {})
+TW: botón {}: camino de antes (fuente {} / {})	TW: pulsante {}: percorso di prima (fonte {} / {})
+botones a una app de la pantalla: {} · {}	pulsanti a un'app dello schermo: {} · {}
 siguiente	successivo
 anterior	precedente
 play/pausa	play/pausa
@@ -2448,3 +2462,59 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Con {} il lettore sta sotto il tachimetro
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	L'auto mostrata finché non metti la foto del tuo veicolo (pulsante «La tua foto» della scheda).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Lo riporta alla sua dimensione e nell'angolo in basso a sinistra. Sulla mappa si trascina e si ingrandisce o rimpicciolisce con la sua maniglia
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Scorciatoia
++  Nuevo acceso	+  Nuova scorciatoia
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Nuova scorciatoia (Radio, Equalizzatore, MacroDroid…)
+Nuevo acceso	Nuova scorciatoia
+Acceso	Scorciatoia
+Accesos propios	Scorciatoie personali
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Una singola schermata di un'app (la radio o l'equalizzatore del tuo dispositivo) o una scorciatoia di un'altra, come MacroDroid
+Ese acceso ya no existe	Questa scorciatoia non esiste più
+Una pantalla de una app	Una schermata di un'app
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Equalizzatore, Bluetooth, Impostazioni auto… singolarmente, senza passare dal menu di fabbrica
+Un acceso de otra app	Una scorciatoia di un'altra app
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	La crea l'app stessa: una macro di MacroDroid, un contatto, un percorso…
+¿Qué app crea el acceso?	Quale app crea la scorciatoia?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Quell'app crea scorciatoie solo se StradaOS è la tua schermata home (Impostazioni → Sistema)
+La app no entregó ningún acceso	L'app non ha fornito alcuna scorciatoia
+¿Agregar este acceso?	Aggiungere questa scorciatoia?
+Agregar	Aggiungi
+No se pudo agregar el acceso	Impossibile aggiungere la scorciatoia
+Listo: está en el cajón de apps	Fatto: è nel cassetto delle app
+Guardado	Salvato
+Acceso creado	Scorciatoia creata
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	«{}» è nel cassetto delle app. Vuoi metterla anche nella barra?
+Elegir botón	Scegli pulsante
+No, gracias	No, grazie
+¿En qué botón?	Su quale pulsante?
+Buscando pantallas…	Ricerca schermate…
+No encontré apps con pantallas para abrir	Nessuna app con schermate da aprire
+Todas bloqueadas por el fabricante	Tutte bloccate dal produttore
+1 pantalla	1 schermata
+{} pantallas	{} schermate
+¿De qué app?	Di quale app?
+Bloqueada por el fabricante	Bloccata dal produttore
+Pantalla bloqueada	Schermata bloccata
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Il produttore non permette ad altre app di aprire questa schermata, quindi nemmeno StradaOS può farlo. Prova con un'altra della lista: a volte la stessa funzione è in una schermata non bloccata.
+Nombre	Nome
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Tocca l'icona per cambiarla. «Prova» la apre: torna con Indietro o Home
+Íconos de StradaOS	Icone di StradaOS
+Una imagen	Un'immagine
+Dejar el de antes	Lascia quella di prima
+Editar acceso	Modifica scorciatoia
+Editar nombre e ícono	Modifica nome e icona
+Poner en la barra	Metti nella barra
+Acceso quitado	Scorciatoia rimossa
+Este acceso necesita Android 8 o más nuevo	Questa scorciatoia richiede Android 8 o successivo
+Por seguridad, StradaOS no abre este acceso	Per sicurezza, StradaOS non apre questa scorciatoia
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Il produttore non permette di aprire questa schermata da un'altra app. Prova un'altra schermata della stessa app
+Ese acceso ya no existe: la app cambió o se desinstaló	Questa scorciatoia non esiste più: l'app è cambiata o è stata disinstallata
+No se pudo abrir el acceso	Impossibile aprire la scorciatoia
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android permette di aprire questa scorciatoia solo se StradaOS è la tua schermata home (Impostazioni → Sistema)
+Ese acceso ya no existe: créalo otra vez desde su app	Questa scorciatoia non esiste più: creala di nuovo dalla sua app
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	Il cavo USB non risponde. Se usi un hub, collega lo scanner direttamente o prova un hub alimentato
+Se cortó la conexión con el cable USB	La connessione con il cavo USB si è interrotta
+El escáner no contesta: revisa que esté encendido y cerca	Lo scanner non risponde: controlla che sia acceso e vicino
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Impossibile connettersi allo scanner: controlla che il dispositivo sia sulla sua rete Wi-Fi
+Se cortó la conexión con el escáner	La connessione con lo scanner si è interrotta

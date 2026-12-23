@@ -532,6 +532,7 @@ public class Main extends Activity {
     protected void onResume() {
         super.onResume();
         if (Trial.theme(this) != null) { h.removeCallbacks(trialTick); h.post(trialTick); }   // 2.51
+        if (pinAsk != null) h.post(new Runnable() { public void run() { askPin(); } });   // 2.56
         trialPollNow();   // 2.51: volvió del navegador o del celular con la prueba pedida
         resumed = true;
         front = true;
@@ -800,6 +801,7 @@ public class Main extends Activity {
                 && !i.getBooleanExtra("vehiculo", false) && !i.getBooleanExtra("celular", false) && i.getStringExtra("prueba") == null) goDashboard();
         if (i != null && i.getBooleanExtra("vehiculo", false)) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
         if (i != null && i.getBooleanExtra("celular", false)) h.post(new Runnable() { public void run() { openPhonePanel(); } });
+        if (pinAsk != null) h.post(new Runnable() { public void run() { askPin(); } });   // 2.56
         testHook(i);
     }
 
@@ -851,6 +853,32 @@ public class Main extends Activity {
                 else if (v.startsWith("boton:")) dockMenu(Integer.parseInt(v.substring(6)), null);
                 else if (v.startsWith("elegir:")) pickDock(Integer.parseInt(v.substring(7)), null);
                 else if ("cajon".equals(v)) openDrawer();
+                // 2.56 (#141, #155): accesos propios. acceso-apps | acceso-pantallas:PAQUETE | acceso-nuevo | acceso-ajustes | acceso-borrar |
+                // acceso-crear:NOMBRE:PAQUETE/ACTIVIDAD (con su ícono) | acceso-otra:PAQUETE/ACTIVIDAD (se lo pide a la app) |
+                // acceso-abrir:NOMBRE | acceso-barra:N:NOMBRE | acceso-editar:NOMBRE | acceso-menu:NOMBRE
+                else if (v.startsWith("acceso-")) accHook(v.substring(7));
+                // 2.56 (#158): cómo queda en la pantalla cada error del escáner por cable
+                else if ("obd-errores".equals(v)) {
+                    Throwable[] e = {new NullPointerException("Attempt to invoke virtual method 'int android.hardware.usb.UsbDeviceConnection.controlTransfer(int, int, int, int, byte[], int, int)' on a null object reference"),
+                        new java.io.IOException(UsbSerial.GONE), new java.io.IOException("El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia"),
+                        new java.io.IOException("read failed, socket might closed or timeout, read ret: -1"), new java.net.ConnectException("failed to connect to /192.168.0.10 (port 35000)")};
+                    String[] ad = {"usb:1A86:7523", "usb:1A86:7523", "usb:1A86:7523", "bt:00", "tcp:x"};
+                    StringBuilder b = new StringBuilder();
+                    for (int i = 0; i < e.length; i++) b.append(I18n.t(Obd.friendly(e[i], ad[i]))).append("\n\n");
+                    new TB(Main.this, dlg()).raw().setTitle("obd-errores").setMessage(b.toString().trim()).setPositiveButton("OK", null).show();
+                }
+                // 2.56: hora fija para ver si cabe («hora-demo:22:00»; «hora-demo:» la quita)
+                else if (v.startsWith("hora-demo:")) {
+                    String[] p = v.substring(10).split(":");
+                    clockDemo = null;
+                    if (p.length == 2) {
+                        Calendar c = Calendar.getInstance();
+                        c.set(Calendar.HOUR_OF_DAY, Integer.parseInt(p[0]));
+                        c.set(Calendar.MINUTE, Integer.parseInt(p[1]));
+                        clockDemo = c.getTime();
+                    }
+                    updateClock();
+                }
                 else if ("cajon-tamano".equals(v)) { openDrawer(); drawerSize(); }
                 // 2.41 (PR #82): editor de íconos de la primera app del cajón, e íconos propios de prueba a todas
                 else if ("icono-editor".equals(v)) { List<ResolveInfo> l = iconTestApps(); if (!l.isEmpty()) editIcon(l.get(0)); }
@@ -1002,6 +1030,21 @@ public class Main extends Activity {
                 else if (v.startsWith("nwd-botones:")) {
                     // 2.55.1 (#157): «nwd-botones:0» = los botones como antes de la 2.55.1 (para ver el «antes»); 1 = el arreglo
                     NwdBt.testOff = "0".equals(v.substring(12));
+                }
+                else if (v.startsWith("tw-app:")) {
+                    // 2.55.2 (Phil): «tw-app:0» = los botones de las pantallas TW como antes de la 2.55.2; 1 = el arreglo
+                    twAppTestOff = "0".equals(v.substring(7));
+                }
+                else if ("tw-olvidar".equals(v)) {
+                    // 2.55.2 r4: borra los caminos aprendidos de las pantallas TW (solo regresión)
+                    android.content.SharedPreferences.Editor e = prefs.edit();
+                    for (String k : prefs.getAll().keySet()) if (k.startsWith("tw_camino_")) e.remove(k);
+                    e.apply();
+                }
+                else if ("musica-reiniciar".equals(v)) {
+                    // 2.55.2: vuelve a revisar las apps de la pantalla (p. ej. tras instalar la TW falsa de la regresión)
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                    try { if (mediaWatcher != null) MediaWatcher.kick(Main.this); } catch (Throwable ignored) { }
                 }
                 else if (v.startsWith("boton-musica:")) {
                     // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
@@ -1503,6 +1546,21 @@ public class Main extends Activity {
                 else if (v.startsWith("nwd-botones:")) {
                     // 2.55.1 (#157): «nwd-botones:0» = los botones como antes de la 2.55.1 (para ver el «antes»); 1 = el arreglo
                     NwdBt.testOff = "0".equals(v.substring(12));
+                }
+                else if (v.startsWith("tw-app:")) {
+                    // 2.55.2 (Phil): «tw-app:0» = los botones de las pantallas TW como antes de la 2.55.2; 1 = el arreglo
+                    twAppTestOff = "0".equals(v.substring(7));
+                }
+                else if ("tw-olvidar".equals(v)) {
+                    // 2.55.2 r4: borra los caminos aprendidos de las pantallas TW (solo regresión)
+                    android.content.SharedPreferences.Editor e = prefs.edit();
+                    for (String k : prefs.getAll().keySet()) if (k.startsWith("tw_camino_")) e.remove(k);
+                    e.apply();
+                }
+                else if ("musica-reiniciar".equals(v)) {
+                    // 2.55.2: vuelve a revisar las apps de la pantalla (p. ej. tras instalar la TW falsa de la regresión)
+                    try { nowPlaying.stop(); nowPlaying.start(); } catch (Throwable ignored) { }
+                    try { if (mediaWatcher != null) MediaWatcher.kick(Main.this); } catch (Throwable ignored) { }
                 }
                 else if (v.startsWith("boton-musica:")) {
                     // 2.54 r2: toca anterior (-1), play/pausa (0) o siguiente (1) del reproductor, por el mismo camino que el dedo
@@ -2872,16 +2930,18 @@ public class Main extends Activity {
     interface StrCb { void on(String v); }
 
     /** Cuadrícula de íconos de mantenimiento (2.20, Andrés): para reconocer cada uno sin leer. */
-    private void pickIcon(String cur, final StrCb cb) {
+    private void pickIcon(String cur, final StrCb cb) { pickIcon(MAINT_ICONS, cur, cb); }
+
+    private void pickIcon(String[] list, String cur, final StrCb cb) {
         final android.app.AlertDialog[] dref = new android.app.AlertDialog[1];
         LinearLayout grid = new LinearLayout(this);
         grid.setOrientation(LinearLayout.VERTICAL);
         int pad = (int) (16 * s);
         grid.setPadding(pad, pad / 2, pad, pad / 2);
         LinearLayout rowL = null;
-        for (int i = 0; i < MAINT_ICONS.length; i++) {
+        for (int i = 0; i < list.length; i++) {
             if (i % 6 == 0) { rowL = new LinearLayout(this); rowL.setGravity(Gravity.CENTER); grid.addView(rowL); }
-            final String ic = MAINT_ICONS[i];
+            final String ic = list[i];
             FrameLayout cell = new FrameLayout(this);
             cell.setBackground(round(ic.equals(cur) ? RED : BTN, 14));
             ImageView iv = icon(ic, 26);
@@ -4134,6 +4194,25 @@ public class Main extends Activity {
     /** Pruebas: «calle-demo:texto» fija el nombre de la calle (las lecturas del GPS no lo cambian hasta «calle-demo:»). */
     private boolean roadDemo;
 
+    /**
+     * 2.56 (PR #143, vickoc911): rumbo sin el temblor del GPS. El rumbo oscila 1°–2° en cada lectura y eso hacía temblar
+     * el mapa y cambiar el nombre de la calle. Menos de 1,5° no se mueve; hasta 4,5° se acerca despacio; de ahí en
+     * adelante cada vez más rápido, y desde 12° (una curva o una esquina de verdad) va directo: con el GPS a una lectura
+     * por segundo, suavizar un giro dejaba el mapa unos 25° atrasado a los 3 segundos de doblar en una esquina.
+     * Sin rumbo o casi quieto se mantiene el último (como siempre: desde 4 km/h).
+     */
+    static float smoothBearing(float prev, float raw, float kmh) {
+        if (Float.isNaN(raw) || kmh <= 4) return prev;
+        if (Float.isNaN(prev)) return raw;
+        float d = ((raw - prev) % 360 + 540) % 360 - 180, ad = Math.abs(d);
+        if (ad < 1.5f) return prev;
+        if (ad >= 12f) return raw;
+        float a = ad < 4.5f ? 0.15f : 0.35f + 0.65f * (ad - 4.5f) / 7.5f;
+        return ((prev + d * a) % 360 + 360) % 360;
+    }
+
+    private float stableBr = Float.NaN;
+
     private void feedMap(Location l) {
         if (l != null && !validLoc(l)) return;
         if (l != null) {
@@ -4157,9 +4236,10 @@ public class Main extends Activity {
         }
         if (liveMap == null || l == null) return;
         float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0;
-        liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
+        float br = stableBr = smoothBearing(stableBr, l.hasBearing() ? l.getBearing() : Float.NaN, kmh);
+        liveMap.setPosition(l.getLatitude(), l.getLongitude(), br, kmh);
         // 2.43 (#85): nombre de la calle debajo de la flecha (del archivo .map o por internet, con calma)
-        if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN);
+        if (LiveMapView.roadLabel && !roadDemo) RoadName.update(this, l.getLatitude(), l.getLongitude(), br);
         // 2.49: calles que cruzan (globitos como en Google Maps)
         CrossNames.update(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
@@ -4560,11 +4640,16 @@ public class Main extends Activity {
     private String dockTarget(int i) {
         String t = prefs.getString("dock_" + i, null);
         if (t != null && t.startsWith("app:")) {
-            ComponentName cn = ComponentName.unflattenFromString(t.substring(4));
-            if (cn != null && installed(cn.getPackageName())) return t;
+            if (compOk(t.substring(4))) return t;
             t = null;
         }
         return t != null ? t : "fn:" + dockDefault(i);
+    }
+
+    /** ¿La app (o el acceso propio, 2.56) de un botón sigue estando? */
+    private boolean compOk(String component) {
+        ComponentName cn = ComponentName.unflattenFromString(component);
+        return cn != null && (Accesos.is(cn) ? Accesos.of(this, component) != null : installed(cn.getPackageName()));
     }
 
     private String dockName(int i) {
@@ -4623,6 +4708,7 @@ public class Main extends Activity {
 
     /** Ícono sin el propio: el del pack o el de siempre. */
     private Drawable stockIcon(ResolveInfo r) {
+        if (Accesos.is(r)) return accIcon(AppIcons.key(r.activityInfo.packageName, r.activityInfo.name));
         try {
             IconPack ip = iconPack();
             if (ip != null) {
@@ -4638,6 +4724,12 @@ public class Main extends Activity {
             System.gc();
             try { return getResources().getDrawable(android.R.drawable.sym_def_app_icon); } catch (Throwable t) { return null; }
         }
+    }
+
+    /** Ícono de un acceso propio (el guardado al crearlo). */
+    private Drawable accIcon(String key) {
+        Bitmap b = AppIcons.base(this, key);
+        return b != null ? new android.graphics.drawable.BitmapDrawable(getResources(), b) : getResources().getDrawable(android.R.drawable.sym_def_app_icon);
     }
 
     /**
@@ -4669,6 +4761,7 @@ public class Main extends Activity {
     private Drawable appIcon(String component) {
         Drawable own = customIcon(AppIcons.key(component));
         if (own != null) return own;
+        if (component != null && component.startsWith(Accesos.PKG + "/")) return accIcon(component);
         try {
             IconPack ip = iconPack();
             if (ip != null) {
@@ -6755,8 +6848,7 @@ public class Main extends Activity {
             final String comp = prefs.getString("cards_app_" + k, null);
             Drawable d = null;
             if (comp != null) {
-                ComponentName cn = ComponentName.unflattenFromString(comp);
-                if (cn != null && installed(cn.getPackageName())) d = appIcon(comp);
+                if (compOk(comp)) d = appIcon(comp);
             }
             FrameLayout c = new FrameLayout(this);
             GradientDrawable bd = round(Faro.tile(LIGHT), 14);
@@ -6800,7 +6892,7 @@ public class Main extends Activity {
 
     /** Elegir la app de una casilla (el selector de apps de siempre). */
     private void pickCardsSlot(final int slot) {
-        pickApp(I18n.t("Acceso directo"), null, null, true, new TargetCb() { public void on(String target) {
+        pickAppAcc(I18n.t("Acceso directo"), null, new TargetCb() { public void on(String target) {
             if (target == null || !target.startsWith("app:")) return;
             prefs.edit().putString("cards_app_" + slot, target.substring(4)).apply();
             renderCardsMaint();
@@ -8542,8 +8634,7 @@ public class Main extends Activity {
     private String crSlot(int i) {
         String t = prefs.getString("cr_app_" + i, null);
         if (t != null && t.startsWith("app:")) {
-            ComponentName cn = ComponentName.unflattenFromString(t.substring(4));
-            if (cn != null && installed(cn.getPackageName())) return t;
+            if (compOk(t.substring(4))) return t;
             t = null;
         }
         return t != null ? t : "fn:" + CR_SLOTS[i];
@@ -8590,7 +8681,7 @@ public class Main extends Activity {
                     if (w == 1) { prefs.edit().remove("cr_app_" + i).apply(); crRenderApps(); return; }
                     List<String[]> extra = new ArrayList<String[]>();
                     extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
-                    pickApp("Acceso directo", extra, null, true, new TargetCb() { public void on(String target) {
+                    pickAppAcc("Acceso directo", extra, new TargetCb() { public void on(String target) {
                         if (!"fns".equals(target)) { save.on(target); return; }
                         List<String[]> fns = new ArrayList<String[]>();
                         for (String[] f : DOCK_FNS) fns.add(new String[]{"fn:" + f[0], f[1], f[2]});
@@ -13104,7 +13195,7 @@ public class Main extends Activity {
         }};
         final List<String[]> extra = new ArrayList<String[]>();
         extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
-        pickApp("¿Qué abre el botón " + (i + 1) + "?", extra, null, true, new TargetCb() { public void on(String target) {
+        pickAppAcc("¿Qué abre el botón " + (i + 1) + "?", extra, new TargetCb() { public void on(String target) {
             if (!"fns".equals(target)) { save.on(target); return; }
             List<String[]> fns = new ArrayList<String[]>();
             for (String[] f : DOCK_FNS) fns.add(new String[]{"fn:" + f[0], f[1], f[2]});
@@ -13139,8 +13230,26 @@ public class Main extends Activity {
      * `pin`: paquetes que van primero (p. ej. apps de navegación). Devuelve "app:paquete/Actividad" o el valor extra.
      */
     private void pickApp(String title, final List<String[]> extra, String[] pin, boolean withApps, final TargetCb cb) {
+        pickApp(title, extra, pin, withApps, false, cb);
+    }
+
+    /**
+     * 2.56: igual, con los accesos propios antes de las apps y la fila para crear uno. Solo para lo que nada más se abre: donde
+     * StradaOS necesita la app misma (música, navegación, Android Auto…) se usa la lista de siempre.
+     */
+    private void pickAppAcc(String title, List<String[]> extra, final TargetCb cb) {
+        List<String[]> ex = new ArrayList<String[]>();
+        if (extra != null) ex.addAll(extra);
+        ex.add(new String[]{"acceso", "+  Nuevo acceso (Radio, Ecualizador, MacroDroid…)", "touch_app"});
+        pickApp(title, ex, null, true, true, new TargetCb() { public void on(String target) {
+            if ("acceso".equals(target)) newAcc(cb); else cb.on(target);
+        }});
+    }
+
+    private void pickApp(String title, final List<String[]> extra, String[] pin, boolean withApps, boolean withAcc, final TargetCb cb) {
         final PackageManager pm = getPackageManager();
         final List<ResolveInfo> list = new ArrayList<ResolveInfo>();
+        if (withAcc) for (Accesos.A a : Accesos.all(this)) list.add(Accesos.info(a));
         if (withApps) {
             if (pin != null) for (String p : pin) for (ResolveInfo r : apps) if (r.activityInfo.packageName.equals(p)) list.add(r);
             for (ResolveInfo r : apps) if (!list.contains(r)) list.add(r);
@@ -14035,10 +14144,13 @@ public class Main extends Activity {
 
     // ───────────────────────── reloj, GPS, audio ─────────────────────────
 
+    /** Pruebas: «hora-demo:22:00». */
+    private Date clockDemo;
+
     private void updateClock() {
         updateIdleClock();
         if (timeTv == null) return;
-        Date now = new Date();
+        Date now = clockDemo != null ? clockDemo : new Date();
         String fmt = prefs.getString("clock", "auto");
         boolean h24 = "24".equals(fmt) || ("auto".equals(fmt) && android.text.format.DateFormat.is24HourFormat(this));
         timeTv.setText(I18n.sdf(h24 ? "HH:mm" : "h:mm a").format(now));
@@ -14052,6 +14164,7 @@ public class Main extends Activity {
                 timeTv.setText(ss);
             }
         }
+        if (cardsClock || ckClock || mgClock || arClock) fitClock();
         if (crClock && crAmTv != null) {
             // Cristal: la hora en la barra y debajo «p. m.» o, con 24 horas, el día
             String tt = timeTv.getText().toString();
@@ -14062,6 +14175,22 @@ public class Main extends Activity {
         String d = I18n.sdf(ckClock || mgClock || arClock || (vertical && !(premium && !mapOnly)) || (obdShortDate && obdBarOn()) ? "EEE d MMM" : I18n.datePattern()).format(now);
         dateTv.setText(d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1));
         greetTv.setText(greetingText());
+    }
+
+    /**
+     * 2.56: si la hora no cabe en su espacio («10:00 PM» en Premium Cards vertical salía cortada), se achica lo justo.
+     * Si cabe, queda del tamaño de siempre.
+     */
+    private void fitClock() {
+        ViewGroup.LayoutParams lp = timeTv.getLayoutParams();
+        if (lp == null || lp.width <= 0) return;
+        if (!(timeTv.getTag() instanceof Float)) timeTv.setTag(timeTv.getTextSize());
+        float base = (Float) timeTv.getTag(), room = lp.width - timeTv.getPaddingLeft() - timeTv.getPaddingRight() - 2 * s;
+        android.text.TextPaint p = new android.text.TextPaint(timeTv.getPaint());
+        p.setTextSize(base);
+        float need = android.text.Layout.getDesiredWidth(timeTv.getText(), p);
+        float want = need > room && need > 0 ? base * room / need : base;
+        if (Math.abs(want - timeTv.getTextSize()) > 0.5f) timeTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, want);
     }
 
     /** «Buenos días/Buenas tardes/Buenas noches, <nombre>» en el idioma del launcher (inicio y bienvenida). */
@@ -14413,7 +14542,22 @@ public class Main extends Activity {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
 
-                if (mediaWatcher != null && "ms".equals(curOrigin)) {
+                // 2.55.2 (Phil Gable): SOPORTE SOLO PARA PANTALLAS TW (com.tw.bt). Con una app de música de la pantalla
+                // (Apple Music…) los botones se iban al Bluetooth de la TW. Si el Bluetooth de la TW no suena y una app de
+                // la pantalla suena (o fue la última en sonar), le llegan a ella. En las demás pantallas no entra aquí.
+                if (Tw.present && !twAppTestOff && SDK >= 21 && mediaWatcher != null && nowPlaying != null && !nowPlaying.twPlaying()) {
+                    try {
+                        String app = mediaWatcher.twCommand(which, nowPlaying.twMovedAt());
+                        if (app != null) done = true;   // r2: cada camino y su resultado quedan en el registro (MediaWatcher.twStep)
+                        else BtBridge.log("TW: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa")
+                            + ": ninguna app de la pantalla sonando (fuente " + curOrigin + " / " + curSource + ")");
+                    } catch (Throwable e) { BtBridge.log("TW: error " + e.getClass().getSimpleName()); }
+                } else if (Tw.present) {
+                    BtBridge.log("TW: botón " + (which > 0 ? "siguiente" : which < 0 ? "anterior" : "play/pausa")
+                        + (nowPlaying != null && nowPlaying.twPlaying() ? ": suena el Bluetooth de la TW" : ": camino de antes")
+                        + " (fuente " + curOrigin + " / " + curSource + ")");
+                }
+                if (!done && mediaWatcher != null && "ms".equals(curOrigin)) {
                     try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
                 }
                 // 2.49 r3 (#127): música USB de las FYT (com.syu.music): sus propios comandos
@@ -14484,6 +14628,9 @@ public class Main extends Activity {
     }
 
     /** Si suena Bluetooth, controla directamente la app Bluetooth de fábrica (com.clw.btmusic). */
+    /** Solo para la regresión (gancho «tw-app:0»): los botones de las pantallas TW como antes de la 2.55.2. */
+    static boolean twAppTestOff;
+
     private boolean sendBtCommand(int code) {
         if (!"Bluetooth".equals(curSource)) return false;
         if (bt != null && bt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) {
@@ -14491,6 +14638,8 @@ public class Main extends Activity {
             return true;
         }
         // 2.47: pantallas TW / Topway (com.tw.bt): por el servicio de comandos del equipo
+        // 2.55.2: en el registro, qué mostraba la tarjeta al tocar (para el diagnóstico de esa pantalla)
+        if (Tw.present) BtBridge.log("TW: la tarjeta mostraba " + curOrigin + " / " + curSource);
         if (Tw.present && Tw.command(this, code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
         // 2.49 (#128, #127): pantallas FYT (com.syu.bt): por el módulo Bluetooth de com.syu.ms
         if (FytBt.present && FytBt.command(code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0)) return true;
@@ -14859,7 +15008,7 @@ public class Main extends Activity {
                     + "\nSonido de música en el sistema: " + (((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive() ? "sí" : "no")
                     + "\nSesiones multimedia: " + MediaWatcher.report())
                 + "\n\n" + Hcn.report()
-                + "\n" + Tw.report()
+                + "\n" + Tw.report() + (Tw.present ? "\n  StradaOS " + appVersion() : "")
                 + "\n" + FytBt.report()
                 + (Fyt.detect(this) ? "\nMúsica USB FYT (com.syu.music): " + NowPlaying.fytMusicGot + " avisos" + (NowPlaying.fytMusicAt > 0 ? ", el último hace " + ((SystemClock.elapsedRealtime() - NowPlaying.fytMusicAt) / 1000) + " s: " + NowPlaying.fytMusicLast : "") : "")
                 + "\nBluetooth del sistema (AVRCP): " + (NowPlaying.avrcpAt == 0 ? "ningún aviso"
@@ -15309,6 +15458,13 @@ public class Main extends Activity {
     }
 
     /** Usuario que actualiza desde una versión anterior: conserva su carro. Usuario nuevo: asistente. */
+    /** 2.55.2: versión instalada y revisión del soporte TW, para el diagnóstico de las pantallas TW. */
+    private String appVersion() {
+        String v = "?";
+        try { v = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Throwable ignored) { }
+        return v + " · " + Tw.REV;
+    }
+
     private void migrateOrSetup() {
         if (prefs.getBoolean("setup_done", false)) return;
         boolean upgrade = false;
@@ -15543,6 +15699,7 @@ public class Main extends Activity {
             if (res == RESULT_OK && data != null && data.getData() != null) backupDocument(data.getData(), req == REQ_BACKUP_CREATE);
             return;
         }
+        if (req == REQ_ACC) { accResult(res == RESULT_OK ? data : null); return; }
         if (req == REQ_ICON) {
             ImageCb cb = iconWait;
             iconWait = null;
@@ -15787,6 +15944,8 @@ public class Main extends Activity {
 
     /** Nombre visible de un paquete o de un componente guardado. */
     private String labelOf(String pkgOrComponent) {
+        Accesos.A acc = Accesos.of(this, pkgOrComponent);
+        if (acc != null) return acc.name;
         try {
             String pkg = pkgOrComponent.contains("/") ? ComponentName.unflattenFromString(pkgOrComponent).getPackageName() : pkgOrComponent;
             PackageManager pm = getPackageManager();
@@ -17740,6 +17899,9 @@ public class Main extends Activity {
         int nh = hiddenApps().size();
         row(dw, "Apps ocultas", "No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones", nh == 0 ? I18n.t("Ninguna") : String.valueOf(nh),
             new Runnable() { public void run() { manageHidden(new Runnable() { public void run() { if (settingsView != null) showSettings(settingsCat); } }); } });
+        final int na = Accesos.all(this).size();
+        row(dw, "Accesos propios", "Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid", na == 0 ? I18n.t("Ninguno") : String.valueOf(na),
+            new Runnable() { public void run() { manageAcc(); } });
         LinearLayout r = section(body, "Restablecer");
         row(r, "Restablecer accesos", "La barra vuelve a lo de siempre y se buscan las apps de fábrica", null, new Runnable() { public void run() {
             SharedPreferences.Editor e = prefs.edit();
@@ -18586,7 +18748,7 @@ public class Main extends Activity {
             bootApp.length() > 0 ? labelOf(bootApp) : I18n.t("Ninguna"), new Runnable() { public void run() {
                 List<String[]> extra = new ArrayList<String[]>();
                 extra.add(new String[]{"none", "Ninguna", null});
-                pickApp("Abrir una app al encender", extra, null, true, new TargetCb() { public void on(String t) {
+                pickAppAcc("Abrir una app al encender", extra, new TargetCb() { public void on(String t) {
                     if (t.startsWith("app:")) prefs.edit().putString("boot_app", t.substring(4)).apply();
                     else prefs.edit().remove("boot_app").apply();
                     showSettings(settingsCat);
@@ -18961,13 +19123,16 @@ public class Main extends Activity {
         h.postDelayed(new Runnable() { public void run() {
             if (isFinishing()) return;
             final ComponentName cn = ComponentName.unflattenFromString(comp);
-            if (cn == null || !launchComponent(cn)) return;
+            if (cn == null) return;
+            Accesos.A acc = Accesos.of(Main.this, comp);
+            if (Accesos.is(cn) ? acc == null || openAcc(acc) != null : !launchComponent(cn)) return;
+            final String appPkg = acc != null ? String.valueOf(acc.pkg) : cn.getPackageName();
             final boolean play = prefs.getBoolean("boot_play", false);
-            if (play) bootPlay(cn.getPackageName());
+            if (play) bootPlay(appPkg);
             h.postDelayed(new Runnable() { public void run() {
                 // si el usuario ya abrió otra cosa, no se le quita
                 String now = topPackage();
-                if (now != null && !now.equals(cn.getPackageName()) && !now.equals(getPackageName())) return;
+                if (now != null && !now.equals(appPkg) && !now.equals(getPackageName())) return;
                 if (getPackageName().equals(now) && hasWindowFocus()) return;   // ya está en el inicio
                 // 2.41: como la vuelta del Bluetooth (2.30): solo startActivity no traía StradaOS al frente (comprobado en
                 // los emuladores 4.1, 4.2, 6 y 14: se quedaba en la app abierta). Primero la tarea propia (REORDER_TASKS).
@@ -19450,7 +19615,7 @@ public class Main extends Activity {
         if (isFinishing() || apps.isEmpty() || uiS <= 0 || builtW <= 0) return;
         java.util.HashSet<String> hid = hiddenApps();
         List<ResolveInfo> l = new ArrayList<ResolveInfo>();
-        for (ResolveInfo r : apps) if (!hid.contains(compKey(r))) l.add(r);
+        for (ResolveInfo r : appsAndAcc()) if (!hid.contains(compKey(r))) l.add(r);
         appCache().warm(l, (int) (drawerIcon() * uiS), LIGHT, iconTag());
     }
 
@@ -19529,7 +19694,7 @@ public class Main extends Activity {
         if (c == null) return false;
         try {
             ComponentName cn0 = ComponentName.unflattenFromString(c);
-            if (cn0 != null) markUsed(cn0.getPackageName());
+            if (cn0 != null) markUsed(Accesos.is(cn0) ? c : cn0.getPackageName());
             Intent i = new Intent(Intent.ACTION_MAIN);
             i.addCategory(Intent.CATEGORY_LAUNCHER);
             i.setComponent(ComponentName.unflattenFromString(c));
@@ -19549,7 +19714,7 @@ public class Main extends Activity {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
         try {
             startActivity(i);
-            markUsed(r.activityInfo.packageName);
+            markUsed(usedKey(r));
         } catch (Exception e) {
             toast("No se pudo abrir la app");
         }
@@ -19559,6 +19724,21 @@ public class Main extends Activity {
 
     static final String[] APP_ORDERS = {"az", "za", "used", "installed", "manual"};
     static final String[] APP_ORDER_NAMES = {"A-Z", "Z-A", "Usadas recientemente", "Instaladas recientemente", "A mano"};
+
+    /** Con qué nombre se anota: el paquete o, en un acceso propio, el acceso (cada uno por su cuenta). */
+    private static String usedKey(ResolveInfo r) { return Accesos.is(r) ? compKey(r) : r.activityInfo.packageName; }
+
+    /** Las apps y los accesos propios, en orden alfabético (para el cajón). La lista «apps» queda solo con apps. */
+    private List<ResolveInfo> appsAndAcc() {
+        List<ResolveInfo> out = new ArrayList<ResolveInfo>(apps);
+        List<Accesos.A> acc = Accesos.all(this);
+        if (acc.isEmpty()) return out;
+        for (Accesos.A a : acc) out.add(Accesos.info(a));
+        Collections.sort(out, new Comparator<ResolveInfo>() {
+            public int compare(ResolveInfo a, ResolveInfo b) { return nameOf(a).compareToIgnoreCase(nameOf(b)); }
+        });
+        return out;
+    }
 
     /** Anota cuándo se abrió una app desde StradaOS (para «Usadas recientemente»; se guardan las últimas 60). */
     private void markUsed(String pkg) {
@@ -19605,12 +19785,14 @@ public class Main extends Activity {
         final HashMap<ResolveInfo, Long> key = new HashMap<ResolveInfo, Long>();
         if ("used".equals(o)) {
             java.util.LinkedHashMap<String, Long> u = usedApps();
-            for (ResolveInfo r : list) { Long t = u.get(r.activityInfo.packageName); key.put(r, t != null ? -t : 0L); }
+            for (ResolveInfo r : list) { Long t = u.get(usedKey(r)); key.put(r, t != null ? -t : 0L); }
         } else if ("installed".equals(o)) {
             PackageManager pm = getPackageManager();
             for (ResolveInfo r : list) {
                 long t = 0;
-                try { t = pm.getPackageInfo(r.activityInfo.packageName, 0).firstInstallTime; } catch (Throwable ignored) { }
+                Accesos.A acc = Accesos.is(r) ? Accesos.of(this, compKey(r)) : null;
+                if (acc != null) t = acc.at;
+                else try { t = pm.getPackageInfo(r.activityInfo.packageName, 0).firstInstallTime; } catch (Throwable ignored) { }
                 key.put(r, -t);
             }
         } else if ("manual".equals(o)) {
@@ -19629,6 +19811,13 @@ public class Main extends Activity {
 
     // 2.47: con «Volver a StradaOS al tocar Inicio», abrir el launcher de fábrica desde StradaOS sí se respeta
     @Override public void startActivity(Intent intent) {
+        ComponentName acn = intent != null ? intent.getComponent() : null;
+        if (Accesos.is(acn)) {   // 2.56: un acceso propio se cambia por su destino real
+            Accesos.A a = Accesos.of(this, Accesos.PKG + "/" + acn.getClassName());
+            String err = a != null ? openAcc(a) : "Ese acceso ya no existe";
+            if (err != null) toast(err);
+            return;
+        }
         if (winLaunch(intent)) return;   // 2.53: la app del mapa del inicio va a su ventana
         NotifArt.noteLaunch(intent);
         super.startActivity(intent);
@@ -19847,6 +20036,8 @@ public class Main extends Activity {
         }
     }
 
+    private static final List<String> ACC_KEYS = java.util.Arrays.asList("radio", "bt", "cam", "files", "settings", "web");
+
     private void pickFor(final String key, String name) { pickFor(key, name, null); }
 
     private void pickFor(final String key, String name, final Runnable after) {
@@ -19854,7 +20045,7 @@ public class Main extends Activity {
         extra.add(new String[]{"auto", "↺  Automático (por defecto)", "restart_alt"});
         if ("nav_app".equals(key)) extra.add(new String[]{"internal", "★  En el mapa de StradaOS (integrada)", "navigation"});
         String[] pin = "nav_app".equals(key) ? NAV_PKGS : "music_app".equals(key) ? MUSIC_PKGS : null;
-        pickApp("¿Qué app abre «" + name + "»?", extra, pin, true, new TargetCb() { public void on(String target) {
+        TargetCb done = new TargetCb() { public void on(String target) {
             if ("auto".equals(target)) {
                 prefs.edit().remove(key).apply();
                 toast("Restablecido");
@@ -19877,7 +20068,10 @@ public class Main extends Activity {
             refreshStates();
             if (after != null) after.run();
             else if (settingsView != null) showSettings(settingsCat);
-        }});
+        }};
+        // la radio, la cámara, los archivos… solo se abren: también puede ser un acceso propio (2.56)
+        if (ACC_KEYS.contains(key)) pickAppAcc("¿Qué app abre «" + name + "»?", extra, done);
+        else pickApp("¿Qué app abre «" + name + "»?", extra, pin, true, done);
     }
 
     private void openAndroidAuto() {
@@ -20163,8 +20357,9 @@ public class Main extends Activity {
         // Apps ocultas (issue #6): no se muestran aquí, pero siguen instaladas y se pueden elegir para los botones.
         final java.util.HashSet<String> hidden = hiddenApps();
         final List<ResolveInfo> shown = new ArrayList<ResolveInfo>();
-        for (ResolveInfo r : apps) if (!hidden.contains(compKey(r))) shown.add(r);
-        int nHidden = apps.size() - shown.size();
+        final List<ResolveInfo> every = appsAndAcc();
+        for (ResolveInfo r : every) if (!hidden.contains(compKey(r))) shown.add(r);
+        int nHidden = every.size() - shown.size();
         sortApps(shown);
 
         LinearLayout bar = new LinearLayout(this);
@@ -20216,6 +20411,16 @@ public class Main extends Activity {
                 public void onClick(View v) { manageHidden(new Runnable() { public void run() { closeDrawer(); openDrawer(); } }); }
             });
         }
+        // 2.56 (#141, #155): crear un acceso propio
+        TextView addAcc = tv("+ Acceso", 15, SOFT, false);
+        addAcc.setText(addAcc.getText() + " ");   // en Android 11+ la «o» del final salía cortada
+        addAcc.setGravity(Gravity.CENTER);
+        addAcc.setBackground(round(BTN, 18));
+        addAcc.setPadding((int) (16 * s), (int) (8 * s), (int) (16 * s), (int) (8 * s));
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-2, -2);
+        alp.rightMargin = (int) (10 * s);
+        bar.addView(addAcc, alp);
+        addAcc.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { newAcc(null); } });
         TextView close = tv("Cerrar  ✕", 15, SOFT, false);
         close.setGravity(Gravity.CENTER);
         close.setBackground(round(BTN, 18));
@@ -20234,6 +20439,8 @@ public class Main extends Activity {
         int un = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
         title.measure(un, un);
         bar.measure(un, un);
+        // en vertical con letra grande no cabe otro botón: queda como siempre (el acceso se crea desde Ajustes o la barra)
+        if (builtW > 0 && bar.getMeasuredWidth() + 40 * s > builtW) { bar.removeView(addAcc); bar.measure(un, un); }
         boolean two = builtW > 0 && title.getMeasuredWidth() + bar.getMeasuredWidth() + 64 * s > builtW;
         if (two) clp.topMargin = (int) (54 * s);
         else tlp.rightMargin = bar.getMeasuredWidth() + (int) (34 * s);
@@ -20300,6 +20507,16 @@ public class Main extends Activity {
         grid.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             public boolean onItemLongClick(AdapterView<?> a, View v, int p, long id) {
                 final ResolveInfo r = shown.get(p);
+                final Accesos.A acc = Accesos.is(r) ? Accesos.of(Main.this, compKey(r)) : null;
+                if (acc != null) {
+                    accMenu(acc, new Runnable() { public void run() {
+                        moving[0] = r;
+                        drawerMoving = true;
+                        titleTv.setText(I18n.t("Toca el lugar donde quieres poner «" + nameOf(r) + "»"));
+                        titleTv.setTextColor(RED);
+                    } });
+                    return true;
+                }
                 new TB(Main.this, dlg())
                     .setTitle(nameOf(r))
                     .setItems(new String[]{"Ocultar del cajón", "Desinstalar", "Información de la app", "Mover", "Editar ícono"}, new DialogInterface.OnClickListener() {
@@ -20433,14 +20650,14 @@ public class Main extends Activity {
 
     private void manageHidden0(final Runnable after) {
         loadApps();
-        final PackageManager pm = getPackageManager();
+        final List<ResolveInfo> every = appsAndAcc();
         final java.util.HashSet<String> sel = hiddenApps();
         final HashMap<ResolveInfo, String> labels = new HashMap<ResolveInfo, String>();
-        for (ResolveInfo r : apps) labels.put(r, nameOf(r));
+        for (ResolveInfo r : every) labels.put(r, nameOf(r));
         // primero las que ya están ocultas, luego el resto (ya vienen en orden alfabético)
         final List<ResolveInfo> all = new ArrayList<ResolveInfo>();
-        for (ResolveInfo r : apps) if (sel.contains(compKey(r))) all.add(r);
-        for (ResolveInfo r : apps) if (!sel.contains(compKey(r))) all.add(r);
+        for (ResolveInfo r : every) if (sel.contains(compKey(r))) all.add(r);
+        for (ResolveInfo r : every) if (!sel.contains(compKey(r))) all.add(r);
         final List<ResolveInfo> view = new ArrayList<ResolveInfo>(all);
         final int fg = LIGHT ? 0xFF1A1A1A : Color.WHITE;
 
@@ -20526,6 +20743,486 @@ public class Main extends Activity {
             root.removeView(drawer);
             drawer = null;
         }
+    }
+
+    // ───────────────────────── accesos propios (2.56, #141 y #155; ver Accesos) ─────────────────────────
+
+    private static final int REQ_ACC = 90;
+    /** Pedido de «Agregar a la pantalla de inicio» de otra app (Android 8+, llega por PinActivity). */
+    static volatile Intent pinAsk;
+    /** La app a la que se le pidió crear su acceso y quién espera el resultado. */
+    private String accPkg;
+    private TargetCb accCb;
+
+    /** Abre el acceso y lo anota como usado; null = bien, o el motivo en español. */
+    private String openAcc(Accesos.A a) {
+        String err = Accesos.open(this, a, new Accesos.Opener() { public void open(Intent i) { startActivity(i); } });
+        if (err == null) markUsed(a.target());
+        android.util.Log.i("StradaAccesos", a.name + " (" + a.kind + "): " + (err == null ? "bien" : err));
+        return err;
+    }
+
+    /** Paso 1: ¿una pantalla de una app o un acceso que crea otra? cb = quien lo pidió (un botón, una casilla); null = solo guardarlo. */
+    private void newAcc(final TargetCb cb) {
+        final List<ResolveInfo> cr = Accesos.creators(this);
+        if (cr.isEmpty()) { accApps(cb); return; }
+        new TB(this, dlg()).raw().wide()
+            .setTitle(I18n.t("Nuevo acceso"))
+            .setItems(new String[]{
+                I18n.t("Una pantalla de una app") + "\n" + I18n.t("Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica"),
+                I18n.t("Un acceso de otra app") + "\n" + I18n.t("Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…")},
+                new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    if (w == 0) accApps(cb); else accCreators(cr, cb);
+                }})
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    private void accCreators(final List<ResolveInfo> cr, final TargetCb cb) {
+        final List<AccRow> rows = new ArrayList<AccRow>();
+        for (ResolveInfo r : cr) {
+            String n = nameOf(r), app = accLabel(r.activityInfo.packageName);
+            rows.add(new AccRow(r, n, n.equals(app) ? null : app, true));
+        }
+        accList(I18n.t("¿Qué app crea el acceso?"), rows, new IntCb() { public void on(int i) {
+            ResolveInfo r = cr.get(i);
+            accPkg = r.activityInfo.packageName;
+            accCb = cb;
+            try {
+                startActivityForResult(new Intent(Intent.ACTION_CREATE_SHORTCUT)
+                    .setComponent(new ComponentName(r.activityInfo.packageName, r.activityInfo.name)), REQ_ACC);
+            } catch (Throwable e) { accPkg = null; accCb = null; Guard.log("Crear acceso: " + e); toast("No se pudo abrir la app"); }
+        }}, null);
+    }
+
+    private String accLabel(String pkg) {
+        try { return String.valueOf(getPackageManager().getApplicationInfo(pkg, 0).loadLabel(getPackageManager())); } catch (Throwable e) { return pkg; }
+    }
+
+    /** La otra app terminó de crear su acceso (data = null: se canceló). */
+    private void accResult(Intent data) {
+        String pkg = accPkg;
+        TargetCb cb = accCb;
+        accPkg = null;
+        accCb = null;
+        if (data == null) return;
+        try {
+            // Android 8+: si viene como acceso fijado y StradaOS es la pantalla de inicio, ese es el bueno (la app lo mantiene al día)
+            if (SDK >= 26 && accPinned(Pins.read(this, data), cb)) return;
+            Accesos.A a = Accesos.fromResult(pkg, data);
+            if (a == null) {
+                toast(SDK >= 26 ? "Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)" : "La app no entregó ningún acceso");
+                return;
+            }
+            Bitmap ic = Accesos.iconFromResult(this, data);
+            if (ic == null && pkg != null) ic = Accesos.appIcon(this, pkg);
+            if (a.name.length() == 0) a.name = pkg != null ? accLabel(pkg) : I18n.t("Acceso");
+            accSave(a, ic, cb);
+        } catch (Throwable e) { Guard.log("Acceso creado: " + e); toast("La app no entregó ningún acceso"); }
+    }
+
+    private boolean accPinned(Pins.Req r, TargetCb cb) {
+        if (r == null || !r.accept()) return false;
+        Accesos.A a = new Accesos.A();
+        a.kind = Accesos.FIJO;
+        a.pkg = r.pkg;
+        a.sid = r.id;
+        a.name = r.label.length() > 0 ? r.label : accLabel(r.pkg);
+        for (Accesos.A o : Accesos.all(this))   // el mismo acceso otra vez: se actualiza, no se repite
+            if (Accesos.FIJO.equals(o.kind) && a.pkg.equals(o.pkg) && a.sid.equals(o.sid)) { a.id = o.id; a.at = o.at; }
+        accSave(a, r.icon, cb);
+        return true;
+    }
+
+    /** «Agregar a la pantalla de inicio» desde otra app: se pregunta antes de ponerlo. */
+    private void askPin() {
+        Intent i = pinAsk;
+        pinAsk = null;
+        if (i == null || SDK < 26 || isFinishing()) return;
+        final Pins.Req r = Pins.read(this, i);
+        if (r == null) { toast("La app no entregó ningún acceso"); return; }
+        float keep = s;
+        s = uiS;
+        try {
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setGravity(Gravity.CENTER_HORIZONTAL);
+            box.setPadding((int) (24 * s), (int) (6 * s), (int) (24 * s), (int) (6 * s));
+            ImageView iv = new ImageView(this);
+            if (r.icon != null) iv.setImageBitmap(r.icon);
+            box.addView(iv, new LinearLayout.LayoutParams((int) (72 * s), (int) (72 * s)));
+            TextView n = tv("", 18, TEXT, true);
+            n.setText(r.label.length() > 0 ? r.label : accLabel(r.pkg));
+            n.setPadding(0, (int) (10 * s), 0, 0);
+            box.addView(n, new LinearLayout.LayoutParams(-2, -2));
+            TextView from = tv("", 14, MUTED, false);
+            from.setText(accLabel(r.pkg));
+            from.setPadding(0, (int) (4 * s), 0, (int) (8 * s));
+            box.addView(from, new LinearLayout.LayoutParams(-2, -2));
+            new TB(this, dlg()).setTitle("¿Agregar este acceso?").setView(box)
+                .setPositiveButton("Agregar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    if (!accPinned(r, null)) toast("No se pudo agregar el acceso");
+                }})
+                .setNegativeButton("Cancelar", null)
+                .show();
+        } finally { s = keep; }
+    }
+
+    /** Guarda el acceso y su ícono; se lo da a quien lo pidió o pregunta si también va en la barra. */
+    private void accSave(final Accesos.A a, Bitmap ic, TargetCb cb) {
+        final boolean fresh = a.id == null;
+        Accesos.put(this, a);
+        try { if (ic != null) AppIcons.saveBase(this, AppIcons.key(Accesos.PKG, a.id), ic); } catch (Throwable e) { Guard.log("Ícono del acceso: " + e); }
+        accChanged();
+        if (cb != null) { cb.on("app:" + a.target()); return; }
+        if (!fresh || noDock) { toast(fresh ? "Listo: está en el cajón de apps" : "Guardado"); return; }
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("Acceso creado"))
+            .setMessage(I18n.t("«" + a.name + "» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?"))
+            .setPositiveButton(I18n.t("Elegir botón"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { accToDock(a); } })
+            .setNegativeButton(I18n.t("No, gracias"), null)
+            .show();
+    }
+
+    private void accToDock(final Accesos.A a) {
+        String[] it = new String[dockCount];
+        for (int i = 0; i < it.length; i++) it[i] = I18n.t("Botón " + (i + 1) + " · " + dockName(i));
+        new TB(this, dlg()).raw()
+            .setTitle(I18n.t("¿En qué botón?"))
+            .setItems(it, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                closeDrawer();
+                prefs.edit().putString("dock_" + w, "app:" + a.target()).remove("dock_" + w + "_name").apply();
+                toast("Guardado: " + a.name);
+                dockChanged(null);
+            }})
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    /** Cambió algún acceso: nombres e íconos nuevos en el cajón, la barra y Ajustes. */
+    private void accChanged() {
+        appCache().forget(Accesos.PKG);
+        boolean open = drawer != null, set = settingsView != null;
+        rebuild();
+        if (open) { closeDrawer(); openDrawer(); }
+        if (set) showSettings(settingsCat);
+    }
+
+    /** Paso 2: la app. Se leen todas las pantallas de todas las apps, así que va en otro hilo. */
+    private void accApps(final TargetCb cb) {
+        final ProgressDialogLite pd = new ProgressDialogLite("Buscando pantallas…");
+        new Thread(new Runnable() { public void run() {
+            List<Accesos.App> l;
+            try { l = Accesos.apps(Main.this); } catch (Throwable e) { Guard.log("Pantallas: " + e); l = new ArrayList<Accesos.App>(); }
+            final List<Accesos.App> found = l;
+            runOnUiThread(new Runnable() { public void run() {
+                pd.dismiss();
+                if (isFinishing()) return;
+                if (found.isEmpty()) { toast("No encontré apps con pantallas para abrir"); return; }
+                List<AccRow> rows = new ArrayList<AccRow>();
+                for (Accesos.App a : found) {
+                    ResolveInfo r = new ResolveInfo();
+                    r.activityInfo = a.icon;
+                    rows.add(new AccRow(r, a.label, I18n.t(a.open == 0 ? "Todas bloqueadas por el fabricante" : a.open == 1 ? "1 pantalla" : a.open + " pantallas"), true));
+                }
+                accList(I18n.t("¿De qué app?"), rows, new IntCb() { public void on(int i) { accScreens(found.get(i), cb); } }, null);
+            }});
+        }}).start();
+    }
+
+    /** Paso 3: la pantalla. Las que el fabricante bloqueó salen al final, atenuadas, y dicen por qué al tocarlas. */
+    private void accScreens(final Accesos.App app, final TargetCb cb) {
+        final List<Accesos.Pantalla> l = Accesos.pantallas(this, app.pkg);
+        List<AccRow> rows = new ArrayList<AccRow>();
+        final HashMap<String, Bitmap> glyphs = new HashMap<String, Bitmap>();
+        for (Accesos.Pantalla p : l) {
+            ResolveInfo r = new ResolveInfo();
+            r.activityInfo = p.ai;
+            AccRow row = new AccRow(r, p.name, p.open ? p.cls : I18n.t("Bloqueada por el fabricante") + "  ·  " + p.cls, p.open);
+            // el mismo ícono que tendrá el acceso, para reconocer de un vistazo la radio o el ecualizador
+            String g = p.ai.icon != 0 && p.ai.icon != p.ai.applicationInfo.icon ? null : Accesos.guess(p.name, p.ai.name);
+            if (g != null) {
+                if (!glyphs.containsKey(g)) glyphs.put(g, accGlyph(g));
+                row.ic = glyphs.get(g);
+            }
+            rows.add(row);
+        }
+        accList(app.label, rows, new IntCb() { public void on(int i) {
+            Accesos.Pantalla p = l.get(i);
+            Accesos.A a = new Accesos.A();
+            a.kind = Accesos.PANTALLA;
+            a.comp = p.ai.packageName + "/" + p.ai.name;
+            a.pkg = p.ai.packageName;
+            a.name = p.name;
+            // su propio ícono; si solo tiene el de la app, el dibujo que le va por el nombre (Radio, Bluetooth…)
+            Bitmap ic = null;
+            String g = Accesos.guess(p.name, p.ai.name);
+            boolean own = p.ai.icon != 0 && p.ai.icon != p.ai.applicationInfo.icon;
+            if (!own && g != null) ic = accGlyph(g);
+            if (ic == null) try { ic = Accesos.bitmap(p.ai.loadIcon(getPackageManager())); } catch (Throwable e) { Guard.log("Ícono de la pantalla: " + e); }
+            accEdit(a, ic, cb);
+        }}, new Runnable() { public void run() {
+            new TB(Main.this, dlg()).setTitle("Pantalla bloqueada")
+                .setMessage("El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.")
+                .setPositiveButton("Entendido", null).show();
+        }});
+    }
+
+    private Bitmap accGlyph(String g) { return Accesos.glyph(asset("ic/" + g + ".png"), Accesos.glyphColor(g)); }
+
+    /** Paso 4 (y «Editar»): nombre, ícono y probarla antes de guardar. */
+    private void accEdit(final Accesos.A a, Bitmap icon, final TargetCb cb) {
+        float keep = s;
+        s = uiS;
+        try {
+            final Bitmap[] ic = {icon}, first = {icon};
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setPadding((int) (24 * s), (int) (4 * s), (int) (24 * s), 0);
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            FrameLayout tile = new FrameLayout(this);
+            tile.setBackground(round(BTN, 16));
+            final ImageView iv = new ImageView(this);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            iv.setImageBitmap(icon);
+            FrameLayout.LayoutParams ilp = new FrameLayout.LayoutParams((int) (56 * s), (int) (56 * s));
+            ilp.gravity = Gravity.CENTER;
+            tile.addView(iv, ilp);
+            tile.setContentDescription(I18n.t("Cambiar el ícono"));
+            row.addView(tile, new LinearLayout.LayoutParams((int) (78 * s), (int) (78 * s)));
+            final android.widget.EditText et = field();
+            et.setSingleLine(true);
+            et.setHint(I18n.t("Nombre"));
+            et.setText(a.name);
+            et.setSelection(et.getText().length());
+            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(0, -2, 1f);
+            elp.leftMargin = (int) (14 * s);
+            row.addView(et, elp);
+            box.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout foot = new LinearLayout(this);
+            foot.setGravity(Gravity.CENTER_VERTICAL);
+            foot.setPadding(0, (int) (12 * s), 0, (int) (6 * s));
+            TextView hint = tv("Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio", 13, MUTED, false);
+            hint.setSingleLine(false);
+            hint.setEllipsize(null);
+            foot.addView(hint, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView test = tv("Probar", 15, SOFT, true);
+            test.setGravity(Gravity.CENTER);
+            test.setBackground(round(BTN, 18));
+            test.setPadding((int) (20 * s), (int) (10 * s), (int) (20 * s), (int) (10 * s));
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-2, -2);
+            tlp.leftMargin = (int) (12 * s);
+            foot.addView(test, tlp);
+            box.addView(foot, new LinearLayout.LayoutParams(-1, -2));
+            test.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                String err = Accesos.open(Main.this, a, new Accesos.Opener() { public void open(Intent i) { startActivity(i); } });
+                if (err != null) toast(err);
+            }});
+            tile.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+                final BmpCb set = new BmpCb() { public void on(Bitmap b) { ic[0] = b != null ? b : first[0]; iv.setImageBitmap(ic[0]); } };
+                new TB(Main.this, dlg()).setTitle("Cambiar el ícono")
+                    .setItems(new String[]{"Íconos de StradaOS", "Una imagen", "Dejar el de antes"}, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                        if (w == 2) { set.on(null); return; }
+                        float keep = s;
+                        s = uiS;
+                        try {
+                            if (w == 1) { iconSource("Elige la imagen", false, set); return; }
+                            String[] g = new String[Accesos.GLYPHS.length];
+                            for (int i = 0; i < g.length; i++) g[i] = (String) Accesos.GLYPHS[i][0];
+                            pickIcon(g, "", new StrCb() { public void on(String v) { set.on(accGlyph(v)); } });
+                        } finally { s = keep; }
+                    }})
+                    .setNegativeButton("Cancelar", null).show();
+            }});
+            quiet(box);
+            quiet(new TB(this, dlg()).setTitle(a.id == null ? "Nuevo acceso" : "Editar acceso").setView(box)
+                .setPositiveButton("Guardar", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                    String n = et.getText().toString().trim();
+                    if (n.length() > 0) a.name = n;
+                    if (a.id != null && ic[0] != first[0]) saveIconQuiet(AppIcons.key(Accesos.PKG, a.id), true, null, null);
+                    accSave(a, ic[0], cb);
+                }})
+                .setNegativeButton("Cancelar", null)
+                .show());
+        } finally { s = keep; }
+    }
+
+    /** Menú de un acceso (cajón → dejar presionado, o Ajustes). move = null: sin «Mover». */
+    private void accMenu(final Accesos.A a, final Runnable move) {
+        final List<String> it = new ArrayList<String>();
+        it.add(I18n.t("Editar nombre e ícono"));
+        it.add(I18n.t("Poner en la barra"));
+        if (move != null) { it.add(I18n.t("Mover")); it.add(I18n.t("Ocultar del cajón")); }
+        it.add(I18n.t("Quitar el acceso"));
+        new TB(this, dlg()).raw()
+            .setTitle(a.name)
+            .setItems(it.toArray(new String[0]), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                if (w == 0) accEdit(a, AppIcons.base(Main.this, AppIcons.key(Accesos.PKG, a.id)), null);
+                else if (w == 1) accToDock(a);
+                else if (w == it.size() - 1) {
+                    Accesos.remove(Main.this, a);
+                    toast("Acceso quitado");
+                    accChanged();
+                } else if (w == 2) move.run();
+                else {
+                    java.util.HashSet<String> hs = hiddenApps();
+                    hs.add(a.target());
+                    saveHidden(hs);
+                    toast("Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas");
+                    closeDrawer();
+                    openDrawer();
+                }
+            }})
+            .setNegativeButton(I18n.t("Cancelar"), null)
+            .show();
+    }
+
+    /** Ajustes → Accesos y apps → Accesos propios. */
+    private void manageAcc() {
+        final List<Accesos.A> l = Accesos.all(this);
+        if (l.isEmpty()) { newAcc(null); return; }
+        List<String[]> top = new ArrayList<String[]>();
+        top.add(new String[]{"nuevo", "+  Nuevo acceso", "add_circle"});
+        pickApp("Accesos propios", top, null, false, true, new TargetCb() { public void on(String t) {
+            if ("nuevo".equals(t)) { newAcc(null); return; }
+            Accesos.A a = Accesos.of(Main.this, t.substring(4));
+            if (a != null) accMenu(a, null);
+        }});
+    }
+
+    /** Pruebas de la regresión (solo en StradaOS Prueba, ver testHook). */
+    private void accHook(String v) {
+        String[] p = v.split(":", 3);
+        if ("apps".equals(v)) accApps(null);
+        else if ("nuevo".equals(v)) newAcc(null);
+        else if ("ajustes".equals(v)) manageAcc();
+        else if ("borrar".equals(v)) { for (Accesos.A a : Accesos.all(this)) Accesos.remove(this, a); accChanged(); }
+        else if ("pantallas".equals(p[0])) {
+            Accesos.App a = new Accesos.App();
+            a.pkg = p[1];
+            a.label = accLabel(p[1]);
+            accScreens(a, null);
+        } else if ("crear".equals(p[0])) {
+            Accesos.A a = new Accesos.A();
+            a.kind = Accesos.PANTALLA;
+            a.name = p[1].replace('_', ' ');
+            a.comp = p[2];
+            a.pkg = p[2].substring(0, p[2].indexOf('/'));
+            String g = Accesos.guess(a.name, "");
+            Accesos.put(this, a);
+            try { AppIcons.saveBase(this, AppIcons.key(Accesos.PKG, a.id), g != null ? accGlyph(g) : Accesos.appIcon(this, a.pkg)); } catch (Throwable ignored) { }
+            accChanged();
+        } else if ("otra".equals(p[0])) {
+            accPkg = p[1].substring(0, p[1].indexOf('/'));
+            startActivityForResult(new Intent(Intent.ACTION_CREATE_SHORTCUT).setComponent(ComponentName.unflattenFromString(p[1])), REQ_ACC);
+        } else for (Accesos.A a : Accesos.all(this)) {
+            if (!a.name.equals(p[p.length - 1].replace('_', ' '))) continue;
+            if ("abrir".equals(p[0])) launchComponent(a.target());   // por el mismo camino que un botón de la barra
+            else if ("barra".equals(p[0])) { prefs.edit().putString("dock_" + p[1], "app:" + a.target()).apply(); rebuild(); }
+            else if ("editar".equals(p[0])) accEdit(a, AppIcons.base(this, AppIcons.key(Accesos.PKG, a.id)), null);
+            else if ("menu".equals(p[0])) accMenu(a, null);
+            return;
+        }
+    }
+
+    /** Que el teclado no se abra solo y tape la ventana (en Android 4 la cubría entera): sale al tocar el campo. */
+    private static void quiet(View box) { box.setFocusable(true); box.setFocusableInTouchMode(true); }
+
+    private static void quiet(AlertDialog d) {
+        try { d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN); } catch (Throwable ignored) { }
+    }
+
+    private static final class AccRow {
+        final ResolveInfo r;
+        final String name, sub;
+        final boolean on;
+        Bitmap ic;      // dibujo propio; null = el ícono de r
+        AccRow(ResolveInfo r, String name, String sub, boolean on) { this.r = r; this.name = name; this.sub = sub; this.on = on; }
+    }
+
+    /** Lista con ícono, nombre, detalle y buscador. Las filas apagadas llaman a «off» y la lista sigue abierta. */
+    private void accList(String title, final List<AccRow> rows, final IntCb cb, final Runnable off) {
+        float keep = s;
+        s = uiS;
+        try {
+            final List<Integer> view = new ArrayList<Integer>();
+            for (int i = 0; i < rows.size(); i++) view.add(i);
+            final BaseAdapter ad = new BaseAdapter() {
+                public int getCount() { return view.size(); }
+                public Object getItem(int p) { return view.get(p); }
+                public long getItemId(int p) { return p; }
+                public View getView(int p, View cv, ViewGroup parent) {
+                    float k = s;
+                    s = uiS;
+                    try {
+                        LinearLayout row = (LinearLayout) cv;
+                        if (row == null) {
+                            row = new LinearLayout(Main.this);
+                            row.setGravity(Gravity.CENTER_VERTICAL);
+                            row.setPadding((int) (8 * s), (int) (8 * s), (int) (8 * s), (int) (8 * s));
+                            ImageView iv = new ImageView(Main.this);
+                            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                            row.addView(iv, new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s)));
+                            LinearLayout col = new LinearLayout(Main.this);
+                            col.setOrientation(LinearLayout.VERTICAL);
+                            col.setPadding((int) (14 * s), 0, (int) (8 * s), 0);
+                            col.addView(tv("", 17, TEXT, false));
+                            TextView sub = tv("", 12, MUTED, false);
+                            sub.setPadding(0, (int) (3 * s), 0, 0);
+                            col.addView(sub);
+                            row.addView(col, new LinearLayout.LayoutParams(0, -2, 1f));
+                        }
+                        AccRow r = rows.get(view.get(p));
+                        ImageView pic = (ImageView) row.getChildAt(0);
+                        if (r.ic != null) { pic.setTag(null); pic.setImageBitmap(r.ic); }
+                        else showIcon(pic, r.r, (int) (36 * s));
+                        LinearLayout col = (LinearLayout) row.getChildAt(1);
+                        ((TextView) col.getChildAt(0)).setText(r.name);
+                        ((TextView) col.getChildAt(1)).setText(r.sub);
+                        col.getChildAt(1).setVisibility(r.sub != null ? View.VISIBLE : View.GONE);
+                        row.setAlpha(r.on ? 1f : 0.45f);
+                        return row;
+                    } finally { s = k; }
+                }
+            };
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            int pad = (int) (16 * s);
+            box.setPadding(pad, pad / 2, pad, 0);
+            if (rows.size() > 8) {
+                android.widget.EditText q = field();
+                q.setSingleLine(true);
+                q.setHint(I18n.t("Buscar"));
+                box.addView(q, new LinearLayout.LayoutParams(-1, -2));
+                q.addTextChangedListener(new android.text.TextWatcher() {
+                    public void beforeTextChanged(CharSequence c, int a, int b, int d) { }
+                    public void onTextChanged(CharSequence c, int a, int b, int d) { }
+                    public void afterTextChanged(android.text.Editable e) {
+                        String f = e.toString().trim().toLowerCase(I18n.loc);
+                        view.clear();
+                        for (int i = 0; i < rows.size(); i++) {
+                            AccRow r = rows.get(i);
+                            if (f.length() == 0 || r.name.toLowerCase(I18n.loc).contains(f) || (r.sub != null && r.sub.toLowerCase(I18n.loc).contains(f))) view.add(i);
+                        }
+                        ad.notifyDataSetChanged();
+                    }
+                });
+            }
+            android.widget.ListView lv = new android.widget.ListView(this);
+            lv.setAdapter(ad);
+            lv.setDivider(null);
+            box.addView(lv, new LinearLayout.LayoutParams(-1, (int) (Math.min(rows.size() * 56 + 4, 290) * s)));
+            quiet(box);
+            final AlertDialog d = new TB(this, dlg()).raw().wide().setTitle(title).setView(box).setNegativeButton(I18n.t("Cancelar"), null).show();
+            quiet(d);
+            lv.setOnItemClickListener(new AdapterView.OnItemClickListener() { public void onItemClick(AdapterView<?> a, View v, int p, long id) {
+                int i = view.get(p);
+                if (!rows.get(i).on) { if (off != null) off.run(); return; }
+                try { d.dismiss(); } catch (Throwable ignored) { }
+                cb.on(i);
+            }});
+        } finally { s = keep; }
     }
 
     // ── ícono propio de una app (cajón → dejar presionada → «Editar ícono») ──
@@ -20937,8 +21634,7 @@ public class Main extends Activity {
         public Drawable slotIcon(int slot) {
             String comp = prefs.getString("link_app_" + slot, null);
             if (comp == null) return null;
-            ComponentName cn = ComponentName.unflattenFromString(comp);
-            return cn != null && installed(cn.getPackageName()) ? appIcon(comp) : null;
+            return compOk(comp) ? appIcon(comp) : null;
         }
         public void openSlot(int slot) {
             String comp = prefs.getString("link_app_" + slot, null);
@@ -20947,7 +21643,7 @@ public class Main extends Activity {
             launchComponent(comp);
         }
         public void pickSlot(final int slot) {
-            pickApp(I18n.t("Acceso directo"), null, null, true, new TargetCb() { public void on(String target) {
+            pickAppAcc(I18n.t("Acceso directo"), null, new TargetCb() { public void on(String target) {
                 if (target == null || !target.startsWith("app:")) return;
                 prefs.edit().putString("link_app_" + slot, target.substring(4)).apply();
                 if (ppanel != null) ppanel.refreshCards();
