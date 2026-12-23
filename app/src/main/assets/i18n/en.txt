@@ -2466,3 +2466,59 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	With {} the player goes below the speedometer
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	The car shown until you add your vehicle's photo (the «Your photo» button on the card).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Returns it to its size and to the bottom-left corner. On the map you can drag it and make it bigger or smaller with its handle
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Shortcut
++  Nuevo acceso	+  New shortcut
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  New shortcut (Radio, Equalizer, MacroDroid…)
+Nuevo acceso	New shortcut
+Acceso	Shortcut
+Accesos propios	Your own shortcuts
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	A single screen of an app (your unit's radio or equalizer) or a shortcut made by another one, like MacroDroid
+Ese acceso ya no existe	That shortcut no longer exists
+Una pantalla de una app	A screen of an app
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Equalizer, Bluetooth, Car settings… on their own, without going through the factory menu
+Un acceso de otra app	A shortcut from another app
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	The app itself creates it: a MacroDroid macro, a contact, a route…
+¿Qué app crea el acceso?	Which app creates the shortcut?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	That app only creates shortcuts if StradaOS is your home screen (Settings → System)
+La app no entregó ningún acceso	The app didn't provide any shortcut
+¿Agregar este acceso?	Add this shortcut?
+Agregar	Add
+No se pudo agregar el acceso	Couldn't add the shortcut
+Listo: está en el cajón de apps	Done: it's in the app drawer
+Guardado	Saved
+Acceso creado	Shortcut created
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	“{}” is now in the app drawer. Do you want to put it on the bar too?
+Elegir botón	Choose a button
+No, gracias	No, thanks
+¿En qué botón?	On which button?
+Buscando pantallas…	Looking for screens…
+No encontré apps con pantallas para abrir	No apps with screens to open were found
+Todas bloqueadas por el fabricante	All blocked by the manufacturer
+1 pantalla	1 screen
+{} pantallas	{} screens
+¿De qué app?	From which app?
+Bloqueada por el fabricante	Blocked by the manufacturer
+Pantalla bloqueada	Blocked screen
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	The manufacturer doesn't let other apps open this screen, so StradaOS can't either. Try another one from the list: sometimes the same feature is on a screen that isn't blocked.
+Nombre	Name
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Tap the icon to change it. “Test” opens it: come back with Back or Home
+Íconos de StradaOS	StradaOS icons
+Una imagen	An image
+Dejar el de antes	Keep the previous one
+Editar acceso	Edit shortcut
+Editar nombre e ícono	Edit name and icon
+Poner en la barra	Put on the bar
+Acceso quitado	Shortcut removed
+Este acceso necesita Android 8 o más nuevo	This shortcut needs Android 8 or newer
+Por seguridad, StradaOS no abre este acceso	For security, StradaOS doesn't open this shortcut
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	The manufacturer doesn't allow opening this screen from another app. Try another screen of the same app
+Ese acceso ya no existe: la app cambió o se desinstaló	That shortcut no longer exists: the app changed or was uninstalled
+No se pudo abrir el acceso	Couldn't open the shortcut
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android only lets this shortcut open if StradaOS is your home screen (Settings → System)
+Ese acceso ya no existe: créalo otra vez desde su app	That shortcut no longer exists: create it again from its app
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	The USB cable isn't responding. If you use a hub, connect the scanner directly or try a powered hub
+Se cortó la conexión con el cable USB	The connection with the USB cable was lost
+El escáner no contesta: revisa que esté encendido y cerca	The scanner isn't answering: check that it's on and nearby
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Couldn't connect to the scanner: check that the unit is on its Wi-Fi network
+Se cortó la conexión con el escáner	The connection with the scanner was lost

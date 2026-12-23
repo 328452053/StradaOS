@@ -1133,6 +1133,90 @@ if part 3; then
     adb shell input keyevent 4; sleep 2
   fi
 fi
+# ════ 2.56: accesos propios (#141, #155), errores del escáner USB (#158) y la hora que se cortaba ════
+if part 3; then
+  AT=$OUT/accesos.txt; FB=com.falso.fabrica
+  { bash .github/scripts/fabrica-falsa/build.sh /tmp/fabrica.apk && adb install -r /tmp/fabrica.apk; } > $AT 2>&1
+  fab_marca() { adb shell log -p i -t FABRICA "== $1 =="; }
+  # lo que anotó la app falsa desde la marca $1 (en una línea)
+  fab_desde() { adb logcat -d -s FABRICA:I StradaAccesos:I | tr -d '\r' | awk -v m="== $1 ==" 'index($0,m){f=1;next} f' | sed -E 's/^.*(FABRICA|StradaAccesos)[^:]*: //' | tr '\n' ';'; }
+  fab_debe() {   # nombre, lo que se vio, expresión que debe estar, expresión que no debe estar
+    local v=BIEN; echo "$2" | grep -qE "$3" || v=FALLA; [ -n "$4" ] && echo "$2" | grep -qE "$4" && v=FALLA
+    echo "$v | $1: $2" >> $AT; [ $v = FALLA ] && echo "FALLO accesos ($1): $2" | tee -a $OUT/CIERRES.txt
+  }
+  step acceso-apps acceso-apps 9 1
+  step acceso-nuevo acceso-nuevo 9 1
+  step acceso-pantallas acceso-pantallas:$FB 5 1
+  step acceso-pantallas-ajustes acceso-pantallas:com.android.settings 7 1
+  adb shell am start -n $FB/$FB.F >/dev/null 2>&1; sleep 3     # la app de fábrica ya abierta, como en el carro
+  step acceso-crear-radio acceso-crear:Radio:$FB/$FB.RadioActivity 4
+  step acceso-crear-bt acceso-crear:Bluetooth:$FB/$FB.BluetoothMusicActivity 4
+  step acceso-crear-eq acceso-crear:Ecualizador:$FB/$FB.EqSettingsActivity 4
+  step acceso-crear-interna acceso-crear:Interna:$FB/$FB.InternaActivity 4
+  step acceso-crear-permiso acceso-crear:Permiso:$FB/$FB.ConPermisoActivity 4
+  # la trampa: todas viven en la misma tarea; el acceso debe mostrar SU pantalla y no la que quedó abierta, sin crear otra igual
+  fab_marca bt1; step acceso-abrir-bt acceso-abrir:Bluetooth 5; fab_debe "abre Bluetooth" "$(fab_desde bt1)" "frente BluetoothMusicActivity;"
+  fab_marca radio; step acceso-abrir-radio acceso-abrir:Radio 5; fab_debe "abre Radio con Bluetooth abierto" "$(fab_desde radio)" "frente RadioActivity;"
+  fab_marca bt2; step acceso-abrir-bt-2 acceso-abrir:Bluetooth 5; fab_debe "vuelve a Bluetooth sin crearlo otra vez" "$(fab_desde bt2)" "frente BluetoothMusicActivity;" "crea Bluetooth"
+  fab_marca interna; step acceso-abrir-interna acceso-abrir:Interna 4; fab_debe "pantalla no exportada: avisa" "$(fab_desde interna)" "Interna \(pantalla\): El fabricante" "frente Interna"
+  fab_marca permiso; step acceso-abrir-permiso acceso-abrir:Permiso 4; fab_debe "pantalla con permiso: avisa" "$(fab_desde permiso)" "Permiso \(pantalla\): El fabricante" "frente ConPermiso"
+  # como MacroDroid: la otra app crea el acceso y su dato llega completo
+  step acceso-otra acceso-otra:$FB/$FB.CrearActivity 6
+  adb shell input keyevent 4; sleep 2
+  fab_marca luces; step acceso-abrir-luces acceso-abrir:Luces 5; fab_debe "acceso creado por otra app" "$(fab_desde luces)" "frente MacroActivity macro=Luces;"
+  step acceso-ajustes acceso-ajustes 4 1
+  step acceso-menu acceso-menu:Radio 4 1
+  step acceso-editar acceso-editar:Radio 4 1
+  step acceso-barra-0 acceso-barra:0:Radio 5
+  step acceso-barra-1 acceso-barra:1:Bluetooth 5
+  step acceso-barra-2 acceso-barra:2:Ecualizador 5
+  step acceso-barra-3 acceso-barra:3:Luces 5
+  step acceso-elegir-boton elegir:4 5 1
+  step acceso-cajon cajon 5 1
+  step acceso-cajon-claro-tema tema:claro 5
+  step acceso-cajon-claro cajon 5 1
+  step acceso-editar-claro acceso-editar:Radio 4 1
+  step acceso-oscuro tema:oscuro 5
+  for t in cards cristal faro mirage arco; do step "acceso-barra-$t" "tema-premium:$t" 7; done
+  step acceso-sin-premium tema-premium: 6
+  step acceso-ajustes-barra ajustes:4 4
+  scroll; scroll; scroll; scroll; scroll; scroll; shot "$(printf %03d $N)-acceso-ajustes-barra-abajo"
+  step acceso-vertical sim:6 7
+  step acceso-cajon-vertical cajon 5 1
+  step acceso-editar-vertical acceso-editar:Radio 4 1
+  step acceso-horizontal sim:0 7
+  if [ "$API" -ge 26 ]; then
+    # Android 8+: «Agregar a la pantalla de inicio» con StradaOS como pantalla de inicio (y después sin serlo)
+    HOLD=$(adb shell cmd package resolve-activity --brief -c android.intent.category.HOME -a android.intent.action.MAIN | tr -d '\r' | tail -1)
+    adb shell cmd package set-home-activity $ACT >> $AT 2>&1; sleep 3
+    fab_marca fijar; adb shell am start -n $FB/$FB.FijarActivity >/dev/null 2>&1; sleep 6
+    N=$((N+1)); shot "$(printf %03d $N)-acceso-fijar-pregunta"
+    ui_tap "Agregar"; sleep 5; shot "$(printf %03d $N)-acceso-fijar-listo"
+    adb shell input keyevent 4; sleep 2
+    fab_debe "pedido de fijar" "$(fab_desde fijar)" "se puede fijar: true;pedido: true"
+    fab_marca garaje; step acceso-abrir-garaje acceso-abrir:Garaje 5; fab_debe "acceso fijado" "$(fab_desde garaje)" "frente MacroActivity macro=Garaje;"
+    case "$HOLD" in */*) adb shell cmd package set-home-activity $HOLD >> $AT 2>&1;; esac; sleep 3
+    fab_marca nohome; step acceso-abrir-garaje-no acceso-abrir:Garaje 5; fab_debe "fijado sin ser el inicio: avisa" "$(fab_desde nohome)" "Garaje \(fijo\): Android solo deja" "frente Macro"
+  fi
+  # la app se desinstala: el acceso avisa y no cierra StradaOS; y quitarlos deja la barra como siempre
+  adb uninstall $FB >/dev/null 2>&1; sleep 4
+  fab_marca sinapp; step acceso-abrir-sin-app acceso-abrir:Radio 4; fab_debe "app desinstalada: avisa" "$(fab_desde sinapp)" "Radio \(pantalla\): Ese acceso ya no existe"
+  step acceso-borrar acceso-borrar 6
+  step acceso-borrar-cajon cajon 4 1
+  # escáner por cable: los errores en palabras
+  step obd-errores obd-errores 4 1
+  step obd-errores-en idioma:en 6; step obd-errores-en-ver obd-errores 4 1; step obd-errores-es idioma:es 6
+  # la hora que se cortaba: 12 horas con dos dígitos, en los temas que la dibujan grande
+  step hora-12 pref:clock=s:12 4
+  for t in cards mirage arco cockpit; do
+    step "hora-$t" "tema-premium:$t" 7; step "hora-$t-10" hora-demo:22:00 3
+    step "hora-$t-vertical" sim:6 7; step "hora-$t-vertical-10" hora-demo:22:00 3
+    [ $t = cards ] && { step hora-cards-en idioma:en 6; step hora-cards-en-10 hora-demo:22:00 3; step hora-cards-en-9 hora-demo:9:41 3; step hora-cards-es idioma:es 6; }
+    step "hora-$t-horizontal" sim:0 7
+  done
+  step hora-fin hora-demo: 2; step hora-normal pref:clock= 4; step hora-sin-premium tema-premium: 6
+  cat $AT
+fi
 # el asistente va al final: su primer paso (idioma) no se cierra con «atrás» y taparía los pasos siguientes
 if part 2; then step asistente asistente 5; fi
 sleep 3; kill $GEO $CR 2>/dev/null

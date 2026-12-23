@@ -2462,3 +2462,59 @@ Un velocímetro grande en arco con tu color de acento: al acelerar deja una este
 Con {} el reproductor va debajo del velocímetro	Bei {} ist der Player unter dem Tacho
 El carro que se ve mientras no pongas la foto de tu vehículo (botón «Tu foto» de la tarjeta).	Das Auto, das angezeigt wird, solange du kein Foto deines Fahrzeugs gesetzt hast (Schaltfläche „Dein Foto“ auf der Karte).
 Vuelve a su tamaño y a la esquina de abajo a la izquierda. Sobre el mapa se arrastra y se agranda o achica con su agarradera	Setzt ihn auf seine Größe und in die untere linke Ecke zurück. Auf der Karte lässt er sich verschieben und mit seinem Griff vergrößern oder verkleinern
+# 2.56: accesos propios (#141, #155) y errores del escáner USB (#158)
++ Acceso	+ Verknüpfung
++  Nuevo acceso	+  Neue Verknüpfung
++  Nuevo acceso (Radio, Ecualizador, MacroDroid…)	+  Neue Verknüpfung (Radio, Equalizer, MacroDroid…)
+Nuevo acceso	Neue Verknüpfung
+Acceso	Verknüpfung
+Accesos propios	Eigene Verknüpfungen
+Una pantalla suelta de una app (la radio o el ecualizador de tu pantalla) o un acceso de otra, como MacroDroid	Ein einzelner Bildschirm einer App (Radio oder Equalizer deines Geräts) oder eine Verknüpfung einer anderen, z. B. MacroDroid
+Ese acceso ya no existe	Diese Verknüpfung gibt es nicht mehr
+Una pantalla de una app	Ein Bildschirm einer App
+Radio, Ecualizador, Bluetooth, Ajustes del carro… sueltos, sin pasar por el menú de fábrica	Radio, Equalizer, Bluetooth, Fahrzeugeinstellungen… einzeln, ohne Umweg über das Werksmenü
+Un acceso de otra app	Eine Verknüpfung einer anderen App
+Lo crea la propia app: una macro de MacroDroid, un contacto, una ruta…	Die App erstellt sie selbst: ein MacroDroid-Makro, ein Kontakt, eine Route…
+¿Qué app crea el acceso?	Welche App erstellt die Verknüpfung?
+Esa app solo crea accesos si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Diese App erstellt Verknüpfungen nur, wenn StradaOS dein Startbildschirm ist (Einstellungen → System)
+La app no entregó ningún acceso	Die App hat keine Verknüpfung geliefert
+¿Agregar este acceso?	Diese Verknüpfung hinzufügen?
+Agregar	Hinzufügen
+No se pudo agregar el acceso	Die Verknüpfung konnte nicht hinzugefügt werden
+Listo: está en el cajón de apps	Fertig: Sie ist in der App-Liste
+Guardado	Gespeichert
+Acceso creado	Verknüpfung erstellt
+«{}» ya está en el cajón de apps. ¿Quieres ponerlo también en la barra?	„{}“ ist jetzt in der App-Liste. Auch in die Leiste legen?
+Elegir botón	Taste wählen
+No, gracias	Nein, danke
+¿En qué botón?	Auf welche Taste?
+Buscando pantallas…	Bildschirme werden gesucht…
+No encontré apps con pantallas para abrir	Keine Apps mit aufrufbaren Bildschirmen gefunden
+Todas bloqueadas por el fabricante	Alle vom Hersteller gesperrt
+1 pantalla	1 Bildschirm
+{} pantallas	{} Bildschirme
+¿De qué app?	Aus welcher App?
+Bloqueada por el fabricante	Vom Hersteller gesperrt
+Pantalla bloqueada	Gesperrter Bildschirm
+El fabricante no deja que otras apps abran esta pantalla, así que StradaOS tampoco puede. Prueba con otra de la lista: a veces la misma función está en una pantalla abierta.	Der Hersteller erlaubt anderen Apps nicht, diesen Bildschirm zu öffnen, also kann es StradaOS auch nicht. Probiere einen anderen aus der Liste: Manchmal gibt es dieselbe Funktion auf einem freigegebenen Bildschirm.
+Nombre	Name
+Toca el ícono para cambiarlo. «Probar» la abre: vuelve con Atrás o Inicio	Tippe auf das Symbol, um es zu ändern. „Testen“ öffnet sie: zurück mit Zurück oder Home
+Íconos de StradaOS	StradaOS-Symbole
+Una imagen	Ein Bild
+Dejar el de antes	Bisheriges behalten
+Editar acceso	Verknüpfung bearbeiten
+Editar nombre e ícono	Name und Symbol bearbeiten
+Poner en la barra	In die Leiste legen
+Acceso quitado	Verknüpfung entfernt
+Este acceso necesita Android 8 o más nuevo	Diese Verknüpfung braucht Android 8 oder neuer
+Por seguridad, StradaOS no abre este acceso	Aus Sicherheitsgründen öffnet StradaOS diese Verknüpfung nicht
+El fabricante no deja abrir esta pantalla desde otra app. Prueba con otra pantalla de la misma app	Der Hersteller erlaubt das Öffnen dieses Bildschirms aus anderen Apps nicht. Probiere einen anderen Bildschirm derselben App
+Ese acceso ya no existe: la app cambió o se desinstaló	Diese Verknüpfung gibt es nicht mehr: Die App wurde geändert oder deinstalliert
+No se pudo abrir el acceso	Die Verknüpfung konnte nicht geöffnet werden
+Android solo deja abrir este acceso si StradaOS es tu pantalla de inicio (Ajustes → Sistema)	Android öffnet diese Verknüpfung nur, wenn StradaOS dein Startbildschirm ist (Einstellungen → System)
+Ese acceso ya no existe: créalo otra vez desde su app	Diese Verknüpfung gibt es nicht mehr: Erstelle sie in der App neu
+El cable USB no responde. Si usas un hub, prueba el escáner directo o un hub con corriente propia	Das USB-Kabel antwortet nicht. Mit Hub: Schließe den Scanner direkt an oder nimm einen Hub mit eigener Stromversorgung
+Se cortó la conexión con el cable USB	Die Verbindung zum USB-Kabel wurde unterbrochen
+El escáner no contesta: revisa que esté encendido y cerca	Der Scanner antwortet nicht: Prüfe, ob er eingeschaltet und in der Nähe ist
+No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Keine Verbindung zum Scanner: Prüfe, ob das Gerät in seinem WLAN ist
+Se cortó la conexión con el escáner	Die Verbindung zum Scanner wurde unterbrochen
