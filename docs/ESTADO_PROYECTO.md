@@ -10,6 +10,7 @@
 
 ## Pendientes, en orden
 - **➡️ ORDEN DECIDIDO POR ANDRÉS (23 dic., 21:18): (1) SOPORTE DE UNA PANTALLA, en chat nuevo; (2) 2.57 = tema Halo.** El soporte se abre con «Sigamos con StradaOS: soporte de pantalla» y él manda ahí los datos y diagnósticos. Es de tipo «soporte a una pantalla»: actúa solo en esa pantalla, no cambia nada en las demás. Reportes de pantallas ya anotados: #162 (Topway, `com.tw.bt`) y #161 (botón «Ir a…»); preguntar si es uno de esos o uno nuevo.
+- **PENDIENTES DE ANDRÉS EN PLAY CONSOLE (23 dic., 23:25):** (a) donante de Ko-fi con StradaOS instalada desde Play: 1 código promocional de Faro y 1 de Mirage Glass (la versión de Play no tiene dónde escribir un STRD); no ofrecer códigos de Play a cambio de donar. Los códigos ya creados se canjean hasta la fecha final de la promoción (máx. 1 año); lo que se pierde al cerrar el trimestre es el cupo sin usar. (b) Perfil de pagos: falta el formulario fiscal de EE. UU. (W-8BEN; persona física, sin convenio con Colombia) y una forma de pago válida (cuenta bancaria). Colombia ya sale «Aceptado».
 - **✅ CUANDO GOOGLE APRUEBE STRADAOS LINK (lista única; Andrés abre con «Sigamos con StradaOS: Google aprobó Link»):**
   1. Andrés confirma que la ficha abre en incógnito: https://play.google.com/store/apps/details?id=com.stradaos.link
   2. Andrés manda a revisión las imágenes nuevas de la ficha de Link (ya están como borrador, es y en; etiqueta de imágenes con IA). Copia en `docs/play/link/`.
