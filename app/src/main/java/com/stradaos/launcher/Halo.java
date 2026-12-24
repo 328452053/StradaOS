@@ -143,7 +143,7 @@ final class Halo {
         /** x, y y alto de la hora en puntos. */
         float[] clock;
         RectF date, data, maint, wx, player;
-        int cols = 2;
+        int cols = 2, rows = 0;   // rows 1: solo la primera fila
         /** 0 sin fondo, 1 cuadros grandes, 2 cuadros chicos. */
         int tile;
         float fDate = 16, fVal = 25, fName = 14, fTitle = 19, pad = 18, radius = 24, gap = 10;
@@ -162,10 +162,11 @@ final class Halo {
                 u.player = box((W - pw) / 2 + 11, y + h - 104, pw, 104); u.radius = 30; u.fTitle = 27; u.pad = 26; u.peek = true;
                 u.ring = new float[]{W / 2 + 11, 206, 178, 270, 94};
             } else if (z.n == 2 && !z.ver && !z.stack) {
-                float cy = z.low ? 74 : 128, r = z.low ? 58 : 100, ph = z.low ? 58 : 84, py = z.low ? 14 : 32;
-                u.clock = new float[]{26, z.low ? 16 : 28, z.low ? 36 : 52};
-                u.date = box(26, z.low ? 58 : 94, 190, 24); if (z.low) u.fDate = 14;
-                u.data = box(216, z.low ? 10 : 27, 184, z.low ? 72 : 96); u.gap = 6; if (z.low) { u.fVal = 20; u.fName = 12; }
+                // pantalla bajita: la barra de estado (sale con las ventanas) se lleva 24 dp de arriba, así que todo va debajo de ella
+                float cy = z.low ? 82 : 128, r = z.low ? 58 : 100, ph = z.low ? 48 : 84, py = z.low ? 36 : 32;
+                u.clock = new float[]{26, z.low ? 38 : 28, z.low ? 26 : 52};
+                u.date = box(26, z.low ? 66 : 94, 190, z.low ? 18 : 24); if (z.low) u.fDate = 13;
+                u.data = box(216, z.low ? 38 : 27, 184, z.low ? 46 : 96); u.gap = 6; if (z.low) { u.fVal = 22; u.fName = 12; u.rows = 1; }
                 u.maint = box(W - 392, py, 180, ph);
                 u.player = box(W - 202, py, 190, ph);
                 u.ring = new float[]{W / 2 + 6, cy, r, 184, z.low ? 30 : 50};
@@ -499,6 +500,7 @@ final class Halo {
                 c.drawRoundRect(new RectF(W - 13, ky, W - 1, ky + 42), 6, 6, p);
                 p.setStyle(Paint.Style.FILL);
                 p.setTypeface(med); p.setTextSize(19);
+                p.setTextSize(Math.max(14, Math.min(19, 19 * (R - 2) / Math.max(1, p.measureText(it.name)))));
                 c.drawText(cut(it.name, R), R, 264, p);
             } else {
                 p.setTextAlign(Paint.Align.LEFT);

@@ -3614,7 +3614,7 @@ public class Main extends Activity {
         card.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
         // Aurora: esquinas redondas de verdad sobre el fondo y el mapa un poco translúcido
         // (Mirage Glass: el mapa va nítido dentro del vidrio; sus esquinas las tapa Mirage.Corners)
-        if (premium && premBg != null && !Prem.mirage() && !Prem.halo() && !crT) liveMap.setBackdrop(premBg, premBgHolder, Prem.mapAlpha(MAP_LIGHT));
+        if (premium && premBg != null && !Prem.mirage() && !crT) liveMap.setBackdrop(premBg, premBgHolder, Prem.halo() ? 1f : Prem.mapAlpha(MAP_LIGHT));   // Halo: solo las esquinas
         if (premium && Prem.faroFam()) { liveMap.setAttribution(14 * s, (Prem.cards() ? 82 : 70) * s); liveMap.setTone(Faro.mapTone(MAP_LIGHT)); }
         // Cobalto: el mapa se difumina hasta donde empieza el reproductor (abajo, hacia las tarjetas, en vertical)
         if (premium && Prem.cob() && !mapOnly && premBg != null) liveMap.setFade(vertical ? 2 : 1, (vertical ? 150 : Math.max(260, mapW * 0.5f)) * s);
@@ -8952,6 +8952,9 @@ public class Main extends Activity {
             c.setGravity(Gravity.CENTER_VERTICAL);
             hlVal[i] = hlTv("", 25, false);
             hlName[i] = hlTv("", 14, false);
+            hlVal[i].setIncludeFontPadding(false);
+            hlName[i].setIncludeFontPadding(false);
+            hlVal[i].setEllipsize(null);
             c.addView(hlVal[i]);
             c.addView(hlName[i]);
             hlCell[i] = c;
@@ -8970,18 +8973,15 @@ public class Main extends Activity {
         hlWx.setBackground(hlGlass(30));
         hlWxIc = new Faro.Icon(this, Faro.I_CLOUD, col);
         hlWxIc.setStroke(1.5f);
-        place(hlWx, hlWxIc, 20, 30, 38, 38);
+        place(hlWx, hlWxIc, 20, 16, 38, 38);
         hlWxT = hlTv("--°", 44, true);
-        place(hlWx, hlWxT, 68, 20, 82, 58);
+        place(hlWx, hlWxT, 68, 6, 90, 58);
         hlWxD = hlTv("", 14, false);
         hlWxD.setTypeface(Typeface.DEFAULT_BOLD);
-        hlWxD.setSingleLine(false); hlWxD.setMaxLines(2);
         hlWxH = hlTv("", 14, false);
-        LinearLayout wt = new LinearLayout(this);
-        wt.setOrientation(LinearLayout.VERTICAL);
-        wt.setGravity(Gravity.CENTER_VERTICAL);
-        wt.addView(hlWxD); wt.addView(hlWxH);
-        place(hlWx, wt, 150, 0, 82, 98);
+        hlWxH.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        place(hlWx, hlWxH, 152, 6, 70, 58);
+        place(hlWx, hlWxD, 20, 66, 204, 20);
         place(board, hlWx, 0, 0, 240, 98);
         hlWx.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
         // las dos tarjetas escondidas asoman detrás del reproductor
@@ -9081,9 +9081,10 @@ public class Main extends Activity {
         hlFace.go(u, q, animate);
         hlPut(dateTv, u.date, animate);
         hlSize(dateTv, u.fDate);
-        int rows = 4 / u.cols;
+        int rows = u.rows > 0 ? u.rows : 4 / u.cols;
         float cw = (u.data.width() - u.gap * (u.cols - 1)) / u.cols, ch = (u.data.height() - u.gap * (rows - 1)) / rows;
         for (int i = 0; i < 4; i++) {
+            hlCell[i].setTag(i < rows * u.cols ? null : "no");
             float x = u.data.left + (i % u.cols) * (cw + u.gap), y = u.data.top + (i / u.cols) * (ch + u.gap);
             hlPut(hlCell[i], Halo.box(x, y, cw, ch), animate);
             hlCell[i].setBackground(u.tile == 0 ? null : hlGlass((u.tile == 1 ? 28 : 18) * q));
@@ -9093,6 +9094,7 @@ public class Main extends Activity {
             hlVal[i].setGravity(g); hlName[i].setGravity(g);
             hlVal[i].setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
             hlName[i].setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
+            hlVal[i].setTag(new float[]{u.fVal * q * s, cw * q * s - 2 * pd});
             hlSize(hlVal[i], u.fVal);
             hlSize(hlName[i], u.fName);
             hlVal[i].setTypeface(u.fVal >= 30 ? Typeface.create("sans-serif-light", Typeface.NORMAL) : Typeface.create("sans-serif", Typeface.NORMAL));
@@ -9317,11 +9319,12 @@ public class Main extends Activity {
         nav.setPadding(pad, (int) (5 * q * s), pad, (int) (5 * q * s));
         boolean two = MapWin.possible();   // sin ventanas libres solo hay una cosa para mostrar: el mapa
         int extras = 1 + (two ? 2 : 1), room = Math.max(2, (int) (nw / 42) - extras), n = noDock ? 0 : Math.min(dockCount, room);
-        boolean apps = false;
+        boolean apps = false, gear = false;
         for (int i = 0; i < n; i++) {
             int at = i == n - 1 && n < dockCount ? dockCount - 1 : i;   // si no caben todos, el último (el cajón) no se pierde
             String t = dockTarget(at);
             if ("fn:apps".equals(t)) apps = true;
+            if ("fn:settings".equals(t)) gear = true;
             nav.addView(mirageDockItem(at, 27 * q, false), new LinearLayout.LayoutParams(0, -1, 1f));
         }
         if (!apps) {
@@ -9330,7 +9333,7 @@ public class Main extends Activity {
             f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
             nav.addView(f, new LinearLayout.LayoutParams(0, -1, 1f));
         }
-        nav.addView(hlBarBtn(new Halo.Glyph(this, Halo.G_GEAR, Halo.text(LIGHT)), "Ajustes", false, new Runnable() { public void run() { openSettings(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
+        if (!gear) nav.addView(hlBarBtn(new Halo.Glyph(this, Halo.G_GEAR, Halo.text(LIGHT)), "Ajustes", false, new Runnable() { public void run() { openSettings(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
         hlBoth = new Halo.Glyph(this, Halo.G_BOTH_UP, Halo.inverse(LIGHT));
         nav.addView(hlBarBtn(hlBoth, "Mostrar u ocultar las dos", true, new Runnable() { public void run() { hlToggleBoth(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
         nav.addView(hlBarBtn(new Halo.Glyph(this, Halo.G_SWAP, Halo.text(LIGHT)), "Cambiar de lado", false, new Runnable() { public void run() {
@@ -9556,12 +9559,19 @@ public class Main extends Activity {
                 String[] t = Halo.Trip.value(i, useMph(), lc);
                 v = t[0]; u = t[1]; n = I18n.t(trip[i]);
             }
-            hlCell[i].setVisibility(View.VISIBLE);
+            hlCell[i].setVisibility("no".equals(hlCell[i].getTag()) ? View.INVISIBLE : View.VISIBLE);
             String all = u.length() > 0 ? v + " " + u : v;
             if (!all.contentEquals(hlVal[i].getText())) {
                 android.text.SpannableString ss = new android.text.SpannableString(all);
                 if (u.length() > 0) ss.setSpan(new android.text.style.RelativeSizeSpan(0.52f), v.length(), all.length(), 0);
                 hlVal[i].setText(ss);
+            }
+            if (hlVal[i].getTag() instanceof float[]) {   // «1495 m» no cabía en el cuadro: se achica lo justo
+                float[] f = (float[]) hlVal[i].getTag();
+                android.text.TextPaint tp = new android.text.TextPaint(hlVal[i].getPaint());
+                tp.setTextSize(f[0]);
+                float need = android.text.Layout.getDesiredWidth(hlVal[i].getText(), tp), px = need > f[1] ? f[0] * f[1] / need * 0.98f : f[0];
+                if (Math.abs(px - hlVal[i].getTextSize()) > 0.5f) hlVal[i].setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
             }
             if (!n.contentEquals(hlName[i].getText())) hlName[i].setText(n);
         }

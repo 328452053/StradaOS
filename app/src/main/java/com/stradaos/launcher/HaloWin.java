@@ -206,7 +206,13 @@ final class HaloWin {
     void onTouchUp() { if (SDK < 29 && any()) { h.removeCallbacks(back); h.postDelayed(back, 80); } }
 
     /** El botón Inicio trae StradaOS al frente y tapa las ventanas: se devuelven. */
-    void onHome() { if (any() && !busy) { shown[0] = shown[1] = false; h.postDelayed(new Runnable() { public void run() { sync(false); } }, 300); } }
+    void onHome() {
+        if (any()) h.postDelayed(new Runnable() { public void run() {
+            if (busy || dead || !any()) return;
+            if (!o.live() || changed()) { sync(false); return; }   // además se abrió algo de StradaOS: se esconden de verdad
+            for (int k = 0; k < 2; k++) if (shown[k]) MapWin.move(a, pkg[k], sent[k], form());
+        } }, 300);
+    }
 
     /** StradaOS va a abrir otra app a pantalla completa: donde las ventanas flotan, quedarían encima de ella. */
     void leaving(Intent i) {

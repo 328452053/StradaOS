@@ -4,7 +4,14 @@
 API=${1%%.*}; OUT=$2; mkdir -p "$OUT"
 P=com.stradaos.launcher.debug; ACT=$P/com.stradaos.launcher.Main
 espera() { adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done; sleep 12; }
-foto() { adb shell screencap -p /data/local/tmp/s.png </dev/null && adb pull /data/local/tmp/s.png "$OUT/$1.png" >/dev/null 2>&1; echo "foto $1"; }
+foto() {
+  adb shell screencap -p /data/local/tmp/s.png </dev/null && adb pull /data/local/tmp/s.png "$OUT/$1.png" >/dev/null 2>&1
+  if [ "$API" -lt 18 ]; then   # en Android 4.2 «screencap» sale en negro: la captura del emulador
+    rm -rf /tmp/e; mkdir -p /tmp/e; adb emu screenrecord screenshot /tmp/e >/dev/null 2>&1; sleep 1; f=$(ls -t /tmp/e/*.png 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "$OUT/$1.png"
+  fi
+  echo "foto $1"
+}
+casa() { adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n $ACT >/dev/null; sleep "${1:-4}"; }
 go() { adb shell am start -n $ACT --es prueba "'$1'" >/dev/null; sleep "${2:-4}"; }
 espera
 if [ "$API" -ge 28 ]; then
@@ -64,10 +71,10 @@ if [ -n "$P2" ]; then
   go halo:dos 6; mira 14-limpio 0; foto 14-limpio
   go halo:dos 8; mira 15-dos 12
   go halo:elegir=0 5; foto 16-elegir-con-apps; mira 16-elegir-con-apps 0; go halo:cerrar 6; mira 17-cerrar 12
-  go ajustes:2 6; mira 18-ajustes 0; foto 18-ajustes; go inicio 7; mira 19-inicio 12
+  go ajustes:2 6; mira 18-ajustes 0; foto 18-ajustes; casa 7; mira 19-inicio 12
   go tema:claro 10; go vel:72 3; mira 20-dia 12; foto 20-dia; go tema:oscuro 9
 fi
-go halo:info 2; go estilo 6; foto 21-personalizacion; go inicio 4
+go halo:info 2; go ajustes:11 7; foto 21-personalizacion; adb shell input swipe 500 500 500 60 600; sleep 2; foto 22-personalizacion-2; casa 5
 if [ "$API" -ge 18 ]; then
   adb shell wm size ${TAMV:-600x1024}; sleep 14; go vel:72 3; foto 30-vertical; [ -n "$P2" ] && ANCHO=${TAMV%%x*} mira 30-vertical 12
   go halo:dos 7; go vel:72 3; foto 31-vertical-limpio
