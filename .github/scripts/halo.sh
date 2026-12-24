@@ -51,6 +51,8 @@ print('bien' if (cerca if quiere else fuera or not cerca) else 'mal')")
   done
   echo "$v | $1 (deben verse: $2)$d" | tee -a "$OUT/resumen.txt"
 }
+# escondidas: lo dice el registro («listo 1=no 2=no»), sin mandarle nada a StradaOS (cerraría Ajustes)
+nada() { local l=$(grep "StradaHalo.*listo" "$OUT/logcat.txt" | tail -1); local v=FALLA; echo "$l" | grep -q "1=no 2=no" && v=BIEN; echo "$v | $1 (deben verse: 0) · ${l##*: }" | tee -a "$OUT/resumen.txt"; foto $1; }
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 14
 go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-mant 3; go pref:nav_app=internal 3
 go tema-premium:halo 9; go inicio 3; go pista-demo:Night_Drive 3; go vel:88 4
@@ -68,10 +70,10 @@ if [ -n "$P2" ]; then
   go halo:orden 7; mira 11-una-sobre-otra 12; foto 11-una-sobre-otra; go halo:orden 7
   go halo:lado 7; mira 12-lado 12; foto 12-lado; go halo:lado 7
   go halo:ver=0 7; mira 13-sin-1 2; foto 13-sin-1; go halo:ver=0 7
-  go halo:dos 6; mira 14-limpio 0; foto 14-limpio
+  go halo:dos 6; nada 14-limpio
   go halo:dos 8; mira 15-dos 12
-  go halo:elegir=0 5; foto 16-elegir-con-apps; mira 16-elegir-con-apps 0; go halo:cerrar 6; mira 17-cerrar 12
-  go ajustes:2 6; mira 18-ajustes 0; foto 18-ajustes; casa 7; mira 19-inicio 12
+  go halo:elegir=0 5; nada 16-elegir-con-apps; go halo:cerrar 6; mira 17-cerrar 12
+  go ajustes:2 6; nada 18-ajustes; casa 7; mira 19-inicio 12
   go tema:claro 10; go vel:72 3; mira 20-dia 12; foto 20-dia; go tema:oscuro 9
 fi
 go halo:info 2; go ajustes:11 7; foto 21-personalizacion; adb shell input swipe 500 500 500 60 600; sleep 2; foto 22-personalizacion-2; casa 5

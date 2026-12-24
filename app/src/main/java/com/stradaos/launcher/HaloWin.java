@@ -49,7 +49,7 @@ final class HaloWin {
     private final long[] openAt = {0, 0};
     private boolean busy, again, againMove, started = true, top = true, full, dead;
     private int tries, form = -1;
-    private long otherAt;
+    private long otherAt, homeAt;
     private MapSeen seen;
 
     HaloWin(Activity a, Handler h, Host o) { this.a = a; this.h = h; this.o = o; }
@@ -144,7 +144,7 @@ final class HaloWin {
         pkg[k] = p;
         sent[k] = r;
         shown[k] = e == null;
-        openAt[k] = SystemClock.elapsedRealtime();
+        openAt[k] = first ? SystemClock.elapsedRealtime() : 0;   // una que solo se devuelve ya se sabe que acepta ventana
         Log.i(TAG, (first ? "abrir " : "devolver ") + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
         // Android 12: el primer pedido la saca de pantalla completa con el tamaño viejo; el segundo la pone en su hueco
         final boolean twice = !first && full && SDK < 34;
@@ -185,7 +185,9 @@ final class HaloWin {
         started = false;
         if (!any() || busy && !recent()) { if (!busy) clear(); return; }
         long t = SystemClock.elapsedRealtime();
-        for (int k = 0; k < 2; k++) if (shown[k] && t - openAt[k] < 5000 && otherAt < openAt[k]) {
+        boolean on = true;
+        try { on = ((android.os.PowerManager) a.getSystemService(android.content.Context.POWER_SERVICE)).isScreenOn(); } catch (Throwable ignored) { }
+        for (int k = 0; k < 2; k++) if (on && shown[k] && openAt[k] > 0 && t - openAt[k] < 5000 && otherAt < openAt[k] && homeAt < openAt[k]) {
             Log.i(TAG, "pantalla completa: " + pkg[k]);
             shown[k] = false; sent[k] = null;
             o.failed(k);
@@ -207,6 +209,7 @@ final class HaloWin {
 
     /** El botón Inicio trae StradaOS al frente y tapa las ventanas: se devuelven. */
     void onHome() {
+        homeAt = SystemClock.elapsedRealtime();
         if (any()) h.postDelayed(new Runnable() { public void run() {
             if (busy || dead || !any()) return;
             if (!o.live() || changed()) { sync(false); return; }   // además se abrió algo de StradaOS: se esconden de verdad

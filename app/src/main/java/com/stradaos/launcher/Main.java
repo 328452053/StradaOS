@@ -9484,7 +9484,7 @@ public class Main extends Activity {
         final FrameLayout card = new FrameLayout(this);
         hlPlayer = card;
         place(board, card, 0, 0, 10, 10);
-        Mirage.Cover cov = new Mirage.Cover(this, s, asset("ic/music_note.png"), true, 26 * hlZ.q, RED);
+        Mirage.Cover cov = new Mirage.Cover(this, s, Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888), true, 26 * hlZ.q, RED);   // sin la nota: quedaba debajo de los botones
         card.addView(cov, new FrameLayout.LayoutParams(-1, -1));
         playerArt = cov;
         trackTv = tv("Nada sonando", 19, 0xFFFFFFFF, false);

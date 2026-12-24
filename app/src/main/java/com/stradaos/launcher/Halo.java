@@ -142,6 +142,8 @@ final class Halo {
         float[] ring;
         /** x, y y alto de la hora en puntos. */
         float[] clock;
+        /** Ancho para la hora con su «p. m.»: «10:45» no puede pisar lo de al lado. */
+        float clockW;
         RectF date, data, maint, wx, player;
         int cols = 2, rows = 0;   // rows 1: solo la primera fila
         /** 0 sin fondo, 1 cuadros grandes, 2 cuadros chicos. */
@@ -195,6 +197,8 @@ final class Halo {
                 u.player = box(x, y + h - 70, w, 70);
                 u.ring = new float[]{x + w / 2, y + 206 * k, 114 * k, 262, 60 * k};
             }
+            float to = z.n == 2 && !z.stack ? (z.ver ? u.ring[0] - u.ring[2] : u.data.left) - 10 : z.n == 0 && !z.ver ? u.ring[0] - u.ring[2] - 10 : x + w - 12;
+            u.clockW = to - u.clock[0];
             return u;
         }
 
@@ -219,7 +223,7 @@ final class Halo {
         private boolean light;
         private int accent, txt;
         private float[] now, goal;
-        private float q = 1, shown, want, limit = -1;
+        private float q = 1, shown, want, limit = -1, room = 999;
         private boolean ok, mph;
         private long last;
         private String hm = "", ampm = "";
@@ -238,6 +242,7 @@ final class Halo {
         void go(Hud u, float unit, boolean animate) {
             q = unit;
             goal = new float[]{u.ring[0], u.ring[1], u.ring[2], u.ring[3], u.ring[4], u.clock[0], u.clock[1], u.clock[2]};
+            room = u.clockW;
             if (now == null || !animate) now = goal.clone();
             last = 0;
             invalidate();
@@ -270,6 +275,13 @@ final class Halo {
 
         private void draw(Canvas c, float cx, float cy, float r, float sw, float num, float tx, float ty, float th) {
             // la hora
+            t.setTypeface(reg);
+            float all = 0;
+            for (int i = 0; i < hm.length(); i++) all += hm.charAt(i) == ':' ? 2 : 6;
+            float need = (all - 1) * th / 7;
+            t.setTextSize(Math.max(13, th * 0.25f));
+            if (ampm.length() > 0) need += th * 0.16f + t.measureText(ampm);
+            if (need > room) { float k = Math.max(0.5f, room / need); ty += th * (1 - k) / 2; th *= k; }
             float d = th / 7, x = tx;
             p.setStyle(Paint.Style.FILL);
             p.setShader(null);
@@ -287,7 +299,7 @@ final class Halo {
             t.setColor(txt);
             if (ampm.length() > 0) {
                 t.setTypeface(reg);
-                t.setTextSize(Math.max(15, th * 0.25f));
+                t.setTextSize(Math.max(13, th * 0.25f));
                 c.drawText(ampm, x - d + th * 0.16f, ty + th * 0.97f, t);
             }
             // el aro
