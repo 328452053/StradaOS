@@ -215,7 +215,7 @@ public class MediaWatcher {
     }
 
     /**
-     * true si una app distinta de «pkg» está sonando ahora y dice qué canción es (YouTube Music, Spotify…). Una sesión
+     * 2.56.1 (#162, jaheaga; solo lo usan las pantallas TW): true si una app distinta de «pkg» está sonando ahora y dice qué canción es (YouTube Music, Spotify…). Una sesión
      * vacía (Z-Link) no cuenta: ahí el Bluetooth puede ser lo único que sabe la canción.
      */
     static boolean otherPlaying(String pkg) {
@@ -231,6 +231,9 @@ public class MediaWatcher {
         }
         return false;
     }
+
+    /** 2.56.1 (solo NWD, ver Main.nwdMusicHold): la música USB se detuvo; si otra app está sonando, se muestra. */
+    void showIfPlaying() { if (current != null && playing(current)) emit(); }
 
     /** true si hay una sesión activa de cualquier app (aunque esté en pausa). */
     public boolean hasSession() { return current != null; }

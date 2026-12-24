@@ -2518,3 +2518,12 @@ Se cortó la conexión con el cable USB	与 USB 线的连接已中断
 El escáner no contesta: revisa que esté encendido y cerca	诊断仪没有应答：请检查它是否已开机并在附近
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	无法连接诊断仪：请检查车机是否已连接到它的 Wi-Fi
 Se cortó la conexión con el escáner	与诊断仪的连接已中断
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD 原厂音乐：{}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	时间通知：{} · 已发送按键：{} · 文件：{}
+avisos que no se pudieron leer: {}	无法读取的通知：{}
+NWD: botón {} a la música de fábrica	NWD：向原厂音乐发送 {}
+NWD: error {}	NWD：错误 {}
+con carátula	有封面
+sin carátula	无封面
+no se pudo leer ({})	无法读取（{}）

@@ -2518,3 +2518,12 @@ Se cortó la conexión con el cable USB	Sambungan dengan kabel USB terputus
 El escáner no contesta: revisa que esté encendido y cerca	Pengimbas tidak menjawab: pastikan ia hidup dan berdekatan
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Tidak dapat menyambung ke pengimbas: pastikan unit berada pada rangkaian Wi-Finya
 Se cortó la conexión con el escáner	Sambungan dengan pengimbas terputus
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Muzik kilang NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	notis masa: {} · butang dihantar: {} · fail: {}
+avisos que no se pudieron leer: {}	notis yang tidak dapat dibaca: {}
+NWD: botón {} a la música de fábrica	NWD: butang {} ke muzik kilang
+NWD: error {}	NWD: ralat {}
+con carátula	dengan kulit album
+sin carátula	tanpa kulit album
+no se pudo leer ({})	tidak dapat dibaca ({})

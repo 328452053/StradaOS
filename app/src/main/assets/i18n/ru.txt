@@ -2519,3 +2519,12 @@ Se cortó la conexión con el cable USB	Соединение с USB-кабеле
 El escáner no contesta: revisa que esté encendido y cerca	Сканер не отвечает: проверьте, что он включён и рядом
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Не удалось подключиться к сканеру: проверьте, что магнитола в его сети Wi-Fi
 Se cortó la conexión con el escáner	Соединение со сканером прервалось
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Заводская музыка NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	события времени: {} · отправлено кнопок: {} · файл: {}
+avisos que no se pudieron leer: {}	события, которые не удалось прочитать: {}
+NWD: botón {} a la música de fábrica	NWD: кнопка «{}» в заводскую музыку
+NWD: error {}	NWD: ошибка {}
+con carátula	с обложкой
+sin carátula	без обложки
+no se pudo leer ({})	не удалось прочитать ({})

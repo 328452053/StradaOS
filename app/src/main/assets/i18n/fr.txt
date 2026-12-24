@@ -2518,3 +2518,12 @@ Se cortó la conexión con el cable USB	La connexion avec le câble USB a été 
 El escáner no contesta: revisa que esté encendido y cerca	Le scanner ne répond pas : vérifiez qu'il est allumé et à proximité
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Connexion au scanner impossible : vérifiez que l'autoradio est sur son réseau Wi-Fi
 Se cortó la conexión con el escáner	La connexion avec le scanner a été coupée
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Musique d'usine NWD : {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	événements de temps : {} · boutons envoyés : {} · fichier : {}
+avisos que no se pudieron leer: {}	événements illisibles : {}
+NWD: botón {} a la música de fábrica	NWD : bouton {} vers la musique d'usine
+NWD: error {}	NWD : erreur {}
+con carátula	avec pochette
+sin carátula	sans pochette
+no se pudo leer ({})	lecture impossible ({})

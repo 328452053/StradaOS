@@ -2503,3 +2503,12 @@ Se cortó la conexión con el cable USB	Megszakadt a kapcsolat az USB-kábellel
 El escáner no contesta: revisa que esté encendido y cerca	A szkenner nem válaszol: ellenőrizd, hogy be van-e kapcsolva és a közelben van-e
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Nem sikerült csatlakozni a szkennerhez: ellenőrizd, hogy a készülék a Wi-Fi-hálózatán van-e
 Se cortó la conexión con el escáner	Megszakadt a kapcsolat a szkennerrel
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD gyári zene: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	időértesítések: {} · elküldött gombok: {} · fájl: {}
+avisos que no se pudieron leer: {}	nem olvasható értesítések: {}
+NWD: botón {} a la música de fábrica	NWD: {} gomb a gyári zenének
+NWD: error {}	NWD: hiba {}
+con carátula	borítóval
+sin carátula	borító nélkül
+no se pudo leer ({})	nem olvasható ({})

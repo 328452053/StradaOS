@@ -2522,3 +2522,12 @@ Se cortó la conexión con el cable USB	The connection with the USB cable was lo
 El escáner no contesta: revisa que esté encendido y cerca	The scanner isn't answering: check that it's on and nearby
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Couldn't connect to the scanner: check that the unit is on its Wi-Fi network
 Se cortó la conexión con el escáner	The connection with the scanner was lost
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD factory music: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	time events: {} · buttons sent: {} · file: {}
+avisos que no se pudieron leer: {}	events that couldn't be read: {}
+NWD: botón {} a la música de fábrica	NWD: {} button to the factory music app
+NWD: error {}	NWD: error {}
+con carátula	with cover art
+sin carátula	no cover art
+no se pudo leer ({})	couldn't be read ({})

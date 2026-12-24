@@ -2520,3 +2520,12 @@ Se cortó la conexión con el cable USB	USB kabloyla bağlantı kesildi
 El escáner no contesta: revisa que esté encendido y cerca	Tarayıcı yanıt vermiyor: açık ve yakında olduğunu kontrol edin
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Tarayıcıya bağlanılamadı: cihazın onun Wi-Fi ağında olduğunu kontrol edin
 Se cortó la conexión con el escáner	Tarayıcıyla bağlantı kesildi
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	NWD fabrika müziği: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	süre bildirimleri: {} · gönderilen düğmeler: {} · dosya: {}
+avisos que no se pudieron leer: {}	okunamayan bildirimler: {}
+NWD: botón {} a la música de fábrica	NWD: fabrika müziğine {} düğmesi
+NWD: error {}	NWD: hata {}
+con carátula	kapaklı
+sin carátula	kapaksız
+no se pudo leer ({})	okunamadı ({})
