@@ -1,19 +1,22 @@
 import html,base64,io,re
 from PIL import Image
-import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from textos import X   # correr desde docs/promo/play
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from textos import X,arma   # correr desde docs/promo/play
 def th(k,i):
-    im=Image.open(f"{k}-{i}.jpg"); im.thumbnail((420,420)); b=io.BytesIO(); im.save(b,"JPEG",quality=80); return "data:image/jpeg;base64,"+base64.b64encode(b.getvalue()).decode()
+    im=Image.open(f"{k}-{i}.jpg").convert("RGB"); im.thumbnail((420,420)); b=io.BytesIO(); im.save(b,"JPEG",quality=80); return "data:image/jpeg;base64,"+base64.b64encode(b.getvalue()).decode()
+def pres(t):
+    a,b=arma(t,"azar"),arma(t,"primeras")
+    return f"<pre>{html.escape(a)}</pre>" if a==b else f'<pre data-m="azar">{html.escape(a)}</pre><pre data-m="primeras">{html.escape(b)}</pre>'
 nav="".join(f'<a href="#{i}">{n.split(",")[0]}</a>' for i,n,_,_ in X); o=[]; NOTA={
-"facebook":"Publícala en el grupo, no en tu perfil: Facebook no permite hacer regalos desde perfiles personales. Sube las imágenes facebook-es-1 a 4.",
-"reddit-en":"Antes de publicar, mira si la comunidad permite regalos. Si no, quita la imagen 4, el paréntesis del título y la parte «Giveaway». Imágenes reddit-en-1 a 4.",
-"reddit-es":"Lo mismo: si la comunidad no permite regalos, quita la imagen 4, el paréntesis del título y la parte «Regalo». Imágenes reddit-es-1 a 4.",
-"x":"Publica la 1 y responde cada una con la siguiente. Cuenta solo las respuestas a la publicación 4.",
-"tiktok":"Sube tiktok-es-1 a 4 como carrusel de fotos y ponle una canción de la biblioteca de TikTok.",
+"facebook":"Publícala en el grupo, no en tu perfil: Facebook no permite hacer regalos desde perfiles personales. Sube las 4 imágenes en orden.",
+"reddit-en":"Antes de publicar, mira si la comunidad permite regalos. Si no, quita la imagen 4, el paréntesis del título y la parte «Giveaway». Si no deja poner fotos en los comentarios, acepta un enlace a la foto.",
+"reddit-es":"Lo mismo: si la comunidad no permite regalos, quita la imagen 4, el paréntesis del título y la parte «Regalo». Si no deja poner fotos en los comentarios, acepta un enlace a la foto.",
+"x":"Publica la 1 y responde cada una con la siguiente. Cuenta solo las respuestas a la publicación 4 que traigan foto y país.",
+"tiktok":"Sube tiktok-es-1 a 4 como carrusel de fotos y ponle una canción de la biblioteca de TikTok. Si a alguien no le deja comentar con foto, que te la mande por mensaje o al correo.",
 "testers":"Envíalo desde stradaoslauncher@gmail.com al Grupo de Google «StradaOS Testers».",
-"codigos":"Anota quién comentó y a qué hora. Envía los códigos de a pocos, no 20 mensajes iguales seguidos, porque las redes lo pueden tomar como spam. En TikTok, si no se pueden escribir, pídeles que escriban a stradaoslauncher@gmail.com."}
+"codigos":"Anota quién comentó con foto y país, y a qué hora. Envía los códigos de a pocos, no 20 mensajes iguales seguidos, porque las redes lo pueden tomar como spam. En TikTok, si no se pueden escribir, pídeles que escriban a stradaoslauncher@gmail.com."}
 for i,n,k,ts in X:
-    im="" if not k else '<div class="im">'+"".join(f'<figure><img src="{th(k,j)}" alt="{k}-{j}"><figcaption>{j}</figcaption></figure>' for j in range(1,5))+"</div>"
-    b="".join(f'<article><header><h3>{html.escape(a)}</h3><button type="button">Copiar</button></header><pre>{html.escape(t)}</pre></article>' for a,t in ts)
+    im="" if not k else '<div class="im">'+"".join(f'<figure{c}><img src="{th(k,j)}" alt="{k}-{j}"><figcaption>{str(j)[0]}</figcaption></figure>' for j,c in ((1,""),(2,""),(3,""),("4-al-azar",' data-m="azar"'),("4-primeras-20",' data-m="primeras"')))+"</div>"
+    b="".join(f'<article><header><h3>{html.escape(a)}</h3><button type="button">Copiar</button></header>{pres(t)}</article>' for a,t in ts)
     o.append(f'<section id="{i}"><h2>{n}</h2><p class="n">{NOTA[i]}</p>{im}{b}</section>')
 open("/home/claude/hoja/index.html","w",encoding="utf8").write('''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Lanzamiento de StradaOS en Google Play</title>
 <meta name="claude:search" content="Hoja para copiar y pegar las publicaciones del lanzamiento de StradaOS en Google Play: Facebook, Reddit, X, TikTok, correo a testers y entrega de códigos. Cada texto tiene su botón Copiar.">
@@ -24,12 +27,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-
 .h{background:var(--a);color:#fff;padding:44px 0 36px}h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}.h p{margin:0;max-width:60ch}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid light-dark(#0002,#fff2);z-index:2}nav div{display:flex;gap:6px;overflow-x:auto;padding-block:8px}nav a{flex:none;color:inherit;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:22px;background:var(--c)}
 h2{font-weight:900;font-size:30px;letter-spacing:-.02em;margin:46px 0 6px}.n{color:var(--m);margin:0 0 18px;max-width:68ch}
-.im{display:flex;gap:10px;overflow-x:auto;margin-bottom:18px}figure{margin:0;flex:none}.im img{height:170px;display:block;border-radius:10px}figcaption{font-size:14px;color:var(--m)}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}.s{background:#0003;box-shadow:inset 0 0 0 2px #fff9}.s[aria-pressed=true]{background:#fff;color:#B81A06}body[data-v=azar] [data-m=primeras],body:not([data-v=azar]) [data-m=azar]{display:none}.im{display:flex;gap:10px;overflow-x:auto;margin-bottom:18px}figure{margin:0;flex:none}.im img{height:170px;display:block;border-radius:10px}figcaption{font-size:14px;color:var(--m)}
 article{background:var(--c);border-radius:18px;margin-bottom:16px;overflow:hidden}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 0 18px}h3{font-size:16px;margin:0}
 button{flex:none;font:700 16px Roboto,sans-serif;background:var(--a);color:#fff;border:0;border-radius:22px;min-height:44px;padding:0 22px;cursor:pointer}button.ok{background:#17803d}:focus-visible{outline:3px solid light-dark(#121316,#fff);outline-offset:2px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;padding:10px 18px 18px}footer{height:60px}</style></head><body>
-<div class="h"><div class="w"><h1>Lanzamiento de StradaOS en Google Play</h1><p>Prueba primero un código en el S23. Si no funciona, publica sin la imagen 4 y sin la parte del regalo.</p></div></div>
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;padding:10px 18px 18px}footer{height:60px}</style></head><body data-v="azar">
+<div class="h"><div class="w"><h1>Lanzamiento de StradaOS en Google Play</h1><p>Prueba primero un código en el S23. Si no funciona, publica sin la imagen 4 y sin la parte del regalo.</p><div class="sw" role="group" aria-label="Forma del regalo"><button type="button" class="s" id="azar" aria-pressed="true">20 al azar</button><button type="button" class="s" id="primeras" aria-pressed="false">Primeras 20</button></div><p data-m="azar"><b>Al azar es un sorteo:</b> en Colombia pide permiso previo de Coljuegos. Sin ese permiso, usa «Primeras 20».</p><p data-m="primeras">En orden de llegada, sin sorteo. Usa la imagen «4-primeras-20».</p></div></div>
 <nav><div class="w">'''+nav+'</div></nav><main class="w">'+"".join(o)+'''</main><footer></footer>
-<script>{document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const p=b.closest('article').querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado';b.className='ok';setTimeout(()=>{b.textContent='Copiar';b.className=''},1800)}catch(e){getSelection().selectAllChildren(p);b.textContent='Texto seleccionado'}})}</script></body></html>''')
-for i,t in X[3][3]: print(i,len(re.sub(r'https://\S+','x'*23,t)))
-print('tiktok',len(X[4][3][0][1]),'título en',len(X[1][3][0][1]),'es',len(X[2][3][0][1]))
+<script>{document.querySelectorAll('.s').forEach(b=>b.onclick=()=>{document.body.dataset.v=b.id;document.querySelectorAll('.s').forEach(x=>x.setAttribute('aria-pressed',x===b))});document.querySelectorAll('article button').forEach(b=>b.onclick=async()=>{const p=[...b.closest('article').querySelectorAll('pre')].find(x=>x.offsetParent);try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado';b.className='ok';setTimeout(()=>{b.textContent='Copiar';b.className=''},1800)}catch(e){getSelection().selectAllChildren(p);b.textContent='Texto seleccionado'}})}</script></body></html>''')
+for m in("azar","primeras"):
+    print(m,[len(re.sub(r"https://\S+","x"*23,arma(t,m)))+sum(c in "🎁🚗👇" for c in t) for _,t in X[3][3]])

@@ -9,12 +9,16 @@ SZ={"land":(1600,900,1.25),"port":(1080,1350,4/3),"story":(1080,1920,1)}
 T={"es":dict(h1="StradaOS ya está en Google Play",p1="Tu pantalla Android de carro, como nueva. Gratis, sin anuncios y de código abierto.",r1="Android 6 o más nuevo",
   h2="Elige cómo se ve tu pantalla",p2="10 temas, en claro y oscuro: 4 gratis y 6 de pago, opcionales. Todo lo demás es gratis.",pago="de pago",gratis="gratis",
   h3="Dos formas de instalarlo",a3="Google Play",a3p="Pantallas con Android 6 o más nuevo y Play Store. Las actualizaciones llegan por la tienda.",b3="APK",b3p="Cualquier pantalla, desde Android 4.1. En stradaos.org y en GitHub.",w3="Cuidado: stradaos.com no es nuestra. StradaOS es gratis y no se vende.",
-  h4="Regalamos el tema Carbono",p4="Para los primeros {n} que comenten qué carro o pantalla tienen.",t4="Un código por persona, en orden de llegada. Para StradaOS de Google Play, Android 6 o más nuevo. Se canjea hasta el 31 de enero de 2027.",
+  h4="Regalamos el tema Carbono",p4=dict(azar="Para 20 personas al azar que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.",primeras="Para las primeras 20 personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican."),
+  t4=dict(azar="Comenta hasta el 27 de diciembre, 8 p. m. (hora de Colombia). ",primeras="En orden de llegada. "),
+  c4="Un código por persona. Sirve la foto con cualquier versión de StradaOS, con el carro quieto. El código es para la versión de Google Play (Android 6 o más nuevo) y vence el 31 de enero de 2027.",
   g="Google Play y el logotipo de Google Play son marcas comerciales de Google LLC."),
  "en":dict(h1="StradaOS is now on Google Play",p1="Your Android car screen, like new. Free, no ads, open source.",r1="Android 6 or newer",
   h2="Choose how your screen looks",p2="10 themes, light and dark: 4 free and 6 paid, all optional. Everything else is free.",pago="paid",gratis="free",
   h3="Two ways to install it",a3="Google Play",a3p="Screens with Android 6 or newer and the Play Store. Updates come through the store.",b3="APK",b3p="Any screen, from Android 4.1. On stradaos.org and GitHub.",w3="Careful: stradaos.com isn't ours. StradaOS is free and not for sale.",
-  h4="We're giving away the Carbono theme",p4="For the first {n} people who comment with their car or head unit.",t4="One code per person, first come, first served. For StradaOS from Google Play, Android 6 or newer. Redeem by January 31, 2027.",
+  h4="We're giving away the Carbono theme",p4=dict(azar="For 20 random people who comment with a photo of their screen running StradaOS and the country they're posting from.",primeras="For the first 20 people who comment with a photo of their screen running StradaOS and the country they're posting from."),
+  t4=dict(azar="Comment by December 27, 8 PM Colombia time (UTC-5). ",primeras="First come, first served. "),
+  c4="One code per person. Any version of StradaOS counts for the photo. Take it while parked. The code is for the Google Play version (Android 6 or newer) and expires January 31, 2027.",
   g="Google Play and the Google Play logo are trademarks of Google LLC.")}
 CSS="".join(f"@font-face{{font-family:R;font-weight:{w};src:url(file://{R}/site/fonts/roboto-latin-{w}-normal.woff2)}}" for w in (400,500,700,900))+"""
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:R;position:relative;overflow:hidden;background:#0a0b0e;color:#fff}
@@ -68,16 +72,16 @@ def p3(L,f,t,n):
 def p4(L,f,t,n):
     l=f=="land"; s=f=="story"; W,Hh,_=SZ[f]; cap=f"{S}/tema-carbono-oscuro-{L}.webp"
     b=f'<div style="position:absolute;inset:0;background:#FE3211"></div>'+(CURVA(W,Hh*.62) if l else CURVA(W,Hh*(.5 if s else .52)))
-    if l: return b+dev(cap,770,150,770)+f'<div class="t" style="left:70px;top:0;bottom:0;width:640px;justify-content:center">{marca(58)}<h1 style="font-size:76px;margin:28px 0 22px">{t["h4"]}</h1><p style="font-size:33px;font-weight:700;margin-bottom:22px">{t["p4"].format(n=n)}</p></div><div style="position:absolute;left:820px;right:60px;bottom:70px;background:#0b0b0d;border-radius:20px;padding:22px 26px;font-size:23px;line-height:1.35">{t["t4"]}</div>'
-    top=170 if s else 64; y=850 if s else 572
-    return b+f'<div class="t" style="left:64px;right:64px;top:{top}px">{marca(70)}<h1 style="font-size:{104 if s else 96}px;margin:28px 0 20px">{t["h4"]}</h1><p style="font-size:{42 if s else 39}px;font-weight:700">{t["p4"].format(n=n)}</p></div>'+dev(cap,90,y,900)+f'<div style="position:absolute;left:{64}px;right:64px;top:{y+900*.592+(54 if s else 46):.0f}px;background:#0b0b0d;border-radius:22px;padding:24px 30px;font-size:{27 if s else 25}px;line-height:1.35">{t["t4"]}</div>'
-J=[("facebook-es","es","port",20),("reddit-es","es","land",10),("reddit-en","en","land",10),("x-en","en","land",20),("tiktok-es","es","story",20)]
+    if l: return b+dev(cap,770,120,770)+f'<div class="t" style="left:70px;top:0;bottom:0;width:640px;justify-content:center">{marca(58)}<h1 style="font-size:74px;margin:28px 0 22px">{t["h4"]}</h1><p style="font-size:32px;font-weight:700">{t["p4"][n]}</p></div><div style="position:absolute;left:770px;right:60px;bottom:52px;background:#0b0b0d;border-radius:20px;padding:22px 26px;font-size:23px;line-height:1.35">{t["t4"][n]+t["c4"]}</div>'
+    top=170 if s else 64; y=880 if s else 592
+    return b+f'<div class="t" style="left:64px;right:64px;top:{top}px">{marca(70)}<h1 style="font-size:{100 if s else 88}px;margin:{28 if s else 22}px 0 18px">{t["h4"]}</h1><p style="font-size:{40 if s else 36}px;font-weight:700">{t["p4"][n]}</p></div>'+dev(cap,90,y,900)+f'<div style="position:absolute;left:{64}px;right:64px;top:{y+900*.592+(50 if s else 38):.0f}px;background:#0b0b0d;border-radius:22px;padding:{24 if s else 18}px 28px;font-size:{27 if s else 24}px;line-height:1.32">{t["t4"][n]+t["c4"]}</div>'
+J=[("facebook-es","es","port"),("reddit-es","es","land"),("reddit-en","en","land"),("x-en","en","land"),("tiktok-es","es","story")]
 if __name__=="__main__":
     fl=sys.argv[1] if len(sys.argv)>1 else ""
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path="/usr/bin/google-chrome")
-        for k,L,f,n in J:
-            for i,fn in enumerate((p1,p2,p3,p4),1):
+        for k,L,f in J:
+            for i,fn,n in ((1,p1,""),(2,p2,""),(3,p3,""),("4-al-azar",p4,"azar"),("4-primeras-20",p4,"primeras")):
                 nm=f"{k}-{i}"
                 if fl not in nm: continue
                 W,Hh,q=SZ[f]; pg=b.new_page(viewport={"width":W,"height":Hh},device_scale_factor=q)
