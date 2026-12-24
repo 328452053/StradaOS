@@ -79,6 +79,7 @@ public class DosVentanas extends Activity {
         // LAYOUT_IN_SCREEN: con una ventana abierta sale la barra de estado y, sin esto, Android 12+ encoge StradaOS 24 dp (y las
         // tarjetas se reacomodaban sin parar: la barra se va al esconder las ventanas y vuelve al mostrarlas)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
+        if (SDK >= 21) Entera.clara(getWindow());
         if (SDK >= 30) Entera.poner(getWindow());
         if (!MapWin.feature(this) && brand().matches(".*(huawei|honor).*")) form = MapWin.HUAWEI;
         root = new FrameLayout(this);
@@ -368,6 +369,8 @@ public class DosVentanas extends Activity {
     }
 
     private void focus(boolean ours) {
+        open = !ours;
+        bars();
         if (ours) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
         else getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
     }
@@ -525,6 +528,10 @@ public class DosVentanas extends Activity {
     /** Android 11+: que la barra de estado, al salir, se pinte encima y no empuje StradaOS hacia abajo (visto en Android 17). */
     @android.annotation.TargetApi(30)
     private static final class Entera {
+        static void clara(android.view.Window w) {
+            w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            w.setStatusBarColor(0);
+        }
         static void poner(android.view.Window w) {
             w.setDecorFitsSystemWindows(false);
             WindowManager.LayoutParams a = w.getAttributes();
@@ -576,7 +583,7 @@ public class DosVentanas extends Activity {
         DisplayMetrics m = getResources().getDisplayMetrics();
         return Build.MANUFACTURER + " " + Build.MODEL + " · Android " + Build.VERSION.RELEASE + " (API " + SDK + ") · " + m.widthPixels + "×" + m.heightPixels + " a " + m.densityDpi + " dpi"
             + "\nventanas libres del fabricante: " + MapWin.feature(this) + " · enable_freeform_support: " + MapWin.global(this, "enable_freeform_support")
-            + " · force_resizable_activities: " + MapWin.global(this, "force_resizable_activities") + " · flotan: " + floating() + "\n" + Build.DISPLAY + "\nHalo, prueba técnica r3";
+            + " · force_resizable_activities: " + MapWin.global(this, "force_resizable_activities") + " · flotan: " + floating() + "\n" + Build.DISPLAY + "\nHalo, prueba técnica r4";
     }
 
     private void note(String t) {
@@ -601,9 +608,14 @@ public class DosVentanas extends Activity {
         return v;
     }
 
+    /**
+     * Con ventanas a la vista Android obliga a mostrar la barra de estado, y si StradaOS sigue pidiendo esconderla le quita esos
+     * 24 dp (DecorView, «consume system bars»): mientras haya ventanas no se pide, y la barra se pinta encima sin mover nada.
+     */
+    private boolean open;
     private void bars() {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-            | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+            | (open ? 0 : View.SYSTEM_UI_FLAG_FULLSCREEN) | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     }
 
     @Override protected void onStart() { super.onStart(); started = true; note("onStart"); }

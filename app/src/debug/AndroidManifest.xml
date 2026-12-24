@@ -4,7 +4,7 @@
     <application>
         <activity android:name="com.stradaos.launcher.DosVentanas" android:label="Prueba dos apps" android:exported="true"
             android:launchMode="singleTask" android:taskAffinity="com.stradaos.dos"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+            android:theme="@android:style/Theme.NoTitleBar"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
