@@ -101,7 +101,7 @@ https://stradaos.org
 
 {X4}
 
-One each. Any StradaOS version counts. Code is for Google Play (Android 6+), expires Jan 31, 2027. No repost needed.""")]),
+One each. Any version counts. Code is for Google Play (Android 6+), expires Jan 31, 2027. No repost needed.""")]),
 ("tiktok","TikTok (español)","tiktok-es",[("Descripción","""StradaOS ya está en Google Play 🚗 Dale una nueva vida a la pantalla Android de tu carro: mapa, música, velocímetro y mantenimientos. Gratis y sin anuncios. Búscala como «StradaOS» en Google Play (Android 6 o más nuevo).
 
 🎁 Regalo 20 códigos del tema Carbono {TK} Uno por persona. Sirve la foto con cualquier versión de StradaOS, con el carro quieto. El código es para StradaOS de Google Play y vence el 31 de enero de 2027.
@@ -140,8 +140,8 @@ StradaOS Link is still under review. Please stay in that test until I let you kn
 
 All the best,
 Andrés""")]),
-("codigos","Entrega de los códigos","",[("Respuesta al comentario (español)","¡Te tocó uno! 🎁 Escríbeme por privado y te mando el código de Carbono."),
-("Respuesta al comentario (inglés)","You got one! 🎁 Send me a DM and I'll give you your Carbono code."),
+("codigos","Entrega de los códigos","",[("Respuesta al comentario (español)","¡Tu foto fue una de las escogidas! 🎁 Escríbeme por privado y te mando el código de Carbono."),
+("Respuesta al comentario (inglés)","Your photo was one of my picks! 🎁 Send me a DM and I'll give you your Carbono code."),
 ("Mensaje privado (español)",f"""¡Gracias por participar! Tu código de Carbono es: CODIGO
 
 1. Instala StradaOS desde Google Play en la pantalla: {PLAY}
@@ -160,21 +160,14 @@ Redeem it soon: it expires on January 31, 2027 and works only once."""),
 ("Cuando termine (inglés)","All 20 codes have been given out! 🙌 Thank you all for your photos. StradaOS is still free, with 4 themes included.")]),
 ]
 
-# Dos formas del regalo: «azar» (sorteo; en Colombia pide permiso de Coljuegos) y «primeras» (orden de llegada)
-M={"azar":dict(
- FBQ="Son para 20 personas al azar que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.",
- FBC="comenta hasta el domingo 27 de diciembre a las 8 p. m. (hora de Colombia). El 29 respondo a los ganadores y me escriben por privado para recibirlo.",
- REN="They go to 20 random people who comment with a photo of their screen running StradaOS and the country they're posting from.\n- Comment by Sunday, December 27, 8 PM Colombia time (UTC-5). I'll announce the winners on December 29.",
- RES="Son para 20 personas al azar que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.\n- Comenten hasta el domingo 27 de diciembre a las 8 p. m. (hora de Colombia). El 29 anuncio a los ganadores.",
- X4="Reply with a photo of your screen running StradaOS + your country. 20 random people win.\n\nEnds Dec 27, 8 PM (UTC-5).",
- TK="a 20 personas al azar que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican. Hasta el 27 de diciembre, 8 p. m. (hora de Colombia)."),
-"primeras":dict(
- FBQ="Son para las primeras 20 personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.",
- FBC="va en orden de llegada. Te respondo el comentario y me escribes por privado para recibirlo.",
- REN="They go to the first 20 people who comment with a photo of their screen running StradaOS and the country they're posting from.",
- RES="Son para las primeras 20 personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.",
- X4="Reply with a photo of your screen running StradaOS + your country. First 20 people get one.",
- TK="a las primeras 20 personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.")}
-def arma(t,m):
-    for k,v in M[m].items(): t=t.replace("{"+k+"}",v)
+# El regalo: Andrés escoge las 20 fotos que más le gusten (criterio propio, sin azar: no es un sorteo)
+M=dict(
+ FBQ="Son para algunas personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican.",
+ FBC="escojo las 20 fotos que más me gusten de esta publicación. Comenta hasta el domingo 27 de diciembre a las 8 p. m. (hora de Colombia). El 29 respondo a las personas escogidas y me escriben por privado para recibir su código.",
+ REN="They go to some of the people who comment with a photo of their screen running StradaOS and the country they're posting from. I'll pick my 20 favorite photos from this post.\n- Comment by Sunday, December 27, 8 PM Colombia time (UTC-5). I'll announce the chosen photos on December 29.",
+ RES="Son para algunas personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican. Escojo las 20 fotos que más me gusten de esta publicación.\n- Comenten hasta el domingo 27 de diciembre a las 8 p. m. (hora de Colombia). El 29 anuncio las fotos escogidas.",
+ X4="Reply with a photo of your screen running StradaOS + your country. I'll pick my 20 favorite photos.\n\nEnds Dec 27, 8 PM (UTC-5).",
+ TK="a algunas personas que comenten con una foto de su pantalla usando StradaOS y el país desde donde publican. Escojo las 20 fotos que más me gusten. Hasta el 27 de diciembre, 8 p. m. (hora de Colombia).")
+def arma(t):
+    for k,v in M.items(): t=t.replace("{"+k+"}",v)
     return t
