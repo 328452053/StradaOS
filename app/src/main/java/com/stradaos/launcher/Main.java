@@ -828,6 +828,12 @@ public class Main extends Activity {
         if (i == null || !getPackageName().endsWith(".debug")) return;
         final String v = i.getStringExtra("prueba");
         if (v == null) return;
+        if ("pista-visible".equals(v)) {
+            // 2.56.1: qué muestra la tarjeta en este instante (antes de que volver al frente la refresque), para la regresión
+            android.util.Log.i("StradaPista", "«" + curTitle + "» — «" + curArtist + "» · " + curOrigin + " / " + curSource
+                + " · " + (Boolean.TRUE.equals(playingState) ? "suena" : "pausa") + " · carátula " + (curArt != null ? "sí" : "no"));
+            return;
+        }
         if ("saltar".equals(v)) {
             prefs.edit().putBoolean("setup_done", true).putBoolean("home_never", true).apply();
             try { if (wizardDlg != null) wizardDlg.dismiss(); } catch (Throwable ignored) { }

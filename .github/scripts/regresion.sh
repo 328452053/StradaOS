@@ -615,17 +615,17 @@ if part 2; then
     nm_tiempo() { adb shell am broadcast -a com.nwd.ACTION_REFRESH_WIDGETPLAYTIME --el extra_widgetcurtime $1 --el extra_widgettotaltime 200000 >/dev/null 2>&1; }
     nm_suena() { rm -f /tmp/nm-para; ( s=30000; while [ ! -f /tmp/nm-para ]; do nm_tiempo $s; s=$((s+1000)); sleep 0.7; done ) & NML=$!; sleep 2; }
     nm_calla() { touch /tmp/nm-para; wait $NML 2>/dev/null; }
-    # ¿se ve el texto $1 en el inicio? $2 = si | no (lo que debe pasar; «dato» = solo anotar), $3 = descripción
+    # ¿la tarjeta muestra $1? $2 = si | no (lo que debe pasar; «dato» = solo anotar), $3 = descripción. Se le pregunta a la
+    # propia StradaOS (gancho pista-visible): «uiautomator» no puede leer la pantalla mientras el tiempo avanza cada segundo
     nm_ve() {
-      local r=no v=BIEN
-      for z in 1 2 3; do
-        rm -f /tmp/ui.xml; adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
-        [ -s /tmp/ui.xml ] && break; sleep 1
-      done
-      [ -s /tmp/ui.xml ] || r=sin-volcado
-      grep -q "$1" /tmp/ui.xml 2>/dev/null && r=si
+      local r=no v=BIEN l
+      NMK=$((${NMK:-0}+1)); adb shell log -p i -t StradaPista "== mira $NMK =="
+      adb shell am start -n $ACT --es prueba pista-visible >/dev/null 2>&1; sleep 2
+      l=$(adb logcat -d -s StradaPista:I | tr -d '\r' | awk -v m="== mira $NMK ==" 'index($0,m){f=1;next} f' | head -1 | sed 's/^.*StradaPista[^:]*: //')
+      [ -z "$l" ] && r=sin-lectura
+      echo "$l" | grep -q "$1" && r=si
       if [ "$2" = dato ]; then v=DATO; elif [ "$r" != "$2" ]; then v=FALLA; fi
-      echo "$v | $3: «$1» se ve: $r (debe ser: $2)" >> $MN
+      echo "$v | $3: «$1»: $r (debe ser: $2) | tarjeta: $l" >> $MN
     }
     LAZY=no; [ "$API" -ge 33 ] && LAZY=si
     step nwdm-otra-inicio musica-reiniciar 4
@@ -757,17 +757,16 @@ if part 2; then
     }
     # ── 2.56.1 (#162, jaheaga): com.tw.bt repite cada 90 s la última canción del celular y tapaba la de la app que suena.
     # ANTES (tw-tapa:0): se ve la vieja; ARREGLO: sigue la de la app; con el Bluetooth TW sonando de verdad, entra como siempre
-    step tw-tapa-antes tw-tapa:0 3
-    tw_id3 5000; sleep 2
-    step tw-tapa-antes-inicio inicio 3; nm_ve Cancion_TW dato "#162 ANTES (2.56.0)"
-    step tw-tapa-arreglo tw-tapa:1 3
-    step tw-tapa-reiniciar musica-reiniciar 6
-    tw_id3 5000; sleep 1; tw_id3 5000; sleep 1
-    step tw-tapa-inicio inicio 3; nm_ve Cancion_TW no "#162 ARREGLO: la canción vieja del Bluetooth no tapa la que suena"
+    # (volver al frente refresca la tarjeta con la app que suena: por eso se mira sin «inicio», como si el usuario no tocara nada)
+    step tw-tapa-antes tw-tapa:0 4
+    tw_id3 5000; sleep 1; tw_id3 5000; sleep 1; shot "$(printf %03d $N)-tw-tapa-antes-quieto"
+    nm_ve Cancion_TW dato "#162 ANTES (2.56.0)"
+    step tw-tapa-arreglo tw-tapa:1 4
+    tw_id3 5000; sleep 1; tw_id3 5000; sleep 1; shot "$(printf %03d $N)-tw-tapa-arreglo-quieto"
+    nm_ve "Cancion de la pantalla" si "#162 ARREGLO: sigue la canción de la app que suena"
     step tw-tapa-diag diag-reproductor 5 1
     ( for s in 40000 41000 42000 43000 44000 45000 46000 47000 48000 49000 50000 51000 52000 53000 54000; do tw_id3 $s; sleep 1; done ) &
-    TWL=$!; sleep 3
-    step tw-tapa-suena-bt inicio 3; nm_ve Cancion_TW si "#162 el Bluetooth TW suena de verdad: entra como siempre"
+    TWL=$!; sleep 4; shot "$(printf %03d $N)-tw-tapa-suena-bt"; nm_ve Cancion_TW si "#162 el Bluetooth TW suena de verdad: entra como siempre"
     wait $TWL 2>/dev/null; sleep 4
     step tw-tapa-vuelve musica-reiniciar 6
     # (1) arreglo: el Bluetooth TW manda su canción sin avanzar (como los avisos de la TW de Phil) → tarjeta «Bluetooth»
