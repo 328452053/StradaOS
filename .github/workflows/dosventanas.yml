@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ wip-2.57 ]
-    paths: [ '.github/workflows/dosventanas.yml', '.github/scripts/dosventanas.sh', '**/DosVentanas.java', '**/MapWin.java' ]
+    paths: [ '.github/workflows/dosventanas.yml', '.github/scripts/dosventanas.sh', '**/DosVentanas.java' ]
 
 permissions:
   contents: write
