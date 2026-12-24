@@ -9,6 +9,7 @@ foto() { adb exec-out screencap -p > "$OUT/$1.png"; }
 espera
 adb shell settings put global enable_freeform_support 1
 adb shell settings put global force_resizable_activities 1
+adb shell settings put global hide_error_dialogs 1   # «Pixel Launcher no responde» del emulador tapaba la prueba
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 0
 adb root; sleep 3; adb reboot; sleep 10; espera
@@ -69,7 +70,7 @@ vuelta() {   # $1 = prefijo
   # otra app encima y volver
   adb shell am start -a android.settings.SOUND_SETTINGS >/dev/null; sleep 6; foto $1-16-otra-app; adb logcat -c; adb shell am start -n $A >/dev/null; listo .; mira $1-17-vuelve 12
 }
-adb shell am start -n $A >/dev/null; sleep 7; foto a0-inicio
+adb shell am start -n $A >/dev/null; sleep 25; foto a0-inicio   # Android 14 vuelve a crear la pantalla mientras termina de arrancar
 o app1 --es p $P1; o app2 --es p $P2; sleep 1
 vuelta a
 # cierran la 1 con su X: debe quedar la tapa y abrirse al tocarla
