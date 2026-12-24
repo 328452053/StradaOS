@@ -27,6 +27,7 @@ adb logcat -v time -s DOSV:I StradaVentana:I ActivityManager:E AndroidRuntime:E 
 RC=$!
 o() { local a=$1; shift; adb shell am broadcast -a com.stradaos.DOS --es a $a "$@" >/dev/null; }
 estado() { adb logcat -d -s DOSV:I | tr -d '\r' | grep "listo en" | tail -1 | sed 's/.*DOSV *([ 0-9]*): //'; }
+TAMX() { adb shell wm size | tr -d '\r' | tail -1 | grep -oE '[0-9]+x' | tr -d x; }
 marco() { adb shell dumpsys window windows | tr -d '\r' | grep -A60 "Window #.*$1/" | awk '/Window #/ && n++ {exit} {print}' > /tmp/w; local f=$(grep -oE "(mFrame|[^a-zA-Z]frame)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" /tmp/w | head -1 | sed 's/Rect(//; s/ - /,/' | grep -oE "[0-9-]+" | head -4 | tr '\n' ' '); local v=$(grep -oE "(isVisible|isOnScreen)=(true|false)" /tmp/w | tr '\n' ' '); echo "$f| $v"; }
 listo() { for i in $(seq 1 25); do sleep 1; adb logcat -d -s DOSV:I | tr -d '\r' | sed -n "/$1/,\$p" | grep -q "listo en" && break; done; sleep 2; }
 # $1 = nombre, $2 = cuáles deben verse (12, 1, 2, 0)
@@ -39,9 +40,9 @@ mira() {
 import sys
 m,vis='$m'.split('|'); m=m.split(); q='$q'.split(); quiere='$k' in '$2'
 if quiere:
-    ok=len(q)==4 and len(m)==4 and all(abs(int(q[i])-int(m[i]))<=20 for i in range(4)) and 'isVisible=false' not in vis
+    ok=len(q)==4 and len(m)==4 and all(abs(int(q[i])-int(m[i]))<=20 for i in range(3)) and (abs(int(q[3])-int(m[3]))<=20 or abs(int(m[3])-int(m[1])-220*${DPI:-200}/160)<=8) and 'isVisible=false' not in vis
 else:
-    ok='isVisible=true' not in vis or (len(m)==4 and int(m[0])>=1100 and int(m[1])>=600) or (len(m)==4 and int(m[0])<=0 and int(m[2])>=1200)   # sacada por la esquina o completa detrás
+    ok='isVisible=true' not in vis or (len(m)==4 and int(m[0])>=600 and int(m[1])>=600 and int(m[2])>int('$(TAMX)')) or (len(m)==4 and int(m[0])<=0 and int(m[2])>=1200)   # sacada por la esquina o completa detrás
 print('bien' if ok else 'mal')")
     [ $r = mal ] && v=FALLA; d="$d · app$k $r pedido[$q] está[$m]"
   done

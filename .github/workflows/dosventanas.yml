@@ -46,6 +46,7 @@ jobs:
           - { api: 34, arch: x86_64 }
           - { api: 36, arch: x86_64 }
           - { api: '37.0', arch: x86_64 }   # Android 17, el del S23 Ultra de Andrés
+          - { api: '37.0', arch: x86_64, tam: 2316x1080, tamv: 1080x2316, dpi: 450, n: -s23 }   # su tamaño: solo 384 dp de alto
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -63,10 +64,10 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1280x720
           emulator-boot-timeout: 900
-          script: bash .github/scripts/dosventanas.sh ${{ matrix.api }} out/api${{ matrix.api }}
+          script: TAM=${{ matrix.tam }} TAMV=${{ matrix.tamv }} DPI=${{ matrix.dpi }} bash .github/scripts/dosventanas.sh ${{ matrix.api }} out/api${{ matrix.api }}${{ matrix.n }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'dos-api${{ matrix.api }}', path: out/ }
+        with: { name: 'dos-api${{ matrix.api }}${{ matrix.n }}', path: out/ }
 
   publicar:
     needs: emulador

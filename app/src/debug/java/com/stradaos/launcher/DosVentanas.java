@@ -59,8 +59,8 @@ public class DosVentanas extends Activity {
     private final FrameLayout[] card = new FrameLayout[2];
     private final ImageView[] icon = new ImageView[2];
     private final TextView[] name = new TextView[2], pull = new TextView[2];
-    private float s = 1, W = 1024, H = 600, ox, oy;   // lienzo → pantalla
-    private boolean ver;
+    private float s = 1, W = 1024, H = 600, ox;   // lienzo → pantalla
+    private boolean ver, low;                         // low: pantalla de poca altura (un celular acostado)
 
     private final String[] pkg = new String[2];
     private final boolean[] want = {false, false}, shown = {false, false};
@@ -75,7 +75,9 @@ public class DosVentanas extends Activity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         t0 = SystemClock.elapsedRealtime();
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // LAYOUT_IN_SCREEN: con una ventana abierta sale la barra de estado y, sin esto, Android 12+ encoge StradaOS 24 dp (y las
+        // tarjetas se reacomodaban sin parar: la barra se va al esconder las ventanas y vuelve al mostrarlas)
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
         if (!MapWin.feature(this) && brand().matches(".*(huawei|honor).*")) form = MapWin.HUAWEI;
         root = new FrameLayout(this);
         root.setBackgroundDrawable(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF45658F, 0xFF142444, 0xFF050A17}));
@@ -93,6 +95,7 @@ public class DosVentanas extends Activity {
             card[k].addView(c, new FrameLayout.LayoutParams(-1, -1));
             card[k].setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
                 // se ve la tapa: la app no está encima (la cerraron con su X)
+                if (busy) return;
                 if (pkg[k] == null) { pick(k); return; }
                 note("tocaron la tapa de " + ab(k) + ": se abre otra vez");
                 shown[k] = false; sent[k] = null; want[k] = true; sync();
@@ -126,7 +129,7 @@ public class DosVentanas extends Activity {
         setContentView(root);
         root.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             public void onLayoutChange(View v, int l, int t, int r, int bo, int ol, int ot, int or, int ob) {
-                if (r - l != or - ol || bo - t != ob - ot) h.post(new Runnable() { public void run() { place(false); if (shown[0] || shown[1]) sync(); } });
+                if (r - l != or - ol || bo - t != ob - ot) h.post(new Runnable() { public void run() { resized(); } });
             }
         });
         remote = new BroadcastReceiver() { public void onReceive(Context c, Intent i) { order(i); } };
@@ -134,6 +137,19 @@ public class DosVentanas extends Activity {
         note(device());
         guide(0);
     }
+
+    private final Point real = new Point();
+    /** Solo se reacomoda si cambió la pantalla de verdad (se giró), no porque saliera una barra del sistema. */
+    private void resized() {
+        Point z = new Point();
+        getWindowManager().getDefaultDisplay().getRealSize(z);
+        if (z.equals(real) && W > 0 && laid) return;
+        real.set(z.x, z.y);
+        note("pantalla " + z.x + "×" + z.y + ", StradaOS " + root.getWidth() + "×" + root.getHeight());
+        place(false);
+        if (shown[0] || shown[1]) sync();
+    }
+    private boolean laid;
 
     // ── dónde va cada cosa: las zonas del boceto (Tandem.dc.html, zonas()) ──
 
@@ -152,9 +168,10 @@ public class DosVentanas extends Activity {
             z[r] = box(12, B - hh, w, hh);
         } else if (n == 2 && !stack) {
             float cw = (w - 12) / 2;
-            z[2] = box(12, T, w, 126);
-            z[l] = box(12, 146, cw, B - 146);
-            z[r] = box(24 + cw, 146, cw, B - 146);
+            float top = low ? 92 : 146;
+            z[2] = box(12, T, w, low ? 72 : 126);
+            z[l] = box(12, top, cw, B - top);
+            z[r] = box(24 + cw, top, cw, B - top);
         } else if (n == 2) {
             float ch = (B - 22) / 2, cw = w - 380;
             z[2] = box(24 + cw, T, 368, B - T);
@@ -178,12 +195,19 @@ public class DosVentanas extends Activity {
 
     /** Acomoda las vistas y calcula el hueco de cada ventana. */
     private void place(boolean animate) {
-        int rw = root.getWidth(), rh = root.getHeight();
-        if (rw <= 0 || rh <= 0) return;
+        if (root.getWidth() <= 0 || real.x <= 0) return;
+        laid = true;
+        Rect sys = MapWin.bars(root);
+        // la pantalla entera, sin la barra de navegación: no cambia cuando sale o se va la de estado
+        int rw = real.x - sys.left - sys.right, rh = real.y - sys.bottom;
+        ox = sys.left;
+        float dens = getResources().getDisplayMetrics().density;
         ver = rh > rw;
         // como StradaOS: el lado corto manda y el otro se estira
         if (ver) { s = Math.min(rw / 600f, rh / 900f); } else { s = Math.min(rh / 600f, rw / 900f); }
         W = rw / s; H = rh / s;
+        low = !ver && rh / dens < 440;
+        if (low && stack) { stack = false; note("una sobre otra no cabe: Android no deja ventanas de menos de 220 dp de alto"); }
         RectF[] z = zones();
         float barT = H - 66;
         put(bar, box(12, barT, W - 24, 56), false);
@@ -195,10 +219,11 @@ public class DosVentanas extends Activity {
         msg.setLayoutParams(a);
         msg.setGravity(band ? Gravity.CENTER_VERTICAL : Gravity.TOP);
         size(msg, 21); int p = px(12); msg.setPadding(p, band ? 0 : p, p, band ? 0 : p);
-        ask.setLayoutParams(new LinearLayout.LayoutParams(-2, px(84)));
+        int bh = low && band ? 60 : 84;
+        ask.setLayoutParams(new LinearLayout.LayoutParams(-2, px(bh)));
         for (int i = 0; i < 2; i++) {
             View v = ask.getChildAt(i);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(120), px(84));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px(120), px(bh));
             lp.leftMargin = p; v.setLayoutParams(lp); size((TextView) v, 24);
         }
         for (int i = 0; i < bar.getChildCount(); i++) {
@@ -211,11 +236,10 @@ public class DosVentanas extends Activity {
         root.getLocationOnScreen(o);
         Point zs = new Point();
         getWindowManager().getDefaultDisplay().getRealSize(zs);
-        Rect sys = MapWin.bars(root);
-        float air = MapWin.AIR * getResources().getDisplayMetrics().density / s;
+        float air = MapWin.AIR * dens / s;
         // lo que se toca cerca de las ventanas: la barra y los botones de la zona de StradaOS
         RectF touch = new RectF(z[2]);
-        if (band) touch.bottom = z[2].centerY() + 42;
+        if (band) touch.bottom = z[2].centerY() + bh / 2f;
         for (int k = 0; k < 2; k++) {
             boolean v = want[k];
             RectF c = new RectF(z[k]);
@@ -228,7 +252,7 @@ public class DosVentanas extends Activity {
             if (touch.right <= z[k].left + 1) w.left = Math.max(w.left, touch.right + air);
             else if (touch.left >= z[k].right - 1) w.right = Math.min(w.right, touch.left - air);
             else w.top = Math.max(w.top, touch.bottom + air);
-            Rect r = new Rect(Math.round(o[0] + w.left * s), Math.round(o[1] + w.top * s), Math.round(o[0] + w.right * s), Math.round(o[1] + w.bottom * s));
+            Rect r = new Rect(Math.round(o[0] + ox + w.left * s), Math.round(o[1] + w.top * s), Math.round(o[0] + ox + w.right * s), Math.round(o[1] + w.bottom * s));
             r.top = Math.max(r.top, sys.top);
             r.bottom = Math.min(r.bottom, zs.y - sys.bottom);
             if (zs.x >= zs.y) { r.left = Math.max(r.left, sys.left); r.right = Math.min(r.right, zs.x - sys.right); }
@@ -242,7 +266,7 @@ public class DosVentanas extends Activity {
 
     private void put(View v, RectF r, boolean animate) {
         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) v.getLayoutParams();
-        int l = px(r.left), t = px(r.top), w = px(r.width()), hh = px(r.height());
+        int l = Math.round(r.left * s + ox), t = px(r.top), w = px(r.width()), hh = px(r.height());
         float dx = lp.leftMargin + v.getTranslationX() - l, dy = lp.topMargin + v.getTranslationY() - t;
         FrameLayout.LayoutParams n = new FrameLayout.LayoutParams(w, hh);
         n.leftMargin = l; n.topMargin = t; n.gravity = Gravity.LEFT | Gravity.TOP;
@@ -465,7 +489,10 @@ public class DosVentanas extends Activity {
             : MapWin.possible() ? "Esta pantalla tiene apagadas las ventanas libres. Más → Opciones de desarrollador → «Habilitar ventanas de forma libre», reinicia y vuelve."
             : "Este Android (" + Build.VERSION.RELEASE + ") no puede abrir dos apps a la vez.") : end ? "Listo, gracias. Toca «Enviar» para mandar el informe." : Q[n]);
         if (n == 1) { stack = swap = false; want[0] = want[1] = true; }
-        else if (n == 3) stack = true;
+        else if (n == 3) {
+            if (low) { note("RESPUESTA 3: no aplica, pantalla de poca altura"); guide(4); return; }
+            stack = true;
+        }
         else if (n == 4) { stack = false; want[slot(0)] = false; }
         else if (n == 5) want[slot(0)] = true;
         else if (n == 6) want[0] = want[1] = false;
@@ -506,7 +533,7 @@ public class DosVentanas extends Activity {
 
     private String estado() {
         StringBuilder b = new StringBuilder(" |");
-        for (int k = 0; k < 2; k++) b.append(' ').append(k + 1).append(shown[k] ? "=a la vista " : "=no ").append(shown[k] ? sent[k].toShortString() : "");
+        for (int k = 0; k < 2; k++) b.append(' ').append(k + 1).append(shown[k] ? "=a la vista " : "=no ").append(shown[k] && sent[k] != null ? sent[k].toShortString() : "");
         return b.append(" ocupado=").append(busy).append(" arriba=").append(top).append(seen == null ? "" : " despejado=" + seen.seen).toString();
     }
 
@@ -527,7 +554,7 @@ public class DosVentanas extends Activity {
         DisplayMetrics m = getResources().getDisplayMetrics();
         return Build.MANUFACTURER + " " + Build.MODEL + " · Android " + Build.VERSION.RELEASE + " (API " + SDK + ") · " + m.widthPixels + "×" + m.heightPixels + " a " + m.densityDpi + " dpi"
             + "\nventanas libres del fabricante: " + MapWin.feature(this) + " · enable_freeform_support: " + MapWin.global(this, "enable_freeform_support")
-            + " · force_resizable_activities: " + MapWin.global(this, "force_resizable_activities") + " · flotan: " + floating() + "\n" + Build.DISPLAY + "\nHalo, prueba técnica r1";
+            + " · force_resizable_activities: " + MapWin.global(this, "force_resizable_activities") + " · flotan: " + floating() + "\n" + Build.DISPLAY + "\nHalo, prueba técnica r2";
     }
 
     private void note(String t) {
@@ -553,7 +580,7 @@ public class DosVentanas extends Activity {
     }
 
     private void bars() {
-        root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
             | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     }
 
@@ -564,7 +591,7 @@ public class DosVentanas extends Activity {
     }
     @Override protected void onResume() {
         super.onResume(); bars();
-        if (step > 0 && !busy && !shown[0] && !shown[1] && (want[0] || want[1]) && !listOpen) h.postDelayed(new Runnable() { public void run() { if (!busy && started) sync(); } }, 400);
+        if (!busy && !shown[0] && !shown[1] && (want[0] || want[1]) && !listOpen) h.postDelayed(new Runnable() { public void run() { if (!busy && started) sync(); } }, 400);
     }
     @Override public void onWindowFocusChanged(boolean f) {
         super.onWindowFocusChanged(f);
