@@ -60,7 +60,8 @@ public class DosVentanas extends Activity {
     private final ImageView[] icon = new ImageView[2];
     private final TextView[] name = new TextView[2], pull = new TextView[2];
     private float s = 1, W = 1024, H = 600, ox;   // lienzo → pantalla
-    private boolean ver, low;                         // low: pantalla de poca altura (un celular acostado)
+    private boolean ver, low, flat;                   // low: pantalla de poca altura (un celular acostado); flat: no caben dos una sobre otra
+    private boolean full;                             // la última vez se escondieron a pantalla completa
 
     private final String[] pkg = new String[2];
     private final boolean[] want = {false, false}, shown = {false, false};
@@ -78,6 +79,7 @@ public class DosVentanas extends Activity {
         // LAYOUT_IN_SCREEN: con una ventana abierta sale la barra de estado y, sin esto, Android 12+ encoge StradaOS 24 dp (y las
         // tarjetas se reacomodaban sin parar: la barra se va al esconder las ventanas y vuelve al mostrarlas)
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN);
+        if (SDK >= 30) Entera.poner(getWindow());
         if (!MapWin.feature(this) && brand().matches(".*(huawei|honor).*")) form = MapWin.HUAWEI;
         root = new FrameLayout(this);
         root.setBackgroundDrawable(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF45658F, 0xFF142444, 0xFF050A17}));
@@ -207,7 +209,8 @@ public class DosVentanas extends Activity {
         if (ver) { s = Math.min(rw / 600f, rh / 900f); } else { s = Math.min(rh / 600f, rw / 900f); }
         W = rw / s; H = rh / s;
         low = !ver && rh / dens < 440;
-        if (low && stack) { stack = false; note("una sobre otra no cabe: Android no deja ventanas de menos de 220 dp de alto"); }
+        flat = !ver && rh / dens < 560;
+        if (flat && stack) { stack = false; note("una sobre otra no cabe: Android no deja ventanas de menos de 220 dp de alto"); }
         RectF[] z = zones();
         float barT = H - 66;
         put(bar, box(12, barT, W - 24, 56), false);
@@ -307,6 +310,7 @@ public class DosVentanas extends Activity {
         String e = null;
         // Mismas reglas que Cristal: donde flotan siempre encima, pantalla completa detrás; Android 10 a 14 sin esa marca, la esquina
         int m = floats == 2 || (!floating() && SDK >= 29 && SDK < 35) ? 2 : floating() ? how : -1;
+        full = m == 0 || m == 1;
         if (m >= 0) {
             for (int k = 0; k < 2; k++) if (pkg[k] != null && sent[k] != null) {
                 String x = m == 2 ? MapWin.corner(this, pkg[k], form) : MapWin.full(this, pkg[k], m == 1);
@@ -349,6 +353,9 @@ public class DosVentanas extends Activity {
         sent[k] = r;
         shown[k] = e == null;
         note((first ? "abrir " : "devolver ") + ab(k) + " " + p + " en " + r.toShortString() + (e == null ? "" : " ERROR " + e));
+        // Android 12: el primer pedido la saca de pantalla completa y conserva el tamaño viejo; el segundo la pone en su hueco
+        final boolean twice = !first && full && SDK < 34;
+        if (twice) h.postDelayed(new Runnable() { public void run() { if (shown[k] && r.equals(sent[k])) MapWin.move(DosVentanas.this, p, r, form); } }, 120);
         h.postDelayed(new Runnable() { public void run() {
             if (first) {
                 int l = MapWin.learn(DosVentanas.this, p, before);
@@ -357,7 +364,7 @@ public class DosVentanas extends Activity {
                 if (MapWin.known(DosVentanas.this, p) && (SDK < 31 || !started)) MapWin.move(DosVentanas.this, p, r, form);
             }
             show(side + 1);
-        } }, first ? 1500 : 160);
+        } }, first ? 1500 : twice ? 260 : 160);
     }
 
     private void focus(boolean ours) {
@@ -434,18 +441,21 @@ public class DosVentanas extends Activity {
         }).show();
     }
 
+    private static final String[] HF = {"automática", "StradaOS al frente", "completa detrás", "por la esquina"};
+
     private void more() {
         if (busy) return;
         listOpen = true;
         afterSync = new Runnable() { public void run() {
             final String[] f = {"Android", "Huawei", "Oppo/OnePlus", "solo tamaño"};
             new AlertDialog.Builder(DosVentanas.this).setTitle("Prueba dos apps").setItems(new CharSequence[]{"Enviar informe", "Empezar la guía otra vez",
-                "Opciones de desarrollador", "Forma de abrir: " + f[form]}, new DialogInterface.OnClickListener() {
+                "Opciones de desarrollador", "Forma de abrir: " + f[form], "Forma de esconder: " + HF[floats + 1]}, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int i) {
                     listOpen = false;
                     if (i == 0) share();
                     else if (i == 1) { guide(0); sync(); }
                     else if (i == 2) dev();
+                    else if (i == 4) { floats = floats == 2 ? -1 : floats + 1; note("esconder: " + HF[floats + 1]); toast("Forma de esconder: " + HF[floats + 1]); sync(); }
                     else { form = (form + 1) % MapWin.FORMS; sent[0] = sent[1] = null; note("forma " + f[form]); toast("Forma de abrir: " + f[form]); sync(); }
                 }
             }).setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface d) { listOpen = false; sync(); } }).show();
@@ -490,7 +500,7 @@ public class DosVentanas extends Activity {
             : "Este Android (" + Build.VERSION.RELEASE + ") no puede abrir dos apps a la vez.") : end ? "Listo, gracias. Toca «Enviar» para mandar el informe." : Q[n]);
         if (n == 1) { stack = swap = false; want[0] = want[1] = true; }
         else if (n == 3) {
-            if (low) { note("RESPUESTA 3: no aplica, pantalla de poca altura"); guide(4); return; }
+            if (flat) { note("RESPUESTA 3: no aplica, pantalla de poca altura"); guide(4); return; }
             stack = true;
         }
         else if (n == 4) { stack = false; want[slot(0)] = false; }
@@ -510,6 +520,18 @@ public class DosVentanas extends Activity {
         } else if (step == Q.length - 1) { listOpen = true; afterSync = new Runnable() { public void run() { listOpen = false; share(); } }; if (shown[0] || shown[1]) sync(); else { Runnable r = afterSync; afterSync = null; r.run(); } }
         else { note("RESPUESTA " + step + ": " + (ok ? "SÍ" : "NO") + estado() + "  «" + Q[step] + "»"); guide(step + 1); }
         again9();
+    }
+
+    /** Android 11+: que la barra de estado, al salir, se pinte encima y no empuje StradaOS hacia abajo (visto en Android 17). */
+    @android.annotation.TargetApi(30)
+    private static final class Entera {
+        static void poner(android.view.Window w) {
+            w.setDecorFitsSystemWindows(false);
+            WindowManager.LayoutParams a = w.getAttributes();
+            a.setFitInsetsTypes(0);
+            a.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            w.setAttributes(a);
+        }
     }
 
     // ── informe y emulador ──
@@ -554,7 +576,7 @@ public class DosVentanas extends Activity {
         DisplayMetrics m = getResources().getDisplayMetrics();
         return Build.MANUFACTURER + " " + Build.MODEL + " · Android " + Build.VERSION.RELEASE + " (API " + SDK + ") · " + m.widthPixels + "×" + m.heightPixels + " a " + m.densityDpi + " dpi"
             + "\nventanas libres del fabricante: " + MapWin.feature(this) + " · enable_freeform_support: " + MapWin.global(this, "enable_freeform_support")
-            + " · force_resizable_activities: " + MapWin.global(this, "force_resizable_activities") + " · flotan: " + floating() + "\n" + Build.DISPLAY + "\nHalo, prueba técnica r2";
+            + " · force_resizable_activities: " + MapWin.global(this, "force_resizable_activities") + " · flotan: " + floating() + "\n" + Build.DISPLAY + "\nHalo, prueba técnica r3";
     }
 
     private void note(String t) {

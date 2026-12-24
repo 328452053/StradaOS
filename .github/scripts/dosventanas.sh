@@ -53,7 +53,7 @@ tocar() { B=$(grep -oE "btn $1 [0-9]+ [0-9]+" "$OUT/registro-completo.txt" | tai
 vuelta() {   # $1 = prefijo
   hace $1-1-dos 12 sync
   # tocar StradaOS no debe esconder las ventanas; tocar dentro de cada app tampoco
-  for i in 1 2 3; do tocar toque; sleep 1; done; sleep 2; mira $1-2-toques 12; grep -c "DOSV.*: toque" "$OUT/registro-completo.txt" | sed "s/^/toques recibidos: /" | tee -a "$OUT/resumen.txt"
+  for i in 1 2 3; do tocar toque; sleep 1; done; sleep 2; mira $1-2-toques 12; echo "toques recibidos en $1: $(adb logcat -d -s DOSV:I | grep -c ": toque ") de 3" | tee -a "$OUT/resumen.txt"
   M=($(marco $P1)); adb shell input tap $(((M[0]+M[2])/2)) $(((M[1]+M[3])/2)); sleep 2; M=($(marco $P2)); adb shell input tap $(((M[0]+M[2])/2)) $(((M[1]+M[3])/2)); sleep 3; mira $1-3-toques-dentro 12
   hace $1-4-una-sobre-otra 12 orden
   hace $1-5-lado 12 orden
