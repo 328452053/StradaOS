@@ -5,14 +5,14 @@ API=${1%%.*}; OUT=$2; mkdir -p "$OUT"
 P=com.stradaos.launcher.debug; ACT=$P/com.stradaos.launcher.Main
 espera() { adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 3; done; sleep 12; }
 foto() {
-  adb shell screencap -p /data/local/tmp/s.png </dev/null && adb pull /data/local/tmp/s.png "$OUT/$1.png" >/dev/null 2>&1
+  timeout 20 adb shell screencap -p /data/local/tmp/s.png </dev/null && adb pull /data/local/tmp/s.png "$OUT/$1.png" >/dev/null 2>&1
   if [ "$API" -lt 18 ]; then   # en Android 4.2 «screencap» sale en negro: la captura del emulador
     rm -rf /tmp/e; mkdir -p /tmp/e; adb emu screenrecord screenshot /tmp/e >/dev/null 2>&1; sleep 1; f=$(ls -t /tmp/e/*.png 2>/dev/null | head -1); [ -n "$f" ] && cp "$f" "$OUT/$1.png"
   fi
   echo "foto $1"
 }
 casa() { adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n $ACT >/dev/null; sleep "${1:-4}"; }
-go() { adb shell am start -n $ACT --es prueba "'$1'" >/dev/null; sleep "${2:-4}"; }
+go() { timeout 25 adb shell am start -n $ACT --es prueba "'$1'" >/dev/null; sleep "${2:-4}"; }
 espera
 if [ "$API" -ge 28 ]; then
   adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1; adb shell settings put global hide_error_dialogs 1
@@ -33,7 +33,7 @@ if [ "$API" -ge 28 ]; then
   done
 fi
 P1=${APPS[0]}; P2=${APPS[1]}; echo "apps: $P1 y $P2" | tee "$OUT/resumen.txt"
-marco() { adb shell dumpsys window windows | tr -d '\r' | grep -A60 "Window #.*$1/" | awk '/Window #/ && n++ {exit} {print}' | grep -oE "(mFrame|[^a-zA-Z]frame)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -1 | sed 's/Rect(//; s/ - /,/' | grep -oE "[0-9-]+" | head -4 | tr '\n' ' '; }
+marco() { timeout 25 adb shell dumpsys window windows | tr -d '\r' | grep -A60 "Window #.*$1/" | awk '/Window #/ && n++ {exit} {print}' | grep -oE "(mFrame|[^a-zA-Z]frame)=(Rect\()?\[?[0-9-]+, ?[0-9-]+[^ ]*( - [0-9-]+, [0-9-]+)?" | head -1 | sed 's/Rect(//; s/ - /,/' | grep -oE "[0-9-]+" | head -4 | tr '\n' ' '; }
 MINH=$((220*${DPI:-160}/160))
 mira() {   # $1 nombre, $2 cuáles deben verse
   adb logcat -c; go halo:info 3

@@ -47,6 +47,8 @@ jobs:
           - { api: 29, arch: x86, target: google_apis }
           - { api: 31, arch: x86_64, target: google_apis }
           - { api: 34, arch: x86_64, target: google_apis }
+          - { api: 34, arch: x86_64, target: google_apis, n: -b }
+          - { api: 34, arch: x86_64, target: google_apis, n: -c }
           - { api: 36, arch: x86_64, target: google_apis }
           - { api: '37.0', arch: x86_64, target: google_apis, tam: 2316x1080, tamv: 1080x2316, dpi: 450, ancho: 2316, n: -s23 }
     steps:
