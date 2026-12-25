@@ -13,7 +13,6 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
@@ -451,7 +450,7 @@ final class Halo {
      */
     static class Wheel extends View {
         private final float s;
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), fade = new Paint();
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         private List<Item> l = new ArrayList<Item>();
         private boolean light, wheel;
         private int txt;
@@ -461,7 +460,7 @@ final class Halo {
         private String title = "", none = "";
         private final Typeface thin = Typeface.create("sans-serif-light", Typeface.NORMAL), med = Typeface.create("sans-serif", Typeface.BOLD), reg = Typeface.create("sans-serif", Typeface.NORMAL);
 
-        Wheel(Context c, float scale) { super(c); s = scale; fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN)); }
+        Wheel(Context c, float scale) { super(c); s = scale; }
 
         void setTheme(boolean lg) { light = lg; txt = text(lg); }
         void setTexts(String t, String n) { title = t; none = n; }
@@ -570,7 +569,10 @@ final class Halo {
                 p.setTypeface(reg); p.setTextSize(17);
                 c.drawText(title, W - 28, 16, p);
                 float top = 34, hh = 204, R = W - 28;
-                int sv = c.saveLayer(0, top, W, top + hh, null, Canvas.ALL_SAVE_FLAG);
+                // Los números se desvanecen arriba y abajo con un degradado en la misma letra. Con una capa aparte (saveLayer), el
+                // emulador de Android 14 se caía entero al abrir la lista de apps; así, además, dibuja menos en las pantallas baratas
+                c.save();
+                c.clipRect(0, top, W, top + hh);
                 int near = Math.round(at);
                 for (int i = near - 1; i <= near + 1; i++) {
                     if (l.size() == 1 && i != near) continue;
@@ -585,14 +587,15 @@ final class Halo {
                     float ts = nw + uw > room ? Math.max(26, 88 * (room - uw) / nw) : 88;
                     p.setTextSize(ts);
                     if (p.measureText(a.value) > room) p.setTextSize(ts * room / p.measureText(a.value));
-                    p.setColor(Aurora.a(a.due ? 0xFFE5483B : txt, al));
+                    int col = a.due ? 0xFFE5483B : txt;
+                    p.setColor(Aurora.a(col, al));
+                    p.setShader(new LinearGradient(0, top, 0, top + hh, new int[]{col & 0x00FFFFFF, col, col, col & 0x00FFFFFF}, new float[]{0, 0.27f, 0.73f, 1}, Shader.TileMode.CLAMP));
                     c.drawText(a.value, R, y + p.getTextSize() * 0.36f, p);
                     nw = p.measureText(a.value);
                     if (a.unit.length() > 0) { p.setTypeface(reg); p.setTextSize(20); c.drawText(a.unit, R - nw - 12, y - 6, p); }
                 }
-                fade.setShader(new LinearGradient(0, top, 0, top + hh, new int[]{0, 0xFF000000, 0xFF000000, 0}, new float[]{0, 0.27f, 0.73f, 1}, Shader.TileMode.CLAMP));
-                c.drawRect(0, top, W, top + hh, fade);
-                c.restoreToCount(sv);
+                p.setShader(null);
+                c.restore();
                 p.setColor(line(light));
                 c.drawRect(W - 7, 46, W - 6, 226, p);
                 float ky = l.size() < 2 ? 115 : 46 + 138f * (((at % l.size()) + l.size()) % l.size()) / (l.size() - 1);
