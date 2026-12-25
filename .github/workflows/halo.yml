@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [ wip-2.57 ]
-    paths: [ '.github/workflows/halo.yml', '.github/scripts/halo.sh', 'app/src/main/java/**' ]
+    paths: [ '.github/workflows/halo.yml', '.github/scripts/halo.sh' ]
 
 concurrency:
   group: halo

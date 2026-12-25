@@ -34,6 +34,10 @@ final class Halo {
     private Halo() { }
 
     static final String ID = "halo";
+    /** Solo StradaOS Prueba (gancho halo-estres): piezas del dibujo apagadas, para encontrar la que tumba el emulador de Android 14. */
+    static int skip;
+    static final int S_FINE = 1, S_LINES = 2, S_GLOW = 4, S_FADE = 8, S_GLASS = 16, S_DOTS = 32, S_TEXT = 64;
+
     static final int NIGHT = 0, DUSK = 1, DAY = 2;
     /** Con el modo claro siempre es de día. En oscuro, tarde o noche según la hora (o lo que elija el usuario). */
     static int tod = NIGHT;
@@ -291,6 +295,7 @@ final class Halo {
                 int g = ch == ':' ? 10 : Character.digit(ch, 10);
                 if (g < 0 || g > 10) continue;
                 String[] f = DOTS[g];
+                if ((skip & S_DOTS) != 0) break;
                 for (int j = 0; j < 7; j++) for (int n = 0; n < f[j].length(); n++)
                     if (f[j].charAt(n) == '#') c.drawCircle(x + (n + 0.5f) * d, ty + (j + 0.5f) * d, d * 0.4f, p);
                 x += (f[0].length() + 1) * d;
@@ -312,7 +317,7 @@ final class Halo {
             c.drawArc(o, a0, sw, false, p);
             if (v > 0.5f) {
                 float on = v / max * sw;
-                if (!light) {
+                if (!light && (skip & S_GLOW) == 0) {
                     for (int i = 0; i < 3; i++) {
                         p.setStrokeWidth(gro * (i == 0 ? 5.5f : i == 1 ? 3.8f : 2.3f));
                         p.setColor(Aurora.a(accent, i == 0 ? 0.05f : i == 1 ? 0.08f : 0.16f));
@@ -360,7 +365,7 @@ final class Halo {
                 p.setStyle(Paint.Style.STROKE);
             }
             float f = Math.max(0, Math.min(1, (sw - 184) / 78));   // 1 aro completo, 0 medio aro
-            if (f > 0.02f) {
+            if (f > 0.02f && (skip & S_FINE) == 0) {
                 float ri = r * 0.58f;
                 o.set(cx - ri, cy - ri, cx + ri, cy + ri);
                 p.setStrokeWidth(1);
@@ -383,6 +388,7 @@ final class Halo {
             if (n == 0) return;
             p.setColor(pass == 2 ? txt : Aurora.a(accent, pass == 0 ? 1f : 0.42f));
             p.setStrokeWidth(pass == 2 ? Math.max(1.6f, r * 0.013f) : Math.max(1, r * 0.0075f));
+            if ((skip & S_LINES) != 0) return;
             c.drawLines(pts, 0, n, p);
         }
     }
@@ -411,6 +417,7 @@ final class Halo {
             e.setShader(new LinearGradient(a.left, a.top, a.right, a.bottom, new int[]{e1, e2, e2, e3}, new float[]{0, 0.3f, 0.72f, 1}, Shader.TileMode.CLAMP));
         }
         @Override public void draw(Canvas c) {
+            if ((skip & S_GLASS) != 0) return;
             float k = Math.min(r, Math.min(b.width(), b.height()) / 2);
             c.drawRoundRect(b, k, k, f);
             c.drawRoundRect(b, k, k, e);
@@ -502,7 +509,7 @@ final class Halo {
                     if (a.unit.length() > 0) { p.setTypeface(reg); p.setTextSize(20); c.drawText(a.unit, R - nw - 12, y - 6, p); }
                 }
                 fade.setShader(new LinearGradient(0, top, 0, top + hh, new int[]{0, 0xFF000000, 0xFF000000, 0}, new float[]{0, 0.27f, 0.73f, 1}, Shader.TileMode.CLAMP));
-                c.drawRect(0, top, W, top + hh, fade);
+                if ((skip & S_FADE) == 0) c.drawRect(0, top, W, top + hh, fade);
                 c.restoreToCount(sv);
                 p.setColor(line(light));
                 c.drawRect(W - 7, 46, W - 6, 226, p);

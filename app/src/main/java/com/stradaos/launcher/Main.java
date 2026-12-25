@@ -1173,6 +1173,15 @@ public class Main extends Activity {
                     else if (an) crShow(a);
                     else crSelect(a, false);
                 }
+                else if (v.startsWith("halo-estres:")) {
+                    // halo-estres:<piezas apagadas>: la velocidad sube y baja sin parar
+                    Halo.skip = Integer.parseInt(v.substring(12));
+                    if (hlStress == null) {
+                        hlStress = new Runnable() { int n; public void run() { n++; speedSim = 60 + 58f * (float) Math.sin(n / 6.0); showSpeed(); if (n % 25 == 0 && hlWheel != null) hlWheel.next(); h.postDelayed(this, 120); } };
+                        h.post(hlStress);
+                    }
+                    rebuild();
+                }
                 else if (v.startsWith("halo:")) {
                     // halo:a=<paquete|map> · b=… · ver=0|1 · dos · lado · orden · elegir=0|1 · cerrar · info
                     String a = v.substring(5);
@@ -8872,6 +8881,7 @@ public class Main extends Activity {
     private int hlMapIn = -1;               // en qué tarjeta se armó el mapa
     private float hlMapW, hlMapH;
 
+    private Runnable hlStress;
     private boolean haloOn() { return premium && Prem.halo(); }
     /** Lo que va en la tarjeta: «map», un paquete, o vacío si no se ha elegido. */
     private String hlWhat(int k) {
