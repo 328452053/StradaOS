@@ -8856,7 +8856,8 @@ public class Main extends Activity {
     private Halo.Hud hlU;
     private Halo.Face hlFace;
     private Halo.Wheel hlWheel;
-    private FrameLayout hlPlayer, hlWx, hlTray;
+    private FrameLayout hlPlayer, hlWx;
+    private volatile FrameLayout hlTray;
     private final FrameLayout[] hlCard = new FrameLayout[2];
     private final TextView[] hlVal = new TextView[4], hlName = new TextView[4];
     private final LinearLayout[] hlCell = new LinearLayout[4];
@@ -9437,27 +9438,31 @@ public class Main extends Activity {
         }
         new Thread("halo-apps") { @Override public void run() {
             final android.content.pm.PackageManager pm = getPackageManager();
-            final List<String> pk = new ArrayList<String>(), nm = new ArrayList<String>();
-            final List<Drawable> ic = new ArrayList<Drawable>();
             try {
                 List<android.content.pm.ResolveInfo> l = pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
                 final java.util.HashMap<String, String> names = new java.util.HashMap<String, String>();
+                List<String> pk = new ArrayList<String>();
                 for (android.content.pm.ResolveInfo r : l) {
                     String a = r.activityInfo.packageName;
                     if (!a.equals(getPackageName()) && !names.containsKey(a)) { names.put(a, String.valueOf(r.loadLabel(pm))); pk.add(a); }
                 }
                 java.util.Collections.sort(pk, new java.util.Comparator<String>() { public int compare(String a, String b) { return names.get(a).compareToIgnoreCase(names.get(b)); } });
-                for (String a : pk) { nm.add(names.get(a)); Drawable d = null; try { d = hlAppIcon(a); } catch (Throwable ignored) { } ic.add(d); }
-            } catch (Throwable e) { Guard.log("Halo, lista de apps: " + e); }
-            h.post(new Runnable() { public void run() {
-                if (hlTray != ov) return;
-                for (int i = 0; i < nm.size(); i++) {
-                    ImageView iv = new ImageView(Main.this);
-                    iv.setImageDrawable(ic.get(i));
-                    final String a = pk.get(i);
-                    hlCellAdd(list, row, cw, iv, nm.get(i), new Runnable() { public void run() { hlChoose(k, a); } });
+                // de a ocho: en una pantalla lenta los íconos tardan y la lista no puede quedarse vacía mientras tanto
+                for (int from = 0; from < pk.size() && hlTray == ov; from += 8) {
+                    final List<String> some = pk.subList(from, Math.min(pk.size(), from + 8));
+                    final List<Drawable> ic = new ArrayList<Drawable>();
+                    for (String a : some) { Drawable d = null; try { d = hlAppIcon(a); } catch (Throwable ignored) { } ic.add(d); }
+                    h.post(new Runnable() { public void run() {
+                        if (hlTray != ov) return;
+                        for (int i = 0; i < some.size(); i++) {
+                            ImageView iv = new ImageView(Main.this);
+                            iv.setImageDrawable(ic.get(i));
+                            final String a = some.get(i);
+                            hlCellAdd(list, row, cw, iv, names.get(a), new Runnable() { public void run() { hlChoose(k, a); } });
+                        }
+                    } });
                 }
-            } });
+            } catch (Throwable e) { Guard.log("Halo, lista de apps: " + e); }
         } }.start();
     }
 
