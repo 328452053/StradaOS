@@ -2529,3 +2529,35 @@ NWD: error {}	NWD: hata {}
 con carátula	kapaklı
 sin carátula	kapaksız
 no se pudo leer ({})	okunamadı ({})
+Recorrido	Mesafe
+En marcha	Sürüş süresi
+Promedio	Ortalama
+Altitud	Rakım
+Tu viaje	Yolculuğun
+Tu viaje (GPS)	Yolculuğun (GPS)
+Motor (escáner OBD)	Motor (OBD tarayıcı)
+Poner el viaje en cero	Yolculuğu sıfırla
+Datos del inicio	Ana ekran verileri
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Otomatik: OBD tarayıcı açıkken motor verileri; değilse yolculuğunun verileri
+Ajustes de StradaOS	StradaOS ayarları
+Ajustes de la pantalla (Android)	Ekranın ayarları (Android)
+Ajustar	Düzenle
+Según la hora	Saate göre
+Día	Gündüz
+Tarde	Akşam
+Noche	Gece
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Saate göre: gündüz, akşam (şafakta da) ve gece. Ayrıca Görünüm → Mod ayarını Oto yaparsan gündüz açık renge geçer
+Esconder las tarjetas	Kartları gizleme
+Hacia dónde se van	Hangi yöne gitsinler
+Hacia abajo	Aşağı
+Hacia arriba	Yukarı
+¿Qué abrimos aquí?	Burada ne açalım?
+Mostrar u ocultar	Göster veya gizle
+Mostrar u ocultar las dos	İkisini de göster veya gizle
+Cambiar de lado	Taraf değiştir
+Una sobre otra	Üst üste
+En esta pantalla no caben dos apps una sobre otra	Bu ekrana üst üste iki uygulama sığmıyor
+Con {} eliges desde la barra qué va en cada tarjeta	{} ile her karta ne geleceğini çubuktan seçersin
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa de StradaOS	Kartta başka bir uygulama açmak için Android 9 veya daha yenisi gerekir. Buraya StradaOS haritasını koyabilirsin
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Taşıyıp gizleyebilmek için uygulamayı Son Uygulamalar’dan kapat ve StradaOS’tan yeniden aç
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, la tarjeta muestra el mapa de StradaOS.	Aynı anda iki uygulama, her biri kendi kartında: hangisinin hangi tarafa geleceğini çubuktan seçer, gösterir, gizler, yerlerini değiştirir veya üst üste koyarsın. Kartlar olmadan sade bir gösterge paneli kalır: senin renginle aydınlanan halka hız göstergesi, noktalı saat, yolculuğunun veya motorun verileri, bakımların ve müzik; hepsi gündüz, akşam ve gece değişen bir renk geçişi üzerinde. Kartlardaki uygulamalar için serbest pencereli Android 9 veya daha yenisi gerekir; diğer ekranlarda kart StradaOS haritasını gösterir.

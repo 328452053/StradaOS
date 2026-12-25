@@ -1120,6 +1120,7 @@ if part 3; then
   step premium-halo tema-premium:halo 8
   step premium-halo-pista pista-demo:Night_Drive 3
   step premium-halo-rueda halo:rueda 3
+  step premium-halo-rueda-tarjeta halo:rueda-menu 3 1
   step premium-halo-mapa halo:a=map 6
   step premium-halo-esconder halo:ver=0 5
   step premium-halo-dos halo:dos 5

@@ -2527,3 +2527,35 @@ NWD: error {}	NWD: ralat {}
 con carátula	dengan kulit album
 sin carátula	tanpa kulit album
 no se pudo leer ({})	tidak dapat dibaca ({})
+Recorrido	Jarak
+En marcha	Masa memandu
+Promedio	Purata
+Altitud	Altitud
+Tu viaje	Perjalanan anda
+Tu viaje (GPS)	Perjalanan anda (GPS)
+Motor (escáner OBD)	Enjin (pengimbas OBD)
+Poner el viaje en cero	Set semula perjalanan
+Datos del inicio	Data skrin utama
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatik: data enjin apabila pengimbas OBD dihidupkan; jika tidak, data perjalanan anda
+Ajustes de StradaOS	Tetapan StradaOS
+Ajustes de la pantalla (Android)	Tetapan skrin kereta (Android)
+Ajustar	Laraskan
+Según la hora	Mengikut waktu
+Día	Siang
+Tarde	Petang
+Noche	Malam
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Mengikut waktu: siang, petang (juga waktu subuh) dan malam. Jika anda juga menetapkan Penampilan → Mod kepada Auto, ia bertukar cerah pada waktu siang
+Esconder las tarjetas	Sembunyikan kad
+Hacia dónde se van	Ke arah mana ia pergi
+Hacia abajo	Ke bawah
+Hacia arriba	Ke atas
+¿Qué abrimos aquí?	Apa yang hendak dibuka di sini?
+Mostrar u ocultar	Tunjuk atau sembunyi
+Mostrar u ocultar las dos	Tunjuk atau sembunyi kedua-duanya
+Cambiar de lado	Tukar sisi
+Una sobre otra	Satu di atas satu lagi
+En esta pantalla no caben dos apps una sobre otra	Dua aplikasi satu di atas satu lagi tidak muat pada skrin ini
+Con {} eliges desde la barra qué va en cada tarjeta	Dengan {} anda memilih dari bar apa yang diletakkan dalam setiap kad
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa de StradaOS	Membuka aplikasi lain dalam kad memerlukan Android 9 atau lebih baharu. Anda boleh letak peta StradaOS di sini
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Untuk mengalih dan menyembunyikannya, tutup aplikasi dalam Terkini dan buka semula dari StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, la tarjeta muestra el mapa de StradaOS.	Dua aplikasi serentak, setiap satu dalam kadnya sendiri: dari bar anda memilih aplikasi bagi setiap sisi, menunjukkannya, menyembunyikannya, menukar sisi atau meletakkan satu di atas satu lagi. Tanpa kad, yang tinggal ialah papan pemuka yang kemas: meter kelajuan gelang yang menyala dengan warna anda, jam bertitik, data perjalanan atau enjin, penyelenggaraan anda dan muzik, di atas gradien yang berubah pada waktu siang, petang dan malam. Aplikasi dalam kad memerlukan Android 9 atau lebih baharu dengan tetingkap bebas; pada skrin lain, kad menunjukkan peta StradaOS.

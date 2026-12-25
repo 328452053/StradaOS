@@ -2530,3 +2530,35 @@ NWD: error {}	NWD: erro {}
 con carátula	com capa
 sin carátula	sem capa
 no se pudo leer ({})	não foi possível ler ({})
+Recorrido	Percurso
+En marcha	Em movimento
+Promedio	Média
+Altitud	Altitude
+Tu viaje	Sua viagem
+Tu viaje (GPS)	Sua viagem (GPS)
+Motor (escáner OBD)	Motor (scanner OBD)
+Poner el viaje en cero	Zerar a viagem
+Datos del inicio	Dados da tela inicial
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automático: os do motor com o scanner OBD ligado; se não, os da sua viagem
+Ajustes de StradaOS	Ajustes do StradaOS
+Ajustes de la pantalla (Android)	Configurações da central (Android)
+Ajustar	Ajustar
+Según la hora	Conforme a hora
+Día	Dia
+Tarde	Entardecer
+Noche	Noite
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Conforme a hora: de dia, ao entardecer (também ao amanhecer) e à noite. Se você também puser Aparência → Modo em Auto, de dia passa para o claro
+Esconder las tarjetas	Esconder os cartões
+Hacia dónde se van	Para onde eles vão
+Hacia abajo	Para baixo
+Hacia arriba	Para cima
+¿Qué abrimos aquí?	O que abrimos aqui?
+Mostrar u ocultar	Mostrar ou ocultar
+Mostrar u ocultar las dos	Mostrar ou ocultar os dois
+Cambiar de lado	Trocar de lado
+Una sobre otra	Um sobre o outro
+En esta pantalla no caben dos apps una sobre otra	Nesta tela não cabem dois apps um sobre o outro
+Con {} eliges desde la barra qué va en cada tarjeta	Com {} você escolhe na barra o que vai em cada cartão
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa de StradaOS	Abrir outro app em um cartão precisa de Android 9 ou mais novo. Aqui você pode pôr o mapa do StradaOS
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Para poder movê-lo e escondê-lo, feche o app em Recentes e abra-o de novo pelo StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, la tarjeta muestra el mapa de StradaOS.	Dois apps ao mesmo tempo, cada um no seu cartão: na barra você escolhe qual vai em cada lado, mostra, esconde, troca de lado ou põe um sobre o outro. Sem cartões fica um painel limpo: o velocímetro de anel iluminado com a sua cor, a hora em pontos, os dados da sua viagem ou do motor, suas manutenções e a música, sobre um degradê que muda de dia, ao entardecer e à noite. Os apps em cartões precisam de Android 9 ou mais novo com janelas livres; nas outras centrais, o cartão mostra o mapa do StradaOS.

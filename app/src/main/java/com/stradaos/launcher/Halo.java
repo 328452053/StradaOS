@@ -441,10 +441,14 @@ final class Halo {
     static final class Item {
         final String name, value, unit;
         final boolean due;
+        int id;   // -1: el cambio de aceite; si no, su puesto en la lista de mantenimientos
         Item(String n, String v, String u, boolean d) { name = n; value = v; unit = u; due = d; }
     }
 
-    /** La rueda de números (tema limpio) o la pastilla (cuando las tarjetas dejan poco espacio). Un toque pasa al siguiente. */
+    /**
+     * La rueda de números (tema limpio) o la pastilla (cuando las tarjetas dejan poco espacio). Un toque pasa al siguiente. En la
+     * rueda también se deslizan los números, y la barrita de la derecha se arrastra (o se toca) como la de una lista.
+     */
     static class Wheel extends View {
         private final float s;
         private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG), fade = new Paint();
@@ -461,10 +465,78 @@ final class Halo {
 
         void setTheme(boolean lg) { light = lg; txt = text(lg); }
         void setTexts(String t, String n) { title = t; none = n; }
-        void set(List<Item> items) { l = items; if (idx >= l.size()) { idx = 0; at = 0; } invalidate(); }
+        /** Si el usuario pasó a otro, se queda en ese aunque el orden cambie (se ordenan solos mientras el carro anda). */
+        void set(List<Item> items) {
+            if (l.size() != items.size()) drag = 0;
+            Item was = l.isEmpty() ? null : get(idx);
+            boolean moved = was != null && get(idx) != l.get(0);
+            l = items;
+            if (drag == 0 && (idx < 0 || idx >= l.size() || moved && get(idx).id != was.id)) {
+                int k = 0;
+                if (moved) for (int i = 0; i < l.size(); i++) if (l.get(i).id == was.id) k = i;
+                idx = k; at = k;
+            }
+            invalidate();
+        }
         void mode(boolean w, float unit) { wheel = w; q = unit; invalidate(); }
         void next() { if (l.size() > 1) { idx++; last = 0; invalidate(); } }
         boolean empty() { return l.isEmpty(); }
+        /** El que se está viendo. */
+        Item current() { return l.isEmpty() ? null : get(idx); }
+
+        // ── deslizar ──
+        private static final int BAR = 1, NUM = 2;
+        private int down, drag;   // dónde empezó el toque y qué se está arrastrando
+        private float y0, at0;
+
+        private float barAt(float y) { return Math.max(0, Math.min(1, (y / (q * s) - 67) / 138f)) * (l.size() - 1); }
+
+        @Override public boolean onTouchEvent(android.view.MotionEvent e) {
+            if (!wheel || l.size() < 2) return super.onTouchEvent(e);
+            float u = q * s, y = e.getY();
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    down = e.getX() > getWidth() - 46 * u && y > 26 * u && y < 246 * u ? BAR : NUM;
+                    drag = 0; y0 = y;
+                    invalidate();
+                    return super.onTouchEvent(e);
+                case android.view.MotionEvent.ACTION_MOVE:
+                    if (drag == 0 && down != 0 && Math.abs(y - y0) > android.view.ViewConfiguration.get(getContext()).getScaledTouchSlop()) {
+                        quit(e);   // ya no es un toque ni un toque sostenido
+                        if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+                        drag = down; y0 = y;
+                        int n = l.size();
+                        idx = ((Math.round(at) % n) + n) % n;
+                        at0 = at = idx;
+                    }
+                    if (drag == 0) return super.onTouchEvent(e);
+                    at = drag == BAR ? barAt(y) : at0 - (y - y0) / (84 * u);
+                    idx = Math.round(at);
+                    invalidate();
+                    return true;
+                case android.view.MotionEvent.ACTION_UP:
+                    if (drag == 0 && down == BAR) {
+                        int k = Math.round(barAt(y)), n = l.size();
+                        if (k != ((idx % n) + n) % n) { quit(e); idx = k; last = 0; down = 0; invalidate(); return true; }
+                    }
+                    // sigue
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    boolean was = drag != 0;
+                    drag = down = 0; last = 0;
+                    invalidate();
+                    return was || super.onTouchEvent(e);
+            }
+            return super.onTouchEvent(e);
+        }
+
+        @Override public boolean performLongClick() { down = 0; return super.performLongClick(); }   // al soltar no pasa a otro
+
+        private void quit(android.view.MotionEvent e) {
+            android.view.MotionEvent c = android.view.MotionEvent.obtain(e);
+            c.setAction(android.view.MotionEvent.ACTION_CANCEL);
+            super.onTouchEvent(c);
+            c.recycle();
+        }
 
         private Item get(int i) { int n = l.size(); return l.get(((i % n) + n) % n); }
 
@@ -490,8 +562,8 @@ final class Halo {
             long tm = SystemClock.uptimeMillis();
             float dt = last == 0 ? 16 : Math.min(60, tm - last);
             last = tm;
-            boolean move = Math.abs(idx - at) > 0.004f;
-            at = move ? at + (idx - at) * (1 - (float) Math.exp(-dt / 130)) : idx;
+            boolean move = drag == 0 && Math.abs(idx - at) > 0.004f;
+            if (drag == 0) at = move ? at + (idx - at) * (1 - (float) Math.exp(-dt / 130)) : idx;
             Item it = get(Math.round(at));
             if (wheel) {
                 p.setTextAlign(Paint.Align.RIGHT);
@@ -525,8 +597,12 @@ final class Halo {
                 c.drawRect(W - 7, 46, W - 6, 226, p);
                 float ky = l.size() < 2 ? 115 : 46 + 138f * (((at % l.size()) + l.size()) % l.size()) / (l.size() - 1);
                 ky = Math.min(ky, 184);
+                RectF knob = new RectF(W - 13, ky, W - 1, ky + 42);
+                boolean held = down == BAR || drag == BAR;
+                p.setColor(held ? txt : txt & 0x00FFFFFF | 0x33000000);   // un poco llena: se ve que se puede agarrar
+                c.drawRoundRect(knob, 6, 6, p);
                 p.setColor(txt); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1.2f);
-                c.drawRoundRect(new RectF(W - 13, ky, W - 1, ky + 42), 6, 6, p);
+                c.drawRoundRect(knob, 6, 6, p);
                 p.setStyle(Paint.Style.FILL);
                 p.setTypeface(med); p.setTextSize(19);
                 p.setTextSize(Math.max(14, Math.min(19, 19 * (R - 2) / Math.max(1, p.measureText(it.name)))));

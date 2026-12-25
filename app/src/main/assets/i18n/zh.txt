@@ -2527,3 +2527,35 @@ NWD: error {}	NWD：错误 {}
 con carátula	有封面
 sin carátula	无封面
 no se pudo leer ({})	无法读取（{}）
+Recorrido	行程
+En marcha	行驶时间
+Promedio	平均
+Altitud	海拔
+Tu viaje	您的行程
+Tu viaje (GPS)	您的行程（GPS）
+Motor (escáner OBD)	发动机（OBD 扫描仪）
+Poner el viaje en cero	行程清零
+Datos del inicio	主屏幕数据
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	自动：OBD 扫描仪开启时显示发动机数据，否则显示您的行程
+Ajustes de StradaOS	StradaOS 设置
+Ajustes de la pantalla (Android)	车机设置（Android）
+Ajustar	调整
+Según la hora	按时间
+Día	白天
+Tarde	傍晚
+Noche	夜晚
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	按时间：白天、傍晚（以及清晨）和夜晚。如果同时将“外观 → 模式”设为自动，白天会切换为浅色
+Esconder las tarjetas	隐藏卡片
+Hacia dónde se van	隐藏方向
+Hacia abajo	向下
+Hacia arriba	向上
+¿Qué abrimos aquí?	在这里打开什么？
+Mostrar u ocultar	显示或隐藏
+Mostrar u ocultar las dos	显示或隐藏两张卡片
+Cambiar de lado	左右互换
+Una sobre otra	上下排列
+En esta pantalla no caben dos apps una sobre otra	此屏幕放不下上下排列的两个应用
+Con {} eliges desde la barra qué va en cada tarjeta	使用 {} 时，可在应用栏中选择每张卡片显示的内容
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa de StradaOS	在卡片中打开其他应用需要 Android 9 或更高版本。您可以在这里放置 StradaOS 地图
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	若要移动和隐藏它，请在最近任务中关闭该应用，然后从 StradaOS 重新打开
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, la tarjeta muestra el mapa de StradaOS.	同时显示两个应用，各占一张卡片：在应用栏中选择每一侧的应用，可显示、隐藏、左右互换或上下排列。不显示卡片时是简洁的仪表盘：以您的颜色点亮的环形车速表、点阵时钟、行程或发动机数据、保养和音乐，背景渐变会随白天、傍晚和夜晚变化。在卡片中显示应用需要支持自由窗口的 Android 9 或更高版本；在其他车机上，卡片显示 StradaOS 地图。

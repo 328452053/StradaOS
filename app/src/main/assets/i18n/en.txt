@@ -2531,3 +2531,35 @@ NWD: error {}	NWD: error {}
 con carátula	with cover art
 sin carátula	no cover art
 no se pudo leer ({})	couldn't be read ({})
+Recorrido	Distance
+En marcha	Driving time
+Promedio	Average
+Altitud	Altitude
+Tu viaje	Your trip
+Tu viaje (GPS)	Your trip (GPS)
+Motor (escáner OBD)	Engine (OBD scanner)
+Poner el viaje en cero	Reset the trip
+Datos del inicio	Home screen data
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automatic: engine data when the OBD scanner is on; otherwise, your trip
+Ajustes de StradaOS	StradaOS settings
+Ajustes de la pantalla (Android)	Head unit settings (Android)
+Ajustar	Adjust
+Según la hora	By time of day
+Día	Day
+Tarde	Evening
+Noche	Night
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	By time of day: day, evening (also at dawn) and night. If you also set Appearance → Mode to Auto, it turns light during the day
+Esconder las tarjetas	Hide the cards
+Hacia dónde se van	Which way they go
+Hacia abajo	Downwards
+Hacia arriba	Upwards
+¿Qué abrimos aquí?	What should we open here?
+Mostrar u ocultar	Show or hide
+Mostrar u ocultar las dos	Show or hide both
+Cambiar de lado	Switch sides
+Una sobre otra	One above the other
+En esta pantalla no caben dos apps una sobre otra	Two apps one above the other don’t fit on this screen
+Con {} eliges desde la barra qué va en cada tarjeta	With {} you choose from the bar what goes in each card
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa de StradaOS	Opening another app in a card requires Android 9 or newer. You can put the StradaOS map here
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	To be able to move and hide it, close the app in Recents and open it again from StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, la tarjeta muestra el mapa de StradaOS.	Two apps at once, each in its own card: from the bar you choose which one goes on each side, show them, hide them, switch sides or put one above the other. Without cards you get a clean dashboard: the ring speedometer lit in your color, the time in dots, your trip or engine data, your maintenance and the music, over a gradient that changes by day, evening and night. Apps in cards require Android 9 or newer with free-form windows; on other head units, the card shows the StradaOS map.

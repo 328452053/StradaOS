@@ -125,6 +125,23 @@ if [ "$API" = 34 ]; then
   done
 fi
 fi
+# r3: la tarjeta del mantenimiento con el toque sostenido y la barrita que se arrastra
+desliza() { adb shell input swipe $1 $2 $3 $4 $([ "$API" -ge 18 ] && echo $5); sleep "${6:-2}"; }
+if [ -z "$TAM" ]; then
+  go halo:info 1; adb logcat -d -s StradaHalo:I | tail -2 | grep -q "a la vista" && go halo:dos 7
+  go demo-mant 6; foto 50-rueda
+  desliza 1006 95 1006 215 900; foto 51-barrita-abajo
+  desliza 1006 215 1006 60 900; foto 52-barrita-arriba
+  desliza 900 200 900 125 500; foto 53-numeros
+  if [ "$API" -ge 18 ]; then desliza 900 165 900 165 900 3; else go halo:rueda-menu 3; fi; foto 54-tarjeta; adb shell input keyevent 4; sleep 2
+  go demo-mant-toca 6; foto 55-toca
+  if [ "$API" -ge 18 ]; then desliza 900 165 900 165 900 3; else go halo:rueda-menu 3; fi; foto 56-ya-toca
+  if [ "$API" -ge 28 ]; then
+    toca "Aún no" 2; go halo:rueda-menu 3; toca "Ajustar" 3; foto 57-ajustar; adb shell input keyevent 4; sleep 2
+    go halo:rueda-menu 3; toca "Ya lo hice" 3; foto 58-hecho; adb shell input keyevent 4; sleep 2
+    for i in en de ar; do go idioma:$i 7; foto 60-$i; go halo:elegir=1 4; foto 60-$i-elegir; go halo:cerrar 3; go ajustes:11 6; foto 60-$i-ajustes; casa 4; done; go idioma:es 6
+  fi
+fi
 kill $RC $GEO
 grep -E "FATAL EXCEPTION|AndroidRuntime.*(Exception|Error|at com.strada)|Prueba «" "$OUT/logcat.txt" | grep -v "D/AndroidRuntime" | head -40 > "$OUT/cierres.txt"
 grep -E "StradaHalo" "$OUT/logcat.txt" > "$OUT/halo.txt"; rm "$OUT/logcat.txt"
