@@ -807,7 +807,8 @@ final class Halo {
                 java.io.InputStream in = getContext().getAssets().open("ic/" + name + ".png");
                 Bitmap b = android.graphics.BitmapFactory.decodeStream(in);
                 in.close();
-                b.setHasMipMap(true);   // de 96 a unos 9 px: sin esto quedaba casi transparente
+                b.setHasMipMap(true);   // de 96 a unos 9 px: así no se ve picado
+                p.setColor(0xFFFFFFFF);   // la imagen toma la transparencia del último color
                 p.setColorFilter(new android.graphics.PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
                 c.drawBitmap(b, null, box(x - z / 2, y - z / 2, z, z), p);
             } catch (Throwable ignored) { }

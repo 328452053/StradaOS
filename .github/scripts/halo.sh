@@ -95,7 +95,7 @@ fi
 go halo:info 2; go ajustes:11 7; foto 21-personalizacion; casa 5
 # r2: la tarjeta de Halo en la galería (el modo de la pantalla y el otro), los seis fondos y los ajustes desde la barra
 for m in 1 1:halo; do
-  go pestana-temas:$m 7; for i in 1 2 3 4 5 6; do adb shell input swipe 600 520 600 120 500; sleep 1; done; sleep 1; foto 23-galeria-${m#1:}; casa 4
+  go pestana-temas:$m 7; for i in 1 2 3 4 5 6; do adb shell input swipe 600 520 600 120 $([ "$API" -ge 18 ] && echo 500); sleep 1; done; sleep 1; foto 23-galeria-${m#1:}; casa 4
 done
 [ -n "$P2" ] && [ "$RAPIDO" != true ] && go halo:dos 6
 go hora-demo:12:30 7; go vel:64 3; foto 24-oscuro-mediodia
