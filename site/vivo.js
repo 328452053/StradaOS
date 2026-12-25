@@ -253,7 +253,7 @@ T.halo={g:['#6f9bd1','#0b1730'],pal:['azul','cielo'],
    +[0,1,2,3].map(function(i){return c(12+i*94,314,86,62,'gl2 dt3',dato(i))}).join('')+mante('m')+mus('m')+'</div>'
   +'<div class="gl2 tar k1">'+mapa(6,6,0,0,'mpk',{z:1.25,cy:.52,w:620,h:510})+'<span>'+t('mapa0')+'</span></div>'
   +'<div class="gl2 tar k2"><div class="vdk"><canvas data-video width="482" height="271"></canvas><div class="vb">'+I('skip_previous',22)+I('pause',22)+I('skip_next',22)+'</div></div><span>'+t('video')+'</span></div>'
-  +c(12,534,196,56,'gl2 pl a',pil('map',t('mapa0')))+c(220,534,584,56,'gl2 ba',['radio','bluetooth','photo_camera','public','folder','settings','apps'].map(function(n){return I(n,25)}).join('')+'<em>'+tapa+'</em>'+I('swap_horiz',25)+I('dashboard',24))+c(816,534,196,56,'gl2 pl b',pil('movie',t('video')))},
+  +c(12,534,196,56,'gl2 pl a',pil('map',t('mapa0')))+c(220,534,584,56,'gl2 hba',['radio','bluetooth','photo_camera','public','folder','settings','apps'].map(function(n){return I(n,25)}).join('')+'<em>'+tapa+'</em>'+I('swap_horiz',25)+I('dashboard',24))+c(816,534,196,56,'gl2 pl b',pil('movie',t('video')))},
  esc:['inicio','dos','grande','horas'],on:function(v,e){if(e==='horas')ciclo(v,['2','3','1'],1700,function(k){v.r.dataset.g=k});else v.r.dataset.g='1'}};
 var ORDEN=['clasico','aurora','cobalto','arco','faro','carbono','cards','cockpit','mirage','cristal','halo'],GRATIS={clasico:1,aurora:1,cobalto:1,arco:1};
 var NOM={clasico:null,aurora:'Aurora',cobalto:'Cobalto',arco:'Arco',faro:'Faro',carbono:'Carbono',cards:'Premium Cards',cockpit:'Sport Cockpit',mirage:'Mirage Glass',cristal:'Cristal',halo:'Halo'};
