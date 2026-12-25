@@ -36,7 +36,7 @@ Funciona en radios y pantallas Android de carro con Android 6 o más nuevo, y ta
 • 13 idiomas, modo oscuro, claro o automático y 10 colores de acento.
 
 ★ TEMAS
-Clásico, Aurora, Cobalto y Arco son gratis. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass y Cristal son temas de pago: cada uno se compra una sola vez dentro de la app.
+Clásico, Aurora, Cobalto y Arco son gratis. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal y Halo son temas de pago: cada uno se compra una sola vez dentro de la app.
 
 ★ PRIVACIDAD
 Sin cuentas, sin anuncios, sin rastreadores. Tus datos se quedan en tu equipo.
@@ -73,7 +73,7 @@ It works on Android car radios and head units with Android 6 or newer, and on ta
 • 13 languages, dark, light or automatic mode and 10 accent colors.
 
 ★ THEMES
-Classic, Aurora, Cobalto and Arco are free. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass and Cristal are paid themes: each one is a one-time in-app purchase.
+Classic, Aurora, Cobalto and Arco are free. Faro, Carbono, Premium Cards, Sport Cockpit, Mirage Glass, Cristal and Halo are paid themes: each one is a one-time in-app purchase.
 
 ★ PRIVACY
 No accounts, no ads, no trackers. Your data stays on your device.
@@ -227,6 +227,7 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva, con tablero en píldora y reproductor a la izquierda. |
 | tema_mirage | Tema Mirage Glass | Tema premium de vidrio translúcido con la ventana del celular y fondos elegibles. |
 | tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En Android 9+, tu app de mapas va en una ventana junto al panel. Claro y oscuro. (creado y activo el 16 dic.; texto cambiado en la 2.54 por la TS10: hay que pegarlo en Play Console) |
+| tema_halo | Tema Halo | Tema Halo para StradaOS: velocímetro al centro y dos tarjetas para el mapa o tus videos. En Android 9+, también dos apps a la vez. El fondo cambia con la hora. Claro y oscuro. (nuevo en la 2.57) |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 
