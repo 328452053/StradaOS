@@ -9317,6 +9317,7 @@ public class Main extends Activity {
             hlVidBox.setBackground(g);
             videoCard = new VideoCard(this, s * q, prefs, new VideoCard.Speed() { public float kmh() { return currentKmh(); } }, videoHost);
             videoCard.keep();
+            videoCard.plain(24 * q * s);   // la tarjeta de Halo ya es el marco
             hlVidBox.addView(videoCard, new FrameLayout.LayoutParams(-1, -1));
             hlVidOn = false;
         }

@@ -124,6 +124,10 @@ public class VideoCard extends FrameLayout {
     private final Feather videoBox;
     /** La línea iluminada alrededor del video, como las tarjetas del tema Cobalto. */
     private final GlowEdge edge;
+    /** La tapa del aviso, con el mismo recorte que el video. */
+    private final Feather coverBox;
+    /** Halo: la tarjeta ya es el marco, así que el video va liso (esquinas redondas, sin difuminado ni borde de luz). */
+    private boolean plain;
     private MediaPlayer mp;
     private Surface surface;
     private File current;
@@ -285,11 +289,20 @@ public class VideoCard extends FrameLayout {
         cv.addView(coverBtns, ol);
         cover.addView(cv, new LayoutParams(-1, -1, Gravity.CENTER));
         cover.setVisibility(GONE);
-        Feather coverBox = new Feather(c);
+        coverBox = new Feather(c);
         coverBox.addView(cover, new LayoutParams(-1, -1));
         addView(coverBox, new LayoutParams(-1, -1));
 
         empty.setVisibility(GONE);
+    }
+
+    /** Video liso con esquinas de este radio, para una tarjeta que ya trae su propio marco. */
+    VideoCard plain(float radius) {
+        plain = true;
+        videoBox.round(radius);
+        coverBox.round(radius);
+        edge.setVisibility(GONE);
+        return this;
     }
 
     /** Un TextureView con su escucha: solo el que está puesto ({@link #tex}) abre y cierra el reproductor. */
@@ -1061,6 +1074,7 @@ public class VideoCard extends FrameLayout {
      */
     static class Feather extends FrameLayout {
         private Bitmap mask;
+        private float round = -1;      // -1: bordes desvanecidos; si no, esquinas redondas de este radio
         private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
 
         Feather(Context c) {
@@ -1070,7 +1084,19 @@ public class VideoCard extends FrameLayout {
 
         @Override protected void onSizeChanged(int w, int hh, int ow, int oh) {
             super.onSizeChanged(w, hh, ow, oh);
-            mask = build(w, hh);
+            mask = round >= 0 ? corners(w, hh, round) : build(w, hh);
+        }
+
+        void round(float r) {
+            round = r;
+            if (getWidth() > 0) { mask = corners(getWidth(), getHeight(), r); invalidate(); }
+        }
+
+        private static Bitmap corners(int w, int hh, float r) {
+            if (w <= 0 || hh <= 0) return null;
+            Bitmap b = Bitmap.createBitmap(w, hh, Bitmap.Config.ALPHA_8);
+            new Canvas(b).drawRoundRect(new android.graphics.RectF(0, 0, w, hh), r, r, new Paint(Paint.ANTI_ALIAS_FLAG));
+            return b;
         }
 
         @Override protected void dispatchDraw(Canvas c) {
@@ -1278,7 +1304,7 @@ public class VideoCard extends FrameLayout {
     private void setCovered(boolean on) {
         boolean was = cover.getVisibility() == VISIBLE;
         cover.setVisibility(on ? VISIBLE : GONE);
-        edge.setVisibility(on ? INVISIBLE : VISIBLE);
+        edge.setVisibility(plain ? GONE : on ? INVISIBLE : VISIBLE);
         h.removeCallbacks(blurTick);
         if (LIVE_BLUR && !liveBlurFailed) {
             if (on && !liveBlurOn) { try { VideoBlur31.on(videoBox, 34 * s); liveBlurOn = true; } catch (Throwable t) { liveBlurFailed = true; } }

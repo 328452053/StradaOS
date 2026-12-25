@@ -67,6 +67,7 @@ jobs:
           api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
           target: ${{ matrix.target }}
+          sdcard-path-or-size: 64M   # Android 4.2 sin tarjeta no tiene memoria externa (el video de prueba)
           disable-animations: false
           emulator-options: -no-window -gpu ${{ matrix.gpu || 'swiftshader_indirect' }} -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
