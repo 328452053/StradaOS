@@ -1173,15 +1173,6 @@ public class Main extends Activity {
                     else if (an) crShow(a);
                     else crSelect(a, false);
                 }
-                else if (v.startsWith("halo-estres:")) {
-                    // halo-estres:<piezas apagadas>: la velocidad sube y baja sin parar
-                    Halo.skip = Integer.parseInt(v.substring(12));
-                    if (hlStress == null) {
-                        hlStress = new Runnable() { int n; public void run() { n++; speedSim = 60 + 58f * (float) Math.sin(n / 6.0); showSpeed(); if (n % 25 == 0 && hlWheel != null) hlWheel.next(); h.postDelayed(this, 120); } };
-                        h.post(hlStress);
-                    }
-                    rebuild();
-                }
                 else if (v.startsWith("halo:")) {
                     // halo:a=<paquete|map> · b=… · ver=0|1 · dos · lado · orden · elegir=0|1 · cerrar · info
                     String a = v.substring(5);
@@ -4682,12 +4673,20 @@ public class Main extends Activity {
         {"carplay", "CarPlay", "phone_iphone"}, {"web", "Navegador web", "public"}, {"files", "Archivos", "folder"},
         {"nav_home", "Ir a Casa", "location_on"}, {"nav_work", "Ir a Trabajo", "directions_car"},
         {"obd", "Vehículo (OBD-II)", "car_repair"}, {"phone", "Celular", "phone_android"},
-        {"settings", "Ajustes", "settings"}, {"apps", "Apps", "apps"},
+        {"settings", "Ajustes", "settings"}, {"strada", "Ajustes de StradaOS", "settings"}, {"apps", "Apps", "apps"},
     };
+
+    /** Las funciones para elegir en una lista. Los dos ajustes, uno junto al otro y sin confundirse (2.57). */
+    private static List<String[]> fnRows() {
+        List<String[]> l = new ArrayList<String[]>();
+        for (String[] f : DOCK_FNS) l.add("settings".equals(f[0]) ? new String[]{"fn:settings", "Ajustes de la pantalla (Android)", "tune"} : new String[]{"fn:" + f[0], f[1], f[2]});
+        return l;
+    }
 
     /** Función de fábrica del botón i según la cantidad de botones: «Apps» siempre al final (2.19). Con 7, lo de siempre. */
     private String dockDefault(int i) {
         if (i == dockCount - 1) return "apps";
+        if (i == 5 && haloOn()) return "strada";   // Halo no tiene otro botón de ajustes: el de la barra abre los de StradaOS
         if (i < 6) return DOCK_DEFAULT[i];
         String[] extra = {"music", "nav", "aa"};
         return extra[Math.min(extra.length - 1, i - 6)];
@@ -8192,7 +8191,7 @@ public class Main extends Activity {
             z = isz * 0.94f;
         } else {
             String fn = target.startsWith("fn:") ? target.substring(3) : "apps";
-            boolean plain = "apps".equals(fn) || "settings".equals(fn);
+            boolean plain = "apps".equals(fn) || "settings".equals(fn) || "strada".equals(fn);
             GradientDrawable g = new GradientDrawable();
             g.setShape(GradientDrawable.OVAL);
             g.setColor(plain ? Cristal.off(LIGHT) : Cristal.tint(fn, RED));
@@ -8225,7 +8224,7 @@ public class Main extends Activity {
         final List<Integer> idx = new ArrayList<Integer>();
         if (!noDock) for (int i = 0; i < dockCount; i++) {
             String t = dockTarget(i);
-            if (!"fn:apps".equals(t) && !"fn:settings".equals(t) && !"fn:nav".equals(t)) idx.add(i);
+            if (!"fn:apps".equals(t) && !"fn:settings".equals(t) && !"fn:strada".equals(t) && !"fn:nav".equals(t)) idx.add(i);
         }
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(vertical ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
@@ -8769,8 +8768,7 @@ public class Main extends Activity {
                     extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
                     pickAppAcc("Acceso directo", extra, new TargetCb() { public void on(String target) {
                         if (!"fns".equals(target)) { save.on(target); return; }
-                        List<String[]> fns = new ArrayList<String[]>();
-                        for (String[] f : DOCK_FNS) fns.add(new String[]{"fn:" + f[0], f[1], f[2]});
+                        List<String[]> fns = fnRows();
                         pickApp("Acceso directo", fns, null, false, save);
                     }});
                 }
@@ -8881,7 +8879,6 @@ public class Main extends Activity {
     private int hlMapIn = -1;               // en qué tarjeta se armó el mapa
     private float hlMapW, hlMapH;
 
-    private Runnable hlStress;
     private boolean haloOn() { return premium && Prem.halo(); }
     /** Lo que va en la tarjeta: «map», un paquete, o vacío si no se ha elegido. */
     private String hlWhat(int k) {
@@ -9365,7 +9362,7 @@ public class Main extends Activity {
             int at = i == n - 1 && n < dockCount ? dockCount - 1 : i;   // si no caben todos, el último (el cajón) no se pierde
             String t = dockTarget(at);
             if ("fn:apps".equals(t)) apps = true;
-            if ("fn:settings".equals(t)) gear = true;
+            if ("fn:strada".equals(t)) gear = true;
             nav.addView(mirageDockItem(at, 27 * q, false), new LinearLayout.LayoutParams(0, -1, 1f));
         }
         if (!apps) {
@@ -9374,7 +9371,13 @@ public class Main extends Activity {
             f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
             nav.addView(f, new LinearLayout.LayoutParams(0, -1, 1f));
         }
-        if (!gear) nav.addView(hlBarBtn(new Halo.Glyph(this, Halo.G_GEAR, Halo.text(LIGHT)), "Ajustes", false, new Runnable() { public void run() { openSettings(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
+        if (!gear) {   // siempre queda un botón para los ajustes de StradaOS (r1: el engranaje abría los de Android y no había otro)
+            FrameLayout f = circleIcon("settings", 40 * q, 27 * q, 0);
+            ((ImageView) f.getChildAt(0)).setColorFilter(Halo.text(LIGHT));
+            f.setContentDescription(I18n.t("Ajustes de StradaOS"));
+            f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
+            nav.addView(f, new LinearLayout.LayoutParams(0, -1, 1f));
+        }
         hlBoth = new Halo.Glyph(this, Halo.G_BOTH_UP, Halo.inverse(LIGHT));
         nav.addView(hlBarBtn(hlBoth, "Mostrar u ocultar las dos", true, new Runnable() { public void run() { hlToggleBoth(); } }), new LinearLayout.LayoutParams(0, -1, 1f));
         nav.addView(hlBarBtn(new Halo.Glyph(this, Halo.G_SWAP, Halo.text(LIGHT)), "Cambiar de lado", false, new Runnable() { public void run() {
@@ -9667,11 +9670,11 @@ public class Main extends Activity {
         updateClock();
     }
 
-    /** Día con el modo claro; en oscuro, tarde o noche. */
+    /** El fondo según la hora (o el que eligió el usuario). Con «Amanecer y atardecer» en Apariencia se usan esas horas. */
     private int hlTod() {
         Calendar c = Calendar.getInstance();
         if (clockDemo != null) c.setTime(clockDemo);
-        return Halo.pickTod(LIGHT, prefs.getString("hl_bg", "auto"), c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE));
+        return Halo.pickTod(prefs.getString("hl_bg", "auto"), c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE), sunToday());
     }
     /** Los números de la hora siempre en 0-9 (en árabe u otros idiomas salen con sus propias cifras). */
     private static String digits(String t) {
@@ -10287,8 +10290,8 @@ public class Main extends Activity {
             String id = t.startsWith("fn:") ? t.substring(3) : dockDefault(i);
             if ("apps".equals(id)) { Faro.Icon fi = new Faro.Icon(this, Faro.I_APPS, col); fi.setStroke(2f); ic = fi; }
             else {
-                ImageView iv = icon(dockFn(id)[2], isz);
-                iv.setColorFilter(col);
+                ImageView iv = icon(haloOn() && "settings".equals(id) ? "tune" : dockFn(id)[2], isz);   // Halo: el engranaje es el de StradaOS
+                iv.setColorFilter(haloOn() ? Halo.text(LIGHT) : col);
                 ic = iv;
             }
         }
@@ -10299,6 +10302,7 @@ public class Main extends Activity {
             tl.setPadding((int) (2 * s), (int) (5 * s), (int) (2 * s), 0);
             b.addView(tl, new LinearLayout.LayoutParams(-1, -2));
         }
+        if (!label) b.setContentDescription(I18n.t(dockName(i)));
         b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { runDock(i); } });
         b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { dockMenu(i, null); return true; } });
         return b;
@@ -14049,6 +14053,7 @@ public class Main extends Activity {
         else if ("cam".equals(id)) openSlot(2);
         else if ("files".equals(id)) openSlot(3);
         else if ("settings".equals(id)) openSlot(4);
+        else if ("strada".equals(id)) openSettings();
         else if ("web".equals(id)) openBrowser();
         else if ("music".equals(id)) openMusicApp();
         else if ("nav".equals(id)) openNavApp();
@@ -14108,8 +14113,7 @@ public class Main extends Activity {
         extra.add(new String[]{"fns", "★  Funciones de StradaOS (Música, Navegación, Android Auto…)", "apps"});
         pickAppAcc("¿Qué abre el botón " + (i + 1) + "?", extra, new TargetCb() { public void on(String target) {
             if (!"fns".equals(target)) { save.on(target); return; }
-            List<String[]> fns = new ArrayList<String[]>();
-            for (String[] f : DOCK_FNS) fns.add(new String[]{"fn:" + f[0], f[1], f[2]});
+            List<String[]> fns = fnRows();
             pickApp("Función del botón " + (i + 1), fns, null, false, save);
         }});
     }
@@ -18704,8 +18708,8 @@ public class Main extends Activity {
         }
         if (Halo.ID.equals(pid)) {
             LinearLayout pn = section(body, "Ajustes de " + Prem.name(pid));
-            final String[] bg = {"auto", "tarde", "noche"}, dt = {"auto", "viaje", "motor"};
-            segmented(pn, "Fondo en modo oscuro", "En modo claro siempre es de día", new String[]{"Automático", "Tarde", "Noche"},
+            final String[] bg = {"auto", "dia", "tarde", "noche"}, dt = {"auto", "viaje", "motor"};
+            segmented(pn, "Fondo", "Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro", new String[]{"Según la hora", "Día", "Tarde", "Noche"},
                 Math.max(0, java.util.Arrays.asList(bg).indexOf(prefs.getString("hl_bg", "auto"))), new IntCb() { public void on(int i) {
                     prefs.edit().putString("hl_bg", bg[i]).apply(); rebuild(); showSettings(settingsCat);
                 }});

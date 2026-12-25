@@ -13,6 +13,20 @@ foto() {
 }
 casa() { adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME -n $ACT >/dev/null; sleep "${1:-4}"; }
 go() { timeout 25 adb shell am start -n $ACT --es prueba "'$1'" >/dev/null; sleep "${2:-4}"; }
+toca() {   # $1 texto o descripción exacta, $2 espera
+  timeout 40 adb shell uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; adb pull /data/local/tmp/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  local xy=$(python3 - "$1" <<'PY'
+import re,sys
+t=open('/tmp/ui.xml',encoding='utf-8').read(); q=sys.argv[1]
+for n in re.findall(r'<node [^>]*>',t):
+    a=dict(re.findall(r'([\w-]+)="([^"]*)"',n))
+    if a.get('text','').strip()==q or a.get('content-desc','').strip()==q or q.endswith('*') and a.get('text','').startswith(q[:-1]):
+        x=list(map(int,re.findall(r'-?\d+',a['bounds']))); print((x[0]+x[2])//2,(x[1]+x[3])//2); break
+PY
+)
+  rm -f /tmp/ui.xml; [ -z "$xy" ] && { echo "FALLA | no se encontró «$1»" | tee -a "$OUT/resumen.txt"; return 1; }
+  adb shell input tap $xy; sleep "${2:-4}"
+}
 espera
 if [ "$API" -ge 28 ]; then
   adb shell settings put global enable_freeform_support 1; adb shell settings put global force_resizable_activities 1; adb shell settings put global hide_error_dialogs 1
@@ -56,6 +70,7 @@ nada() { local l=$(grep "StradaHalo.*listo" "$OUT/logcat.txt" | tail -1); local 
 adb shell am start -n $ACT --es prueba saltar >/dev/null; sleep 14
 go idioma:es 6; go unidad:kmh 3; go tema:oscuro 4; go demo-aceite 3; go demo-mant 3; go pref:nav_app=internal 3
 go tema-premium:halo 9; go inicio 3; go pista-demo:Night_Drive 3; go vel:88 4
+if [ "$RAPIDO" != true ]; then
 go hora-demo:21:20 4; foto 01-limpio-noche
 go hora-demo:17:45 6; go vel:119 4; foto 02-limpio-tarde
 go tema:claro 8; go pista-demo:Night_Drive 2; go vel:119 4; foto 03-limpio-dia
@@ -76,7 +91,28 @@ if [ -n "$P2" ]; then
   go ajustes:2 6; nada 18-ajustes; casa 7; mira 19-inicio 12
   go tema:claro 10; go vel:72 3; mira 20-dia 12; foto 20-dia; go tema:oscuro 9
 fi
-go halo:info 2; go ajustes:11 7; foto 21-personalizacion; adb shell input swipe 500 500 500 60 600; sleep 2; foto 22-personalizacion-2; casa 5
+fi
+go halo:info 2; go ajustes:11 7; foto 21-personalizacion; casa 5
+# r2: la tarjeta de Halo en la galería (el modo de la pantalla y el otro), los seis fondos y los ajustes desde la barra
+for m in 1 1:halo; do
+  go pestana-temas:$m 7; for i in 1 2 3 4 5 6; do adb shell input swipe 600 520 600 120 500; sleep 1; done; sleep 1; foto 23-galeria-${m#1:}; casa 4
+done
+[ -n "$P2" ] && [ "$RAPIDO" != true ] && go halo:dos 6
+go hora-demo:12:30 7; go vel:64 3; foto 24-oscuro-mediodia
+go tema:claro 8; go vel:64 3; foto 25-claro-mediodia
+go hora-demo:17:30 7; go vel:64 3; foto 26-claro-tarde
+go hora-demo:21:20 7; go vel:64 3; foto 27-claro-noche
+go tema:oscuro 8; go hora-demo:21:20 5
+if [ "$API" -ge 28 ]; then
+  go halo:info 1; go vel:0 5
+  toca "Ajustes de StradaOS" 5 && { foto 28-engranaje; adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus | grep -q $P && echo "BIEN | el engranaje abre los ajustes de StradaOS" | tee -a "$OUT/resumen.txt" || echo "FALLA | el engranaje salió de StradaOS" | tee -a "$OUT/resumen.txt"; }
+  casa 5
+  go elegir:3 5; foto 29-boton
+  toca "★  Funciones de StradaOS*" 4; adb shell input swipe 500 420 500 120 600; sleep 1; adb shell input swipe 500 420 500 120 600; sleep 2; foto 29-funciones
+  toca "Ajustes de StradaOS" 6; foto 29-boton-guardado; go pref:dock_3= 5
+fi
+[ -n "$P2" ] && go halo:dos 9
+if [ "$RAPIDO" != true ]; then
 if [ "$API" -ge 18 ]; then
   adb shell wm size ${TAMV:-600x1024}; sleep 14; go vel:72 3; foto 30-vertical; [ -n "$P2" ] && ANCHO=${TAMV%%x*} mira 30-vertical 12
   go halo:dos 7; go vel:72 3; foto 31-vertical-limpio
@@ -87,6 +123,7 @@ if [ "$API" = 34 ]; then
   for t in 1280x720:240 1920x720:200 2000x1200:320 1024x768:160; do
     adb shell wm size ${t%%:*}; adb shell wm density ${t##*:}; sleep 14; go vel:72 3; foto 40-${t%%:*}-una; go halo:dos 7; go vel:72 3; foto 41-${t%%:*}-limpio; go halo:dos 9; foto 42-${t%%:*}-dos
   done
+fi
 fi
 kill $RC $GEO
 grep -E "FATAL EXCEPTION|AndroidRuntime.*(Exception|Error|at com.strada)|Prueba «" "$OUT/logcat.txt" | grep -v "D/AndroidRuntime" | head -40 > "$OUT/cierres.txt"

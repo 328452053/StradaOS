@@ -47,7 +47,8 @@ final class HaloWin {
     private final String[] pkg = {null, null};      // lo que hay en cada hueco
     private final Rect[] sent = {null, null};
     private final long[] openAt = {0, 0};
-    private boolean busy, again, againMove, started = true, top = true, full, corner, dead;
+    private final boolean[] out = {false, false};   // quedó sacada por la esquina
+    private boolean busy, again, againMove, started = true, top = true, full, dead;
     private int tries, form = -1;
     private long otherAt, homeAt;
     private MapSeen seen;
@@ -91,11 +92,12 @@ final class HaloWin {
     private void done() {
         busy = false;
         Log.i(TAG, "listo 1=" + (shown[0] ? sent[0].toShortString() : "no") + " 2=" + (shown[1] ? sent[1].toShortString() : "no"));
-        if (corner && SDK >= 31 && any()) h.postDelayed(new Runnable() { public void run() {
+        final boolean back = shown[0] && out[0] || shown[1] && out[1];
+        for (int k = 0; k < 2; k++) if (shown[k]) out[k] = false;
+        if (back && SDK >= 31) h.postDelayed(new Runnable() { public void run() {
             // Android 12 a 14 a veces pierde el pedido de traerla desde la esquina: se repite (si ya está en su lugar, no se nota)
             if (!dead && !busy && started && o.live()) for (int k = 0; k < 2; k++) if (shown[k]) MapWin.move(a, pkg[k], sent[k], form());
         } }, 500);
-        corner = false;
         if (again) { boolean m = againMove; again = againMove = false; sync(m); }
     }
 
@@ -107,16 +109,24 @@ final class HaloWin {
             .matches(".*(samsung|xiaomi|redmi|poco|oppo|realme|oneplus|vivo|iqoo|huawei|honor|tecno|infinix|nubia|meizu).*");
     }
 
+    /**
+     * Huawei y Honor con Android 10 a 14: por la esquina. Pasándolas a pantalla completa la ventana hacía movimientos raros al
+     * esconderse (TGR-W09, 24 dic.); Andrés comparó las dos formas y por la esquina se ve mejor. Si no alcanza, lo de siempre.
+     */
+    private static boolean cornerFirst() {
+        return SDK >= 29 && SDK < 35 && (Build.MANUFACTURER + Build.BRAND).toLowerCase(Locale.US).matches(".*(huawei|honor).*");
+    }
+
     /** how: 0 a pantalla completa detrás, 1 pidiéndola otra vez, 2 por la esquina, -1 lo que diga la marca. */
     private void hide(final int how, final boolean move) {
         o.focus(true);
         MapWin.cover(a);
-        int m = !floats() && SDK >= 29 && SDK < 35 ? 2 : floats() || tries > 0 ? how : -1;
+        int m = !floats() && SDK >= 29 && SDK < 35 || cornerFirst() && tries == 0 ? 2 : floats() || tries > 0 ? how : -1;
         for (int k = 0; k < 2; k++) if (m >= 0 && pkg[k] != null && sent[k] != null) {
             if (m == 2) MapWin.corner(a, pkg[k], form()); else MapWin.full(a, pkg[k], m == 1);
+            out[k] = m == 2;
         }
         full = m == 0 || m == 1;
-        corner = m == 2;
         if (m >= 0) MapWin.cover(a);
         Log.i(TAG, "esconder, forma " + m);
         h.postDelayed(new Runnable() { public void run() {
@@ -226,14 +236,14 @@ final class HaloWin {
     /** StradaOS va a abrir otra app a pantalla completa: donde las ventanas flotan, quedarían encima de ella. */
     void leaving(Intent i) {
         otherAt = SystemClock.elapsedRealtime();
-        if (!any()) return;
-        if (floats()) for (int k = 0; k < 2; k++) if (shown[k]) MapWin.full(a, pkg[k], false);
-        clear();
+        // las que quedaron por la esquina también: dejarían su puntica sobre la app que se abre
+        if (floats()) for (int k = 0; k < 2; k++) if (shown[k] || out[k]) { MapWin.full(a, pkg[k], false); out[k] = false; full = true; }
+        if (any()) clear();
     }
 
     void kill() {
         dead = true;
-        if (any()) { MapWin.cover(a); if (floats()) { for (int k = 0; k < 2; k++) if (shown[k]) MapWin.full(a, pkg[k], false); MapWin.cover(a); } }
+        if (any() || floats() && (out[0] || out[1])) { MapWin.cover(a); if (floats()) { for (int k = 0; k < 2; k++) if (shown[k] || out[k]) MapWin.full(a, pkg[k], false); MapWin.cover(a); } }
         shown[0] = shown[1] = false;
         o.focus(true);
         if (seen != null) seen.stop();

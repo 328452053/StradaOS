@@ -3,6 +3,11 @@ name: Halo (fotos y ventanas)
 # Tema Halo (2.57) en Android 4.2 a 17: fotos y comprobación de las dos ventanas, en la rama «halo-capturas».
 on:
   workflow_dispatch:
+    inputs:
+      rapido:
+        description: Solo Android 4.2 y 12, y solo la galería, los fondos y el engranaje (unos 10 minutos)
+        type: boolean
+        default: false
   push:
     branches: [ wip-2.57 ]
     paths: [ '.github/workflows/halo.yml', '.github/scripts/halo.sh' ]
@@ -38,19 +43,12 @@ jobs:
   emulador:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { api: 17, arch: x86, target: default }   # la pantalla del Picanto (Android 4.2)
-          - { api: 29, arch: x86, target: google_apis }
-          - { api: 31, arch: x86_64, target: google_apis }
-          - { api: 34, arch: x86_64, target: google_apis }
-          - { api: 34, arch: x86_64, target: google_apis, n: -b }
-          - { api: 34, arch: x86_64, target: google_apis, n: -c }
-          - { api: 36, arch: x86_64, target: google_apis }
-          - { api: '37.0', arch: x86_64, target: google_apis, tam: 2316x1080, tamv: 1080x2316, dpi: 450, ancho: 2316, n: -s23 }
+        # 17 = la pantalla del Picanto (Android 4.2)
+        include: ${{ fromJSON(inputs.rapido && '[{"api":17,"arch":"x86","target":"default"},{"api":31,"arch":"x86_64","target":"google_apis"}]' || '[{"api":17,"arch":"x86","target":"default"},{"api":29,"arch":"x86","target":"google_apis"},{"api":31,"arch":"x86_64","target":"google_apis"},{"api":34,"arch":"x86_64","target":"google_apis"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-b"},{"api":34,"arch":"x86_64","target":"google_apis","n":"-c"},{"api":36,"arch":"x86_64","target":"google_apis"},{"api":"37.0","arch":"x86_64","target":"google_apis","tam":"2316x1080","tamv":"1080x2316","dpi":450,"ancho":2316,"n":"-s23"}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -68,7 +66,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -skin 1024x600
           emulator-boot-timeout: 900
-          script: ANCHO=${{ matrix.ancho }} TAM=${{ matrix.tam }} TAMV=${{ matrix.tamv }} DPI=${{ matrix.dpi }} bash .github/scripts/halo.sh ${{ matrix.api }} out/api${{ matrix.api }}${{ matrix.n }}
+          script: RAPIDO=${{ inputs.rapido }} ANCHO=${{ matrix.ancho }} TAM=${{ matrix.tam }} TAMV=${{ matrix.tamv }} DPI=${{ matrix.dpi }} bash .github/scripts/halo.sh ${{ matrix.api }} out/api${{ matrix.api }}${{ matrix.n }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'halo-api${{ matrix.api }}${{ matrix.n }}', path: out/ }

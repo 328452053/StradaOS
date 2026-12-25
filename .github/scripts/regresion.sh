@@ -212,7 +212,7 @@ if part 1; then
   step premium-arco-vel0 arco-vel:0 3
   step premium-arco-cabina arco:0 3
   # ── 2.42: Ajustes según el tema (opciones atenuadas) y Personalización con pestañas ──
-  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal; do
+  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal halo; do
     step "tema-$t" "tema-premium:$t" 6
     step "ajustes-inicio-$t" ajustes:3 4
     scroll; scroll; shot "$(printf %03d $N)-ajustes-inicio-$t-medio"
@@ -293,7 +293,7 @@ if part 1; then
   # ── 2.47.2 (#124, #104): «Abajo» también sin ruta (3D, flecha acostada) ──
   step mapa-3d-abajo-sin-ruta calle-demo:Avenida_Carrera_68 4
   step mapa-3d-centro carro:centro 2
-  for t in faro carbono cards cockpit arco mirage cristal aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
+  for t in faro carbono cards cockpit arco mirage cristal halo aurora cobalto; do step "mapa-3d-$t" "tema-premium:$t" 6; done
   step mapa-3d-arco-mapa tema-premium:arco 6; step mapa-3d-arco-abierto arco:1 4; step mapa-3d-arco-cierra arco:0 3
   step mapa-3d-cockpit-mapa cabina:1 4
   step mapa-3d-cockpit-cabina cabina:0 3
@@ -325,7 +325,7 @@ if part 1; then
   step cruces-centro carro:centro 2
   step cruces-2d mapa-3d:0 3
   step cruces-norte rumbo:0 3
-  for t in faro carbono cards cockpit arco mirage cristal; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
+  for t in faro carbono cards cockpit arco mirage cristal halo; do step "cruces-$t" "tema-premium:$t" 6; step "cruces-$t-inicio" inicio 3; done
   step cruces-sin-premium tema-premium: 6
   step cruces-demo-fin cruces-demo:0 2
   step cruces-calle-fin calle-demo: 2
@@ -415,7 +415,7 @@ if part 1; then
   adb shell input swipe 330 200 700 200 250; sleep 3
   shot "$(printf %03d $N)-deslizar-mapa"
   # el carrusel en cada tema (página del video y del mapa)
-  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:arco tema-premium:mirage tema-premium:cristal tema-premium: ; do
+  for t in tema-premium:aurora tema-premium:cobalto tema-premium:faro tema-premium:carbono tema-premium:cards tema-premium:cockpit tema-premium:arco tema-premium:mirage tema-premium:cristal tema-premium:halo tema-premium: ; do
     n=${t#tema-premium:}; [ -z "$n" ] && n=clasico
     step "centro-$n" "$t" 6
     step "centro-$n-video" centro:video 6
@@ -920,7 +920,7 @@ if part 3; then
   step obd-vel-off obd-vel-demo:0 3
   # ── 2.52 (#105, #115): datos del motor en la barra de arriba de cada tema, su página, el botón y las unidades ──
   step obd-barra obd-barra:1 4
-  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal; do step "obd-barra-$t" "tema-premium:$t" 7; done
+  for t in aurora cobalto arco faro carbono cards cockpit mirage cristal halo; do step "obd-barra-$t" "tema-premium:$t" 7; done
   step obd-barra-sin-premium tema-premium: 6
   step obd-barra-clasico tema-gratis:1 6
   step obd-barra-ajustes obd-ajustes:obd_bar 5; scroll; scroll
@@ -1115,6 +1115,45 @@ if part 3; then
   step ventana-ajustes-clasico tema-premium: 6
   step ventana-ajustes-mapa ajustes:7 4
   step ventana-inicio inicio 3
+  # ── 2.57: Halo (sin tarjetas, con el mapa en una, la lista de apps, los fondos por hora en oscuro y claro, vertical y el
+  # engranaje, que abre los ajustes de StradaOS). Las dos ventanas de verdad se prueban en halo.yml ──
+  step premium-halo tema-premium:halo 8
+  step premium-halo-pista pista-demo:Night_Drive 3
+  step premium-halo-rueda halo:rueda 3
+  step premium-halo-mapa halo:a=map 6
+  step premium-halo-esconder halo:ver=0 5
+  step premium-halo-dos halo:dos 5
+  step premium-halo-lado halo:lado 5
+  step premium-halo-lado-vuelve halo:lado 5
+  step premium-halo-elegir halo:elegir=1 5
+  step premium-halo-cerrar halo:cerrar 3
+  step premium-halo-limpio halo:dos 5
+  for b in dia tarde noche auto; do step "premium-halo-fondo-$b" "pref:hl_bg=$b" 5; done
+  step premium-halo-claro tema:claro 6
+  for b in dia tarde noche auto; do step "premium-halo-claro-$b" "pref:hl_bg=$b" 5; done
+  step premium-halo-oscuro tema:oscuro 6
+  step premium-halo-sin-barra pref:dock_mode=s:none 5
+  step premium-halo-con-barra pref:dock_mode= 5
+  step premium-halo-diez pref:dock_count=10 5
+  step premium-halo-siete pref:dock_count= 5
+  step premium-halo-sin-rep pref:show_player=false 5
+  step premium-halo-con-rep pref:show_player=true 5
+  step premium-halo-sin-vel pref:car_speed=false 5
+  step premium-halo-con-vel pref:car_speed=true 5
+  step premium-halo-motor pref:hl_data=motor 5
+  step premium-halo-viaje pref:hl_data= 5
+  step premium-halo-letra pref:font_size=3 5
+  step premium-halo-letra-normal pref:font_size= 5
+  step premium-halo-ancha sim:5 6
+  step premium-halo-vertical sim:6 7
+  step premium-halo-vertical-mapa halo:ver=0 5
+  step premium-halo-vertical-limpio halo:ver=0 5
+  step premium-halo-horizontal sim:0 7
+  step premium-halo-ajustes ajustes:11 4
+  step premium-halo-galeria pestana-temas:1:halo 4
+  scroll; scroll; scroll; scroll; scroll; shot "$(printf %03d $N)-premium-halo-galeria-abajo"
+  step premium-halo-fin tema-premium: 6
+  step premium-halo-inicio inicio 3
   # ── temas de pago: desbloqueo, código y paquete ──
   step lic-prueba lic-prueba:1 3
   step desbloquear desbloquear:faro 5 1

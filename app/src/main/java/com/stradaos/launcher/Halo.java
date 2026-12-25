@@ -2,6 +2,8 @@ package com.stradaos.launcher;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -34,34 +36,44 @@ final class Halo {
     private Halo() { }
 
     static final String ID = "halo";
-    /** Solo StradaOS Prueba (gancho halo-estres): piezas del dibujo apagadas, para encontrar la que tumba el emulador de Android 14. */
-    static int skip;
-    static final int S_FINE = 1, S_LINES = 2, S_GLOW = 4, S_FADE = 8, S_GLASS = 16, S_DOTS = 32, S_BG = 128, S_CLIP = 256, S_FACE = 512, S_DIRECT = 1024;
 
     static final int NIGHT = 0, DUSK = 1, DAY = 2;
-    /** Con el modo claro siempre es de día. En oscuro, tarde o noche según la hora (o lo que elija el usuario). */
+    /** El momento del día que se ve. Cada uno tiene su versión oscura y su versión clara (el modo es el de Apariencia). */
     static int tod = NIGHT;
 
-    /** p: preferencia hl_bg (auto, tarde, noche). min: minutos del día. */
-    static int pickTod(boolean light, String p, int min) {
-        if (light) return DAY;
-        if ("tarde".equals(p)) return DUSK;
-        if ("noche".equals(p)) return NIGHT;
-        return min >= 16 * 60 + 30 && min < 19 * 60 || min >= 5 * 60 && min < 7 * 60 ? DUSK : NIGHT;
+    /**
+     * pick: lo que eligió el usuario (hl_bg): auto, dia, tarde, noche. min: minutos del día. sun: {amanecer, atardecer} en
+     * minutos, o null con las horas fijas (tarde de 4:30 a 7 p. m. y de 5 a 7 a. m.).
+     */
+    static int pickTod(String pick, int min, int[] sun) {
+        if ("dia".equals(pick)) return DAY;
+        if ("tarde".equals(pick)) return DUSK;
+        if ("noche".equals(pick)) return NIGHT;
+        int up = 5 * 60, day = 7 * 60, eve = 16 * 60 + 30, dark = 19 * 60;
+        if (sun != null && sun[1] - sun[0] > 180) { up = sun[0] - 40; day = sun[0] + 50; eve = sun[1] - 80; dark = sun[1] + 40; }
+        return min >= day && min < eve ? DAY : min >= up && min < dark ? DUSK : NIGHT;
     }
 
-    static int base(boolean l) { return l ? 0xFFA9C7E4 : tod == DUSK ? 0xFF261B40 : 0xFF0E1B35; }
-    static int text(boolean l) { return l ? 0xFF0C1D33 : tod == DUSK ? 0xFFFFF7F2 : 0xFFF4F8FD; }
-    static int inverse(boolean l) { return l ? 0xFFFFFFFF : tod == DUSK ? 0xFF2A1838 : 0xFF0C1830; }
-    static int line(boolean l) { return l ? 0x4D0C1D33 : 0x47FFFFFF; }
+    /** Un color por momento: oscuro (noche, tarde, día) y claro (noche, tarde, día). */
+    private static int of(boolean l, int n, int e, int d, int ln, int le, int ld) { return l ? (tod == DAY ? ld : tod == DUSK ? le : ln) : tod == DAY ? d : tod == DUSK ? e : n; }
+
+    static int base(boolean l) { return of(l, 0xFF0E1B35, 0xFF261B40, 0xFF1D4577, 0xFFB4BCDC, 0xFFEFC9B6, 0xFFA9C7E4); }
+    static int text(boolean l) { return of(l, 0xFFF4F8FD, 0xFFFFF7F2, 0xFFFFFFFF, 0xFF13183A, 0xFF35182A, 0xFF0C1D33); }
+    static int inverse(boolean l) { return l ? 0xFFFFFFFF : of(false, 0xFF0C1830, 0xFF2A1838, 0xFF12315A, 0, 0, 0); }
+    static int line(boolean l) { return l ? text(true) & 0x00FFFFFF | 0x4D000000 : 0x47FFFFFF; }
     static int veil(boolean l) { return l ? 0x8CFFFFFF : 0x40FFFFFF; }
-    static int tray(boolean l) { return l ? 0xF7E3EEFA : tod == DUSK ? 0xF7382546 : 0xF7152646; }
+    static int tray(boolean l) { return of(l, 0xF7152646, 0xF7382546, 0xF71C4372, 0xF7E4E8F8, 0xF7FBEAE0, 0xF7E3EEFA); }
 
     // ── fondo ──
 
     static void paint(Canvas c, int w, int h, boolean light) {
         int[] lin, rad;
-        if (light) { lin = new int[]{0xFFC6DCF1, 0xFFA9C7E4, 0xFF86ABD0}; rad = new int[]{0xFFFFFFFF, 0xFFEAF3FC, 0x99CDE0F3, 0x00AAC8E6}; }
+        if (light) {
+            if (tod == DAY) { lin = new int[]{0xFFC6DCF1, 0xFFA9C7E4, 0xFF86ABD0}; rad = new int[]{0xFFFFFFFF, 0xFFEAF3FC, 0x99CDE0F3, 0x00AAC8E6}; }
+            else if (tod == DUSK) { lin = new int[]{0xFFF7DCCB, 0xFFEFC9B6, 0xFFCFA0AC}; rad = new int[]{0xFFFFFDF6, 0xFFFFE9CF, 0x99FBD0AE, 0x00F1C8B4}; }
+            else { lin = new int[]{0xFFCCD2EA, 0xFFB4BCDC, 0xFF929BC4}; rad = new int[]{0xFFF6F8FF, 0xFFE2E7F8, 0x99C9D0EB, 0x00B6BEDD}; }
+        }
+        else if (tod == DAY) { lin = new int[]{0xFF2C63A0, 0xFF1D4577, 0xFF0E2850}; rad = new int[]{0xFF8DBBE6, 0xFF5C94CF, 0x8C3F78B8, 0x002C63A0}; }
         else if (tod == DUSK) { lin = new int[]{0xFF4B2F5C, 0xFF261B40, 0xFF0D0A1D}; rad = new int[]{0xFFF3B48C, 0xFFC9786C, 0x9E8C4A60, 0x004A2A54}; }
         else { lin = new int[]{0xFF1D3154, 0xFF0E1B35, 0xFF050A17}; rad = new int[]{0xFF7C9DC2, 0xFF45658F, 0x8C263E66, 0x00142444}; }
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
@@ -295,7 +307,6 @@ final class Halo {
                 int g = ch == ':' ? 10 : Character.digit(ch, 10);
                 if (g < 0 || g > 10) continue;
                 String[] f = DOTS[g];
-                if ((skip & S_DOTS) != 0) break;
                 for (int j = 0; j < 7; j++) for (int n = 0; n < f[j].length(); n++)
                     if (f[j].charAt(n) == '#') c.drawCircle(x + (n + 0.5f) * d, ty + (j + 0.5f) * d, d * 0.4f, p);
                 x += (f[0].length() + 1) * d;
@@ -317,7 +328,7 @@ final class Halo {
             c.drawArc(o, a0, sw, false, p);
             if (v > 0.5f) {
                 float on = v / max * sw;
-                if (!light && (skip & S_GLOW) == 0) {
+                if (!light) {
                     for (int i = 0; i < 3; i++) {
                         p.setStrokeWidth(gro * (i == 0 ? 5.5f : i == 1 ? 3.8f : 2.3f));
                         p.setColor(Aurora.a(accent, i == 0 ? 0.05f : i == 1 ? 0.08f : 0.16f));
@@ -365,7 +376,7 @@ final class Halo {
                 p.setStyle(Paint.Style.STROKE);
             }
             float f = Math.max(0, Math.min(1, (sw - 184) / 78));   // 1 aro completo, 0 medio aro
-            if (f > 0.02f && (skip & S_FINE) == 0) {
+            if (f > 0.02f) {
                 float ri = r * 0.58f;
                 o.set(cx - ri, cy - ri, cx + ri, cy + ri);
                 p.setStrokeWidth(1);
@@ -388,7 +399,6 @@ final class Halo {
             if (n == 0) return;
             p.setColor(pass == 2 ? txt : Aurora.a(accent, pass == 0 ? 1f : 0.42f));
             p.setStrokeWidth(pass == 2 ? Math.max(1.6f, r * 0.013f) : Math.max(1, r * 0.0075f));
-            if ((skip & S_LINES) != 0) return;
             c.drawLines(pts, 0, n, p);
         }
     }
@@ -411,13 +421,12 @@ final class Halo {
 
         @Override protected void onBoundsChange(android.graphics.Rect a) {
             b.set(a.left + w / 2, a.top + w / 2, a.right - w / 2, a.bottom - w / 2);
-            int v1 = light ? 0x75FFFFFF : tod == DUSK ? 0x24FFCEBE : 0x21A0C0EA, v2 = light ? 0x33FFFFFF : tod == DUSK ? 0x0DE6A0AA : 0x0D78A0D6;
+            int v1 = light ? 0x75FFFFFF : tod == DUSK ? 0x24FFCEBE : tod == DAY ? 0x2BD2E6FF : 0x21A0C0EA, v2 = light ? 0x33FFFFFF : tod == DUSK ? 0x0DE6A0AA : tod == DAY ? 0x12A8CCF5 : 0x0D78A0D6;
             int e1 = light ? 0xFFFFFFFF : 0xB8FFFFFF, e2 = light ? 0x8CFFFFFF : 0x24FFFFFF, e3 = light ? 0xE6FFFFFF : 0x73FFFFFF;
             f.setShader(new LinearGradient(a.left, a.top, a.left + a.width() * 0.4f, a.bottom, v1, v2, Shader.TileMode.CLAMP));
             e.setShader(new LinearGradient(a.left, a.top, a.right, a.bottom, new int[]{e1, e2, e2, e3}, new float[]{0, 0.3f, 0.72f, 1}, Shader.TileMode.CLAMP));
         }
         @Override public void draw(Canvas c) {
-            if ((skip & S_GLASS) != 0) return;
             float k = Math.min(r, Math.min(b.width(), b.height()) / 2);
             c.drawRoundRect(b, k, k, f);
             c.drawRoundRect(b, k, k, e);
@@ -509,7 +518,7 @@ final class Halo {
                     if (a.unit.length() > 0) { p.setTypeface(reg); p.setTextSize(20); c.drawText(a.unit, R - nw - 12, y - 6, p); }
                 }
                 fade.setShader(new LinearGradient(0, top, 0, top + hh, new int[]{0, 0xFF000000, 0xFF000000, 0}, new float[]{0, 0.27f, 0.73f, 1}, Shader.TileMode.CLAMP));
-                if ((skip & S_FADE) == 0) c.drawRect(0, top, W, top + hh, fade);
+                c.drawRect(0, top, W, top + hh, fade);
                 c.restoreToCount(sv);
                 p.setColor(line(light));
                 c.drawRect(W - 7, 46, W - 6, 226, p);
@@ -593,7 +602,7 @@ final class Halo {
 
     // ── íconos ──
 
-    static final int G_DOWN = 0, G_UP = 1, G_BOTH_DOWN = 2, G_BOTH_UP = 3, G_SWAP = 4, G_STACK = 5, G_SIDE = 6, G_MAP = 7, G_CLOSE = 8, G_PLUS = 9, G_GEAR = 10;
+    static final int G_DOWN = 0, G_UP = 1, G_BOTH_DOWN = 2, G_BOTH_UP = 3, G_SWAP = 4, G_STACK = 5, G_SIDE = 6, G_MAP = 7, G_CLOSE = 8, G_PLUS = 9;
 
     static class Glyph extends View {
         private int type;
@@ -621,7 +630,6 @@ final class Halo {
                 case G_SIDE: a.addRect(4, 5, 11, 19, Path.Direction.CW); a.addRect(13, 5, 20, 19, Path.Direction.CW); break;
                 case G_MAP: l(9, 4, 3, 6, 3, 20, 9, 18, 15, 20, 21, 18, 21, 4, 15, 6, 9, 4); l(9, 4, 9, 18); l(15, 6, 15, 20); break;
                 case G_PLUS: l(12, 5, 12, 19); l(5, 12, 19, 12); break;
-                case G_GEAR: l(4, 7, 14, 7); l(18, 7, 20, 7); l(4, 17, 6, 17); l(10, 17, 20, 17); l(16, 5, 16, 9); l(8, 15, 8, 19); break;
                 default: l(6, 6, 18, 18); l(18, 6, 6, 18);
             }
             c.drawPath(a, p);
@@ -631,21 +639,30 @@ final class Halo {
 
     // ── miniatura para Personalización ──
 
+    /**
+     * El tema limpio de verdad, en chiquito: la hora en puntos, el aro, tus mantenimientos, el viaje, la música, el clima y la
+     * barra, con los mismos dibujos del inicio. En oscuro se muestra de tarde y en claro de día.
+     */
     static class Thumb extends View {
         final float s;
         final boolean portrait, light;
         boolean selected;
         int accent = 0xFFFF9A1F;
-        private Face face;
-        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG), t = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Typeface thin = Typeface.create("sans-serif-light", Typeface.NORMAL), reg = Typeface.create("sans-serif", Typeface.NORMAL), bold = Typeface.create("sans-serif", Typeface.BOLD);
+        private Bitmap pic;
+        private String picKey;
 
         Thumb(Context c, float scale, boolean portrait, boolean light) {
             super(c); s = scale; this.portrait = portrait; this.light = light;
             setWillNotDraw(false);
         }
 
-        private android.graphics.Bitmap pic;
-        private String picKey;
+        /** Sin esto la miniatura se quedaba con todo el alto de la tarjeta y tapaba el nombre y los botones (r1). */
+        @Override protected void onMeasure(int wSpec, int hSpec) {
+            int w = MeasureSpec.getSize(wSpec);
+            setMeasuredDimension(w, (int) (w * (portrait ? 1.42f : 0.586f)));
+        }
 
         /**
          * La miniatura se pinta una sola vez en una imagen. Dibujada directo en la pantalla, el emulador de Android 14 se caía
@@ -654,50 +671,23 @@ final class Halo {
         @Override protected void onDraw(Canvas c) {
             int w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
-            if ((skip & S_DIRECT) != 0) { art(c, w, h); return; }
-            String key = w + "x" + h + light + selected + accent + tod;
+            String key = w + "x" + h + light + accent;
             if (pic == null || pic.isRecycled() || !key.equals(picKey)) {
+                int was = tod;
                 try {
-                    pic = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+                    pic = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                    tod = light ? DAY : DUSK;
                     art(new Canvas(pic), w, h);
                     picKey = key;
-                } catch (Throwable e) { pic = null; return; }
+                } catch (Throwable e) { pic = null; return; } finally { tod = was; }
             }
-            c.drawBitmap(pic, 0, 0, null);
-        }
-
-        private void art(Canvas c, int w, int h) {
-            Path clip = new Path();
-            RectF b = new RectF(0, 0, w, h);
             float r = 12 * s;
-            clip.addRoundRect(b, r, r, Path.Direction.CW);
-            c.save();
-            if ((skip & S_CLIP) == 0) try { c.clipPath(clip); } catch (Throwable ignored) { }
-            if ((skip & S_BG) == 0) Halo.paint(c, w, h, light);
-            float W = portrait ? 720 : 1024, k = Math.min(w / W, h / (portrait ? 1200f : 600f));
-            Zones z = new Zones(w / k, h / k, portrait, 600, !portrait, !portrait, false, false);
-            Hud u = Hud.of(z);
-            face = new Face(getContext(), k);
-            face.setTheme(light, accent);
-            face.setTime("10:24", "");
-            face.go(u, z.q, false);
-            face.ok = true; face.want = face.shown = 64;
-            if ((skip & S_FACE) == 0) face.draw2(c);
-            float q = k * z.q;
-            for (int i = 0; i < 2; i++) if (z.on[i]) {
-                glass(c, z.card[i], q, 26, light);
-                RectF in = z.inner(i);
-                p.setColor(i == 0 ? 0xFFE9EDE4 : 0xFF10251F);
-                RectF g = new RectF(in.left * q, in.top * q, in.right * q, in.bottom * q);
-                c.drawRoundRect(g, 18 * q, 18 * q, p);
-                p.setColor(i == 0 ? 0xFF1F6FD0 : 0xFF2FD08A);
-                p.setStrokeWidth(8 * q);
-                if (i == 0) { c.drawLine(g.left + g.width() * 0.2f, g.bottom, g.left + g.width() * 0.45f, g.centerY(), p); c.drawLine(g.left + g.width() * 0.45f, g.centerY(), g.right - g.width() * 0.2f, g.top + 10 * q, p); }
-                else c.drawCircle(g.centerX(), g.centerY(), 46 * q, p);
-            }
-            for (RectF t : u.touch()) if (!(u.wheel && t == u.maint)) glass(c, t, q, 22, light);
-            glass(c, z.bar, q, 26, light);
-            c.restore();
+            RectF b = new RectF(0, 0, w, h);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(0xFFFFFFFF);
+            p.setShader(new BitmapShader(pic, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));   // esquinas redondas sin clipPath (Android 4.2)
+            c.drawRoundRect(b, r, r, p);
+            p.setShader(null);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(selected ? 3 * s : Math.max(1, s));
             p.setColor(selected ? accent : 0x33FFFFFF);
@@ -707,9 +697,134 @@ final class Halo {
             p.setStyle(Paint.Style.FILL);
         }
 
-        private static void glass(Canvas c, RectF b, float q, float r, boolean l) {
-            Glass g = new Glass(r * q, 1, l);
-            g.setBounds(Math.round(b.left * q), Math.round(b.top * q), Math.round(b.right * q), Math.round(b.bottom * q));
+        private void art(Canvas c, int w, int h) {
+            paint(c, w, h, light);
+            float k = Math.min(w / (portrait ? 720f : 1024f), h / (portrait ? 1200f : 600f));
+            Zones z = new Zones(w / k, h / k, portrait, 600, false, false, false, false);
+            Hud u = Hud.of(z);
+            float q = k * z.q;
+            Face f = new Face(getContext(), k);
+            f.setTheme(light, accent);
+            f.setTime("10:24", "");
+            f.go(u, z.q, false);
+            f.ok = true; f.want = f.shown = 88;
+            f.draw2(c);
+            c.save();
+            c.scale(q, q);   // de aquí en adelante, en las unidades del boceto
+            int txt = text(light);
+            String d = "";
+            try { d = I18n.sdf(I18n.datePattern()).format(new java.util.Date()); d = d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1); } catch (Throwable ignored) { }
+            say(c, d, u.date.left, u.date.centerY(), u.fDate, reg, txt, u.date.width());
+            // el viaje
+            String[][] trip = {{"24,8", "km", "Recorrido"}, {"0:42", "h", "En marcha"}, {"36", "km/h", "Promedio"}, {"168", "m", "Altitud"}};
+            int rows = 4 / u.cols;
+            float cw = (u.data.width() - u.gap * (u.cols - 1)) / u.cols, ch = (u.data.height() - u.gap * (rows - 1)) / rows;
+            for (int i = 0; i < 4; i++) {
+                float x = u.data.left + (i % u.cols) * (cw + u.gap), y = u.data.top + (i / u.cols) * (ch + u.gap);
+                glass(c, box(x, y, cw, ch), 28, light);
+                float vw = say(c, trip[i][0], x + 15, y + ch * 0.41f, u.fVal, thin, txt, cw - 30);
+                say(c, trip[i][1], x + 15 + vw + 5, y + ch * 0.41f + u.fVal * 0.17f, u.fVal * 0.52f, thin, txt, cw - 24 - vw);
+                say(c, I18n.t(trip[i][2]), x + 15, y + ch * 0.74f, 18, reg, txt, cw - 24);
+            }
+            // los mantenimientos: la misma rueda
+            Wheel wh = new Wheel(getContext(), 1);
+            wh.setTheme(light);
+            wh.setTexts(I18n.t("Próximo mantenimiento"), "");
+            List<Item> l = new ArrayList<Item>();
+            l.add(new Item(I18n.t("Cambio de aceite"), "1.200", "km", false));
+            l.add(new Item(I18n.t("Refrigerante"), "5.000", "km", false));
+            l.add(new Item(I18n.t("Correa de distribución"), "8.400", "km", false));
+            wh.set(l);
+            wh.mode(u.wheel, 1);
+            if (!u.wheel) glass(c, u.maint, 24, light);
+            stamp(c, wh, u.maint);
+            // la música
+            for (int i = 2; i >= 0; i--) {
+                RectF b = new RectF(u.player);
+                float in = b.width() * 0.0275f * i;
+                b.left += in; b.right -= in;
+                b.offset(0, -9 * i);
+                if (i > 0) glass(c, b, 30, light); else cover(c, b);
+            }
+            RectF m = u.player;
+            say(c, "Night Drive", m.left + u.pad, m.centerY() - 14, u.fTitle * 1.12f, reg, 0xFFFFFFFF, m.width() * 0.5f);
+            say(c, "StradaOS", m.left + u.pad, m.centerY() + 20, 20, reg, 0xE6FFFFFF, m.width() * 0.5f);
+            float bx = m.right - 40, by = m.centerY();
+            icon(c, "skip_next", bx, by, 32, 0xFFFFFFFF); icon(c, "skip_previous", bx - 108, by, 32, 0xFFFFFFFF);
+            p.setColor(0x47FFFFFF); c.drawCircle(bx - 54, by, 27, p);
+            icon(c, "pause", bx - 54, by, 32, 0xFFFFFFFF);
+            // el clima
+            if (u.wx != null) {
+                glass(c, u.wx, 30, light);
+                Faro.Icon ic = new Faro.Icon(getContext(), Faro.I_SUN_CLOUD, txt);
+                stamp(c, ic, box(u.wx.left + 20, u.wx.top + 16, 38, 38));
+                say(c, "28°", u.wx.left + 68, u.wx.top + 36, 44, thin, txt, 90);
+                say(c, I18n.t("Parcialmente nublado"), u.wx.left + 20, u.wx.top + 77, 17.5f, bold, txt, u.wx.width() - 30);
+            }
+            // la barra
+            RectF b = z.bar;
+            float tw = portrait ? 107 : 196, y = b.centerY();
+            for (int i = 0; i < 2; i++) {
+                float x = i == 0 ? b.left : b.right - tw;
+                glass(c, box(x, b.top, tw, b.height()), 26, light);
+                icon(c, i == 0 ? "map" : "music_note", x + 32, y, 30, txt);
+                if (!portrait) say(c, I18n.t(i == 0 ? "Mapa" : "Música"), x + 58, y, 20, reg, txt, 90);
+                stamp(c, new Glyph(getContext(), G_UP, txt), box(x + tw - 40, y - 13, 26, 26));
+            }
+            RectF n = new RectF(b.left + tw + 12, b.top, b.right - tw - 12, b.bottom);
+            glass(c, n, 26, light);
+            String[] ics = portrait ? new String[]{"radio", "photo_camera", "settings", "", "apps"} : new String[]{"radio", "bluetooth", "photo_camera", "public", "", "settings", "apps"};
+            float st = n.width() / ics.length;
+            for (int i = 0; i < ics.length; i++) {
+                float x = n.left + st * (i + 0.5f);
+                if (ics[i].length() > 0) { icon(c, ics[i], x, y, 28, txt); continue; }
+                p.setColor(txt);
+                c.drawRoundRect(box(x - 28, y - 22, 56, 44), 17, 17, p);
+                stamp(c, new Glyph(getContext(), G_BOTH_UP, inverse(light)), box(x - 13, y - 13, 26, 26));
+            }
+            c.restore();
+        }
+
+        /** Texto centrado en y; se achica si no cabe. Devuelve su ancho. */
+        private float say(Canvas c, String v, float x, float y, float size, Typeface f, int color, float max) {
+            t.setTypeface(f); t.setColor(color); t.setTextSize(size);
+            float w = t.measureText(v);
+            if (w > max && w > 0) { t.setTextSize(size * max / w); w = max; }
+            c.drawText(v, x, y + t.getTextSize() * 0.36f, t);
+            return w;
+        }
+
+        private static void stamp(Canvas c, View v, RectF r) {
+            v.layout(0, 0, Math.round(r.width()), Math.round(r.height()));
+            c.save();
+            c.translate(r.left, r.top);
+            v.draw(c);
+            c.restore();
+        }
+
+        private void icon(Canvas c, String name, float x, float y, float z, int color) {
+            try {
+                java.io.InputStream in = getContext().getAssets().open("ic/" + name + ".png");
+                Bitmap b = android.graphics.BitmapFactory.decodeStream(in);
+                in.close();
+                b.setHasMipMap(true);   // de 96 a unos 9 px: sin esto quedaba casi transparente
+                p.setColorFilter(new android.graphics.PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
+                c.drawBitmap(b, null, box(x - z / 2, y - z / 2, z, z), p);
+            } catch (Throwable ignored) { }
+            p.setColorFilter(null);
+        }
+
+        /** El reproductor de muestra: los colores de un atardecer, oscuros del lado del título. */
+        private void cover(Canvas c, RectF r) {
+            p.setColor(0xFFFFFFFF);
+            p.setShader(new LinearGradient(r.left, r.bottom, r.right, r.top, new int[]{0xFF2B1650, 0xFF8E2A5B, 0xFFF0743E, 0xFFFFC27A}, new float[]{0, 0.42f, 0.82f, 1}, Shader.TileMode.CLAMP));
+            c.drawRoundRect(r, 30, 30, p);
+            p.setShader(null);
+        }
+
+        private static void glass(Canvas c, RectF b, float r, boolean l) {
+            Glass g = new Glass(r, 1.4f, l);
+            g.setBounds(Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom));
             g.draw(c);
         }
     }
