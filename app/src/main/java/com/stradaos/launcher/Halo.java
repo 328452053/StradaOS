@@ -36,7 +36,7 @@ final class Halo {
     static final String ID = "halo";
     /** Solo StradaOS Prueba (gancho halo-estres): piezas del dibujo apagadas, para encontrar la que tumba el emulador de Android 14. */
     static int skip;
-    static final int S_FINE = 1, S_LINES = 2, S_GLOW = 4, S_FADE = 8, S_GLASS = 16, S_DOTS = 32, S_TEXT = 64;
+    static final int S_FINE = 1, S_LINES = 2, S_GLOW = 4, S_FADE = 8, S_GLASS = 16, S_DOTS = 32, S_BG = 128, S_CLIP = 256, S_FACE = 512, S_DIRECT = 1024;
 
     static final int NIGHT = 0, DUSK = 1, DAY = 2;
     /** Con el modo claro siempre es de día. En oscuro, tarde o noche según la hora (o lo que elija el usuario). */
@@ -644,16 +644,36 @@ final class Halo {
             setWillNotDraw(false);
         }
 
+        private android.graphics.Bitmap pic;
+        private String picKey;
+
+        /**
+         * La miniatura se pinta una sola vez en una imagen. Dibujada directo en la pantalla, el emulador de Android 14 se caía
+         * entero al llegar a ella en la galería (25 dic.); así, además, la galería se desliza mejor.
+         */
         @Override protected void onDraw(Canvas c) {
             int w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
+            if ((skip & S_DIRECT) != 0) { art(c, w, h); return; }
+            String key = w + "x" + h + light + selected + accent + tod;
+            if (pic == null || pic.isRecycled() || !key.equals(picKey)) {
+                try {
+                    pic = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+                    art(new Canvas(pic), w, h);
+                    picKey = key;
+                } catch (Throwable e) { pic = null; return; }
+            }
+            c.drawBitmap(pic, 0, 0, null);
+        }
+
+        private void art(Canvas c, int w, int h) {
             Path clip = new Path();
             RectF b = new RectF(0, 0, w, h);
             float r = 12 * s;
             clip.addRoundRect(b, r, r, Path.Direction.CW);
             c.save();
-            try { c.clipPath(clip); } catch (Throwable ignored) { }
-            Halo.paint(c, w, h, light);
+            if ((skip & S_CLIP) == 0) try { c.clipPath(clip); } catch (Throwable ignored) { }
+            if ((skip & S_BG) == 0) Halo.paint(c, w, h, light);
             float W = portrait ? 720 : 1024, k = Math.min(w / W, h / (portrait ? 1200f : 600f));
             Zones z = new Zones(w / k, h / k, portrait, 600, !portrait, !portrait, false, false);
             Hud u = Hud.of(z);
@@ -662,7 +682,7 @@ final class Halo {
             face.setTime("10:24", "");
             face.go(u, z.q, false);
             face.ok = true; face.want = face.shown = 64;
-            face.draw2(c);
+            if ((skip & S_FACE) == 0) face.draw2(c);
             float q = k * z.q;
             for (int i = 0; i < 2; i++) if (z.on[i]) {
                 glass(c, z.card[i], q, 26, light);
