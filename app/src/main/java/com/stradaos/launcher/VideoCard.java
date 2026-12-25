@@ -453,6 +453,7 @@ public class VideoCard extends FrameLayout {
     /** Busca los videos en otro hilo (en una USB grande tarda unos segundos) y arranca donde había quedado. */
     void load() {
         if (scanning) return;
+        if (keep && fromKept()) return;
         scanning = true;
         empty.setText(I18n.t("Buscando videos en la memoria y las USB…"));
         empty.setVisibility(VISIBLE);
@@ -469,6 +470,7 @@ public class VideoCard extends FrameLayout {
             h.post(new Runnable() { public void run() {
                 scanning = false;
                 list = found;
+                if (keep) { kept = found; keptKey = dir + flat; keptAt = android.os.SystemClock.elapsedRealtime(); }
                 if (list.isEmpty()) {
                     // versión Play en Android 11+: sin una carpeta elegida con el selector de Android no se ve ningún video
                     if (Canal.PLAY && Store.saf() && !Store.hasTrees())
@@ -490,6 +492,36 @@ public class VideoCard extends FrameLayout {
                 play(i);
             }});
         }}, "StradaVideos").start();
+    }
+
+    // ── Halo: el inicio se arma de nuevo al cambiar el tamaño del mapa; el video sigue sin volver a buscar en la memoria ──
+    private boolean keep;
+    private static List<File> kept;
+    private static String keptKey = "";
+    private static long keptAt, keptOff;
+    private static boolean keptPaused, keptAccepted, keptDeclined;
+
+    void keep() { keep = true; }
+
+    /** Lo encontrado hace menos de 10 minutos en la misma carpeta, si el video en que iba sigue ahí. */
+    private boolean fromKept() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        String last = prefs.getString("video_last", "");
+        if (kept == null || kept.isEmpty() || now - keptAt > 600000L || !keptKey.equals(prefs.getString("video_dir", "") + prefs.getBoolean("video_flat", false))) return false;
+        int i = -1;
+        for (int k = 0; k < kept.size(); k++) if (kept.get(k).getAbsolutePath().equals(last)) i = k;
+        if (i < 0 || !kept.get(i).exists()) return false;
+        list = kept;
+        empty.setVisibility(GONE);
+        if (now - keptOff < 4000) {   // recién soltado: tal como estaba (en pausa, o ya respondida la pregunta del movimiento)
+            paused = keptPaused; warnAccepted = keptAccepted; declined = keptDeclined;
+            if (paused) playIco.set(CtlIcon.PLAY);
+        }
+        int pos = prefs.getInt("video_pos", 0);
+        resumeMs = pos;
+        play(i);
+        prefs.edit().putInt("video_pos", pos).apply();
+        return true;
     }
 
     /** Videos de una carpeta (o de toda la memoria y las USB si «dir» está vacía), ordenados por carpeta y nombre. */
@@ -1018,6 +1050,7 @@ public class VideoCard extends FrameLayout {
         h.removeCallbacks(timeTick);
         h.removeCallbacks(pendingOpen);
         onPause();
+        if (keep) { keptOff = android.os.SystemClock.elapsedRealtime(); keptPaused = paused; keptAccepted = warnAccepted; keptDeclined = declined; }
         closePlayer();
         active = false;
     }

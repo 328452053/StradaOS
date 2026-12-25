@@ -402,6 +402,24 @@ final class Halo {
         }
     }
 
+    /** El pedazo del fondo del inicio que queda detrás de una vista (el video en grande tapa las tarjetas sin que se note un corte). */
+    static final class Behind extends Drawable {
+        private final Bitmap bg;
+        private final View holder, v;
+        private final Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
+        Behind(Bitmap b, View h, View of) { bg = b; holder = h; v = of; }
+        @Override public void draw(Canvas c) {
+            if (bg == null || bg.isRecycled() || holder == null || holder.getWidth() <= 0) { c.drawColor(base(Main.LIGHT)); return; }
+            int[] a = new int[2], b = new int[2];
+            holder.getLocationInWindow(a);
+            v.getLocationInWindow(b);
+            c.drawBitmap(bg, null, new RectF(a[0] - b[0], a[1] - b[1], a[0] - b[0] + holder.getWidth(), a[1] - b[1] + holder.getHeight()), p);
+        }
+        @Override public void setAlpha(int a) { }
+        @Override public void setColorFilter(ColorFilter x) { }
+        @Override public int getOpacity() { return PixelFormat.OPAQUE; }
+    }
+
     // ── vidrio de borde fino ──
 
     /**
@@ -706,7 +724,7 @@ final class Halo {
 
     // ── íconos ──
 
-    static final int G_DOWN = 0, G_UP = 1, G_BOTH_DOWN = 2, G_BOTH_UP = 3, G_SWAP = 4, G_STACK = 5, G_SIDE = 6, G_MAP = 7, G_CLOSE = 8, G_PLUS = 9;
+    static final int G_DOWN = 0, G_UP = 1, G_BOTH_DOWN = 2, G_BOTH_UP = 3, G_SWAP = 4, G_STACK = 5, G_SIDE = 6, G_MAP = 7, G_CLOSE = 8, G_PLUS = 9, G_VIDEO = 10;
 
     static class Glyph extends View {
         private int type;
@@ -733,6 +751,7 @@ final class Halo {
                 case G_STACK: a.addRect(4, 4, 20, 11, Path.Direction.CW); a.addRect(4, 13, 20, 20, Path.Direction.CW); break;
                 case G_SIDE: a.addRect(4, 5, 11, 19, Path.Direction.CW); a.addRect(13, 5, 20, 19, Path.Direction.CW); break;
                 case G_MAP: l(9, 4, 3, 6, 3, 20, 9, 18, 15, 20, 21, 18, 21, 4, 15, 6, 9, 4); l(9, 4, 9, 18); l(15, 6, 15, 20); break;
+                case G_VIDEO: a.addRoundRect(new RectF(3, 5, 21, 19), 3.5f, 3.5f, Path.Direction.CW); l(10, 9, 15, 12, 10, 15, 10, 9); break;
                 case G_PLUS: l(12, 5, 12, 19); l(5, 12, 19, 12); break;
                 default: l(6, 6, 18, 18); l(18, 6, 6, 18);
             }

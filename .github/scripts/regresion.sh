@@ -1122,6 +1122,14 @@ if part 3; then
   step premium-halo-rueda halo:rueda 3
   step premium-halo-rueda-tarjeta halo:rueda-menu 3 1
   step premium-halo-mapa halo:a=map 6
+  step premium-halo-video-quieto video-vel:0 2
+  step premium-halo-video halo:b=video 10
+  step premium-halo-video-controles video-controles 2
+  step premium-halo-video-solo video-modo:1 5
+  step premium-halo-video-completo video-modo:2 5
+  step premium-halo-video-vuelve video-modo:0 4
+  step premium-halo-video-andando video-vel:40 4
+  step premium-halo-video-esconder halo:ver=1 5
   step premium-halo-esconder halo:ver=0 5
   step premium-halo-dos halo:dos 5
   step premium-halo-lado halo:lado 5

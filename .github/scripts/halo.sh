@@ -125,6 +125,26 @@ if [ "$API" = 34 ]; then
   done
 fi
 fi
+# r4: el reproductor de videos en una tarjeta (solo, con el mapa, con una app, en grande, andando, escondido y en vertical)
+suena() { grep "StradaHalo.*video" "$OUT/logcat.txt" | tail -1; }
+if [ -z "$TAM" ]; then
+  adb shell mkdir -p /sdcard/Movies >/dev/null 2>&1; adb push .github/scripts/prueba-video.mp4 /sdcard/Movies/prueba-stradaos.mp4 >/dev/null 2>&1
+  go halo:info 4; grep "StradaHalo.*estado" "$OUT/logcat.txt" | tail -2 | grep -q "a la vista" && go halo:dos 8
+  go halo:a=map 7; go video-vel:0 2; go halo:b=video 12; foto 70-mapa-video; go video-controles 2; foto 71-controles
+  go halo:lado 9; foto 72-lado; go halo:lado 9
+  go halo:orden 9; go video-controles 2; foto 73-una-sobre-otra; go halo:orden 9
+  go halo:ver=0 10; foto 74-video-solo-en-tarjeta
+  go video-modo:1 5; foto 75-solo-video; go video-modo:2 5; foto 76-completo; go video-modo:0 5; foto 77-vuelve
+  go video-vel:40 4; foto 78-andando; go video-vel:0 7
+  go tema:claro 12; foto 79-claro; go tema:oscuro 10
+  go halo:ver=1 7; foto 80-escondido; go halo:info 2
+  go halo:ver=1 10; foto 81-otra-vez
+  if [ -n "$P2" ]; then go halo:a=$P2 12; foto 82-app-y-video; go video-modo:2 7; foto 83-app-y-completo; go video-modo:0 9; foto 84-app-y-video-vuelve; go halo:a=map 9; fi
+  if [ "$API" -ge 18 ]; then adb shell wm size 600x1024; sleep 15; foto 85-vertical; adb shell wm size 1024x600; sleep 13; fi
+  go halo:elegir=1 4; foto 86-elegir; go halo:cerrar 3
+  go halo:b=com.android.settings 8; go halo:dos 8; go halo:info 2; foto 87-sin-video
+  grep -E "StradaHalo.*video" "$OUT/logcat.txt" | tail -40 > "$OUT/video.txt"
+fi
 # r3: la tarjeta del mantenimiento con el toque sostenido y la barrita que se arrastra
 desliza() { adb shell input swipe $1 $2 $3 $4 $([ "$API" -ge 18 ] && echo $5); sleep "${6:-2}"; }
 if [ -z "$TAM" ]; then
