@@ -9,6 +9,10 @@
 - Donaciones: Ko-fi activo (`ko-fi.com/stradaos`) en el README, `.github/FUNDING.yml` y el botón «Donar» de la app.
 
 ## Pendientes, en orden
+- **➡️ 2.57.0 «HALO» LISTA PARA PUBLICAR, SOLO FALTA QUE ANDRÉS APRUEBE LA r4 (25 dic. 2026).** Rama `wip-2.57`. **r4 = el reproductor de videos de la memoria en una tarjeta** (lo único que él pidió agregar; la pantalla del celular con Link NO va en Halo, eso es de Mirage). Código de la app en 6790022 (versionCode 97), regresión 51838858511 **VERDE (12 partes)**, fotos `halo.yml` 51838866869 (Android 4.2 y 12, con video sonando), APK en `prueba-halo`. Después de 6790022 solo hay página, README, guías, fichas, notas y capturas (nada de `app/`), así que no hace falta otra regresión.
+  - **Al aprobar:** unir a `main` SIN `[skip ci]` → `release.yml` (v2.57.0), `pages.yml` y `worker.yml`; ojo: el push a `main` también pisa el Release `prueba` (ya no importa: la 2.57 trae lo de Jeffer y jaheaga). Verificar APK (minSdk 16, firma 1B:8B:AE:C0…5D:99), `play.yml` tipo=aab, entregar `StradaOS-Play-2.57.0.aab` con pasos y notas (`changelogs/97.txt`), respuestas a Jeffer y #162.
+  - **Le toca a Andrés:** crear y ACTIVAR `tema_halo` en Play Console (5 USD, texto en FICHAS.md) ANTES de que la 97 llegue a producción; subir el .aab; borrar `wip-*` (también `wip-halo14` y `halo-capturas-estres`).
+  - La página ya tiene Halo en vivo (vitrina de 11 temas, 8 idiomas). `prueba.json` sigue apagado: las notas no prometen «probar antes de comprar».
 - **➡️ ORDEN DECIDIDO POR ANDRÉS (23 dic., 21:18): (1) SOPORTE DE UNA PANTALLA, en chat nuevo; (2) 2.57 = tema Halo.** El soporte se abre con «Sigamos con StradaOS: soporte de pantalla» y él manda ahí los datos y diagnósticos. Es de tipo «soporte a una pantalla»: actúa solo en esa pantalla, no cambia nada en las demás. Reportes de pantallas ya anotados: #162 (Topway, `com.tw.bt`) y #161 (botón «Ir a…»); preguntar si es uno de esos o uno nuevo.
 - **✅ CUANDO GOOGLE APRUEBE STRADAOS LINK (lista única; Andrés abre con «Sigamos con StradaOS: Google aprobó Link»):**
   1. Andrés confirma que la ficha abre en incógnito: https://play.google.com/store/apps/details?id=com.stradaos.link

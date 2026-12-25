@@ -1122,6 +1122,8 @@ if part 3; then
   step premium-halo-rueda halo:rueda 3
   step premium-halo-rueda-tarjeta halo:rueda-menu 3 1
   step premium-halo-mapa halo:a=map 6
+  # el video de prueba también en esta parte (los de arriba solo se copian en la parte 1)
+  adb shell mkdir -p /sdcard/Movies >/dev/null 2>&1; adb push "$(dirname "$0")/prueba-video.mp4" /sdcard/Movies/prueba-stradaos.mp4 >/dev/null 2>&1
   step premium-halo-video-quieto video-vel:0 2
   step premium-halo-video halo:b=video 10
   step premium-halo-video-controles video-controles 2
