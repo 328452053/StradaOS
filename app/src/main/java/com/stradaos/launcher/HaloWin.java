@@ -47,7 +47,7 @@ final class HaloWin {
     private final String[] pkg = {null, null};      // lo que hay en cada hueco
     private final Rect[] sent = {null, null};
     private final long[] openAt = {0, 0};
-    private boolean busy, again, againMove, started = true, top = true, full, dead;
+    private boolean busy, again, againMove, started = true, top = true, full, corner, dead;
     private int tries, form = -1;
     private long otherAt, homeAt;
     private MapSeen seen;
@@ -91,6 +91,11 @@ final class HaloWin {
     private void done() {
         busy = false;
         Log.i(TAG, "listo 1=" + (shown[0] ? sent[0].toShortString() : "no") + " 2=" + (shown[1] ? sent[1].toShortString() : "no"));
+        if (corner && SDK >= 31 && any()) h.postDelayed(new Runnable() { public void run() {
+            // Android 12 a 14 a veces pierde el pedido de traerla desde la esquina: se repite (si ya está en su lugar, no se nota)
+            if (!dead && !busy && started && o.live()) for (int k = 0; k < 2; k++) if (shown[k]) MapWin.move(a, pkg[k], sent[k], form());
+        } }, 500);
+        corner = false;
         if (again) { boolean m = againMove; again = againMove = false; sync(m); }
     }
 
@@ -111,6 +116,7 @@ final class HaloWin {
             if (m == 2) MapWin.corner(a, pkg[k], form()); else MapWin.full(a, pkg[k], m == 1);
         }
         full = m == 0 || m == 1;
+        corner = m == 2;
         if (m >= 0) MapWin.cover(a);
         Log.i(TAG, "esconder, forma " + m);
         h.postDelayed(new Runnable() { public void run() {
