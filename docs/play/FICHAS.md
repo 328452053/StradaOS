@@ -227,7 +227,7 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_cockpit | Tema Sport Cockpit | Tema premium tipo cabina deportiva, con tablero en píldora y reproductor a la izquierda. |
 | tema_mirage | Tema Mirage Glass | Tema premium de vidrio translúcido con la ventana del celular y fondos elegibles. |
 | tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En Android 9+, tu app de mapas va en una ventana junto al panel. Claro y oscuro. (creado y activo el 16 dic.; texto cambiado en la 2.54 por la TS10: hay que pegarlo en Play Console) |
-| tema_halo | Tema Halo | Tema Halo para StradaOS: velocímetro al centro y dos tarjetas para el mapa o tus videos. En Android 9+, también dos apps a la vez. El fondo cambia con la hora. Claro y oscuro. (nuevo en la 2.57) |
+| tema_halo | Tema Halo | ¡Llega la multitarea a StradaOS! Mapa y videos a la vez en cualquier Android. En Android 9+, dos apps a la vez aunque tu pantalla no traiga pantalla dividida (requiere permitir ventanas libres). (nuevo en la 2.57) |
 
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 
