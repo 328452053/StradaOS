@@ -2519,3 +2519,45 @@ Se cortó la conexión con el cable USB	Соединение с USB-кабеле
 El escáner no contesta: revisa que esté encendido y cerca	Сканер не отвечает: проверьте, что он включён и рядом
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Не удалось подключиться к сканеру: проверьте, что магнитола в его сети Wi-Fi
 Se cortó la conexión con el escáner	Соединение со сканером прервалось
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Заводская музыка NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	события времени: {} · отправлено кнопок: {} · файл: {}
+avisos que no se pudieron leer: {}	события, которые не удалось прочитать: {}
+NWD: botón {} a la música de fábrica	NWD: кнопка «{}» в заводскую музыку
+NWD: error {}	NWD: ошибка {}
+con carátula	с обложкой
+sin carátula	без обложки
+no se pudo leer ({})	не удалось прочитать ({})
+Recorrido	Пробег
+En marcha	В пути
+Promedio	Средняя
+Altitud	Высота
+Tu viaje	Ваша поездка
+Tu viaje (GPS)	Ваша поездка (GPS)
+Motor (escáner OBD)	Двигатель (сканер OBD)
+Poner el viaje en cero	Сбросить поездку
+Datos del inicio	Данные на главном экране
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Автоматически: данные двигателя, когда включён сканер OBD; иначе данные поездки
+Ajustes de StradaOS	Настройки StradaOS
+Ajustes de la pantalla (Android)	Настройки магнитолы (Android)
+Ajustar	Изменить
+Según la hora	По времени суток
+Día	День
+Tarde	Вечер
+Noche	Ночь
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	По времени суток: день, вечер (и рассвет) и ночь. Если также выбрать Оформление → Режим → Авто, днём тема становится светлой
+Esconder las tarjetas	Скрытие карточек
+Hacia dónde se van	Куда они уходят
+Hacia abajo	Вниз
+Hacia arriba	Вверх
+¿Qué abrimos aquí?	Что открыть здесь?
+Mostrar u ocultar	Показать или скрыть
+Mostrar u ocultar las dos	Показать или скрыть обе
+Cambiar de lado	Поменять местами
+Una sobre otra	Одна над другой
+En esta pantalla no caben dos apps una sobre otra	На этом экране два приложения одно над другим не помещаются
+Con {} eliges desde la barra qué va en cada tarjeta	С темой {} вы выбираете на панели, что будет в каждой карточке
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Чтобы открыть другое приложение в карточке, нужен Android 9 или новее. Здесь можно показать карту или видео StradaOS
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Чтобы его можно было перемещать и скрывать, закройте приложение в «Недавних» и откройте снова из StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Два приложения одновременно, каждое в своей карточке: на панели вы выбираете, какое будет с каждой стороны, показываете их, скрываете, меняете местами или ставите одно над другим. В карточке также можно показать карту StradaOS или видео из памяти. Без карточек остаётся чистая приборная панель: кольцевой спидометр с подсветкой вашего цвета, время из точек, данные поездки или двигателя, обслуживание и музыка на градиенте, который меняется днём, вечером и ночью. Для приложений в карточках нужен Android 9 или новее со свободными окнами; на других экранах карточки показывают карту и видео StradaOS.
+Video	Видео

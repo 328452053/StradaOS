@@ -2521,3 +2521,45 @@ Se cortó la conexión con el cable USB	A conexão com o cabo USB caiu
 El escáner no contesta: revisa que esté encendido y cerca	O scanner não responde: verifique se está ligado e por perto
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	Não foi possível conectar ao scanner: verifique se a central está na rede Wi-Fi dele
 Se cortó la conexión con el escáner	A conexão com o scanner caiu
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	Música de fábrica NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	avisos de tempo: {} · botões enviados: {} · arquivo: {}
+avisos que no se pudieron leer: {}	avisos que não puderam ser lidos: {}
+NWD: botón {} a la música de fábrica	NWD: botão {} para a música de fábrica
+NWD: error {}	NWD: erro {}
+con carátula	com capa
+sin carátula	sem capa
+no se pudo leer ({})	não foi possível ler ({})
+Recorrido	Percurso
+En marcha	Em movimento
+Promedio	Média
+Altitud	Altitude
+Tu viaje	Sua viagem
+Tu viaje (GPS)	Sua viagem (GPS)
+Motor (escáner OBD)	Motor (scanner OBD)
+Poner el viaje en cero	Zerar a viagem
+Datos del inicio	Dados da tela inicial
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	Automático: os do motor com o scanner OBD ligado; se não, os da sua viagem
+Ajustes de StradaOS	Ajustes do StradaOS
+Ajustes de la pantalla (Android)	Configurações da central (Android)
+Ajustar	Ajustar
+Según la hora	Conforme a hora
+Día	Dia
+Tarde	Entardecer
+Noche	Noite
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	Conforme a hora: de dia, ao entardecer (também ao amanhecer) e à noite. Se você também puser Aparência → Modo em Auto, de dia passa para o claro
+Esconder las tarjetas	Esconder os cartões
+Hacia dónde se van	Para onde eles vão
+Hacia abajo	Para baixo
+Hacia arriba	Para cima
+¿Qué abrimos aquí?	O que abrimos aqui?
+Mostrar u ocultar	Mostrar ou ocultar
+Mostrar u ocultar las dos	Mostrar ou ocultar os dois
+Cambiar de lado	Trocar de lado
+Una sobre otra	Um sobre o outro
+En esta pantalla no caben dos apps una sobre otra	Nesta tela não cabem dois apps um sobre o outro
+Con {} eliges desde la barra qué va en cada tarjeta	Com {} você escolhe na barra o que vai em cada cartão
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	Abrir outro app em um cartão precisa de Android 9 ou mais novo. Aqui você pode pôr o mapa ou os vídeos do StradaOS
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	Para poder movê-lo e escondê-lo, feche o app em Recentes e abra-o de novo pelo StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	Dois apps ao mesmo tempo, cada um no seu cartão: na barra você escolhe qual vai em cada lado, mostra, esconde, troca de lado ou põe um sobre o outro. Em um cartão você também pode pôr o mapa do StradaOS ou os vídeos da sua memória. Sem cartões fica um painel limpo: o velocímetro de anel iluminado com a sua cor, a hora em pontos, os dados da sua viagem ou do motor, suas manutenções e a música, sobre um degradê que muda de dia, ao entardecer e à noite. Os apps em cartões precisam de Android 9 ou mais novo com janelas livres; nas outras centrais, os cartões mostram o mapa e os vídeos do StradaOS.
+Video	Vídeo

@@ -50,8 +50,8 @@ if __name__=="__main__":
             pg=b.new_page(viewport={"width":239,"height":71},device_scale_factor=3)
             open(H+"/_p.html","w",encoding="utf8").write(f'<meta charset=utf8><style>{CSS}body{{background:transparent}}</style><div style="width:239px;height:71px;border-radius:9px;background:#FE3211;display:flex;align-items:center;gap:13px;padding-left:17px"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg><div style="line-height:1.12"><div style="font-size:12.5px;font-weight:500;letter-spacing:.02em">{a}</div><div style="font-size:23px;font-weight:700;letter-spacing:-.5px;white-space:nowrap">{z}</div></div></div>')
             pg.goto(f"file://{H}/_p.html"); pg.wait_for_timeout(200); pg.screenshot(path=f"{H}/{L}/apk.png",omit_background=True); pg.close()
-            nuevo={"arco":"arco-oscuro","faro":"faro-oscuro","mirage":"mirage-oscuro","cristal":"cristal-mant"}
-            for k in "clasico aurora cobalto arco faro carbono cards cockpit mirage cristal".split():
+            nuevo={"arco":"arco-oscuro","faro":"faro-oscuro","mirage":"mirage-oscuro","cristal":"cristal-mant","halo":"halo-video"}
+            for k in "clasico aurora cobalto arco faro carbono cards cockpit mirage cristal halo".split():
                 redonda(f"{C}/cap/{L}-h-{nuevo[k]}.webp" if k in nuevo else f"{S}/tema-{k}-oscuro-{L}.webp",f"{H}/{L}/tema-{k}.webp")
             redonda(f"{C}/cap/{L}-h-nav-cristal.webp",f"{H}/{L}/navegacion.webp"); redonda(f"{C}/cap/{L}-h-obdp.webp",f"{H}/{L}/obd.webp")
             redonda(f"{C}/cap/{L}-h-arco-mapa-oscuro.webp",f"{H}/{L}/despues.webp")

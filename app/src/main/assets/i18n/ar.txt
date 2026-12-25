@@ -2518,3 +2518,45 @@ Se cortó la conexión con el cable USB	انقطع الاتصال بكابل USB
 El escáner no contesta: revisa que esté encendido y cerca	الماسح لا يرد: تأكد من أنه يعمل وقريب
 No se pudo conectar con el escáner: revisa que la pantalla esté en su red Wi-Fi	تعذّر الاتصال بالماسح: تأكد من أن الشاشة متصلة بشبكة Wi-Fi الخاصة به
 Se cortó la conexión con el escáner	انقطع الاتصال بالماسح
+# 2.56.1: música de fábrica NWD (diagnóstico)
+Música de fábrica NWD: {}	موسيقى المصنع NWD: {}
+avisos de tiempo: {} · botones enviados: {} · archivo: {}	إشعارات الوقت: {} · الأزرار المرسلة: {} · الملف: {}
+avisos que no se pudieron leer: {}	إشعارات تعذرت قراءتها: {}
+NWD: botón {} a la música de fábrica	NWD: زر {} إلى موسيقى المصنع
+NWD: error {}	NWD: خطأ {}
+con carátula	مع غلاف
+sin carátula	بدون غلاف
+no se pudo leer ({})	تعذرت القراءة ({})
+Recorrido	المسافة
+En marcha	مدة القيادة
+Promedio	المتوسط
+Altitud	الارتفاع
+Tu viaje	رحلتك
+Tu viaje (GPS)	رحلتك (GPS)
+Motor (escáner OBD)	المحرك (ماسح OBD)
+Poner el viaje en cero	تصفير الرحلة
+Datos del inicio	بيانات الشاشة الرئيسية
+Automático: los del motor con el escáner OBD encendido; si no, los de tu viaje	تلقائي: بيانات المحرك عند تشغيل ماسح OBD، وإلا فبيانات رحلتك
+Ajustes de StradaOS	إعدادات StradaOS
+Ajustes de la pantalla (Android)	إعدادات الشاشة (Android)
+Ajustar	تعديل
+Según la hora	حسب الوقت
+Día	نهار
+Tarde	مساء
+Noche	ليل
+Según la hora: de día, de tarde (también al amanecer) y de noche. Si además pones Apariencia → Modo en Auto, de día pasa a claro	حسب الوقت: نهار ومساء (وعند الفجر أيضًا) وليل. وإذا ضبطت أيضًا المظهر ← الوضع على تلقائي، يتحول إلى الفاتح نهارًا
+Esconder las tarjetas	إخفاء البطاقات
+Hacia dónde se van	إلى أين تتجه
+Hacia abajo	إلى الأسفل
+Hacia arriba	إلى الأعلى
+¿Qué abrimos aquí?	ماذا نفتح هنا؟
+Mostrar u ocultar	إظهار أو إخفاء
+Mostrar u ocultar las dos	إظهار أو إخفاء الاثنتين
+Cambiar de lado	تبديل الجانبين
+Una sobre otra	واحدة فوق الأخرى
+En esta pantalla no caben dos apps una sobre otra	لا تتسع هذه الشاشة لتطبيقين أحدهما فوق الآخر
+Con {} eliges desde la barra qué va en cada tarjeta	مع {} تختار من الشريط ما يظهر في كل بطاقة
+Abrir otra app en una tarjeta necesita Android 9 o más nuevo. Aquí puedes poner el mapa o los videos de StradaOS	يتطلب فتح تطبيق آخر في بطاقة Android 9 أو أحدث. يمكنك هنا وضع خريطة StradaOS أو مقاطع الفيديو
+Para poder moverla y esconderla, cierra la app en Recientes y ábrela otra vez desde StradaOS	لتتمكن من تحريكه وإخفائه، أغلق التطبيق من التطبيقات الأخيرة وافتحه مجددًا من StradaOS
+Dos apps a la vez, cada una en su tarjeta: desde la barra eliges cuál va en cada lado, las muestras, las escondes, las cambias de lado o las pones una sobre otra. En una tarjeta también puedes poner el mapa de StradaOS o los videos de tu memoria. Sin tarjetas queda un tablero limpio: el velocímetro de aro iluminado con tu color, la hora en puntos, los datos de tu viaje o del motor, tus mantenimientos y la música, sobre un degradado que cambia de día, de tarde y de noche. Las apps en tarjetas necesitan Android 9 o más nuevo con ventanas libres; en las demás pantallas, las tarjetas muestran el mapa y los videos de StradaOS.	تطبيقان في الوقت نفسه، كل منهما في بطاقته: من الشريط تختار التطبيق لكل جانب، وتظهرهما أو تخفيهما أو تبدل جانبيهما أو تضع أحدهما فوق الآخر. ويمكنك أيضًا أن تضع في البطاقة خريطة StradaOS أو مقاطع الفيديو من ذاكرتك. ومن دون بطاقات تبقى لوحة قيادة أنيقة: عداد سرعة دائري مضاء بلونك، والساعة بالنقاط، وبيانات رحلتك أو المحرك، والصيانة والموسيقى، فوق تدرج لوني يتغير نهارًا ومساءً وليلًا. تتطلب التطبيقات في البطاقات Android 9 أو أحدث مع النوافذ الحرة؛ وفي الشاشات الأخرى تعرض البطاقات خريطة StradaOS ومقاطع الفيديو.
+Video	فيديو
