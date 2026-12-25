@@ -128,7 +128,7 @@ fi
 # r3: la tarjeta del mantenimiento con el toque sostenido y la barrita que se arrastra
 desliza() { adb shell input swipe $1 $2 $3 $4 $([ "$API" -ge 18 ] && echo $5); sleep "${6:-2}"; }
 if [ -z "$TAM" ]; then
-  go halo:info 1; adb logcat -d -s StradaHalo:I | tail -2 | grep -q "a la vista" && go halo:dos 7
+  go halo:info 4; grep "StradaHalo.*estado" "$OUT/logcat.txt" | tail -2 | grep -q "a la vista" && go halo:dos 8
   go demo-mant 6; foto 50-rueda
   desliza 1006 95 1006 215 900; foto 51-barrita-abajo
   desliza 1006 215 1006 60 900; foto 52-barrita-arriba

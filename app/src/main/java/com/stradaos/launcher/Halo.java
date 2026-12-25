@@ -670,7 +670,7 @@ final class Halo {
 
         static String[] value(int i, boolean mph, java.util.Locale lc) {
             double km = m / 1000.0;
-            if (i == 0) { double v = mph ? km * 0.621371 : km; return new String[]{String.format(lc, v < 100 ? "%.1f" : "%.0f", v), mph ? "mi" : "km"}; }
+            if (i == 0) { double v = mph ? km * 0.621371 : km; return new String[]{String.format("ar".equals(lc.getLanguage()) ? java.util.Locale.US : lc, v < 100 ? "%.1f" : "%.0f", v), mph ? "mi" : "km"}; }
             if (i == 1) return new String[]{ms / 3600000 + ":" + String.format(java.util.Locale.US, "%02d", ms / 60000 % 60), "h"};
             if (i == 2) { double v = ms < 1000 ? 0 : km / (ms / 3600000.0); return new String[]{String.valueOf(Math.round(mph ? v * 0.621371 : v)), mph ? "mph" : "km/h"}; }
             return new String[]{Double.isNaN(alt) ? "—" : String.valueOf(Math.round(mph ? alt * 3.28084 : alt)), mph ? "ft" : "m"};
