@@ -229,6 +229,8 @@ Monetizar → Productos → Productos únicos. Precio: **5 USD** cada uno (Play 
 | tema_cristal | Tema Cristal | Tema Cristal para StradaOS: mapa a pantalla completa, paneles de vidrio, reproductor grande y velocímetro de rayas. En Android 9+, tu app de mapas va en una ventana junto al panel. Claro y oscuro. (creado y activo el 16 dic.; texto cambiado en la 2.54 por la TS10: hay que pegarlo en Play Console) |
 | tema_halo | Tema Halo | ¡Llega la multitarea a StradaOS! Mapa y videos a la vez en cualquier Android. En Android 9+, dos apps a la vez aunque tu pantalla no traiga pantalla dividida (requiere permitir ventanas libres). (nuevo en la 2.57) |
 
+**Cada tema de pago nuevo, antes de enviar la versión a revisión:** (1) crear y activar el producto `tema_<nombre>`; (2) promoción «Revision Google - <tema>» (un solo uso, 2 códigos, 1 año; empieza al día siguiente); (3) pegar un código en Contenido de la app → Detalles de acceso → «Temas de pago» (máx. 500 caracteres; actualizar el número de temas). Los códigos nunca van al repo.
+
 Después: copiar la **clave de licencia** (Monetizar → Configuración de monetización → Licencias) a `PLAY_KEY` y agregar el correo de Andrés como **tester de licencias** (Configuración → Pruebas de licencias).
 
 ---
