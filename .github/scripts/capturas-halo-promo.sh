@@ -13,7 +13,7 @@ adb shell sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1; adb shell 
 adb shell wm size 2048x1200; adb shell wm density 320; sleep 6
 adb install -r -g prueba.apk | tail -1
 A=$D/apps-ejemplo
-for L in es en; do
+[ "$MODO" = halo-promo-video ] || for L in es en; do
   [ $L = es ] && { N="Navegación"; M="Música"; } || { N="Navigation"; M="Music"; }
   for T in oscuro claro; do
     [ $T = oscuro ] && { CN="#17202B"; CM="#15101F"; } || { CN="#E9EDF1"; CM="#F4F1FA"; }
@@ -29,6 +29,17 @@ if [ -s colombia.map ]; then adb push colombia.map /sdcard/Download/colombia.map
 go idioma:es 8; go tema:oscuro 6; go pref:hide_navbar=true 4; go pref:nav_app=internal 4; go demo-aceite 4; go demo-mant 4
 go tema-premium:halo 12
 listo() { go pista-demo:Night_Drive 3; go vel:$1 3; go video-vel:0 2; sleep 8; }
+# halo-promo-video: solo mapa + video, con el carro quieto (el GPS del emulador sin velocidad)
+if [ "$MODO" = halo-promo-video ]; then
+  kill $GEO; ( while true; do adb emu geo fix -75.5680 6.2442 1495 8 0 >/dev/null 2>&1; sleep 2; done ) & GEO=$!
+  for L in es en; do
+    [ $L = es ] && go unidad:kmh 4 || go unidad:mph 4
+    go idioma:$L 9; go halo:a=map 9; go halo:b=video 12
+    go hora-demo:17:40 5; go tema:oscuro 10; go pista-demo:Night_Drive 10; shot $L-video-tarde
+    go hora-demo:21:20 5; go tema:oscuro 10; go pista-demo:Night_Drive 10; shot $L-video-oscuro
+  done
+  kill $GEO; echo > $OUT/registro.txt; ls $OUT; exit 0
+fi
 for L in es en; do
   [ $L = es ] && { go unidad:kmh 4; V=48; } || { go unidad:mph 4; V=48; }
   go idioma:$L 9; go hora-demo:21:20 5; go tema:oscuro 8
