@@ -59,7 +59,7 @@
 - **✅ CUANDO GOOGLE APRUEBE STRADAOS LINK (lista única; Andrés abre con «Sigamos con StradaOS: Google aprobó Link»):**
   1. Andrés confirma que la ficha abre en incógnito: https://play.google.com/store/apps/details?id=com.stradaos.link
   2. ~~Imágenes nuevas de la ficha de Link a revisión~~ **ENVIADAS el 25 dic., 22:01** (capturas y gráfico, es y en). Copia en `docs/play/link/`. Falta que Google las apruebe.
-  3. Claude cambia «llegará pronto» por el enlace de Play en `docs/web/{es,en,fr,it,pt,ar}/descargar.html`, `README.md` y `README.en.md`, y revisa la guía `guias/stradaos-link` y la sección `#link` de la portada.
+  3. ~~Botón de Google Play de StradaOS Link~~ **HECHO (25 dic., noche):** portada, Descargar y guía de Link (6 idiomas), los dos README y `link/README.md`; el APK queda de segunda opción.
   4. Claude revisa `link/StradaOS-Link.apk` y su README: en GitHub sigue la 1.1.0 y en Play va la 1.2.0 (código 8). Las dos tiendas deben quedar en la misma versión.
   5. Claude prepara el anuncio de Link (imágenes y textos por red) y el correo a los testers; en el del lanzamiento se les pidió quedarse en la prueba de Link hasta avisarles.
   6. En StradaOS no hay que tocar código: `Updates.LINK_PLAY_URL` ya apunta a la ficha.

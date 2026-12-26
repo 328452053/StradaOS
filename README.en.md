@@ -70,7 +70,10 @@ Brings your Android phone's screen to the car **over Wi-Fi, with no cables and w
 2. Connect the car screen to your phone's Wi-Fi hotspot.
 3. In StradaOS Link slide **Get started** and choose your screen.
 
-**[⬇️ Download StradaOS Link](https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk)** · Coming soon to Google Play too. Free and ad-free; its code is closed (see [`link/`](link/)). While driving, use it only for maps, music and calls.
+<a href="https://play.google.com/store/apps/details?id=com.stradaos.link"><img src="docs/readme/google-play-en.svg" height="60" alt="Get StradaOS Link on Google Play"></a>&nbsp;&nbsp;
+<a href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk"><img src="docs/readme/en/apk.png" height="60" alt="Download the StradaOS Link APK"></a>
+
+Free and ad-free; its code is closed (see [`link/`](link/)). While driving, use it only for maps, music and calls.
 
 <sub>Shown with the paid Mirage Glass theme. The phone panel also works with the free themes.</sub>
 

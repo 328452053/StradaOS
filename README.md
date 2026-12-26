@@ -70,7 +70,10 @@ Lleva la pantalla de tu celular Android a la del carro **por Wi-Fi, sin cables y
 2. Conecta la pantalla del carro al punto de acceso Wi-Fi del celular.
 3. En StradaOS Link desliza **Comenzar** y elige tu pantalla.
 
-**[⬇️ Descargar StradaOS Link](https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk)** · Muy pronto también en Google Play. Es gratis y sin anuncios; su código es cerrado (ver [`link/`](link/)). Mientras manejas, úsala solo para mapas, música y llamadas.
+<a href="https://play.google.com/store/apps/details?id=com.stradaos.link"><img src="docs/readme/google-play-es.svg" height="60" alt="Descargar StradaOS Link en Google Play"></a>&nbsp;&nbsp;
+<a href="https://github.com/lordnordic-debug/StradaOS/releases/latest/download/StradaOS-Link.apk"><img src="docs/readme/es/apk.png" height="60" alt="Descargar el APK de StradaOS Link"></a>
+
+Es gratis y sin anuncios; su código es cerrado (ver [`link/`](link/)). Mientras manejas, úsala solo para mapas, música y llamadas.
 
 <sub>En la imagen, el tema de pago Mirage Glass. El panel del celular también funciona con los temas gratis.</sub>
 
